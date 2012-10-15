@@ -195,11 +195,11 @@ sudo ln -s /home/couchdb/build-couchdb/build/etc/init.d/couchdb /etc/init.d/couc
 sudo update-rc.d couchdb defaults
 </pre>
 <p>
-You must then enable the couchdb admin account and set the admin password at the end of /home/couchdb/build-couchdb/build/etc/couchdb/local.ini
+You must then enable the couchdb admin account and set the admin password at the end of `/home/couchdb/build-couchdb/build/etc/couchdb/local.ini`
 <br/>
-Then set "bind_address = 0.0.0.0" in /home/couchdb/build-couchdb/build/etc/couchdb/local.ini
+Then set `bind_address = 0.0.0.0` in `/home/couchdb/build-couchdb/build/etc/couchdb/local.ini`
 <br/>
-Finally, start couchdb
+Finally, start couchdb with
 </p>
 <pre>
 sudo /etc/init.d/couchdb start
