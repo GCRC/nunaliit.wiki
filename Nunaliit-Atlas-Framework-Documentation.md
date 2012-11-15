@@ -556,12 +556,16 @@ considered as "collisions" and are not replaced. Instead, collisions are reporte
 the upgrade process, and the files that would have been copied are stored in a directory
 under the "upgrade" sub-directory of the atlas.</p>
 
+<p>Once the upgrade process is completed, a "config" command is automatically initiated
+unless the "--test" or "--no-config" options are used.</p>
+
 <p>After the "upgrade" command is completed, a user should run the following commands:
 <ol>
    <li><b>config</b> : A config command is required to update the references stored in the
-atlas directory to the new Nunaliit tool.</li>
-   <li><b>update</b> : An update command is required to push the new versions of the files
-found in the atlas directory up to the database.</li>
+atlas directory to the new Nunaliit tool. This is usually not necessary since a "config"
+command is naturally initiated at the end of the upgrade process.</li>
+   <li><b>update</b> : An update command is required to push to the atlas the new versions 
+of the files found in the atlas directory.</li>
 </ol>
 </p>
 
@@ -570,7 +574,9 @@ are defined as follows:
 <ul>
 <li><b>--test</b> : When this option is specified, the upgrade process does not modify the
 atlas directory. Instead, it computes and reports the changes that would happen if the
-upgrade process was allowed to take place.</li>
+upgrade process was allowed to take place. Also, the automatic "config" command is skipped.</li>
+<li><b>--no-config</b> : When this option is specified, the upgrade process does not start 
+a "config" command automatically when completed.</li>
 </ul>
 </p>
 
