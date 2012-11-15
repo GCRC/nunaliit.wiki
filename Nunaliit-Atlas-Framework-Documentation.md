@@ -556,6 +556,15 @@ considered as "collisions" and are not replaced. Instead, collisions are reporte
 the upgrade process, and the files that would have been copied are stored in a directory
 under the "upgrade" sub-directory of the atlas.</p>
 
+<p>After the "upgrade" command is completed, a user should run the following commands:
+<ol>
+   <li><b>config</b> : A config command is required to update the references stored in the
+atlas directory to the new Nunaliit tool.</li>
+   <li><b>update</b> : An update command is required to push the new versions of the files
+found in the atlas directory up to the database.</li>
+</ol>
+</p>
+
 <p>The options that can be specified for the upgrade command (&lt;upgrade-options&gt;)
 are defined as follows:
 <ul>
