@@ -42,6 +42,7 @@
 			<li><a href="#command_run">run</a></li>
 			<li><a href="#command_dump">dump</a></li>
 			<li><a href="#command_restore">restore</a></li>
+			<li><a href="#command_upgrade">upgrade</a></li>
 			<li><a href="#command_options">&lt;global-options&gt;</a></li>
 		</ul>
 	</li>
@@ -524,7 +525,10 @@ option is not specified, then all documents are dumped.</li>
 <pre>nunaliit [&lt;global-options&gt;] restore --dump-dir &lt;dir&gt; [&lt;restore-options&gt;]</pre>
 
 <p>This command restores documents previously saved using the "dump" command. It
-can restore a complete snapshot, when the </p>
+can restore a complete snapshot, when the "--doc-id" option is not used. It can also
+restore a subset of the documents by using the "doc-id" option once or multiple times. The
+option "--dump-dir" must be specified and refers to a directory created by previously running
+the "dump" command.</p>
 
 <p>The options that can be specified for the restore command (&lt;restore-options&gt;)
 are defined as follows:
@@ -532,10 +536,32 @@ are defined as follows:
 <li><b>--dump-dir &lt;dir&gt;</b> : This option must be specified. If the specified
 directory is a fully qualified path, then this directory is used to find the document
 to be restored. If the specified directory is not fully qualified, then it is used
-as a realtive path from the "dump" directory.</li>
+as a relative path from the "dump" directory.</li>
 <li><b>--doc-id &lt;doc-id&gt;</b> : If this option is specified, it indicates 
 a document that is to be restored. This option can be specified multiple times. If this
 option is not specified, then all documents are restored.</li>
+</ul>
+</p>
+
+<h3><a name="command_upgrade">upgrade</a></h3>
+
+<pre>nunaliit [&lt;global-options&gt;] upgrade [&lt;upgrade-options&gt;]</pre>
+
+<p>This command upgrades an atlas from one version of Nunaliit to another. During the
+upgrade, the files that would be used to create a new atlas under the upgraded version
+are copied in the atlas directory to overwrite the files that were initially installed
+at creation. Since the files found in the atlas directory can be modified by a user,
+only files that were unchanged are replaced. Files that were modified or deleted are
+considered as "collisions" and are not replaced. Instead, collisions are reported during
+the upgrade process, and the files that would have been copied are stored in a directory
+under the "upgrade" sub-directory of the atlas.</p>
+
+<p>The options that can be specified for the upgrade command (&lt;upgrade-options&gt;)
+are defined as follows:
+<ul>
+<li><b>--test</b> : When this option is specified, the upgrade process does not modify the
+atlas directory. Instead, it computes and reports the changes that would happen if the
+upgrade process was allowed to take place.</li>
 </ul>
 </p>
 
