@@ -1875,9 +1875,9 @@ the skip callback must be invoked. Only one of the two callbacks should be calle
 <p>The following example function shows how it is possible to assign a set of documents to
 the "genericDoc" schema:
 <pre>
-function(doc,onTranformFn,onSkipFn){
+function(doc,onTransformedFn,onSkippedFn){
    doc.nunaliit_schema = "genericDoc";
-   onTranformFn();
+   onTransformedFn();
 };
 </pre>
 </p>
