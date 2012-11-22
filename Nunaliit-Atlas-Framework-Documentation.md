@@ -1803,7 +1803,7 @@ following functions and accessors are available to a Mustache template when in u
 <h2><a name="atlas_tools">Atlas Tools</a></h2>
 
 <p>A number of tools are offered by the Nunaliit Atlas framework. These tools
-are linked in a page located at <atlas-url>/tools/index.html.
+are linked in a page located at &lt;atlas-url&gt;/tools/index.html.
 </p>
 
 <!-- .................................................................. -->
@@ -1829,5 +1829,27 @@ a single document.</li>
 
 <li><b>Log Pane</b> : This pane keeps track of the operations performed by the modification
 tool.</li>
-
 </ul>
+
+<h4>Javascript Filtering</h4>
+
+<p>When creating a new query or when refining an existing query, it is possible to use a
+Javascript function to filter the documents to be selected. This is a very powerful approach
+to select document. However, one must be able to code Javascript.</p>
+
+<p>The Javascript function is called with the content of each document. The aim of the function
+is to return true, for document that should be selected, or false, for documents that should be
+rejected.</p>
+
+<p>The following function selects documents that are associated with layer "a" or layer "b":
+<code>
+function(doc){
+   var layers = doc.nunaliit_layers; // nunaliit_layers is an array
+   if( layers ){
+      if( layers.indexOf('a') >= 0 ) return true;
+      if( layers.indexOf('b') >= 0 ) return true;
+   };
+   return false;
+}
+</code>
+</p>
