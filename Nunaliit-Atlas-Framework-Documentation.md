@@ -1842,7 +1842,7 @@ is to return true, for document that should be selected, or false, for documents
 rejected.</p>
 
 <p>The following function selects documents that are associated with layer "a" or layer "b":
-<code>
+<pre>
 function(doc){
    var layers = doc.nunaliit_layers; // nunaliit_layers is an array
    if( layers ){
@@ -1851,5 +1851,33 @@ function(doc){
    };
    return false;
 }
-</code>
+</pre>
+</p>
+
+<h4>Document Transformation</h4>
+
+<p>When transforming documents from a query, a Javascript function is used to perform the
+modifications. The Javascript function is given three arguments:
+<ol>
+<li>The content of the document that is a candidate for transformation</li>
+<li>A callback function to save the document</li>
+<li>A callback function to skip this document</li>
+</ol>
+</p>
+
+<p>Two callbacks are provided to allow a function to perform asynchronous operations. When
+transformations are completed on a document, the proper callback must be invoked. If during
+the execution of the function it is discovered that the document should remain unchanged, then
+the skip callback must be invoked. Only one of the two callbacks should be called.</p>
+
+<p>If no callback is invoked, then the transformation process quits.</p>
+
+<p>The following example function shows how it is possible to assign a set of documents to
+the "genericDoc" schema:
+<pre>
+function(doc,onTranformFn,onSkipFn){
+   doc.nunaliit_schema = "genericDoc";
+   onTranformFn();
+};
+</pre>
 </p>
