@@ -78,6 +78,12 @@
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
 		</ul>
 	</li>
+	<li>
+		<a href="#atlas_tools">Atlas Tools</a>
+		<ul>
+			<li><a href="#atlas_tools_modification">Modify Tool</a></li>
+		</ul>
+	</li>
 </ol>
 
 <!-- ****************************************************************************** -->
@@ -1792,3 +1798,36 @@ following functions and accessors are available to a Mustache template when in u
 	accepted.</li>
 </ul>
 </p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_tools">Atlas Tools</a></h2>
+
+<p>A number of tools are offered by the Nunaliit Atlas framework. These tools
+are linked in a page located at <atlas-url>/tools/index.html.
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_tools_modification">Modification Tool</a></h3>
+
+<p> The modification tool allows a user to query for a set of documents and perform
+modifications on those documents. This tool is better suited when identical changes
+must be performed over a number of documents.
+</p>
+
+<p>The modification tool provides four panes:
+<ul>
+<li><b>Queries Pane</b> : This is where a user creates new queries. All queries
+performed during the session are listed here.</li>
+
+<li><b>Query View Pane</b> : When a query is selected in the "Queries Pane", the list
+of documents associated with the query is displayed in this pane. This pane can also be 
+used to refine the selected query or transform all the documents found in the query.</li>
+
+<li><b>Document View Pane</b> : When a document is selected in the "Query View Pane", 
+this pane displays the content of the document. From this pane, it is possible to manually edit
+a single document.</li>
+
+<li><b>Log Pane</b> : This pane keeps track of the operations performed by the modification
+tool.</li>
+
+</ul>
