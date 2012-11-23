@@ -81,6 +81,7 @@
 	<li>
 		<a href="#atlas_tools">Atlas Tools</a>
 		<ul>
+			<li><a href="#atlas_tools_approval">Approval Page</a></li>
 			<li><a href="#atlas_tools_modification">Modify Tool</a></li>
 		</ul>
 	</li>
@@ -1805,12 +1806,23 @@ following functions and accessors are available to a Mustache template when in u
 </ul>
 </p>
 
-<!-- .................................................................. -->
+<!-- ****************************************************************** -->
 <h2><a name="atlas_tools">Atlas Tools</a></h2>
 
 <p>A number of tools are offered by the Nunaliit Atlas framework. These tools
 are linked in a page located at &lt;atlas-url&gt;/tools/index.html.
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_tools_approval">Approval Page</a></h3>
+
+<p>Whenever a file is uploaded, it first must be approved before it is displayed
+by the atlas. The approval page is a tool that reports which files area awaiting
+for approval and which files have already been denied.</p>
+
+<p>Only certain users are allowed to approve/deny file uploads. These special users
+are given the role of "vetter". Users that have the role of "admin" are also allowed
+to approve uploaded files.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_tools_modification">Modification Tool</a></h3>
@@ -1973,5 +1985,5 @@ now shows a link titled "Add Layer".</li>
 does not specify the schema to use for display. However, the content of the document can be viewed by
 first editing the document and then selecting the "Tree View". Using this approach, one can determine
 the layer identifier for the new points. Once the layer identifier is obtained, it is possible
-to use the <a href="#atlas_tools_select">Modification Tool</a> to perform bulk changes on all the
+to use the <a href="#atlas_tools_modification">Modification Tool</a> to perform bulk changes on all the
 points of a layer.</p>
