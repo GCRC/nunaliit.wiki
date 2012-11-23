@@ -1902,7 +1902,7 @@ suitable. This section deals with the methods available to import data.</p>
 <h3><a name="importing_data_geojson">GeoJSON Import</a></h3>
 
 <p>The "robot", a server component, is called whenever a new file is uploaded. The robot analyzes
-the file and cues the file for approval. In the case of a GeoJSON file, once a file is approved,
+the file and queues the file for approval. In the case of a GeoJSON file, once it is approved,
 the features found in the GeoJSON file are parsed and a document for each feature is added to the
 database. Since features must generally be associated with a layer, a new layer definition is created
 and added to the document where the GeoJSON file is attached.</p>
@@ -1936,3 +1936,40 @@ associated with the feature is transposed to the special key named "nunaliit_geo
 "source" contains a reference to the document where the original GeoJSON attachment is found. Finally,
 the special key "nunaliit_layers" is populated with the layer identifier for the new feature.
 </p>
+
+<p>The layer definition added to the document that contains the GeoJSON attachement is examplified
+here:
+<pre>
+ "nunaliit_layer_definition": {
+       "id": "ced904e20a5c75b00f59452a2700b10a",
+       "nunaliit_type": "layerDefinition",
+       "name": "GeoJSON - mygeojson.json",
+       "bbox": [-165.416304,60.030395,-163.345956,61.247857]
+   }
+</pre>
+</p>
+
+<p>In a layer definition, an identifier (attribute "id") is given. This identifier is
+used to associate a feature to a layer via the "nunaliit_layers" array. The layer definition
+also contains a name, which is the label used to report the layer to a user. The name
+can be modified to suit the atlas. Finally, a bounding box can be specified ("bbox") that
+represents the portion of space covered by the layer.</p>
+
+<p>The following steps explain how to exercise the import of a GeoJSON file starting from
+the default generic atlas that is created by Nunaliit:
+<ul>
+<li>Using the map interface (main page), add a point to the map, choosing "genericDoc" as the schema.</li>
+<li>Select new point from the map and click on "Add Related" button in the display. If a schema selection
+is presented, select "genericMedia".</li>
+<li>While adding a related generic media, choose the desired GeoJSON file for upload. Press "OK"</li>
+<li>Once the file is uploaded, go to the "Approval Page" and approve the newly uploaded file.</li>
+<li>Once the file is approved, return to the map page. The related media under the original point
+now shows a link titled "Add Layer".</li>
+<li>Pressing on "Add Layer" adds the layer definition found in the document to the current map. The map moves the displayed area to show the portion covered by the layer definition.</li>
+</ul>
+</p>
+
+<p>In general, features imported this way can not be displayed in the side pane because the document
+does not specify the schema to use for display. However, the content of the document can be viewed by
+first editing the document and then selecting the "Tree View". Using this approach, one can determine
+the layer identifier for the new points.</p>
