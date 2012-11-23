@@ -84,6 +84,12 @@
 			<li><a href="#atlas_tools_modification">Modify Tool</a></li>
 		</ul>
 	</li>
+	<li>
+		<a href="#importing_data">Importing Data</a>
+		<ul>
+			<li><a href="#importing_data_geojson">GeoJSON Import</a></li>
+		</ul>
+	</li>
 </ol>
 
 <!-- ****************************************************************************** -->
@@ -1880,4 +1886,53 @@ function(doc,onTransformedFn,onSkippedFn){
    onTransformedFn();
 };
 </pre>
+</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="importing_data">Importing Data</a></h2>
+
+<p>The natural way for Nunaliit to gain data is via the module interface where a user can add
+features to the map. There various other methods which includes using tools such a the "Data
+Browser", where any documents can be created.</p>
+
+<p>However, when a large amount of data needs to be imported, then the manual approach is not
+suitable. This section deals with the methods available to import data.</p>
+
+<!-- .................................................................. -->
+<h3><a name="importing_data_geojson">GeoJSON Import</a></h3>
+
+<p>The "robot", a server component, is called whenever a new file is uploaded. The robot analyzes
+the file and cues the file for approval. In the case of a GeoJSON file, once a file is approved,
+the features found in the GeoJSON file are parsed and a document for each feature is added to the
+database. Since features must generally be associated with a layer, a new layer definition is created
+and added to the document where the GeoJSON file is attached.</p>
+
+<p>For each feature, the document created looks like:
+<pre>
+{
+   "_id": "ced904e20a5c75b00f59452a2700bb90",
+   "_rev": "1-639899baf65c77077979ad0d6314ff1a",
+   "nunaliit_geom": {
+       "nunaliit_type": "geometry",
+       "bbox": [-164.418029,60.614723,-164.418029,60.614723],
+       "wkt": "POINT(-164.418029 60.614723)"
+   },
+   "geojson": {
+       "desc": "",
+       "cmt": "",
+       "ogr_LabelStyle": "water"
+   },
+   "source": {
+       "nunaliit_type": "reference",
+       "doc": "ced904e20a5c75b00f59452a2700b10a"
+   },
+   "nunaliit_layers": ["ced904e20a5c75b00f59452a2700b10a"]
+ }
+</pre>
+</p>
+
+<p>All attributes found for the GeoJSON feature are stored in a key called "geojson". The geometry
+associated with the feature is transposed to the special key named "nunaliit_geom". The key
+"source" contains a reference to the document where the original GeoJSON attachment is found. Finally,
+the special key "nunaliit_layers" is populated with the layer identifier for the new feature.
 </p>
