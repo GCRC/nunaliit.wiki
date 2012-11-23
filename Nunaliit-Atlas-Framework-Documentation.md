@@ -1972,4 +1972,6 @@ now shows a link titled "Add Layer".</li>
 <p>In general, features imported this way can not be displayed in the side pane because the document
 does not specify the schema to use for display. However, the content of the document can be viewed by
 first editing the document and then selecting the "Tree View". Using this approach, one can determine
-the layer identifier for the new points.</p>
+the layer identifier for the new points. Once the layer identifier is obtained, it is possible
+to use the <a href="#atlas_tools_select">Modification Tool</a> to perform bulk changes on all the
+points of a layer.</p>
