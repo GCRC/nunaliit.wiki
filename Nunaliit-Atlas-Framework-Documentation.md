@@ -1276,6 +1276,7 @@ be displayed.</p>
 		,"map":{
 			"coordinates": {
 				"initialBounds": [-75.72,45.41,-75.67,45.43]
+				,"srsName": "EPSG:4326"
 			}
 			,"backgrounds": [
 				{ 
@@ -1378,7 +1379,7 @@ following keys:
 	A key named "initialBounds" must be specified, which is an array that describes the
 	bounding box where the map should be initially opened. If the key "autoInitialBounds"
 	contains <b>true</b>, then the map attempts to open over a region that encompasses all
-	geometries.</li>
+	geometries. Optionally, a map projection can be specified with the key "srsName".</li>
 
 	<li><b>addPointsOnly</b> : If this key is specified and that this is associated with
 	the Boolean true, then while editing, the map accepts only new geometries that are points.
