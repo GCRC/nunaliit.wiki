@@ -2040,3 +2040,9 @@ a schema that specifies exported attributes.</p>
    only "text" is supported.</li>
 </ul>
 </p>
+
+<p>Using the modification tool, a user can export data by selecting a set of document via a query.
+Once this is done and that the list of documents is listed, the button titled "Export Geometries"
+initiates the export process. During this process, a GeoJSON file is downloaded from Nunaliit
+containing a feature for most documents selected. Documents that do not have a geometry and
+are associated with a schema that does not contain export information are skipped.</p>
