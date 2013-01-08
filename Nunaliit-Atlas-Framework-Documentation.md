@@ -91,6 +91,9 @@
 			<li><a href="#importing_data_geojson">GeoJSON Import</a></li>
 		</ul>
 	</li>
+	<li>
+		<a href="#exporting_data">Exporting Data</a>
+	</li>
 </ol>
 
 <!-- ****************************************************************************** -->
@@ -1988,3 +1991,39 @@ first editing the document and then selecting the "Tree View". Using this approa
 the layer identifier for the new points. Once the layer identifier is obtained, it is possible
 to use the <a href="#atlas_tools_modification">Modification Tool</a> to perform bulk changes on all the
 points of a layer.</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="exporting_data">Exporting Data</a></h2>
+
+<p>Nunaliit provides a method to export data in GeoJSON format via the <a href="#atlas_tools_modification">Modify Tool</a>. Some preparations are required to
+have the proper properties exported.</p>
+
+<p>When a document is exported in GeoJSON format, the schema associated with the document is examined
+and the property "export" is fetched. This property controls which attributes from the
+document are included during export. The "export" property found in the schema should be an
+array of objects. Each object represents an exported attribute. The following is an exmaple of
+a schema that specifies exported attributes.</p>
+
+<pre>
+{
+   "_id": "schema.place",
+   "nunaliit_type": "schema",
+   "nunaliit_schema": "schema",
+   "brief": ...,
+   "display": ...,
+   "form": ...,
+   "isRootSchema": true,
+   "export": [
+       {
+           "select": "place.name",
+           "label": "name",
+           "type": "text"
+       },
+       {
+           "select": "place.description",
+           "label": "description",
+           "type": "text"
+       }
+   ]
+}
+</pre>
