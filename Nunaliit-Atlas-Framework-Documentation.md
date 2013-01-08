@@ -2027,3 +2027,16 @@ a schema that specifies exported attributes.</p>
    ]
 }
 </pre>
+
+<p>Each object in the "export" array should contain three properties:
+<ul>
+   <li><b>select</b>: This is a string containing a dotted notation of the document property
+   that is exported.</li>
+
+   <li><b>label</b>: This is a string which is the name of the key under which the selected
+   value is exported.</li>
+
+   <li><b>type</b>: This is a string which describes the type of the exported value. At this time,
+   only "text" is supported.</li>
+</ul>
+</p>
