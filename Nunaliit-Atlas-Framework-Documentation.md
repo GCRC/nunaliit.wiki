@@ -1,5 +1,6 @@
 <h2><a name="toc">Table of Contents</a></h2>
 <ol>
+	<li><a href="#overview">Nunaliit Overview</a></li>
 	<li><a href="#obtaining">Obtaining Nunaliit</a></li>
 	<li><a href="#building">Building Nunaliit</a></li>
 	<li>
@@ -95,6 +96,21 @@
 		<a href="#exporting_data">Exporting Data</a>
 	</li>
 </ol>
+
+<!-- ****************************************************************************** -->
+<h2><a name="overview">Nunaliit Overview</a></h2>
+
+<p>The Nunaliit Atlas Framework aims to make it easy to tell stories and highlight relationships between many different forms of information from a variety of sources, using maps as a central way to connect and interact with the data.</p>
+
+<p>The Nunaliit Atlas Framework was born out of a multi-disciplinary research project led by Dr. Fraser Taylor, a Distinguished Research Professor in the department of Geography and Environmental Studies and director of the <a href="http://gcrc.carleton.ca">Geomatics and Cartographic Research Centre</a> at Carleton University in Ottawa, Canada.</p>
+
+<p>The <a href="http://nunaliit.org/">Nunaliit home page</a> has more information on Nunaliit.</p>
+
+<p>Please consider including a credit and link to Nunaliit if you use it so that we can grow our community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have been developed to help.</p>
+
+<p>The documentation you are reading lives at <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation">https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation</a></p>
+
+<p>Nunaliit bugs, questions, and feature requests can be submitted in our <a href="https://github.com/GCRC/nunaliit/issues">issue tracker</a>.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining Nunaliit</a></h2>
