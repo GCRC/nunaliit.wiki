@@ -104,9 +104,9 @@
 
 <p>The Nunaliit Atlas Framework was born out of a multi-disciplinary research project led by Dr. Fraser Taylor, a Distinguished Research Professor in the department of Geography and Environmental Studies and director of the <a href="http://gcrc.carleton.ca">Geomatics and Cartographic Research Centre</a> at Carleton University in Ottawa, Canada.</p>
 
-<p>The <a href="http://nunaliit.org/">Nunaliit home page</a> has more information on Nunaliit.</p>
-
 <p>Please consider including a credit and link to Nunaliit if you use it so that we can grow our community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have been developed to help.</p>
+
+<p>The <a href="http://nunaliit.org/">Nunaliit home page</a> is <a href="http://nunaliit.org/">http://nunaliit.org</a>.</p>
 
 <p>The documentation you are reading lives at <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation">https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation</a></p>
 
