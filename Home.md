@@ -5,4 +5,5 @@ This is the home of the [[Nunaliit Atlas Framework Documentation]].
 If you have a question, please [open a new issue](https://github.com/GCRC/nunaliit/issues/new) in GitHub. We will label the issue as a question, and close them when we think they have been answered.
 
 [Answered Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=closed)
+
 [Open Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=open)
