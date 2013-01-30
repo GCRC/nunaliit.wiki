@@ -1708,6 +1708,13 @@ is what the "display" field from the example above would look like:
 			&lt;div class="value"&gt;&lt;textarea class="{{#:input}}description{{/:input}}"&gt;&lt;/textarea&gt;&lt;/div&gt;
 			&lt;div class="end"&gt;&lt;/div&gt;
 		&lt;/div&gt;
+		&lt;div&gt;
+			&lt;select class="{{#:input}}testvalue{{/:input}}"&gt;
+				&lt;option value="amos"&gt;Amos&lt;/option&gt;
+				&lt;option value="jp"&gt;JP&lt;/option&gt;
+				&lt;option value="peter"&gt;Peter&lt;/option&gt;
+			&lt;/select>
+		&lt;/div&gt;
 	{{/place}}
 &lt;/div&gt;
 </pre>
