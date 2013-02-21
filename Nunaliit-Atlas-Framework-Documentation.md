@@ -1470,6 +1470,10 @@ object associated with a Stamen layer must specify the following options:
 <ul>
 	<li><b>layerName</b> : A string specifying which map design is to be used.</li>
 </ul>
+The Javascript library to support Stamen background layers can be added by inserting the following line in the host page (index.html):
+<pre>
+&lt;script type="text/javascript" src="http://maps.stamen.com/js/tile.stamen.js?v1.2.1"&gt;&lt;/script&gt;
+</pre>
 </p>
 
 <p>When defining map overlays, any layer definition acceptable for background can be included
