@@ -1422,8 +1422,7 @@ following keys:
 <p>When defining a map background, the object must contain a key named "name" for specifying
 the name of the background, a key named "type" for specifying the type of the background and
 a key named "options", which is an object that contains information about the background
-depending on the type of background. The possible background types are: "Bing", "Google Maps"
-and "wms".</p>
+depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "osm" and "stamen".</p>
 
 <p>A "Bing" background layer must specify the following options:
 <ul>
@@ -1455,6 +1454,21 @@ object associated with a WMS layer must specify the following options:
 
 	<li><b>styles</b> : Required. A string containing a list of comma-separated style names, to
 	apply style to each named layer.</li>
+</ul>
+</p>
+
+<p>A "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
+object associated with a OMS layer does not require any other option. However, the following options can be specified:
+<ul>
+	<li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer</li>
+</ul>
+</p>
+
+<p>A "stamen" background layer refers to a layer that is served from <a href="http://maps.stamen.com/">Stamen Design</a>. For Stamen background layers
+to be served, the page that hosts the map must include the Javascript library explicitely. If the library is omitted, then the background layer definition is skipped. The
+object associated with a Stamen layer must specify the following options:
+<ul>
+	<li><b>layerName</b> : A string specifying which map design is to be used.</li>
 </ul>
 </p>
 
