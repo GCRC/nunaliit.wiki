@@ -673,7 +673,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 <!-- .............................................................................. -->
 <h3><a name="configuration_projections">Projections</a></h3>
 
-<p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 ad EPSG:900913. When other projections are needed by an atlas, they must be specified in the atlas page. Here are the two steps to add a new projection to Nunaliit.</p>
+<p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 and EPSG:900913 (needed for Google Maps). When other projections are needed by an atlas, they must be specified in the atlas page. Here are the two steps to add a new projection to Nunaliit.</p>
 
 <p>The first step is to create a file in your atlas that provides the definition. In this example, let's say one creates a file at .../htdocs/epsg32661.js with the following content:
 <pre>
