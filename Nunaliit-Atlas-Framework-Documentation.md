@@ -52,6 +52,7 @@
 		<ul>
 			<li><a href="#configuration_logs">Logging</a></li>
 			<li><a href="#configuration_multimedia">Multimedia</a></li>
+			<li><a href="#configuration_projections">Projections</a></li>
 		</ul>
 	</li>
 	<li><a href="#upload_process">Upload Process</a></li>
@@ -666,6 +667,26 @@ ffmpegInfoCommand=ffprobe %1$s
 ffmpegConvertVideoCommand=ffmpeg -i %1$s -y -acodec libvo_aacenc -ab 48000 -ac 2 -vcodec libx264 -b 128000 -s 320x240 -threads 0 -f mp4 %2$s
 ffmpegConvertAudioCommand=ffmpeg -i %1$s -y -acodec libmp3lame -ab 48000 -ac 2 -threads 0 -f mp3 %2$s
 ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -vframes 1 -f image2 %2$s
+</pre>
+</p>
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_projections">Projections</a></h3>
+
+<p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 ad EPSG:900913. When other projections are needed by an atlas, they must be specified in the atlas page. Here are the two steps to add a new projection to Nunaliit.</p>
+
+<p>The first step is to create a file in your atlas that provides the definition. In this example, let's say one creates a file at .../htdocs/epsg32661.js with the following content:
+<pre>
+Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
+</pre>
+</p>
+
+<p>The definition string can be found online at <a href="http://spatialreference.org/">http://spatialreference.org/</a> for most projection. Select the "proj4" definition and paste it in the appropriate place.</p>
+
+<p>The second step is to include proj4js.js and the new definition in your atlas. For this, edit the file .../htdocs/index.html and include the following:
+<pre>
+&lt;script type="text/javascript" src="js-external/js/proj4js/lib/proj4js.js"&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="epsg32661.js"&gt;&lt;/script&gt;
 </pre>
 </p>
 
