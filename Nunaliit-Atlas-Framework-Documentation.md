@@ -47,6 +47,13 @@
 			<li><a href="#command_options">&lt;global-options&gt;</a></li>
 		</ul>
 	</li>
+	<li>
+		<a href="#configuration">Nunaliit Configuration</a>
+		<ul>
+			<li><a href="#configuration_logs">Logging</a></li>
+			<li><a href="#configuration_multimedia">Multimedia</a></li>
+		</ul>
+	</li>
 	<li><a href="#upload_process">Upload Process</a></li>
 	<li>
 		<a href="#disk_format">On-Disk Document Format</a>
@@ -621,6 +628,32 @@ directory. If this option is omitted, then the current directory is assumed to b
 atlas directory. The atlas directory contains all the atlas files.</li>
 
 </ul></p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="configuration">Nunaliit Configuration</a></h2>
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_logs">Logging</a></h3>
+
+<p>Internally, Nunaliit uses log4j to report logging messages. It is possible to configure
+the level that is reported by adding a file named "log4j.properties" to the "config"
+directory of an atlas. As an example, the following content would prompt Nunaliit to
+log all DEBUG messages:
+<pre>
+log4j.debug=TRUE
+
+log4j.rootLogger=ERROR, GCRC_CONSOLE
+
+log4j.logger.ca.carleton.gcrc=DEBUG, GCRC_CONSOLE
+
+log4j.appender.GCRC_CONSOLE=org.apache.log4j.ConsoleAppender
+log4j.appender.GCRC_CONSOLE.layout=org.apache.log4j.PatternLayout
+log4j.appender.GCRC_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS} %p %t %c - %m%n
+</pre>
+</p>
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_multimedia">Multimedia</a></h3>
 
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
