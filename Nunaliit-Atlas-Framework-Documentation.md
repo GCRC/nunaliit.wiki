@@ -655,6 +655,20 @@ log4j.appender.GCRC_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS
 <!-- .............................................................................. -->
 <h3><a name="configuration_multimedia">Multimedia</a></h3>
 
+<p>Nunaliit uses external tools to handle multimedia files submitted to an atlas. For processing images, the tool ImageMagik is used. For audio and video files, avconv (formerly ffmpeg) is invoked.</p>
+
+<p>From platform to platform, these tools can be slightly different. For example, not all CODECs are available on all platforms. Therefore, Nunaliit offers a means to change the commands that are used to invoke external tools for processing multimedia uploads. A file named ".../config/multimedia.properties" contains a number of commented out entries which relate to the way Nunaliit calls external tools. This file can be modified to change the behaviour of those calls.</p>
+
+<p>For example, some platforms are still using "ffmpeg" and have not yet migrated to "avconv". Since Nunaliit uses "avconv" by default, failures can be encountered when uploading a video. To fix this situation, the following lines can be added to the "multimedia.properties" file:
+<pre>
+ffmpegVersionCommand=ffmpeg -version
+ffmpegInfoCommand=ffprobe %1$s
+ffmpegConvertVideoCommand=ffmpeg -i %1$s -y -acodec libvo_aacenc -ab 48000 -ac 2 -vcodec libx264 -b 128000 -s 320x240 -threads 0 -f mp4 %2$s
+ffmpegConvertAudioCommand=ffmpeg -i %1$s -y -acodec libmp3lame -ab 48000 -ac 2 -threads 0 -f mp3 %2$s
+ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -vframes 1 -f image2 %2$s
+</pre>
+</p>
+
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
 
