@@ -1765,6 +1765,14 @@ other states are simply denoting the differences from the "normal" styling.</p>
 ...
 </pre></p>
 
+<p>In the previous example, a base style is defined where hovering is denoted with a change in
+fill colour and selection is denoted with a change in stroke colour. Since line geometries do not
+have a fill colour, a geometry type style is defined for lines overriding the hover behaviour so
+that it is shown using the stroke colour. The example also demonstrates how the geometries on the
+layer identified by "approved" are styles differently from the map base style. Finally, geometry
+from documents known as "research_document" (schema name) are also styled differently, regardless of
+which layer they appear on.</p>
+
 <!-- .................................................................. -->
 <h3><a name="atlas_content_schema_document">Schema Document</a></h3>
 
