@@ -84,6 +84,7 @@
 			<li><a href="#atlas_content_custom_edit">Custom Editing</a></li>
 			<li><a href="#atlas_content_custom_create">Custom Document Creation</a></li>
 			<li><a href="#atlas_content_module">Module Document</a></li>
+			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
 		</ul>
 	</li>
@@ -1411,6 +1412,13 @@ be displayed.</p>
 					,"useHoverSound": true
 				}
 			]
+			,"styles":{
+				"base":{
+					"normal":{
+						"fillColor": "#ffffff"
+					}
+				}
+			}
 			,"addPointsOnly": false
 			,"toggleClick": true
 		}
@@ -1484,6 +1492,10 @@ following keys:
 	<li><b>overlays</b> : This key must be associated with an array of objects, each object
 	describing a foreround layer for the map. Overlays generally draw features on a map.
 	Multiple overlays can be specified and shown simultaneously.</li>
+
+	<li><b>styles</b> : This key must be associated with an object that describes the styling
+	of the geometries on the map. This object is complex in itself and is covered in its 
+	own <a href="#atlas_content_map_styles">section</a>.</li>
 </ul>
 </p>
 
@@ -1638,6 +1650,120 @@ This initialization object is defined as follows:
 	initialization.</li>
 </ul>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_map_styles">Map Styles</a></h3>
+
+<p>The styling of geometries on the map is controlled by an object found within the
+<a href="#atlas_content_module">module document</a>. There are many styles that can be defined
+for a map:<ul>
+	<li><b>base</b> : The base style is the default style of a map. While drawing a map,
+	if a geometry is not matched by any particular style, then the map base style is applied.
+	Since all other styles found in a map are derived from the base style, it is important that
+	it is fully defined.</li>
+
+	<li><b>geometry type styles</b> : It is possible to apply a style different than the base
+	style based on the geometry type: "point", "line" or "polygon". Geometry styles can be 
+	defined at the same level as the base style, or within layer or schema styles. A geometry 
+	style does not need to be fully defined, since the definition of a geometry style simply 
+	indicates the changes from the map base style.</li>
+
+	<li><b>layer styles</b> : It is possible to apply a style different than the base style based
+	on the layer that the geometry is found. A layer style does not need to be fully defined, since
+	the definition of a layer style simply indicates the changes from the map base style.</li>
+
+	<li><b>schema styles</b> : It is possible to apply a style different than the base style based
+	on the schema of the document that contains a geometry. A schema style does not need to be 
+	fully defined, since the definition of a schema style simply indicates the changes from the
+	map base style.</li>
+</ul></p>
+
+<p>In the event that multiple styles can be selected for a given geometry, the precedence of selection
+is: <ol>
+	<li>schema style</li>
+	<li>layer style</li>
+	<li>geometry type style</li>
+	<li>base style</li>
+</ol></p>
+
+<p>Each style can be defined with four states. The four states refers to
+the states that geometries migrate through during user interactions:<ul>
+	<li><b>normal</b>: This is the default state of a geometry.</li>
+
+	<li><b>hovered</b>: This is the state of a geometry when the user's mouse is on top of 
+	(hovering over)	the geometry.</li>
+
+	<li><b>clicked</b>: This is the state of a geometry when it has previously been selected
+	by a user. This generally happens when a user clicks on the geometry.</li>
+
+	<li><b>hoveredClicked</b>: This is the state of a geometry when a geometry is both
+	selected and hovered over.</li>
+</ul></p>
+
+<p>When a style is built from its definition, the "normal" component is taken as the base and all
+other states are simply denoting the differences from the "normal" styling.</p>
+
+<p>An example of a map style object is as follow:<pre>
+...
+"styles":{
+	"base":{
+		"normal":{
+			"fillColor": "#ffffff"
+			,"strokeColor": "#ee9999"
+			,"strokeWidth": 2
+			,"fillOpacity": 0.4
+			,"strokeOpacity": 1
+			,"strokeLinecap": "round"
+			,"strokeDashstyle": "solid"
+			,"pointRadius": 6
+			,"pointerEvents": "visiblePainted"
+		}
+		,"clicked":{
+			"strokeColor": "#ff2200"
+			,"strokeWidth": 3
+		}
+		,"hovered":{
+			"fillColor": "#0000ff"
+			,"cursor": "pointer"
+		}
+		,"hoveredClicked":{
+			"fillColor": "#0000ff"
+			,"strokeColor": "#ff2200"
+			,"strokeWidth": 3
+			,"cursor": "pointer"
+		}
+	}
+	,"line":{
+		"normal":{
+			"strokeWidth": 4
+		}
+		,"hovered":{
+			"strokeColor": "#0000ff"
+		}
+	}
+	,"layers":{
+		"approved":{
+			"base":{
+				"normal":{
+					"fillColor": "#ee9900"
+				}
+			}
+		}
+	}
+	,"schemas":{
+		"research_document":{
+			"base":{
+				"normal":{
+					"fillColor": "#bbbb00"
+					,"strokeColor": "#eeee00"
+					,"graphicName": "square"
+				}
+			}
+		}
+	}
+}
+...
+</pre></p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_schema_document">Schema Document</a></h3>
