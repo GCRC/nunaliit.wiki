@@ -1663,17 +1663,17 @@ for a map:<ul>
 	it is fully defined.</li>
 
 	<li><b>geometry type styles</b> : It is possible to apply a style different than the base
-	style based on the geometry type: "point", "line" or "polygon". Geometry styles can be 
+	style given the type of a geometry: "point", "line" or "polygon". Geometry styles can be 
 	defined at the same level as the base style, or within layer or schema styles. A geometry 
 	style does not need to be fully defined, since the definition of a geometry style simply 
 	indicates the changes from the map base style.</li>
 
-	<li><b>layer styles</b> : It is possible to apply a style different than the base style based
-	on the layer that the geometry is found. A layer style does not need to be fully defined, since
+	<li><b>layer styles</b> : It is possible to apply a style different than the base style given
+	the layer that a geometry belongs to. A layer style does not need to be fully defined, since
 	the definition of a layer style simply indicates the changes from the map base style.</li>
 
-	<li><b>schema styles</b> : It is possible to apply a style different than the base style based
-	on the schema of the document that contains a geometry. A schema style does not need to be 
+	<li><b>schema styles</b> : It is possible to apply a style different than the base style given
+	the schema of the document that contains a geometry. A schema style does not need to be 
 	fully defined, since the definition of a schema style simply indicates the changes from the
 	map base style.</li>
 </ul></p>
