@@ -1769,7 +1769,7 @@ other states are simply denoting the differences from the "normal" styling.</p>
 fill colour and selection is denoted with a change in stroke colour. Since line geometries do not
 have a fill colour, a geometry type style is defined for lines overriding the hover behaviour so
 that it is shown using the stroke colour. The example also demonstrates how the geometries on the
-layer identified by "approved" are styles differently from the map base style. Finally, geometry
+layer identified by "approved" are styled differently from the map base style. Finally, geometries
 from documents known as "research_document" (schema name) are also styled differently, regardless of
 which layer they appear on.</p>
 
