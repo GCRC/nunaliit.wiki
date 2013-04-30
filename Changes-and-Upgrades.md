@@ -117,3 +117,17 @@ For consistency, some of the files installed in the "docs" directory of a Nunali
 </ul>
 
 After upgrading, the changes previously made in the older versions of the documents should be applied to the new versions. Then, the old versions of the documents should be deleted from disk and from the database.
+
+An easy method to delete the documents specific to this upgrade is to use the "Modification Tool" and filter the documents using a Javascript function:
+
+<pre>
+function(doc){
+	if( doc._id === 'org.nunaliit.schema:genericDoc'
+	 || doc._id === 'org.nunaliit.schema:genericMedia'
+	 || doc._id === 'generic.module:default'
+	 ) {
+		return true;
+	};
+	return false;
+}
+</pre>
