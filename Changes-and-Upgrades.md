@@ -100,3 +100,9 @@ function(doc, onTransformedFn, onSkippedFn){
 </pre>
 
 More information on template formatting, visit the <a href="http://handlebarsjs.com/">Handlebars.js site</a>.
+
+<h3>Changes in index.html Format and CSS</h3>
+
+The file index.html that is installed when an atlas is created has been changed to accommodate new and more versatile styling. When upgrading from 2.0.3 to 2.1, the current index.html needs to be revised to include the changes brought by the newer version. These changes are numerous and are not listed individually. In most cases, it is easier to delete the file prior to upgrading, and re-apply the changes to the new version.
+
+In the same effort, many of the CSS styling definitions used by previous versions Nunaliit have been modified to separate the classes used for layout, themes and widgets.
