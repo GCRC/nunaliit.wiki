@@ -49,7 +49,7 @@ function(doc, onTransformedFn, onSkippedFn){
 
     function findPreviousOpen(str,tag){
         var openIndex = str.lastIndexOf('{{#'+tag+'}}');
-        if( openIndex < 0 ){
+        if( openIndex &lt; 0 ){
             // no open context
             return false;
         };
