@@ -106,3 +106,14 @@ More information on template formatting, visit the <a href="http://handlebarsjs.
 The file index.html that is installed when an atlas is created has been changed to accommodate new and more versatile styling. When upgrading from 2.0.3 to 2.1, the current index.html needs to be revised to include the changes brought by the newer version. These changes are numerous and are not listed individually. In most cases, it is easier to delete the file prior to upgrading, and re-apply the changes to the new version.
 
 In the same effort, many of the CSS styling definitions used by previous versions Nunaliit have been modified to separate the classes used for layout, themes and widgets.
+
+<h3>Changes to installed document names</h3>
+
+For consistency, some of the files installed in the "docs" directory of a Nunaliit atlas have been renamed. If upgrading to 2.1, the old versions of the documents might be left on disk along the new versions. Here is the list of renamed documents:
+<ul>
+   <li><b>generic.module.default</b> renamed to <b>module.generic</b></li>
+   <li><b>org.nunaliit.schema.genericDoc</b> renamed to <b>schema.genericDoc</b></li>
+   <li><b>org.nunaliit.schema.genericMedia</b> renamed to <b>schema.genericMedia</b></li>
+</ul>
+
+After upgrading, the changes previously made in the older versions of the documents should be applied to the new versions. Then, the old versions of the documents should be deleted from disk and from the database.
