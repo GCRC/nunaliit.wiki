@@ -1,8 +1,8 @@
 <h2>From version 2.03 to version 2.1</h2>
 
-<h3>Handlebar</h3>
+<h3>Handlebars</h3>
 
-The technology used to render content based on a schema was changed from mustache.js to handlebar.js. Both libraries used a similar mark up language. However, there are slight variations between the two that can cause issues to atlas already deployed. Mainly, in Handlebar, there is no inheritance of properties in a given context. Therefore, given a JSON object:
+The technology used to render content based on a schema was changed from mustache.js to handlebars.js. Both libraries used a similar mark up language. However, there are slight variations between the two that can cause issues to atlas already deployed. Mainly, in Handlebars, there is no inheritance of properties in a given context. Therefore, given a JSON object:
 
 <pre>
 {
@@ -12,7 +12,7 @@ The technology used to render content based on a schema was changed from mustach
 }
 </pre>
 
-the following is valid Handlebar:
+the following is valid in a Handlebars template:
 
 <pre>
 {{#a}}
@@ -24,7 +24,7 @@ the following is valid Handlebar:
 {{/a}}
 </pre>
 
-However, templates previously based on Mustache.js may no longer work. For example, the following template, which used to work with Mustache.js, is no longer valid when using Handlebar.js:
+However, templates previously based on Mustache.js may no longer work. For example, the following template, which used to work with Mustache.js, is no longer valid when using Handlebars.js:
 
 <pre>
 {{#a}}
@@ -36,7 +36,7 @@ However, templates previously based on Mustache.js may no longer work. For examp
 {{/a}}
 </pre>
 
-The process a revising all instances of schema in a database can be accomplish by using a document transformation function within the "Modification Tool". The code for the transformation function is:
+The process a revising all instances of schema in a database can be accomplished by using a document transformation function within the "Modification Tool". The code for the transformation function is:
 
 <pre>
 function(doc, onTransformedFn, onSkippedFn){
@@ -98,3 +98,5 @@ function(doc, onTransformedFn, onSkippedFn){
     };
 }
 </pre>
+
+More information on template formatting, visit the <a href="http://handlebarsjs.com/">Handlebars.js site</a>.
