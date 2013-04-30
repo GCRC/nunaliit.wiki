@@ -1,19 +1,20 @@
-#From version 2.03 to version 2.1
+<h1>From version 2.03 to version 2.1</h1>
 
-## Handlebar
+<h2>Handlebar</h2>
 
 The technology used to render content based on a schema was changed from mustache.js to handlebar.js. Both libraries used a similar mark up language. However, there are slight variations between the two that can cause issues to atlas already deployed. Mainly, in Handlebar, there is no inheritance of properties in a given context. Therefore, given a JSON object:
 
-`{
+<pre>
+{
    "a": {
       "number": 1
    }
 }
-`
+</pre>
 
 the following is valid Handlebar:
 
-`
+<pre>
 {{#a}}
    {{#number}}
       <div>
@@ -21,10 +22,11 @@ the following is valid Handlebar:
       </div>
    {{/number}}
 {{/a}}
-`
+</pre>
 
 However, templates previously based on Mustache.js may no longer work. For example, the following template, which used to work with Mustache.js, is no longer valid when using Handlebar.js:
-`
+
+<pre>
 {{#a}}
    {{#number}}
       <div>
@@ -32,5 +34,5 @@ However, templates previously based on Mustache.js may no longer work. For examp
       </div>
    {{/number}}
 {{/a}}
-`
+</pre>
 
