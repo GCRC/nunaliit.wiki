@@ -107,7 +107,7 @@ The file index.html that is installed when an atlas is created has been changed 
 
 In the same effort, many of the CSS styling definitions used by previous versions Nunaliit have been modified to separate the classes used for layout, themes and widgets.
 
-<h3>Changes to installed document names</h3>
+<h3>Changes to names of installed documents</h3>
 
 For consistency, some of the files installed in the "docs" directory of a Nunaliit atlas have been renamed. If upgrading to 2.1, the old versions of the documents might be left on disk along the new versions. Here is the list of renamed documents:
 <ul>
