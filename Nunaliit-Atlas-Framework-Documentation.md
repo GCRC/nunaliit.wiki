@@ -1,5 +1,6 @@
 <h2><a name="toc">Table of Contents</a></h2>
 <ol>
+	<li><a href="#introduction">Introduction</a></li>
 	<li><a href="#overview">Nunaliit Overview</a></li>
 	<li><a href="#obtaining">Obtaining Nunaliit</a></li>
 	<li><a href="#building">Building Nunaliit</a></li>
@@ -105,6 +106,14 @@
 		<a href="#exporting_data">Exporting Data</a>
 	</li>
 </ol>
+
+<!-- ****************************************************************************** -->
+<h2><a name="introduction">Introduction</a></h2>
+
+<p>This documentation applies to the latest available version of Nunaliit (2.1). For
+notes on changes from previous releases and required upgrade procedures, visit the 
+<a href="https://github.com/GCRC/nunaliit/wiki/Changes-and-Upgrades">Changes and Upgrades</a>
+page.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="overview">Nunaliit Overview</a></h2>
