@@ -35,3 +35,66 @@ However, templates previously based on Mustache.js may no longer work. For examp
    {{/number}}
 {{/a}}
 </pre>
+
+The process a revising all instances of schema in a database can be accomplish by using a document transformation function within the "Modification Tool". The code for the transformation function is:
+
+<pre>
+function(doc, onTransformedFn, onSkippedFn){
+    if( doc.nunaliit_type !== 'schema' ) {
+        onSkippedFn();
+        return;
+    };
+
+    var reFind = /\{\{([^#\/:{][^}]*)\}\}/;
+
+    function findPreviousOpen(str,tag){
+        var openIndex = str.lastIndexOf('{{#'+tag+'}}');
+        if( openIndex < 0 ){
+            // no open context
+            return false;
+        };
+
+        var closeIndex = str.indexOf('{{/'+tag+'}}',openIndex);
+        if( closeIndex < 0 ){
+            // open context found, without a close context
+            return true;
+        };
+
+        // open context found, but closed again
+        return false;
+    };
+
+    function fixField(str,status){
+        var result = reFind.exec(str);
+        if( !result ) return str;
+
+        var tag = result[1]
+        var preStr = str.substr(0,result.index);
+        var postStr = str.substr(result.index + result[0].length);
+        if( findPreviousOpen(preStr,tag) && tag !== 'date' ){
+            // Must make replacement
+            // Special case: there is valid instances of 'date' inside 'date'
+            status.changed = true;
+            postStr = fixField(postStr,status);
+            return preStr + '{{.}}' + postStr;
+        };
+
+        // Continue search
+        postStr = fixField(postStr,status);
+        return preStr + result[0] + postStr;
+    };
+
+    var status = {
+        changed: false
+    };
+    doc.display = fixField(doc.display,status);
+    doc.brief = fixField(doc.brief,status);
+    doc.form = fixField(doc.form,status);
+
+    if( status.changed ){
+        onTransformedFn();
+    } else {
+        onSkippedFn();
+    };
+}
+</pre>
