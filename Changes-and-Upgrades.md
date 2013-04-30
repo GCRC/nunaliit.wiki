@@ -17,9 +17,9 @@ the following is valid Handlebar:
 <pre>
 {{#a}}
    {{#number}}
-      <div>
+      &lt;div&gt;
          A Number: {{.}}
-      </div>
+      &lt;/div&gt;
    {{/number}}
 {{/a}}
 </pre>
@@ -29,10 +29,9 @@ However, templates previously based on Mustache.js may no longer work. For examp
 <pre>
 {{#a}}
    {{#number}}
-      <div>
+      &lt;div&gt;
          A Number: {{number}}
-      </div>
+      &lt;/div&gt;
    {{/number}}
 {{/a}}
 </pre>
-
