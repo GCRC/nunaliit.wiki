@@ -55,7 +55,7 @@ function(doc, onTransformedFn, onSkippedFn){
         };
 
         var closeIndex = str.indexOf('{{/'+tag+'}}',openIndex);
-        if( closeIndex < 0 ){
+        if( closeIndex &lt; 0 ){
             // open context found, without a close context
             return true;
         };
