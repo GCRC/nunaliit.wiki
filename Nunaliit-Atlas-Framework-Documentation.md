@@ -711,7 +711,23 @@ specified in the attribute titled "srsName" under nunaliit_module/map/coordinate
 <!-- .............................................................................. -->
 <h3><a name="configuration_locked_down">Locked-Down Atlas</a></h3>
 
-<p>By default, an atlas allows any user to create new documents. This is TBD</p>
+<p>By default, an atlas allows any user to create new documents. This behaviour is intended
+to foster contributions from the community. However, there are instances when a published
+atlas should restrict the creation of new documents to a restricted number of users. This
+latter approach is a "Locked-Down Atlas" and only users that have an atlas-specific role can
+create or modify documents. The most common role for a locked-down atlas is the "Atlas User"
+role. See section on <a href="#atlas_content_user_roles">User Roles</a> for more information.</p>
+
+<p>A locked-down atlas requires special configuration. The first step is to set the
+"atlas.restricted" configuration option. This option is found in the "install.properties" file
+under the atlas sub-directory named "config". To set this option, replace the appropriate line
+with:
+<pre>
+atlas.restricted=true
+</pre>
+</p>
+
+<p>The final step is to update the atlas. See the <a href="#command_update">update</a> command.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
