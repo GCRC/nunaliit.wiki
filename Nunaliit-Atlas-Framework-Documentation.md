@@ -700,6 +700,10 @@ Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +
 </pre>
 </p>
 
+<p>The final step is to using a projection is to specify the projection in the 
+<a href="#atlas_content_module">module document</a>. The name of the projection needs to be
+specified in the attribute titled "srsName" under nunaliit_module/map/coordinates.</p>
+
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
 
