@@ -54,6 +54,7 @@
 			<li><a href="#configuration_logs">Logging</a></li>
 			<li><a href="#configuration_multimedia">Multimedia</a></li>
 			<li><a href="#configuration_projections">Projections</a></li>
+			<li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
 		</ul>
 	</li>
 	<li><a href="#upload_process">Upload Process</a></li>
@@ -705,6 +706,12 @@ Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +
 <p>The final step is to using a projection is to specify the projection in the 
 <a href="#atlas_content_module">module document</a>. The name of the projection needs to be
 specified in the attribute titled "srsName" under nunaliit_module/map/coordinates.</p>
+
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_locked_down">Locked-Down Atlas</a></h3>
+
+<p>By default, an atlas allows any user to create new documents. This is TBD</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
