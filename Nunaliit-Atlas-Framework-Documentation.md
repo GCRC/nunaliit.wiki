@@ -87,6 +87,7 @@
 			<li><a href="#atlas_content_module">Module Document</a></li>
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
+			<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 		</ul>
 	</li>
 	<li>
@@ -2073,6 +2074,63 @@ following functions and accessors are available to a Mustache template when in u
 	be a date that respects the Javascript Date convention. For a numeric field, only numbers are
 	accepted.</li>
 </ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>
+
+<p>A Table of Content (TOC) can be stored in a "navigation document" and be rendered as
+part of the atlas interface. Details on how the navigation document is selected and where
+it is display is specified with the <a href="#atlas_content_module">module document</a>.</p>
+
+<p>To explain the structure of the navigation document, an example is offered:
+<pre>
+{
+	"_id": "12345"
+	,"nunaliit_navigation": {
+		"nunaliit_type":"navigation"
+		,"items":[
+			{
+				"title": {
+					"nunaliit_type":"localized"
+					,"en":"Default Module"
+					,"fr":"Module de Base"
+				}
+				,"href": "./index.html?module=generic.module:default"
+				,"items":[
+					{
+						"title": {
+							"nunaliit_type":"localized"
+							,"en":"Default Module"
+							,"fr":"Module de Base"
+						}
+						,"href": "./index.html?module=generic.module:default"
+					}
+				]
+			}
+		]
+	}
+}
+</pre>
+</p>
+
+<p>A navigation document contains an attribute titled "nunaliit_navigation" that is
+associated with an object structure, the navigation structure. The navigation structure
+contains two attributes:
+<ul>
+	<li><b>nunaliit_type</b>: Must be set with a string that contains "navigation".</li>
+	<li><b>items</b>: An array of objects, where each object represents a navigation item.</li>
+</ul> 
+</p>
+
+<p>Each navigation item is a JSON object that contains three attributes:
+<ul>
+	<li><b>title</b>: The title attribute can either be a string that contains the title
+	of the item, or a localized string structure.</li>
+	<li><b>href</b>: URL associated with the item.</li>
+	<li><b>items</b>: (Optional) An array of navigation items. These items are sub-items
+	to the one being defined.</li>
+</ul> 
 </p>
 
 <!-- ****************************************************************** -->
