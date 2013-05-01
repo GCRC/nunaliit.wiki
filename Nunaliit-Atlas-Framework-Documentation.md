@@ -1806,11 +1806,11 @@ on a particular database document. Another case is the "brief" view, which is di
 when a user mouses over a map feature that relates to the database document. Yet another case is the
 "edit" view, displayed when a user is editting a database document.</p>
 
-<p>In Nunaliit, schemas used a technology called "Mustache templates" 
-(<a href="http://mustache.github.com/">http://mustache.github.com/</a>) to render the HTML fragments
-necessary to display the information contained in a document. The Mustache templating was designed
-specifically for this purpose and documentation for this technology is readily available on the
-Internet.</p>
+<p>In Nunaliit, schemas used a technology called "Handlebars templates" 
+(<a href="http://handlebarsjs.com/">http://handlebarsjs.com</a>) to render the HTML fragments
+necessary to display the information contained in a document. The Handlebars templating, based on
+Mustache templates, was designed specifically for this purpose and documentation for this technology
+is readily available on the Internet.</p>
 
 <p>A database document is associated with a schema by recording the schema name in a special key
 named "nunaliit_schema", at the top level of the database document. The document, offered here as
@@ -1828,7 +1828,7 @@ an example, is associated with a schema named "placename":
 </p>
 
 <p>A schema is a document that can be saved in the database. When schemas are saved in the database,
-it offers greater flexibility since the information recorded and display for each document type
+it offers greater flexibility since the information recorded and displayed for each document type
 can be tailored at run-time to suit the atlas' needs.</p>
 
 <p>Following is an example of a schema document:
@@ -1888,14 +1888,14 @@ can be tailored at run-time to suit the atlas' needs.</p>
 	<li><b>create</b> : Required object. This object field is the template for a new document when
 	a new document based on the schema is requested.</li>
 
-	<li><b>brief</b> : Required string. This string field contains a Mustache template of a HTML
+	<li><b>brief</b> : Required string. This string field contains a Handlebars template of a HTML
 	fragment to be used when displaying a document associated with this schema in "brief" mode.</li>
 
-	<li><b>display</b> : Required string. This string field contains a Mustache template of a HTML
+	<li><b>display</b> : Required string. This string field contains a Handlebars template of a HTML
 	fragment to be used when displaying a document associated with this schema in "display" mode.</li>
 
-	<li><b>form</b> : Required string. This string field contains a Mustache template of a HTML
-	fragment to be used when editting a document associated with this schema.</li>
+	<li><b>form</b> : Required string. This string field contains a Handlebars template of a HTML
+	fragment to be used when editing a document associated with this schema.</li>
 
 	<li><b>export</b> : Optional array. This array is used while exporting documents from the database.
 	This export array specifies which fields from a document (associated with the schema) are sent
@@ -1911,8 +1911,8 @@ can be tailored at run-time to suit the atlas' needs.</p>
 </ul>
 </p>
 
-<p>Because the "display" field of a schema is a Javascript string containing a Mustache template of a HTML
-fragment, many characters must be escaped which hinders comprehension. However,
+<p>Because the "display" field of a schema is a Javascript string containing a Handlebars template of
+a HTML fragment, many characters must be escaped which hinders comprehension. However,
 if one was to access this field using an editor that showed the content without escaping characters, this
 is what the "display" field from the example above would look like:
 <pre>
@@ -1963,16 +1963,16 @@ is what the "display" field from the example above would look like:
 </pre>
 </p>
 
-<p>Mustache defines how, given a context JSON object (a database document), a HTML fragment is generated
+<p>Handlebars defines how, given a context JSON object (a database document), a HTML fragment is generated
 based on the values found in the object. However, there are two other key concepts necessary to understand
 how the templating works within Nunaliit:
 <ol>
 	<li>Elements classes understood by Nunaliit</li>
-	<li>Mustache functions provided by Nunaliit</li>
+	<li>Handlebars functions provided by Nunaliit</li>
 </ol>
 </p>
 
-<p>Once a HTML fragment is generated using the Mustache templating, Nunaliit analyzes the result
+<p>Once a HTML fragment is generated using the Handlebars templating, Nunaliit analyzes the result
 for certain classes and modifies the HTML tags accordingly. Here is a list of the classes understood by the
 Nunaliit framework:
 <ul>
@@ -2053,8 +2053,8 @@ Nunaliit framework:
 </p>
 
 <p>Besides pre-defined HTML classes, Nunaliit adds functions and special accessors
-to context Javascript objects before the are processed by the Mustache templating process. All The
-following functions and accessors are available to a Mustache template when in use with the Nunaliit schemas:
+to context Javascript objects before the are processed by the Handlebars templating process. All The
+following functions and accessors are available to a Handlebars template when in use with the Nunaliit schemas:
 <ul>
 	<li><b>:parent</b> : Accesses the parent object structure. Example <i>{{#:parent}}{{name}}{{/:parent}}</i>
 	displays the name attribute from the parent's object structure.</li>
