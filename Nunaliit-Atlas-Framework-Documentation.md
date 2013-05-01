@@ -2150,11 +2150,22 @@ control document access are:
 	any modification to any database.</li>
 
 	<li><b>administrator</b>: This role allows a user to modify the roles
-	associated to another user.</li>
+	associated to another user. This role should be given to any user that
+	manages a set of atlas on a server.</li>
 
-	<li><b>&lt;atlas&gt;_administrator</b>: </li>
+	<li><b>&lt;atlas&gt;_administrator</b>: This role is an "atlas role" given to
+	a user that is ultimately responsible for the atlas: the Atlas Administrator.
+	An Atlas Administrator is allowed to create, modify and delete and documents
+	located on the associated atlas. The Atlas Administrator is also allowed to view
+	all user documents and, add or remove "atlas roles" to other users. An atlas role 
+	is depicted by a name that begins with the atlas name, followed by an underscore
+	and the specific role.
+</li>
 
-	<li><b>&lt;atlas&gt;_vetter</b>: </li>
+	<li><b>&lt;atlas&gt;_vetter</b>: This role is associated to an atlas and defines
+	users that are "Atlas Vetter". An Atlas Vetter is allowed to approve or deny files
+	that were uploaded to the atlas. Until a file is approved, it is not accessible
+	for viewing by other users.</li>
 
 	<li><b>&lt;atlas&gt;_layer_&lt;name&gt;</b>: </li>
 
