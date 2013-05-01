@@ -2198,7 +2198,7 @@ control document access are:
 
 	<li><b>&lt;atlas&gt;_user</b>: This atlas role should be given to "Atlas Users" and
 	is useful only for a "locked-down" atlas. A locked-down atlas restricts the creation
-	of new documents Atlas Users.</li>
+	of new documents to Atlas Users.</li>
 </ul>
 </p>
 
