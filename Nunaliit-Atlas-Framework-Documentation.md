@@ -88,6 +88,7 @@
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
 			<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
+			<li><a href="#atlas_content_user_roles">User Roles</a></li>
 		</ul>
 	</li>
 	<li>
@@ -2131,6 +2132,34 @@ contains two attributes:
 	<li><b>items</b>: (Optional) An array of navigation items. These items are sub-items
 	to the one being defined.</li>
 </ul> 
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_user_roles">User Roles</a></h3>
+
+<p>Document creation and updates are controlled by a set of rules based on user roles.
+Each user that logs in to the atlas is represented by a document located in a special
+database, the CouchDb _users database.</p>
+
+<p>User documents contain a key named "roles", associated with an array of strings, where
+each string contains a role assigned to that user. The roles used by Nunaliit to
+control document access are:
+<ul>
+	<li><b>_admin</b>: This is a role defined by CouchDb. This role allows a
+	user to create new databases and delete them. It also allows a user to make
+	any modification to any database.</li>
+
+	<li><b>administrator</b>: This role allows a user to modify the roles
+	associated to another user.</li>
+
+	<li><b>&lt;atlas&gt;_administrator</b>: </li>
+
+	<li><b>&lt;atlas&gt;_vetter</b>: </li>
+
+	<li><b>&lt;atlas&gt;_layer_&lt;name&gt;</b>: </li>
+
+	<li><b>&lt;atlas&gt;_user</b>: </li>
+</ul>
 </p>
 
 <!-- ****************************************************************** -->
