@@ -2167,9 +2167,15 @@ control document access are:
 	that were uploaded to the atlas. Until a file is approved, it is not accessible
 	for viewing by other users.</li>
 
-	<li><b>&lt;atlas&gt;_layer_&lt;name&gt;</b>: </li>
+	<li><b>&lt;atlas&gt;_layer_&lt;name&gt;</b>: This atlas role should be given
+	to a user that manages a layer. Documents are associated to a layer via the
+	"nunaliit_layers" attribute. A document associated with a layer can not be modified or
+	deleted unless the user manages this layer. The only exception is the "public"
+	layer, which does not require a manager.</li>
 
-	<li><b>&lt;atlas&gt;_user</b>: </li>
+	<li><b>&lt;atlas&gt;_user</b>: This atlas role should be given to "Atlas Users" and
+	is useful only for a "locked-down" atlas. A locked-down atlas restricts the creation
+	of new documents Atlas Users.</li>
 </ul>
 </p>
 
