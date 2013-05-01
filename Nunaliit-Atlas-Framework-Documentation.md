@@ -1627,6 +1627,8 @@ function main_init(config) {
 		,mapName: 'map'
 		,sidePanelName: 'side'
 		,searchPanelName: 'searchInput'
+		,navigationName: 'navigation'
+		,navigationDoc: 'navigation.generic'
 		,onSuccess: function(){}
 		,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
 	});
@@ -1656,6 +1658,13 @@ This initialization object is defined as follows:
 
 	<li><b>searchPanelName</b> : HTML identifier of the element where the database search input
 	is rendered.</li>
+
+	<li><b>navigationName</b> : (Optional) HTML identifier of the element where the Table
+	of Content (TOC) is rendered. The TOC is derived from the information found in the 
+	navigation document.</li>
+
+	<li><b>navigationDoc</b> : (Optional) Identifier of the document that contains the Table
+	of Content for the atlas.</li>
 
 	<li><b>onSuccess</b> : Function called when the rendering initialization is completed.</li>
 
