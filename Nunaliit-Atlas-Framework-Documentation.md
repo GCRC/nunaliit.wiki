@@ -752,10 +752,19 @@ upload.approval.url=http://atlas.yourcompany.com/upload_approval.html
 </p>
 
 <p>The properties <b>mail.transport.protocol</b>, <b>mail.smtp.host</b> and <b>mail.smtp.port</b>
-are defined by the javax.mail
-</p>
+are defined by <a href="http://docs.oracle.com/javaee/6/api/javax/mail/package-summary.html">javax.mail</a>
+and documentation on the use of those properties can be found online.</p>
 
-TBD
+<p>The property <b>upload.sendNotification</b> acts as a global switch to enable/disable e-mail
+notifications altogether, without disrupting any other properties.</p>
+
+<p>The property <b>upload.sender</b> is a string that controls the "From" field in the notification
+e-mails. This string should contain the e-mail address of the server. If a display name is
+provided, it should follow the e-mail address, separated by a vertical bar ('|') character.</p>
+
+<p>The property <b>upload.approval.url</b> is a string that should contain the URL of the file
+upload approval page. This URL is sent in the upload notification e-mails to help users to reach
+back to the server.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
