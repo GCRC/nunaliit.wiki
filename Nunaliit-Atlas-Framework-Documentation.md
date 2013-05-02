@@ -2150,6 +2150,11 @@ it is display is specified with the <a href="#atlas_content_module">module docum
 	"_id": "12345"
 	,"nunaliit_navigation": {
 		"nunaliit_type":"navigation"
+		,"title": {
+			"nunaliit_type":"localized"
+			,"en":"Our Atlas"
+			,"fr":"Notre Atlas"
+		}
 		,"items":[
 			{
 				"title": {
@@ -2177,9 +2182,11 @@ it is display is specified with the <a href="#atlas_content_module">module docum
 
 <p>A navigation document contains an attribute titled "nunaliit_navigation" that is
 associated with an object structure, the navigation structure. The navigation structure
-contains two attributes:
+contains three attributes:
 <ul>
 	<li><b>nunaliit_type</b>: Must be set with a string that contains "navigation".</li>
+	<li><b>title</b>: The title attribute can either be a string that contains the title
+	of the entire atlas, or a localized string structure.</li>
 	<li><b>items</b>: An array of objects, where each object represents a navigation item.</li>
 </ul> 
 </p>
@@ -2187,7 +2194,7 @@ contains two attributes:
 <p>Each navigation item is a JSON object that contains three attributes:
 <ul>
 	<li><b>title</b>: The title attribute can either be a string that contains the title
-	of the item, or a localized string structure.</li>
+	of the module (item), or a localized string structure.</li>
 	<li><b>href</b>: URL associated with the item.</li>
 	<li><b>items</b>: (Optional) An array of navigation items. These items are sub-items
 	to the one being defined.</li>
