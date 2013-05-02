@@ -89,6 +89,7 @@
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
 			<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
+			<li><a href="#atlas_content_user_document">User Document</a></li>
 			<li><a href="#atlas_content_user_roles">User Roles</a></li>
 		</ul>
 	</li>
@@ -2156,6 +2157,54 @@ contains two attributes:
 	to the one being defined.</li>
 </ul> 
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_user_document">User Roles</a></h3>
+
+<p>CouchDB uses a special database, the _users database, to store information about
+each user, such as user identifier, password and roles. This information is used to
+perform authentication and authorization. In CouchDb, authorization is usually based
+on roles assigned to a user.</p>
+
+<p>The content of the _users database is accessible only to administrators. However, each
+user can retrieve and modify the user document associated with that user. This exception
+allows a user to change his or her own information, such as password, display name, etc.
+However, the roles associated with a user can only be modified by an administrator.</p>
+
+<p>In Nunaliit, some special fields are defined for user documents in addition to the ones
+generally employed by CouchDb. This is information that the Nunaliit framework uses in association
+with users that authenticate to the platform. This section covers the additional information
+added to user documents. The following JSON structure is an example for a user document:
+<pre>
+{
+   "_id": "org.couchdb.user:jsmith",
+   "_rev": "1-abcdefg",
+   "display": "John Smith",
+   "type": "user",
+   "name": "jsmith",
+   "password_sha": "5ba675d7eb549a02b812e59f53a5029299307def",
+   "salt": "5601de7a7d996d487bcf0fe7ae123456",
+   "roles": [
+       "demo_user"
+   ],
+   "nunaliit_emails": [
+       "jsmith@company.com"
+   ]
+}
+</pre>
+</p>
+
+<p>The attributes specific to Nunaliit are: "display", "nunaliit_emails" and "nunaliit_options".</p>
+
+<p>The <b>display</b> attribute is a string that contains the name of the user. This is the string
+that should be displayed when a user is reported in Nunaliit.</p>
+
+<p>The <b>nunaliit_emails</b> attribute is an array strings. Each string in the array represent
+an e-mail address associated with the user. This addresses can be used by the Nunaliit platform to
+inform the user. For example, Nunaliit can inform certain users that uploaded files are waiting
+for approval.</p>
+
+<p>The <b>nunaliit_options</b> attribute TBD</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_user_roles">User Roles</a></h3>
