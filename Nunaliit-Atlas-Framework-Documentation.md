@@ -2159,7 +2159,7 @@ contains two attributes:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_content_user_document">User Roles</a></h3>
+<h3><a name="atlas_content_user_document">User Document</a></h3>
 
 <p>CouchDB uses a special database, the _users database, to store information about
 each user, such as user identifier, password and roles. This information is used to
@@ -2226,19 +2226,19 @@ for approval.</p>
 <h3><a name="atlas_content_user_roles">User Roles</a></h3>
 
 <p>Document creation and updates are controlled by a set of rules based on user roles.
-Each user that logs in to the atlas is represented by a document located in a special
+Each user that authenticate to the atlas is represented by a document located in a special
 database, the CouchDb _users database.</p>
 
-<p>User documents contain a key named "roles", associated with an array of strings, where
+<p>User documents contain a "roles" attribute, associated with an array of strings, where
 each string contains a role assigned to that user. The roles used by Nunaliit to
-control document access are:
+control access are:
 <ul>
 	<li><b>_admin</b>: This is a role defined by CouchDb. This role allows a
 	user to create new databases and delete them. It also allows a user to make
 	any modification to any database.</li>
 
 	<li><b>administrator</b>: This role allows a user to modify the roles
-	associated to another user. This role should be given to any user that
+	associated to other users. This role should be given to any user that
 	manages a set of atlas on a server.</li>
 
 	<li><b>&lt;atlas&gt;_administrator</b>: This role is an "atlas role" given to
