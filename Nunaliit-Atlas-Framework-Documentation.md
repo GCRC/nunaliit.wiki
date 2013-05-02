@@ -2189,7 +2189,11 @@ added to user documents. The following JSON structure is an example for a user d
    ],
    "nunaliit_emails": [
        "jsmith@company.com"
-   ]
+   ],
+   "nunaliit_options": {
+       "vetterNotificationDaily": false,
+       "vetterNotificationInstant": true
+   }
 }
 </pre>
 </p>
@@ -2204,7 +2208,19 @@ an e-mail address associated with the user. This addresses can be used by the Nu
 inform the user. For example, Nunaliit can inform certain users that uploaded files are waiting
 for approval.</p>
 
-<p>The <b>nunaliit_options</b> attribute TBD</p>
+<p>The <b>nunaliit_options</b> attribute is a JSON object that contains various fields:
+<ul>
+	<li><b>vetterNotificationDaily</b>: If this option is set (true) and that the user
+	is a vetter (see "vetter" role), then this user is sent a daily e-mail that lists
+	the outstanding files waiting for approval. If this option is not specified, Nunaliit
+	assumes that it is not set (false).</li>
+
+	<li><b>vetterNotificationInstant</b>: If this option is set (true) and that the user
+	is a vetter (see "vetter" role), then this user is sent a e-mail each time a new file
+	is uploaded, notifying the user that an approval action is required. If this option
+	is not specified, Nunaliit assumes that it is set (true).</li>
+</ul>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_user_roles">User Roles</a></h3>
