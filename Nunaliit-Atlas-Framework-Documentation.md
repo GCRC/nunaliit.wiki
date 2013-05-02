@@ -55,6 +55,7 @@
 			<li><a href="#configuration_multimedia">Multimedia</a></li>
 			<li><a href="#configuration_projections">Projections</a></li>
 			<li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
+			<li><a href="#configuration_notification">Notifications</a></li>
 		</ul>
 	</li>
 	<li><a href="#upload_process">Upload Process</a></li>
@@ -729,6 +730,32 @@ atlas.restricted=true
 </p>
 
 <p>The final step is to update the atlas. See the <a href="#command_update">update</a> command.</p>
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_notification">Notifications</a></h3>
+
+<p>The Nunaliit framework can send e-mail notifications for actions such as file upload
+approval. Before the framework can send any e-mails, the mail configuration file must be
+modified and the server must be restarted.</p>
+
+<p>The mail configuration file is named "mail.properties" and is located in the "config"
+sub-directory of the atlas. Here is an example for the mail configuration file:
+<pre>
+mail.transport.protocol=smtp
+mail.smtp.host=smtp.yourcompany.com
+mail.smtp.port=25
+
+upload.sendNotification=true
+upload.sender=atlas@yourcompany.com|Atlas Server
+upload.approval.url=http://atlas.yourcompany.com/upload_approval.html
+</pre>
+</p>
+
+<p>The properties <b>mail.transport.protocol</b>, <b>mail.smtp.host</b> and <b>mail.smtp.port</b>
+are defined by the javax.mail
+</p>
+
+TBD
 
 <!-- ****************************************************************************** -->
 <h2><a name="upload_process">Upload Process</a></h2>
