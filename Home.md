@@ -7,3 +7,6 @@ If you have a question, please [open a new issue](https://github.com/GCRC/nunali
 [Answered Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=closed)
 
 [Open Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=open)
+
+For developers, the [[Nunaliit Atlas Framework Developer Documentation]] page provides more detailed
+information.
