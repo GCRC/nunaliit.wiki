@@ -13,6 +13,9 @@ the platform, which includes the SDK.</p>
 <p>The product of the Nunaliit framework is a web application accessible to anyone armed with a
 web browser. Via this web application, a user can view or update information found in the atlas.</p>
 
+<p>The web application is served, over HTTP, by the Nunaliit SDK when the command "run" is specified.
+While running, the Nunaliit framework employs Jetty to serve the content of the atlas to the client's browser.</p>
+
 <p>The web application is composed of:
 <ul>
 	<li>HTML Pages</li>
@@ -41,8 +44,6 @@ SDK.</p>
 web services are implemented using servlets supplied by Nunaliit and include services such
 as upload service, multi-media conversion service, export services, and others.</p>
 
-<h3>Servlet</h3>
-
-<p>One command that the Nunaliit SDK provides is the "run" command. While running, the Nunaliit
-framework employs Jetty to serve, over HTTP, the content of the atlas to the client's browser. Internally,
-Nunaliit provides a Servlet, known as the <b>robot</b>, which  </p>
+<p>The web services in Nunaliit are often referred to as the "Nunaliit Robot", since these
+services implement threads that are periodically active, independent of incoming requests. These
+threads monitor the database and perform work such as uploading approved media files.</p>
