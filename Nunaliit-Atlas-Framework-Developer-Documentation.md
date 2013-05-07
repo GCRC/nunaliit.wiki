@@ -16,6 +16,8 @@ web browser. Via this web application, a user can view or update information fou
 <p>The web application is served, over HTTP, by the Nunaliit SDK when the command "run" is specified.
 While running, the Nunaliit framework employs Jetty to serve the content of the atlas to the client's browser.</p>
 
+<img src="n2_command_line.png"/>
+
 <p>The web application is composed of:
 <ul>
 	<li>HTML Pages</li>
