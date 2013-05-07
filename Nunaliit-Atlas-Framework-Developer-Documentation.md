@@ -18,10 +18,28 @@ web browser. Via this web application, a user can view or update information fou
 	<li>HTML Pages</li>
 	<li>CSS Files</li>
 	<li>Javascript</li>
-	<li>JSON data obtained using AJAX</li>
-	<li>Background imagery, usually obtained from the Internet</li>
+	<li>Background imagery</li>
+	<li>JSON data</li>
+	<li>Web services</li>
 </ul>
 </p>
+
+<p>All HTML pages, CSS files and Javascript files are stored in the CouchDb database. They are
+served to the browser via the Nunaliit SDK. In particular, the Jetty servlet container is
+configured to proxy those files given some URL patterns.</p>
+
+<p>The maps served in Nunaliit require background imagery. This imagery is usually served
+directly from the Internet (without interventions from Nunaliit) using services such
+as Google Maps, Bing or OpenStreet.</p>
+
+<p>The information displayed by the Nunaliit framework and used to control user interaction
+is served as JSON data obtained by the browser using AJAX. The data is stored in the CouchDb
+database and is proxied by the Jetty servlet container embedded within the Nunaliit
+SDK.</p>
+
+<p>To supplement the data found in the database, a number of web services are required. These
+web services are implemented using servlets supplied by Nunaliit and include services such
+as upload service, multi-media conversion service, export services, and others.</p>
 
 <h3>Servlet</h3>
 
