@@ -358,7 +358,7 @@ must be modified to work well with Nunaliit. Therefore, a command must be run on
 CouchDb is installed:</p>
 <pre>
 cd &lt;atlas-dir&gt;
-nunaliit &lt;update-user&gt;
+nunaliit update-user
 </pre>
 
 <h3><a name="atlas_update">Updating and Running an Atlas</a></h3>
