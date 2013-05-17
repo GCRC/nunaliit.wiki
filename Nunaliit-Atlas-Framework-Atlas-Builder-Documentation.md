@@ -86,6 +86,7 @@
 			<li><a href="#atlas_content_custom_display">Custom Display</a></li>
 			<li><a href="#atlas_content_custom_edit">Custom Editing</a></li>
 			<li><a href="#atlas_content_custom_create">Custom Document Creation</a></li>
+			<li><a href="#atlas_content_language_toggler">Language Toggler</a></li>
 			<li><a href="#atlas_content_module">Module Document</a></li>
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
@@ -1375,7 +1376,7 @@ place to define this function as to make the changes available to all Nunaliit t
 <h3><a name="atlas_content_custom_create">Custom Document Creation</a></h3>
 
 <p>Within the atlas framework, when a new document is created, it is generally done
-spcifying a document schema. The schema provides a basic template for a new and empty
+specifying a document schema. The schema provides a basic template for a new and empty
 document. If a more complex process is required when creating a new document, it is
 possible to install a function with the schema repository to intercept all new documents
 created from a schema and modify the content of the document. The following script
@@ -1414,6 +1415,28 @@ The document given in argument can be modified, if it is needed.</p>
 <p>The example above shows how the custom creation function can be added via the use of the
 custom configuration function. This is the appropriate location for this definition so as
 to have all tools offered in the framework behave the same when a new document is created.</p> 
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_language_toggler">Language Toggling Widget</a></h3>
+
+<p>When the atlas page is drawn, if a language switcher is specified, then a language
+switcher widget is provided. This widget allows switching to any defined languages. In
+a bilingual atlas, a language toggling widget might be preferred. The custom configuration
+file is used to specify this option, as shown below:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	config.directory.languageService.setUseToggleWidget(true);
+
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_module">Module Document</a></h3>
