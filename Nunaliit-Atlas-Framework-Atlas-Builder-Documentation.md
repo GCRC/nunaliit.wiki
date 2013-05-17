@@ -86,7 +86,7 @@
 			<li><a href="#atlas_content_custom_display">Custom Display</a></li>
 			<li><a href="#atlas_content_custom_edit">Custom Editing</a></li>
 			<li><a href="#atlas_content_custom_create">Custom Document Creation</a></li>
-			<li><a href="#atlas_content_language_toggler">Language Toggler</a></li>
+			<li><a href="#atlas_content_language_toggler">Language Toggling Widget</a></li>
 			<li><a href="#atlas_content_module">Module Document</a></li>
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
