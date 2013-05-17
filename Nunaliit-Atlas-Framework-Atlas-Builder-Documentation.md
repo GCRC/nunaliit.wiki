@@ -137,8 +137,7 @@ page.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining Nunaliit</a></h2>
 
-<p>Nunaliit is packaged as a tarball. At this point, there is no single
-distribution point and must be obtained from a developer or built manually.</p>
+<p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="installing">Installing Nunaliit</a></h2>
