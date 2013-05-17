@@ -49,3 +49,36 @@ as upload service, multi-media conversion service, export services, and others.<
 <p>The web services in Nunaliit are often referred to as the "Nunaliit Robot", since these
 services implement threads that are periodically active, independent of incoming requests. These
 threads monitor the database and perform work such as uploading approved media files.</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="building">Building Nunaliit</a></h2>
+
+<p>Nunaliit can be built from the Nunaliit source repository. The tools required
+to build Nunaliit are:
+<ul>
+	<li>Git</li>
+	<li>Java JDK</li>
+	<li>maven2</li>
+	<li>ant</li>
+</ul>
+</p>
+
+<p>Here are the steps required to build Nunaliit from source.</p>
+
+<h3>1. Check out the Nunaliit project</h3>
+<pre>
+git clone https://github.com/GCRC/nunaliit.git
+</pre>
+
+<h3>2. Build Nunaliit</h3>
+<pre>
+cd nunaliit
+mvn install
+</pre>
+
+<h3>3. Locate packaged files</h3>
+<p>Nunaliit is packaged in two versions during the build 
+process: one TAR file (gzipped) and one ZIP file. For Linux/MacOS installation,
+the TAR file is preferred.</p>
+
+<p>Both files are located in the directory: .../nunaliit/nunaliit2-couch-sdk/target</p>
