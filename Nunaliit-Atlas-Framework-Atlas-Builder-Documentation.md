@@ -2097,6 +2097,12 @@ Nunaliit framework:
 	over, an event is sent to the dispatcher informing that the context document is hovered. This generally
 	results in behaviour specific to an atlas, such as playing "hover sound" or changing the colours
 	of associated geometries on the map.</li>
+	
+	<li><b>n2s_installMaxHeight</b> : When Nunaliit detects an element with the class
+	"n2s_installMaxHeight", it installs a widget within the element to truncate the content
+	to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
+	which should be set to a number that represents the maximum height in pixels. This widget
+	adds a link to expand and shrink the element.</li>
 </ul>
 </p>
 
