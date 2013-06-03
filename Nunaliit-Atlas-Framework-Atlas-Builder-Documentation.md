@@ -84,6 +84,7 @@
 			<li><a href="#atlas_content_custom_display">Custom Display</a></li>
 			<li><a href="#atlas_content_custom_edit">Custom Editing</a></li>
 			<li><a href="#atlas_content_custom_create">Custom Document Creation</a></li>
+			<li><a href="#atlas_content_custom_disableUserCreate">Disable User Creation Button</a></li>
 			<li><a href="#atlas_content_language_toggler">Language Toggling Widget</a></li>
 			<li><a href="#atlas_content_module">Module Document</a></li>
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
@@ -1379,6 +1380,28 @@ The document given in argument can be modified, if it is needed.</p>
 <p>The example above shows how the custom creation function can be added via the use of the
 custom configuration function. This is the appropriate location for this definition so as
 to have all tools offered in the framework behave the same when a new document is created.</p> 
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_custom_disableUserCreate">Disable User Creation Button</a></h3>
+
+<p>By default, when a user is prompted for authentication, a button offering to create a new
+user is made available in the login dialog. It is possible to use the customization file to
+remove this button. The following script demonstrate how to remove the "create user" button
+from the user interface:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	config.directory.authService.options.disableCreateUserButton = true;
+
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_language_toggler">Language Toggling Widget</a></h3>
