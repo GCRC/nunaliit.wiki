@@ -80,18 +80,23 @@
 			<li><a href="#atlas_content_design_documents">Design Documents</a></li>
 			<li><a href="#atlas_content_urls">URLs</a></li>
 			<li><a href="#atlas_content_configuration">Configuration</a></li>
-			<li><a href="#atlas_content_custom_configuration">Custom Configuration</a></li>
-			<li><a href="#atlas_content_custom_display">Custom Display</a></li>
-			<li><a href="#atlas_content_custom_edit">Custom Editing</a></li>
-			<li><a href="#atlas_content_custom_create">Custom Document Creation</a></li>
-			<li><a href="#atlas_content_custom_disableUserCreate">Disable User Creation Button</a></li>
-			<li><a href="#atlas_content_language_toggler">Language Toggling Widget</a></li>
 			<li><a href="#atlas_content_module">Module Document</a></li>
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
 			<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 			<li><a href="#atlas_content_user_document">User Document</a></li>
 			<li><a href="#atlas_content_user_roles">User Roles</a></li>
+		</ul>
+	</li>
+	<li>
+		<a href="#atlas_custom">Atlas Customization</a>
+		<ul>
+			<li><a href="#atlas_custom_display">Custom Display</a></li>
+			<li><a href="#atlas_custom_edit">Custom Editing</a></li>
+			<li><a href="#atlas_custom_create">Custom Document Creation</a></li>
+			<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
+			<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
+			<li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
 		</ul>
 	</li>
 	<li>
@@ -1210,222 +1215,6 @@ jQuery().ready(function() {
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_content_custom_configuration">Custom Configuration</a></h3>
-
-<p>All tools provided by the framework explicitely include a Javascript file named
-"nunaliit_custom.js" and located in the top most directory of the atlas (root). 
-If an atlas designer is interested in modifying the configuration globally, before any
-tool has an opporunity to begin, it can be accomplished by adding custom code to a file 
-named "nunaliit_custom.js" in the "htdocs" sub-directory of the atlas directory. If this 
-file exists at run-time, it is loaded and all functions exposed by this file are available
-to the web application.</p>
-
-<p>To intercept configuration of Nunaliit, an atlas designer must specify
-a special function. This function should be located at in the
-Javascript name space at window.nunaliit_custom.configuration. The following example shows
-a script to perform custom Javascript operations:
-<pre>
-;(function($n2){
-
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-// @param config Object that contains all configuration
-// @param callback Function to be called when custom code is complete. This
-//                 allows asynchronous calls to be performed in the custom
-//                 code. 
-window.nunaliit_custom.configuration = function(config, callback){
-
-	// --- This is where custom code would be inserted ---
-
-	// Done with configuration, perform the offered callback
-	// to complete configuration and initialize application.
-	callback();
-};
-
-})(nunaliit2);
-</pre>
-</p>
-
-<p>As shown in the example above, the callback function given in argument must be
-called at the end of the customization. This approach is used to enable custom code to
-perform asynchronous calls. If the callback function is not called, then the atlas will
-not load.</p>
-
-<p>The configuration object provided as argument is described in a previous section and
-is fully populated by the time the custom configuration function is called.</p>
-
-<p>All web pages created by an atlas designer should include "nunaliit_custom.js" to
-provide the custom code an opportunity to run.</p>
-
-<!-- .................................................................. -->
-<h3><a name="atlas_content_custom_display">Custom Display</a></h3>
-
-<p>As part of custom configuration, it is possible to influence how a document appears by
-adding custom values to the document before it is displayed by the "ShowService". Schemas
-are used to render the content of a document. However, schemas contain only simple templates and
-do not provide a way to perform complex computations based on the content of the document.</p>
-
-<p>The "ShowService" offers the opportunity to install a function that may modify any document
-before it is presented to the templating process. The following script demonstrates this
-capability:
-<pre>
-window.nunaliit_custom.configuration = function(config, callback){
-
-	/*
-	 * This is the function where documents are modified before being displayed
-	 * by the Show Service
-	 */
-	config.directory.showService.options.preprocessDocument = function(doc) {
-		
-		// At this point, perform any modification required
-		doc.justATest = 'TestValue';
-	
-		return doc;
-	};
-	
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<p>The example above shows the ability of installing a "preprocessDocument" function to the
-ShowService during custom configuration. Modifications made to a document during the preprocess
-function are available to the schema templates.</p>
-
-<!-- .................................................................. -->
-<h3><a name="atlas_content_custom_edit">Custom Editing</a></h3>
-
-<p>When a document is being edited, a number of views of the document are presented
-to allow a user to modify the content of the document. One of those views is based
-on the schema associated with the document. Since a schema offers only a template,
-it is not possible to specify complex operations using the template alone. There is
-a facility, using the SchemaEditor, to modify the HTML produced by the template. To do
-so, one must register a "post process" function with the document editor based on schema.
-The following script shows how this can be accomplished:
-<pre>
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-
-	/*
-	 * The following function is called after a schema editor has been
-	 * called to display a document. This is useful to add UI elements
-	 * to the edit window.
-	 * @param doc {Object} Document that is being edited
-	 * @param $div {Object} jQuery element that contains the rendered template
-	 *                      for editing. 
-	 */
-	config.directory.schemaEditorService.addPostProcessFunction(function(doc, $div) {
-	
-		// Find elements with class 'insertRevision' and change content with document
-		// revision
-		$div.find('.insertRevision').text(doc._rev);
-	});
-
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<p>The simplistic example above shows how to enable this feature within the custom configuration
-function. The custom configuration function, within "nunaliit_custom.js", is the appropriate
-place to define this function as to make the changes available to all Nunaliit tools.</p>
-
-<!-- .................................................................. -->
-<h3><a name="atlas_content_custom_create">Custom Document Creation</a></h3>
-
-<p>Within the atlas framework, when a new document is created, it is generally done
-specifying a document schema. The schema provides a basic template for a new and empty
-document. If a more complex process is required when creating a new document, it is
-possible to install a function with the schema repository to intercept all new documents
-created from a schema and modify the content of the document. The following script
-demonstrate how a custom function can be installed:
-<pre>
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-
-	/*
-	 * The following function is called when a document is created from
-	 * a schema.
-	 */
-	var repositoryFunctions = config.directory.schemaRepository.getRepositoryFunctions();
-	repositoryFunctions.addOnDocumentCreateFunction(function(doc, schema){
-	
-		if( schema.name === 'mySchema' ){
-			doc.mySchema = ['something special'];
-		};
-	
-	});
-	
-
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<p>The function called at creation is given both the new document and the schema used
-to create it. The schema can be used to discriminate which documents require modifications.
-The document given in argument can be modified, if it is needed.</p>
-
-<p>The example above shows how the custom creation function can be added via the use of the
-custom configuration function. This is the appropriate location for this definition so as
-to have all tools offered in the framework behave the same when a new document is created.</p> 
-
-<!-- .................................................................. -->
-<h3><a name="atlas_content_custom_disableUserCreate">Disable User Creation Button</a></h3>
-
-<p>By default, when a user is prompted for authentication, a button offering to create a new
-user is made available in the login dialog. It is possible to use the customization file to
-remove this button. The following script demonstrate how to remove the "create user" button
-from the user interface:
-<pre>
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-
-	config.directory.authService.options.disableCreateUserButton = true;
-
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<!-- .................................................................. -->
-<h3><a name="atlas_content_language_toggler">Language Toggling Widget</a></h3>
-
-<p>When the atlas page is drawn, if a language switcher is specified, then a language
-switcher widget is provided. This widget allows switching to any defined languages. In
-a bilingual atlas, a language toggling widget might be preferred. The custom configuration
-file is used to specify this option, as shown below:
-<pre>
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-
-	config.directory.languageService.setUseToggleWidget(true);
-
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<!-- .................................................................. -->
 <h3><a name="atlas_content_module">Module Document</a></h3>
 
 <p>One of the way to build an atlas page is to use a module document. A module document
@@ -2324,6 +2113,251 @@ control access are:
 	is useful only for a "locked-down" atlas. A locked-down atlas restricts the creation
 	of new documents to Atlas Users.</li>
 </ul>
+</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="atlas_custom">Atlas Customization</a></h2>
+
+<p>Customization refers to the ability of changing the behaviour or appearance of the
+web client application, within the Nunaliit Framework. Nunaliit applications are built
+by creating widgets and combining them to provide the services required. This complex
+task is usually performed by a simplified configuration script.</p>
+
+<p>All tools provided by the Nunaliit Framework, including the default atlas page,
+explicitely include a Javascript file named "nunaliit_custom.js" located in the top most
+directory of the atlas (root). 
+If an atlas designer is interested in influencing the configuration script, before any
+tool has an opporunity to start, it can be accomplished by adding custom code to a file 
+named "nunaliit_custom.js" in the "htdocs" sub-directory of the atlas directory. If this 
+file exists at run-time, it is loaded and all functions exposed by this file are available
+to the web application.</p>
+
+<p>In general, the structure of the "nunaliit_custom.js" file is as follows:
+<pre>
+;(function($n2){
+
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+// @param config Object that contains all configuration
+// @param callback Function to be called when custom code is complete. This
+//                 allows asynchronous calls to be performed in the custom
+//                 code. 
+window.nunaliit_custom.configuration = function(config, callback){
+
+	// --- This is where custom code would be inserted ---
+
+	// Done with configuration, perform the offered callback
+	// to complete configuration and initialize application.
+	callback();
+};
+
+})(nunaliit2);
+</pre>
+</p>
+
+<p>As shown in the example above, the callback function given in argument must be
+called at the end of the customization. This approach is used to enable custom code to
+perform asynchronous calls. If the callback function is not called, then the configuration
+script will not complete and the application does not start appropriately.</p>
+
+<p>The configuration object provided as argument is described in a previous section and
+is fully populated by the time the custom configuration function is called.</p>
+
+<p>All web pages created by an atlas designer should include "nunaliit_custom.js" to
+provide the custom code an opportunity to run.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_display">Custom Display</a></h3>
+
+<p>As part of custom configuration, it is possible to influence how a document appears by
+adding custom values to the document before it is displayed by the "ShowService". Schemas
+are used to render the content of a document. However, schemas contain only simple templates and
+do not provide a way to perform complex computations based on the content of the document.</p>
+
+<p>The "ShowService" offers the opportunity to install a function that may modify any document
+before it is presented to the templating process. The following script demonstrates this
+capability:
+<pre>
+window.nunaliit_custom.configuration = function(config, callback){
+
+	/*
+	 * This is the function where documents are modified before being displayed
+	 * by the Show Service
+	 */
+	config.directory.showService.options.preprocessDocument = function(doc) {
+		
+		// At this point, perform any modification required
+		doc.justATest = 'TestValue';
+	
+		return doc;
+	};
+	
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+<p>The example above shows the ability of installing a "preprocessDocument" function to the
+ShowService during custom configuration. Modifications made to a document during the preprocess
+function are available to the schema templates.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_edit">Custom Editing</a></h3>
+
+<p>When a document is being edited, a number of views of the document are presented
+to allow a user to modify the content of the document. One of those views is based
+on the schema associated with the document. Since a schema offers only a template,
+it is not possible to specify complex operations using the template alone. There is
+a facility, using the SchemaEditor, to modify the HTML produced by the template. To do
+so, one must register a "post process" function with the document editor based on schema.
+The following script shows how this can be accomplished:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	/*
+	 * The following function is called after a schema editor has been
+	 * called to display a document. This is useful to add UI elements
+	 * to the edit window.
+	 * @param doc {Object} Document that is being edited
+	 * @param $div {Object} jQuery element that contains the rendered template
+	 *                      for editing. 
+	 */
+	config.directory.schemaEditorService.addPostProcessFunction(function(doc, $div) {
+	
+		// Find elements with class 'insertRevision' and change content with document
+		// revision
+		$div.find('.insertRevision').text(doc._rev);
+	});
+
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+<p>The simplistic example above shows how to enable this feature within the custom configuration
+function. The custom configuration function, within "nunaliit_custom.js", is the appropriate
+place to define this function as to make the changes available to all Nunaliit tools.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_create">Custom Document Creation</a></h3>
+
+<p>Within the atlas framework, when a new document is created, it is generally done
+specifying a document schema. The schema provides a basic template for a new and empty
+document. If a more complex process is required when creating a new document, it is
+possible to install a function with the schema repository to intercept all new documents
+created from a schema and modify the content of the document. The following script
+demonstrate how a custom function can be installed:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	/*
+	 * The following function is called when a document is created from
+	 * a schema.
+	 */
+	var repositoryFunctions = config.directory.schemaRepository.getRepositoryFunctions();
+	repositoryFunctions.addOnDocumentCreateFunction(function(doc, schema){
+	
+		if( schema.name === 'mySchema' ){
+			doc.mySchema = ['something special'];
+		};
+	
+	});
+	
+
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+<p>The function called at creation is given both the new document and the schema used
+to create it. The schema can be used to discriminate which documents require modifications.
+The document given in argument can be modified, if it is needed.</p>
+
+<p>The example above shows how the custom creation function can be added via the use of the
+custom configuration function. This is the appropriate location for this definition so as
+to have all tools offered in the framework behave the same when a new document is created.</p> 
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_disableUserCreate">Disable User Creation Button</a></h3>
+
+<p>By default, when a user is prompted for authentication, a button offering to create a new
+user is made available in the login dialog. It is possible to use the customization file to
+remove this button. The following script demonstrate how to remove the "create user" button
+from the user interface:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	config.directory.customService.setOption('disableCreateUserButton',true);
+
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></h3>
+
+<p>By default, when a document is displayed, a button titled "Add Related Info" allows a user
+to add related information to the database. If a user is not logged in when the button is pressed,
+then the user is prompted to login.</p>
+
+<p>Having this button displayed all the time encourages new user to submit data. However, in some
+cases (locked-down atlas), having this button displayed all the time is confusing since most visitors
+to the atlas do not have the ability of posting any information. To display the "add related" button
+only to visitors that are logged in, the following customization can be used:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	config.directory.customService.setOption('restrictAddRelatedButtonToLoggedIn',true);
+
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_language_toggler">Language Toggling Widget</a></h3>
+
+<p>When the atlas page is drawn, if a language switcher is specified, then a language
+switcher widget is provided. This widget allows switching to any defined languages. In
+a bilingual atlas, a language toggling widget might be preferred. The custom configuration
+file is used to specify this option, as shown below:
+<pre>
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+
+	config.directory.languageService.setUseToggleWidget(true);
+
+	// Done with configuration
+	callback();
+};
+</pre>
 </p>
 
 <!-- ****************************************************************** -->
