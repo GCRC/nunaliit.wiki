@@ -128,17 +128,24 @@ page.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="overview">Nunaliit Overview</a></h2>
 
-<p>The Nunaliit Atlas Framework aims to make it easy to tell stories and highlight relationships between many different forms of information from a variety of sources, using maps as a central way to connect and interact with the data.</p>
+<p>The Nunaliit Atlas Framework aims to make it easy to tell stories and highlight relationships 
+between many different forms of information from a variety of sources, using maps as a central 
+way to connect and interact with the data.</p>
 
-<p>The Nunaliit Atlas Framework was born out of a multi-disciplinary research project led by Dr. Fraser Taylor, a Distinguished Research Professor in the department of Geography and Environmental Studies and director of the <a href="http://gcrc.carleton.ca">Geomatics and Cartographic Research Centre</a> at Carleton University in Ottawa, Canada.</p>
+<p>The Nunaliit Atlas Framework was born out of a multi-disciplinary research project led by 
+Dr. Fraser Taylor, a Distinguished Research Professor in the department of Geography and Environmental 
+Studies and director of the <a href="http://gcrc.carleton.ca">Geomatics and Cartographic 
+Research Centre</a> at Carleton University in Ottawa, Canada.</p>
 
-<p>Please consider including a credit and link to Nunaliit if you use it so that we can grow our community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have been developed to help.</p>
+<p>Please consider including a credit and link to Nunaliit if you use it so that we can grow our 
+community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have been developed to help.</p>
 
 <p>The <a href="http://nunaliit.org/">Nunaliit home page</a> is <a href="http://nunaliit.org/">http://nunaliit.org</a>.</p>
 
 <p>The documentation you are reading lives at <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation">https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation</a></p>
 
-<p>Nunaliit bugs, questions, and feature requests can be submitted in our <a href="https://github.com/GCRC/nunaliit/issues">issue tracker</a>.</p>
+<p>Nunaliit bugs, questions, and feature requests can be submitted in our 
+<a href="https://github.com/GCRC/nunaliit/issues">issue tracker</a>.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining Nunaliit</a></h2>
@@ -203,7 +210,10 @@ sudo apt-get install openjdk-6-jdk
 <h3><a name="install_couchdb">Installing CouchDb on Ubuntu 12.04</a></h3>
 
 <p>
-If you already have couchdb installed, you may choose to skip this section. Note that CouchDB 1.2 is currently what we use and test on. The Ubuntu 12.04 repository only contains version 1.0.1. The following instructions are for using the "build-couchdb" to build and install the latest Apache CouchDB (1.2 as of this writing) and it's dependancies.
+If you already have couchdb installed, you may choose to skip this section. Note that CouchDB 1.2 
+is currently what we use and test on. The Ubuntu 12.04 repository only contains version 1.0.1. 
+The following instructions are for using the "build-couchdb" to build and install the latest 
+Apache CouchDB (1.2 as of this writing) and it's dependancies.
 </p>
 <pre>
 sudo apt-get -y install help2man libz-dev zlib1g-dev libssl-dev rake
@@ -355,8 +365,8 @@ the atlas is published is configured during the "config" command.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="daemon">Running the Atlas as a Daemon</a></h2>
 
-<p>A script located in the "extra" and called nunaliit.sh can be used to run the
-atlas as a daemon. The syntax for this script is:</p>
+<p>A script located in the "extra" sub-directory and called nunaliit.sh can be used to 
+run the atlas as a daemon. The syntax for this script is:</p>
 <pre>nunaliit.sh {start|stop|restart|check}</pre>
 
 <p>The <b>start</b> command is used to initiate the Nunaliit atlas daemon. The 
@@ -382,8 +392,8 @@ sudo update-rc.d [-n] nunaliit defaults 95
 
 <p>The "nunaliit.sh" script is written over every time that the nunaliit <b>config</b>
 command is run. Therefore, the script should not be manually modified. Instead, a
-file can be created which, if it exists, is included by "nunaliit.sh". This file to
-be included must reside in the "extra" directory and named "config.sh".</p>
+file can be created which, if it exists, is included by "nunaliit.sh". This file, to
+be included, must reside in the "extra" directory and named "config.sh".</p>
 
 <p>The most common use of the external configuration file is to set the user that the
 daemon is run as. This is accomplished by creating a file (&lt;atlas-dir&gt;/extra/config.sh)
@@ -413,8 +423,8 @@ Database documents are accessed by the web application during the viewing of an
 atlas.</li>
 
 <li><b>media</b> : This directory is used by the atlas while running and contains
-files uploaded by users of the atlas. Files are stored in this directory until
-they are approved, at which time they are copied in the database.</li>
+files uploaded by users of the atlas. When files stored in this directory are 
+approved, they are copied in the database along the document they relate to.</li>
 
 <li><b>config</b> : This directory contains a number of configuration files that
 influences the functioning of the atlas.</li>
@@ -427,6 +437,13 @@ to run the atlas in a "daemon" mode.</li>
 
 <li><b>dump</b> : This directory is used to save snapshots of the database using
 the "dump" command.</li>
+
+<li><b>site</b> : This directory contains files to make up a CouchDb Design Document
+specific to the published atlas. The content of this directory is mixed with the
+files found in "htdocs" to create the "site design document" (_design/site) where
+all atlas-specific resources are stored. The "site" directory is useful to add
+CouchDB views (database index), list functions, show functions and a 
+validate_doc_update function, that are not already part of Nunaliit. </li>
 
 </ul></p>
  
@@ -488,7 +505,8 @@ command creates it.</p>
 <ul>
 
 <li><b>_design/site</b> : The document _design/site is created by merging together
-a template from the framework and the files found in "htdocs". This design document
+a template from the framework, files found in the "site" sub-directory and the files 
+found in "htdocs". This design document
 is then uploaded to the CouchDb database associated with the atlas.</li>
 
 <li><b>_design/atlas</b> : The document _design/atlas is special design document that
@@ -498,7 +516,7 @@ adjusting settings for the given atlas. It is uploaded to the CouchDb database
 associated with the atlas.</li>
 
 <li><b>_design/mobile</b> : The document _design/mobile is special design document that
-contains is used to access the atlas using mobile devices. This design document is
+is used to access the atlas using mobile devices. This design document is
 obtained from the framework and uploaded to the CouchDb database associated with the 
 atlas.</li>
 
@@ -531,7 +549,7 @@ The service is ended by using CTRL-C</p>
 <pre>nunaliit [&lt;global-options&gt;] dump [&lt;dump-options&gt;]</pre>
 
 <p>This command takes a snapshot of some or all the documents found in the database
-associated with the atlas and store it to disk. This snapshot can be later restored using
+associated with the atlas and stores it to disk. This snapshot can be later restored using
 the "restore" command.</p>
 
 <p>The options that can be specified for the dump command (&lt;dump-options&gt;)
@@ -1939,6 +1957,25 @@ following functions and accessors are available to a Handlebars template when in
 	a string is presumed to be a document identifier. For a date field, a numeric value is assumed to
 	be a date that respects the Javascript Date convention. For a numeric field, only numbers are
 	accepted.</li>
+
+	<li><b>:field</b> : This is a function that prints HTML containing editor inputs for a given document
+	attribute. This function is preferred over <b>:input</b>. The syntax for the ":field" function is:
+	<i>{{#:field}}field-name[,field-option]...{{/:field}}</i>, where <i>field-name</i> is the name of
+	the field being editted; and, <i>field-option</i> is one or multiple of the possible options 
+	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized<b>).
+	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
+	</li>
+
+	<li><b>:localized</b> : This is a function that prints HTML to report a localized string from a document.
+	In Nunaliit, if a string found in a document must contain versions for multiple language, then a special
+	structure can be used to report the various languages. The ":localized" function is used to display
+	the most appropriate language available, and if not generate the appropriate markup to show that a fallback
+	language was used. The syntax for the ":localized" function is:
+	<i>{{#:localized}}name[,option]...{{/:localized}}</i>, where <i>name</i> is the name of
+	the attribute being displayed; and, <i>option</i> is one or multiple of the possible options 
+	(<b>html</b>).
+	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
+	</li>
 </ul>
 </p>
 
