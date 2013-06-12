@@ -51,7 +51,6 @@
 		<ul>
 			<li><a href="#configuration_logs">Logging</a></li>
 			<li><a href="#configuration_multimedia">Multimedia</a></li>
-			<li><a href="#configuration_projections">Projections</a></li>
 			<li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
 			<li><a href="#configuration_notification">Notifications</a></li>
 		</ul>
@@ -79,7 +78,7 @@
 		<ul>
 			<li><a href="#atlas_content_design_documents">Design Documents</a></li>
 			<li><a href="#atlas_content_urls">URLs</a></li>
-			<li><a href="#atlas_content_configuration">Configuration</a></li>
+			<li><a href="#atlas_content_init">Initialization</a></li>
 			<li><a href="#atlas_content_module">Module Document</a></li>
 			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
 			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
@@ -94,9 +93,17 @@
 			<li><a href="#atlas_custom_display">Custom Display</a></li>
 			<li><a href="#atlas_custom_edit">Custom Editing</a></li>
 			<li><a href="#atlas_custom_create">Custom Document Creation</a></li>
+			<li><a href="#atlas_custom_projections">Custom Projections</a></li>
 			<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
 			<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
 			<li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
+		</ul>
+	</li>
+	<li>
+		<a href="#atlas_l10n">Multi-Language Support</a>
+		<ul>
+			<li><a href="#atlas_l10n_ui">User Interface Strings</a></li>
+			<li><a href="#atlas_l10n_obj_structure">Localized String Structure</a></li>
 		</ul>
 	</li>
 	<li>
@@ -660,11 +667,18 @@ log4j.appender.GCRC_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS
 <!-- .............................................................................. -->
 <h3><a name="configuration_multimedia">Multimedia</a></h3>
 
-<p>Nunaliit uses external tools to handle multimedia files submitted to an atlas. For processing images, the tool ImageMagik is used. For audio and video files, avconv (formerly ffmpeg) is invoked.</p>
+<p>Nunaliit uses external tools to handle multimedia files submitted to an atlas. For processing images, 
+the tool ImageMagik is used. For audio and video files, avconv (formerly ffmpeg) is invoked.</p>
 
-<p>From platform to platform, these tools can be slightly different. For example, not all CODECs are available on all platforms. Therefore, Nunaliit offers a means to change the commands that are used to invoke external tools for processing multimedia uploads. A file named ".../config/multimedia.properties" contains a number of commented out entries which relate to the way Nunaliit calls external tools. This file can be modified to change the behaviour of those calls.</p>
+<p>From platform to platform, these tools can be slightly different. For example, not all CODECs are 
+available on all platforms. Therefore, Nunaliit offers a means to change the commands that are used to 
+invoke external tools for processing multimedia uploads. A file named ".../config/multimedia.properties" 
+contains a number of commented out entries which relate to the way Nunaliit calls external tools. 
+This file can be modified to change the behaviour of those calls.</p>
 
-<p>For example, some platforms are still using "ffmpeg" and have not yet migrated to "avconv". Since Nunaliit uses "avconv" by default, failures can be encountered when uploading a video. To fix this situation, the following lines can be added to the "multimedia.properties" file:
+<p>For example, some platforms are still using "ffmpeg" and have not yet migrated to "avconv". Since Nunaliit
+uses "avconv" by default, failures can be encountered when uploading a video. To fix this situation, the 
+following lines can be added to the "multimedia.properties" file:
 <pre>
 ffmpegVersionCommand=ffmpeg -version
 ffmpegInfoCommand=ffprobe %1$s
@@ -673,31 +687,6 @@ ffmpegConvertAudioCommand=ffmpeg -i %1$s -y -acodec libmp3lame -ab 48000 -ac 2 -
 ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -vframes 1 -f image2 %2$s
 </pre>
 </p>
-
-<!-- .............................................................................. -->
-<h3><a name="configuration_projections">Projections</a></h3>
-
-<p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 and EPSG:900913 (needed for Google Maps). When other projections are needed by an atlas, they must be specified in the atlas page. Here are the two steps to add a new projection to Nunaliit.</p>
-
-<p>The first step is to create a file in your atlas that provides the definition. In this example, let's say one creates a file at .../htdocs/epsg32661.js with the following content:
-<pre>
-Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
-</pre>
-</p>
-
-<p>The definition string can be found online at <a href="http://spatialreference.org/">http://spatialreference.org/</a> for most projection. Select the "proj4" definition and paste it in the appropriate place.</p>
-
-<p>The second step is to include proj4js.js and the new definition in your atlas. For this, edit the file .../htdocs/index.html and include the following:
-<pre>
-&lt;script type="text/javascript" src="js-external/js/proj4js/lib/proj4js.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="epsg32661.js"&gt;&lt;/script&gt;
-</pre>
-</p>
-
-<p>The final step is to using a projection is to specify the projection in the 
-<a href="#atlas_content_module">module document</a>. The name of the projection needs to be
-specified in the attribute titled "srsName" under nunaliit_module/map/coordinates.</p>
-
 
 <!-- .............................................................................. -->
 <h3><a name="configuration_locked_down">Locked-Down Atlas</a></h3>
@@ -769,7 +758,7 @@ the content of the document. By verifying the fingerprint stored with a document
 upload process can determine if the document was modified since it was last installed 
 in the database.</p>
 
-<p>The upload process uses the following appraoch for each document to be uploaded:
+<p>The upload process uses the following approach for each document to be uploaded:
 <ol>
 <li>The document to be uploaded is read in memory, a fingerprint is computed against 
 it and the fingerprint is added to the document.</li>
@@ -959,41 +948,43 @@ desired version. Then, follow the remaining steps of this section.</p>
 <p>There are two main types of documents that are served from a running instance of the atlas
 framework: Web Resources and Database Documents.</p>
 
-<p>Web resources are files that generally comprised a web site and include such things as
+<p>Web resources are files that generally build a web site and include such things as
 HTML files, CSS files, Javascript libraries, images, etc. A number of web resources are
 provided by the atlas framework, itself. Others are specified by the atlas designer by
 including them in the "htdocs" directory of the atlas.</p>
 
-<p>On the other hand, database documents are JSON object that are stored in CouchDb. These
-documents can be access directly by providing the document identifier to the database,
-or via multiple views that are installed by the atlas framework. As with web resources, a
+<p>On the other hand, database documents are JSON objects that are stored in CouchDb. These
+documents can be accessed directly by providing the document identifier to the database,
+or via views that are installed by the atlas framework. As with web resources, a certain
 number of database documents are provided by the framework. Atlas designers can specify
 documents to be loaded to the database by including them in the "docs" directory of the
 atlas.</p>
 
-<p>Althgough database documents can be specified and uploaded by the framework, the majority
+<p>Although database documents can be specified and uploaded by the framework, the majority
 of documents found in the database are created and updated by using the atlas itself. Geometries,
 comments, and most of the interactions that users have with the atlas ends up recorded as
-a database documents.</p>
+database documents.</p>
 
 <p>The main distinction between web resources and database documents is that web resources
 are static, while database documents can be modified at run-time. Updating an atlas provides
 an opportunity to the atlas designer to change the web resources. However, between updates,
-web resources remain static.</p>
+web resources remain unchanged.</p>
 
 <p>All documents, including those provided by the framework, can be modified by users as long
-as the modifications respect the authorization rules. Therefore, the behaviour controlled by
-the content found in database documents can be modified and customized to fit an atlas. On the
-other hand, if a database document provided by the framework was modified by a user, this
-document is not upgraded while installing a new revision of Nunaliit.</p>
+as the modifications respect the authorization rules. Some of the documents found in the database,
+such as schemas, affect the run-time behaviour of the atlas. Since some of these documents are
+provided by the framework, that these documents are subject to modifications and that the update
+process does not overwrite documents that were modified while stored in the database, great care
+must be taken when modifying framework provided documents. This is because an upgrade/update process
+would not revert these modifications.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_design_documents">Design Documents</a></h3>
 
-<p>In CouchDd, there are a special class of documents called "Design Documents". These documents
+<p>In CouchDb, there is a special class of documents called "Design Documents". These documents
 have identifiers that begins with the prefix "_design/" and are used to provide index
-functions, validation functions, list functions and show functions. These document generally
-contains web resources for on-line applications served out of the database.</p>
+functions (views), validation functions (authorization), list functions and show functions. These
+documents generally contains web resources for on-line applications served out of the database.</p>
 
 <p>In Nunaliit, a number of design documents are in use:
 <ul>
@@ -1002,7 +993,7 @@ contains web resources for on-line applications served out of the database.</p>
 	
 	<li><b>_design/site</b> : This design document contains all views (index functions)
 	and web resources that are specific to the atlas. This documents is built from
-	content found exclusively in the atlas directory. The attachments found in this
+	content found in the atlas directory. The attachments found in this
 	design documents are loaded from the "htdocs" sub-directory in the atlas
 	directory.</li>
 	
@@ -1020,7 +1011,7 @@ contains web resources for on-line applications served out of the database.</p>
 <h3><a name="atlas_content_urls">URLs</a></h3>
 
 <p>Nunaliit serves the web resources and the database documents through
-an HTTP connect, accessible from a web browser. For simplification, the all URL paths
+an HTTP connection, accessible from a web browser. For simplification, all URL paths
 used by the atlas web application are relative to the root, where the atlas web
 resources are served. URL redirection is used to make CouchDb resources appear adjacent
 to one another.</p>
@@ -1072,7 +1063,7 @@ to one another.</p>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_content_configuration">Configuration</a></h3>
+<h3><a name="atlas_content_init">Initialization</a></h3>
 
 <p>HTML documents and other web resources provided by an atlas designer should be located
 in the "htdocs" sub-directory of the atlas directory. In particular, HTML documents that
@@ -1118,7 +1109,7 @@ header or the body of a HTML file as follows:
 <p>The initialization of Nunaliit is performed in multiple steps:
 <ol>
 	<li>The initialization should be started by the application once the document is loaded</li>
-	<li>The atlas framework creates components that configured in a default manner</li>
+	<li>The atlas framework creates components that are configured in a default manner</li>
 	<li>Custom configuration code is called</li>
 	<li>Control is returned to the application via a callback</li>
 </ol>
@@ -1238,7 +1229,7 @@ jQuery().ready(function() {
 <p>One of the way to build an atlas page is to use a module document. A module document
 specifies the characteristics of a module, such as which map layers are used, what the
 introductory text is, which schemas are used, etc. A module document can be stored in the
-database or specified in-line by in Javascript code. With a module document, the ModuleDisplay
+database or specified in-line by Javascript code. With a module document, the ModuleDisplay
 class can be used to display the module to a web page, by specifying where the elements should
 be displayed.</p>
 
@@ -1340,7 +1331,9 @@ relating to a module. The keys that can be specified in a module object are:
 	must be associated with a String that contains plain text to be displayed. If the "type" specified
 	is "attachment", then a key named "attachmentName" must be specified. The "attachmentName" refers
 	to the attachment, associated with the document, that contains the text to be displayed.
-	The type "attachment" is meaningful only when a module document is stored in the database.</li>
+	The type "attachment" is meaningful only when a module document is stored in the database.
+	The values associated with "content", "text" or "attachmentName" can be localized string
+	structures.</li>
 
 	<li><b>display</b> : If specified, this object is used to provide configuration information
 	to the display process. Only one key can be defined: "defaultSchemaName", which specifies
@@ -1507,7 +1500,9 @@ function main_init(config) {
 		,sidePanelName: 'side'
 		,searchPanelName: 'searchInput'
 		,navigationName: 'navigation'
-		,navigationDoc: 'navigation.generic'
+		,navigationDoc: 'navigation.demo'
+		,languageSwitcherName: 'language_switcher'
+		,helpButtonName: 'help_button'
 		,onSuccess: function(){}
 		,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
 	});
@@ -1515,7 +1510,7 @@ function main_init(config) {
 </pre>
 </p>
 
-<p>The instance of ModuleDisplay is initialized using a object that provided all necessary parameters.
+<p>The instance of ModuleDisplay is initialized using an object that provided all necessary parameters.
 This initialization object is defined as follows:
 <ul>
 	<li><b>moduleName</b> : This is the identifier for the document, saved in the database, that
@@ -1545,6 +1540,13 @@ This initialization object is defined as follows:
 	<li><b>navigationDoc</b> : (Optional) Identifier of the document that contains the Table
 	of Content for the atlas.</li>
 
+	<li><b>languageSwitcherName</b> : (Optional) HTML identifier of the element where the button
+	to change language is installed. This option makes sense for instances of Nunaliit atlas where
+	multiple languages are employed.</li>
+
+	<li><b>helpButtonName</b> : (Optional) HTML identifier of the element where the help button
+	is installed.</li>
+
 	<li><b>onSuccess</b> : Function called when the rendering initialization is completed.</li>
 
 	<li><b>onError</b> : Function called when an error is encountered in the rendering
@@ -1564,9 +1566,9 @@ for a map:<ul>
 	it is fully defined.</li>
 
 	<li><b>geometry type styles</b> : It is possible to apply a style different than the base
-	style given the type of a geometry: "point", "line" or "polygon". Geometry styles can be 
-	defined at the same level as the base style, or within layer or schema styles. A geometry 
-	style does not need to be fully defined, since the definition of a geometry style simply 
+	style given the type of a geometry: "point", "line" or "polygon". Geometry type styles can be 
+	defined at the same level as the base style, or within layer, schema or intent styles. A geometry 
+	type style does not need to be fully defined, since the definition of a geometry type style simply 
 	indicates the changes from the map base style.</li>
 
 	<li><b>layer styles</b> : It is possible to apply a style different than the base style given
@@ -1577,10 +1579,17 @@ for a map:<ul>
 	the schema of the document that contains a geometry. A schema style does not need to be 
 	fully defined, since the definition of a schema style simply indicates the changes from the
 	map base style.</li>
+
+	<li><b>intent styles</b> : In some circumstances, it is possible to apply an "intent" to a
+	feature. When this happens, if a style is associated with the intent, then it is used to
+	define the appearance of the feature. An intent style does not need to be 
+	fully defined, since the definition of the intent style simply indicates the changes from the
+	map base style.</li>
 </ul></p>
 
 <p>In the event that multiple styles can be selected for a given geometry, the precedence of selection
 is: <ol>
+	<li>intent style</li>
 	<li>schema style</li>
 	<li>layer style</li>
 	<li>geometry type style</li>
@@ -1662,6 +1671,15 @@ other states are simply denoting the differences from the "normal" styling.</p>
 			}
 		}
 	}
+	,"intents":{
+		"red":{
+			"base":{
+				"normal":{
+					"fillColor": "#ff0000"
+				}
+			}
+		}
+	}
 }
 ...
 </pre></p>
@@ -1670,9 +1688,11 @@ other states are simply denoting the differences from the "normal" styling.</p>
 fill colour and selection is denoted with a change in stroke colour. Since line geometries do not
 have a fill colour, a geometry type style is defined for lines overriding the hover behaviour so
 that it is shown using the stroke colour. The example also demonstrates how the geometries on the
-layer identified by "approved" are styled differently from the map base style. Finally, geometries
+layer identified by "approved" are styled differently from the map base style. Geometries
 from documents known as "research_document" (schema name) are also styled differently, regardless of
-which layer they appear on.</p>
+which layer they appear on. Finally, if a geometry is associated with an intent named "red", then its
+fill colour is red (#ff0000).</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_schema_document">Schema Document</a></h3>
@@ -1684,9 +1704,9 @@ on a particular database document. Another case is the "brief" view, which is di
 when a user mouses over a map feature that relates to the database document. Yet another case is the
 "edit" view, displayed when a user is editting a database document.</p>
 
-<p>In Nunaliit, schemas used a technology called "Handlebars templates" 
+<p>In Nunaliit, schemas are used in conjunction with a technology called "Handlebars templates" 
 (<a href="http://handlebarsjs.com/">http://handlebarsjs.com</a>) to render the HTML fragments
-necessary to display the information contained in a document. The Handlebars templating, based on
+necessary to display the information contained in a document. Handlebars templating, based on
 Mustache templates, was designed specifically for this purpose and documentation for this technology
 is readily available on the Internet.</p>
 
@@ -1845,7 +1865,7 @@ is what the "display" field from the example above would look like:
 based on the values found in the object. However, there are two other key concepts necessary to understand
 how the templating works within Nunaliit:
 <ol>
-	<li>Elements classes understood by Nunaliit</li>
+	<li>Element classes understood by Nunaliit</li>
 	<li>Handlebars functions provided by Nunaliit</li>
 </ol>
 </p>
@@ -1865,7 +1885,7 @@ Nunaliit framework:
 	<li><b>n2s_preserveSpaces</b> : HTML elements that have the class n2s_preserveSpaces are modified
 	so that newline characters are respected. n2s_preserveSpaces is generally used on fields that are
 	accepted using a &lt;textarea&gt; tag in the "form" of the schema. This way, newline characters
-	inserted by users during document editting are displayed in other perspective.</li>
+	inserted by users during document editting are displayed in other perspectives.</li>
 
 	<li><b>n2_briefDisplay</b> : A HTML element with this class must contain only one child, which is
 	a text node. The content of the text node should be the identifier for a database document. When the
@@ -2089,8 +2109,8 @@ added to user documents. The following JSON structure is an example for a user d
 that should be displayed when a user is reported in Nunaliit.</p>
 
 <p>The <b>nunaliit_emails</b> attribute is an array strings. Each string in the array represent
-an e-mail address associated with the user. This addresses can be used by the Nunaliit platform to
-inform the user. For example, Nunaliit can inform certain users that uploaded files are waiting
+an e-mail address associated with the user. These addresses can be used by the Nunaliit platform to
+inform the user via e-mail. For example, Nunaliit can inform certain users that uploaded files are waiting
 for approval.</p>
 
 <p>The <b>nunaliit_options</b> attribute is a JSON object that contains various fields:
@@ -2132,8 +2152,7 @@ control access are:
 	located on the associated atlas. The Atlas Administrator is also allowed to view
 	all user documents and, add or remove "atlas roles" to other users. An atlas role 
 	is depicted by a name that begins with the atlas name, followed by an underscore
-	and the specific role.
-</li>
+	and the specific role.</li>
 
 	<li><b>&lt;atlas&gt;_vetter</b>: This role is associated to an atlas and defines
 	users that are "Atlas Vetter". An Atlas Vetter is allowed to approve or deny files
@@ -2327,6 +2346,37 @@ The document given in argument can be modified, if it is needed.</p>
 custom configuration function. This is the appropriate location for this definition so as
 to have all tools offered in the framework behave the same when a new document is created.</p> 
 
+
+<!-- .............................................................................. -->
+<h3><a name="atlas_custom_projections">Custom Projections</a></h3>
+
+<p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 
+and EPSG:900913 (needed for Google Maps). When other projections are needed by an atlas, they must be specified 
+in the atlas page. Here are the two steps to add a new projection to Nunaliit.</p>
+
+<p>The first step is to create a file in your atlas that provides the definition. In this example, let's say 
+one creates a file at .../htdocs/epsg32661.js with the following content:
+<pre>
+Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
+</pre>
+</p>
+
+<p>The definition string can be found online at <a href="http://spatialreference.org/">http://spatialreference.org/</a> 
+for most projection. Select the "proj4" definition and paste it in the appropriate place.</p>
+
+<p>The second step is to include proj4js.js and the new definition in your atlas. For this, edit the 
+file .../htdocs/index.html and include the following:
+<pre>
+&lt;script type="text/javascript" src="js-external/js/proj4js/lib/proj4js.js"&gt;&lt;/script&gt;
+&lt;script type="text/javascript" src="epsg32661.js"&gt;&lt;/script&gt;
+</pre>
+</p>
+
+<p>The final step is to using a projection is to specify the projection in the 
+<a href="#atlas_content_module">module document</a>. The name of the projection needs to be
+specified in the attribute titled "srsName" under nunaliit_module/map/coordinates.</p>
+
+
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_disableUserCreate">Disable User Creation Button</a></h3>
 
@@ -2394,6 +2444,86 @@ window.nunaliit_custom.configuration = function(config, callback){
 	// Done with configuration
 	callback();
 };
+</pre>
+</p>
+
+<!-- ****************************************************************** -->
+<h2><a name="atlas_l10n">Multi-Language Support</a></h2>
+
+<p>The Nunaliit Atlas Framework provides multi-language support to the atlas
+it publishes. This support includes translation of the User Interface (UI),
+as well as for content found in the database.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_ui">User Interface Strings</a></h3>
+
+<p>The "showService" handles portions of the User Interface (UI) that needs
+translating by searching for elements that contains a class "n2s_localize". All
+encountered elements associated with this class are localized. The process of
+localizing these elements is to retrieve the text content from the element 
+containing the "n2s_localize" and replacing it a localized version. If the localized
+version is not found, then the text is left unchanged.</p>
+
+<p>The process of modifying HTML elements this way is applied to the HTML 
+document, at the start of Nunaliit, as well as all HTML fragments created
+by schema templating.</p>
+
+<p>For example, if the following HTML fragment is found in the main page
+or in a schema:
+<pre>
+	&lt;span class="n2s_localize"&gt;OK&lt;/span&gt;
+</pre>
+On a French page, the described process would replace the fragment above to:  
+<pre>
+	&lt;span class="n2s_localized"&gt;Accepter&lt;/span&gt;
+</pre>
+</p>
+
+<p>When HTML is generated dynamically, it is possible to invoke the "showService"
+to replace all localized elements. The "showService" can be obtained from the
+configuration object provided in the application initialization. Here is an example:
+<pre>
+function main(config){
+	config.directory.showService.fixElementAndChildren( $('.select') );
+};
+
+jQuery().ready(function() {
+	runConfiguration({
+		configuredFunction: main
+		,rootPath: './'
+	});
+});
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_obj_structure">Localized String Structure</a></h3>
+
+<p>When text is stored in a document, it generally is stored using the Javascript 
+primitive type: String. In Nunaliit, when storing text that should be localized to various
+languages when displayed, a special structure is used: "localized string structure".</p>
+
+<p>Here is an example of a document that stores textual information without locale
+information:
+<pre>
+book = {
+	"title":"A Book"
+	,"author":"John Smith"
+}
+</pre>
+</p>
+
+<p>To follow the previous example, here is the equivalent document using the localized
+string structure to represent that the title should be translated:
+<pre>
+book = {
+	"title":{
+		"nunaliit_type":"localized"
+		,"en":"A Book"
+		,"fr":"Un Livre"
+	}
+	,"author":"John Smith"
+}
 </pre>
 </p>
 
