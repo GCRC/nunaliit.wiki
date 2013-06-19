@@ -1115,13 +1115,13 @@ header or the body of a HTML file as follows:
 </ol>
 </p>
 
-<p>Initialization is started by the application by calling a function called "runConfiguration".
+<p>Initialization is started by the application by calling a function called "nunaliitConfigure".
 This should be done after the document completed to load. Since jQuery is available (jQuery is
 required by Nunaliit), a simple way to perform this is to use the jQuery's
 "ready" function, as demontrated in this example:
 <pre>
 jQuery().ready(function() {
-	runConfiguration({
+	nunaliitConfigure({
 		configuredFunction: main_init
 		,rootPath: './'
 	});
@@ -1129,7 +1129,7 @@ jQuery().ready(function() {
 </pre> 
 </p>
 
-<p>The runConfiguration() takes an object as argument to pass options to the configuration
+<p>The nunaliitConfigure() takes an object as argument to pass options to the configuration
 process. There are two options that can be specified:
 <ul>
 	<li><b>configuredFunction</b> : This is a function (callback) that is executed when
@@ -1149,7 +1149,7 @@ in its own section, later.</p>
 
 <p>At the end of the framework configuration, a callback is executed. This callback can be
 thought of as the application's main entry point or main function. As described earlier,
-this callback is specified in the "runConfiguration()" function. The main function receives
+this callback is specified in the "nunaliitConfigure()" function. The main function receives
 an object, which contains all configuration information. The structure of this object
 is:
 <ul>
@@ -1208,14 +1208,14 @@ is:
 
 <p>From the main application function, an application can create a map, a side text panel,
 and many more widgets, based on the configuration. This is covered later. The next script
-fragment shows the "runConfiguration()" and application main function together:
+fragment shows the "nunaliitConfigure()" and application main function together:
 <pre>
 function main(config){
 	// Here starts the application
 };
 
 jQuery().ready(function() {
-	runConfiguration({
+	nunaliitConfigure({
 		configuredFunction: main
 		,rootPath: './'
 	});
@@ -2488,7 +2488,7 @@ function main(config){
 };
 
 jQuery().ready(function() {
-	runConfiguration({
+	nunaliitConfigure({
 		configuredFunction: main
 		,rootPath: './'
 	});
