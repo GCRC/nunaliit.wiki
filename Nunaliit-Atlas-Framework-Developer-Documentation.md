@@ -1,4 +1,17 @@
-<h2>SDK Structure</h2>
+<h2>Table of Contents</h2>
+<p>
+<ol>
+<li><a href="#sdk">SDK Structure</a></li>
+<ul>
+<li><a href="#sdk_webapp">Web Application</a></li>
+</ul>
+<li><a href="#building">Building Nunaliit</a></li>
+<li><a href="#project">Nunaliit Project</a></li>
+<li><a href="#project_modules">Sub-Modules</a></li>
+</ol>
+</p>
+
+<h2><a name="sdk">SDK Structure</a></h2>
 
 <p>The Nunaliit SDK is a command-line program written in Java. This program
 creates and manages a set of files in a directory, known as the <b>atlas directory</b>. The 
@@ -8,7 +21,7 @@ the atlas data is stored.</p>
 <p>Nunaliit, the project that hosts the Nunaliit SDK, uses Maven 2 to build the components of
 the platform, which includes the SDK.</p>
 
-<h3>Web Application</h3>
+<h3><a name="sdk_webapp">Web Application</a></h3>
 
 <p>The product of the Nunaliit framework is a web application accessible to anyone armed with a
 web browser. Via this web application, a user can view or update information found in the atlas.</p>
@@ -93,6 +106,7 @@ the TAR file is preferred.</p>
 	in Maven. Please, refer to the sub-module pom.xml file.  
 </p>
 
+<h2><a name="project_modules">Sub-Modules</a></h2>
 <p>
 	A quick description of all sub-modules:
 	<ul>

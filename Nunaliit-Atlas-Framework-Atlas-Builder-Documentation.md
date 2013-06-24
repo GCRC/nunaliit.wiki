@@ -1,127 +1,113 @@
-<h2><a name="toc">Table of Contents</a></h2>
+<h2>Table of Contents</h2>
 <ol>
-	<li><a href="#introduction">Introduction</a></li>
-	<li><a href="#overview">Nunaliit Overview</a></li>
-	<li><a href="#obtaining">Obtaining Nunaliit</a></li>
-	<li><a href="#installing">Installing Nunaliit</a>
-		<ul>
-			<li><a href="#prerequisites">Prerequisites</a></li>
-			<li><a href="#jdk_ubuntu">Installing Java JDK on Ubuntu 12.04</a></li>
-
-			<li><a href="#install_couchdb">Installing CouchDb</a></li>
-			<li><a href="#imagemagick_ubuntu">Installing ImageMagick on Ubuntu 12.04</a></li>
-			<li><a href="#ffmpeg_ubuntu">Installing FFMpeg on Ubuntu 12.04</a></li>
-			<li><a href="#avcodec_ubuntu">Installing libavcodec-extra-53 on Ubuntu 12.04</a></li>
-			<li><a href="#magic_ubuntu">Fixing Magic File on Ubuntu 12.04</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#using">Using Nunaliit</a>
-		<ul>
-			<li><a href="#atlas_creation">Creating an Atlas</a></li>
-			<li><a href="#atlas_update_user">Updating the User Database</a></li>
-			<li><a href="#atlas_update">Updating and Running an Atlas</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#daemon">Running the Atlas as a Daemon</a>
-		<ul>
-			<li><a href="#daemon_auto_start">Automatically starting Atlas Daemon</a></li>
-			<li><a href="#daemon_configure">Configuring Daemon</a></li>
-		</ul>
-	</li>
-	<li><a href="#directory_structure">Atlas Directory Structure</a></li>
-	<li>
-		<a href="#commands">Nunaliit Commands</a>
-		<ul>
-			<li><a href="#command_help">help</a></li>
-			<li><a href="#command_create">create</a></li>
-			<li><a href="#command_config">config</a></li>
-			<li><a href="#command_update_user">update-user</a></li>
-			<li><a href="#command_update">update</a></li>
-			<li><a href="#command_run">run</a></li>
-			<li><a href="#command_dump">dump</a></li>
-			<li><a href="#command_restore">restore</a></li>
-			<li><a href="#command_upgrade">upgrade</a></li>
-			<li><a href="#command_options">&lt;global-options&gt;</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#configuration">Nunaliit Configuration</a>
-		<ul>
-			<li><a href="#configuration_logs">Logging</a></li>
-			<li><a href="#configuration_multimedia">Multimedia</a></li>
-			<li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
-			<li><a href="#configuration_notification">Notifications</a></li>
-		</ul>
-	</li>
-	<li><a href="#upload_process">Upload Process</a></li>
-	<li>
-		<a href="#disk_format">On-Disk Document Format</a>
-		<ul>
-			<li><a href="#disk_format_attachments">Attachments</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#upgrading">Upgrading Nunaliit</a>
-		<ul>
-			<li><a href="#upgrading_install">Install new version of Nunaliit</a></li>
-			<li><a href="#upgrading_stop">Stop the Atlas</a></li>
-			<li><a href="#upgrading_reconfigure">Re-Configuring the Atlas</a></li>
-			<li><a href="#upgrading_update">Update Atlas</a></li>
-			<li><a href="#upgrading_restart">Re-Starting Atlas</a></li>
-			<li><a href="#upgrading_revert">Reverting to an older version of Nunaliit</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#atlas_content">Atlas Content</a>
-		<ul>
-			<li><a href="#atlas_content_design_documents">Design Documents</a></li>
-			<li><a href="#atlas_content_urls">URLs</a></li>
-			<li><a href="#atlas_content_init">Initialization</a></li>
-			<li><a href="#atlas_content_module">Module Document</a></li>
-			<li><a href="#atlas_content_map_styles">Map Styles</a></li>
-			<li><a href="#atlas_content_schema_document">Schema Document</a></li>
-			<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
-			<li><a href="#atlas_content_user_document">User Document</a></li>
-			<li><a href="#atlas_content_user_roles">User Roles</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#atlas_custom">Atlas Customization</a>
-		<ul>
-			<li><a href="#atlas_custom_display">Custom Display</a></li>
-			<li><a href="#atlas_custom_edit">Custom Editing</a></li>
-			<li><a href="#atlas_custom_create">Custom Document Creation</a></li>
-			<li><a href="#atlas_custom_projections">Custom Projections</a></li>
-			<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
-			<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
-			<li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#atlas_l10n">Multi-Language Support</a>
-		<ul>
-			<li><a href="#atlas_l10n_ui">User Interface Strings</a></li>
-			<li><a href="#atlas_l10n_obj_structure">Localized String Structure</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#atlas_tools">Atlas Tools</a>
-		<ul>
-			<li><a href="#atlas_tools_approval">Approval Page</a></li>
-			<li><a href="#atlas_tools_modification">Modify Tool</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#importing_data">Importing Data</a>
-		<ul>
-			<li><a href="#importing_data_geojson">GeoJSON Import</a></li>
-		</ul>
-	</li>
-	<li>
-		<a href="#exporting_data">Exporting Data</a>
-	</li>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#overview">Nunaliit Overview</a></li>
+<li><a href="#obtaining">Obtaining Nunaliit</a></li>
+<li><a href="#installing">Installing Nunaliit</a>
+<ul>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#jdk_ubuntu">Installing Java JDK on Ubuntu 12.04</a></li>
+<li><a href="#install_couchdb">Installing CouchDb on Ubuntu 12.04</a></li>
+<li><a href="#imagemagick_ubuntu">Installing ImageMagick on Ubuntu 12.04</a></li>
+<li><a href="#ffmpeg_ubuntu">Installing FFMpeg on Ubuntu 12.04</a></li>
+<li><a href="#avcodec_ubuntu">Installing libavcodec-extra-53 on Ubuntu 12.04</a></li>
+<li><a href="#magic_ubuntu">Fixing Magic File on Ubuntu 12.04</a></li>
+</ul>
+</li>
+<li><a href="#using">Using Nunaliit</a>
+<ul>
+<li><a href="#atlas_creation">Creating an Atlas</a></li>
+<li><a href="#atlas_update_user">Updating the User Database</a></li>
+<li><a href="#atlas_update">Updating and Running an Atlas</a></li>
+</ul>
+</li>
+<li><a href="#daemon">Running the Atlas as a Daemon</a>
+<ul>
+<li><a href="#daemon_auto_start">Automatically starting Atlas Daemon</a></li>
+<li><a href="#daemon_configure">Configuring Daemon</a></li>
+</ul>
+</li>
+<li><a href="#directory_structure">Atlas Directory Structure</a></li>
+<li><a href="#commands">Nunaliit Commands</a>
+<ul>
+<li><a href="#command_help">help</a></li>
+<li><a href="#command_create">create</a></li>
+<li><a href="#command_config">config</a></li>
+<li><a href="#command_update_user">update-user</a></li>
+<li><a href="#command_update">update</a></li>
+<li><a href="#command_run">run</a></li>
+<li><a href="#command_dump">dump</a></li>
+<li><a href="#command_restore">restore</a></li>
+<li><a href="#command_upgrade">upgrade</a></li>
+<li><a href="#command_options">&lt;global-options&gt;</a></li>
+</ul>
+</li>
+<li><a href="#configuration">Nunaliit Configuration</a>
+<ul>
+<li><a href="#configuration_logs">Logging</a></li>
+<li><a href="#configuration_multimedia">Multimedia</a></li>
+<li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
+<li><a href="#configuration_notification">Notifications</a></li>
+</ul>
+</li>
+<li><a href="#upload_process">Upload Process</a></li>
+<li><a href="#disk_format">On-Disk Document Format</a>
+<ul>
+<li><a href="#disk_format_attachments">Attachments</a></li>
+</ul>
+</li>
+<li><a href="#upgrading">Upgrading Nunaliit</a>
+<ul>
+<li><a href="#upgrading_install">Install new version of Nunaliit</a></li>
+<li><a href="#upgrading_stop">Stop the Atlas</a></li>
+<li><a href="#upgrading_reconfigure">Re-Configuring the Atlas</a></li>
+<li><a href="#upgrading_update">Update Atlas</a></li>
+<li><a href="#upgrading_restart">Re-Starting Atlas</a></li>
+<li><a href="#upgrading_revert">Reverting to an older version of Nunaliit</a></li>
+</ul>
+</li>
+<li><a href="#atlas_content">Atlas Content</a>
+<ul>
+<li><a href="#atlas_content_design_documents">Design Documents</a></li>
+<li><a href="#atlas_content_urls">URLs</a></li>
+<li><a href="#atlas_content_init">Initialization</a></li>
+<li><a href="#atlas_content_module">Module Document</a></li>
+<li><a href="#atlas_content_map_styles">Map Styles</a></li>
+<li><a href="#atlas_content_schema_document">Schema Document</a></li>
+<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
+<li><a href="#atlas_content_user_document">User Document</a></li>
+<li><a href="#atlas_content_user_roles">User Roles</a></li>
+</ul>
+</li>
+<li><a href="#atlas_custom">Atlas Customization</a>
+<ul>
+<li><a href="#atlas_custom_display">Custom Display</a></li>
+<li><a href="#atlas_custom_edit">Custom Editing</a></li>
+<li><a href="#atlas_custom_create">Custom Document Creation</a></li>
+<li><a href="#atlas_custom_projections">Custom Projections</a></li>
+<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
+<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
+<li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
+</ul>
+</li>
+<li><a href="#atlas_l10n">Multi-Language Support</a>
+<ul>
+<li><a href="#atlas_l10n_ui">User Interface Strings</a></li>
+<li><a href="#atlas_l10n_obj_structure">Localized String Structure</a></li>
+</ul>
+</li>
+<li><a href="#atlas_tools">Atlas Tools</a>
+<ul>
+<li><a href="#atlas_tools_approval">Approval Page</a></li>
+<li><a href="#atlas_tools_modification">Modification Tool</a></li>
+</ul>
+</li>
+<li><a href="#importing_data">Importing Data</a>
+<ul>
+<li><a href="#importing_data_geojson">GeoJSON Import</a></li>
+</ul>
+</li>
+<li><a href="#exporting_data">Exporting Data</a></li>
 </ol>
 
 <!-- ****************************************************************************** -->
