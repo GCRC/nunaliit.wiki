@@ -1,5 +1,4 @@
 <h2>Table of Contents</h2>
-<p>
 <ol>
 <li><a href="#sdk">SDK Structure</a>
 <ul>
@@ -9,14 +8,65 @@
 <li><a href="#building">Building Nunaliit</a></li>
 <li><a href="#project">Nunaliit Project</a></li>
 <li><a href="#project_modules">Sub-Modules</a></li>
-<li><a href="#webapp">Web Application</a>
+<li><a href="#webapp">Client Application</a>
 <ul>
-<li><a href="#webapp_dispatcher">Dispatcher</a></ul>
+<li><a href="#webapp_debugging">Debugging Client Application</a></li>
+<li><a href="#webapp_dispatcher">Dispatcher</a>
+<ul>
+<li><a href="#webapp_dispatcher_debuggin">Dispatcher Debugging</a></li>
+</ul>
+</li>
+<li><a href="#webapp_event_types">Event Types</a>
+<ul>
+<li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentCreated">documentCreated</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentDeleted">documentDeleted</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentVersion">documentVersion</a></li>
+<li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
+<li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
+<li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
+<li><a href="#webapp_dispatcher_event_types_featureCreated">featureCreated</a></li>
+<li><a href="#webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></li>
+<li><a href="#webapp_dispatcher_event_types_findOnMap">findOnMap</a></li>
+<li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
+<li><a href="#webapp_dispatcher_event_types_focusOn">focusOn</a></li>
+<li><a href="#webapp_dispatcher_event_types_focusOnSupplement">focusOnSupplement</a></li>
+<li><a href="#webapp_dispatcher_event_types_geometryModified">geometryModified</a></li>
+<li><a href="#webapp_dispatcher_event_types_getLayerIdentifiers">getLayerIdentifiers</a></li>
+<li><a href="#webapp_dispatcher_event_types_getMapLayers">getMapLayers</a></li>
+<li><a href="#webapp_dispatcher_event_types_hashChanged">hashChanged</a></li>
+<li><a href="#webapp_dispatcher_event_types_historyBack">historyBack</a></li>
+<li><a href="#webapp_dispatcher_event_types_historyForward">historyForward</a></li>
+<li><a href="#webapp_dispatcher_event_types_languageSelect">languageSelect</a></li>
+<li><a href="#webapp_dispatcher_event_types_login">login</a></li>
+<li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></li>
+<li><a href="#webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></li>
+<li><a href="#webapp_dispatcher_event_types_playHoverSoundOn">playHoverSoundOn</a></li>
+<li><a href="#webapp_dispatcher_event_types_replaceHash">replaceHash</a></li>
+<li><a href="#webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></li>
+<li><a href="#webapp_dispatcher_event_types_searchResults">searchResults</a></li>
+<li><a href="#webapp_dispatcher_event_types_selected">selected</a></li>
+<li><a href="#webapp_dispatcher_event_types_selectedSupplement">selectedSupplement</a></li>
+<li><a href="#webapp_dispatcher_event_types_setHash">setHash</a></li>
+<li><a href="#webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></li>
+<li><a href="#webapp_dispatcher_event_types_start">start</a></li>
+<li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
+<li><a href="#webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></li>
+<li><a href="#webapp_dispatcher_event_types_userFocusOn">userFocusOn</a></li>
+<li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
+<li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></ul>
+</li>
+</ul>
 </li>
 </li>
 </ol>
-
-</p>
 
 <h2><a name="sdk">SDK Structure</a></h2>
 
@@ -285,7 +335,42 @@ the TAR file is preferred.</p>
 </p>
 
 <!-- ****************************************************************************** -->
-<h2><a name="webapp">Web Application</a></h2>
+<h2><a name="webapp">Client Application</a></h2>
+<p>
+	The client application is the portion of the web application that runs in the
+	user's browser. This application is composed of HTML, Javascript and CSS. The
+	technologies employed in the client application include:
+	<ul>
+		<li>Nunaliit Javascript Library</li>
+		<li>jQuery and jQuery-UI</li>
+		<li>OpenLayers</li>
+		<li>Handlebars</li>
+	</ul>
+</p>
+
+<!-- ------------------------------------------------------------------------------ -->
+<h3><a name="webapp_debugging">Debugging Client Application</a></h3>
+<p>
+	Usually, the client application loads up minimized versions of the Javascript libraries
+	to alleviate network resources and speed up loading. Debug versions of the libraries are
+	provided to help debugging at run-time. 	
+</p>
+<p>
+	To load up the debug versions of the Nunaliit Javascript libraries, replace the javascript elements
+	loading Nunaliit with the following ones:
+	<pre>
+		&lt;script type="text/javascript" src="nunaliit2/nunaliit2-debug.js"&gt;&lt;/script&gt;
+		&lt;script type="text/javascript" src="nunaliit2/nunaliit2-couch-debug.js"&gt;&lt;/script&gt;
+	</pre>
+</p>
+<p>
+	To load up the debug versions of the jQuery Javascript libraries, replace the javascript elements
+	loading jQuery with the following ones:
+	<pre>
+		&lt;script type="text/javascript" src="js-external/js/jquery.js"&gt;&lt;/script&gt;
+		&lt;script type="text/javascript" src="js-external/js/jquery-ui.js"&gt;&lt;/script&gt;
+	</pre>
+</p>
 
 <!-- ------------------------------------------------------------------------------ -->
 <h3><a name="webapp_dispatcher">Dispatcher</a></h3>
@@ -299,7 +384,7 @@ those events. The dispatcher offers the following features:
 </ul>
 </p>
 
-<h4>Debugging</h4>
+<h4><a name="webapp_dispatcher_debuggin">Dispatcher Debugging</a></h4>
 
 <p>
 	The configuration is usually displayed at the console. The dispatcher is reported as the
@@ -319,343 +404,427 @@ those events. The dispatcher offers the following features:
 	associated with an array of observers for this event type.
 </p>
 
-<h4>Event Types</h4>
+<!-- ------------------------------------------------------------------------------ -->
+<h3><a name="webapp_event_types">Event Types</a></h3>
 
+<h4><a name="webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></h4>
 <p>
+	This event is used to instruct maps to add a layer definition. 
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></h4>
+<p>
+	This event is sent when a new document is created. This event differs
+	from the "documentCreated" event in that it includes the document
+	itself.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></h4>
+<p>
+	This event is sent when an existing document is updated. This event differs
+	from the "documentUpdated" event in that it includes the document
+	itself.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentCreated">documentCreated</a></h4>
+<p>
+	This event is sent when a new document is created. This is triggered by
+	server-side code. This event includes only the document identifier.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentDeleted">documentDeleted</a></h4>
+<p>
+	This event is sent when an existing document is deleted. This is triggered by
+	server-side code. This event includes only the document identifier.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></h4>
+<p>
+	This event is sent when an existing document is updated. This is triggered by
+	server-side code. This event includes only the document identifier.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentVersion">documentVersion</a></h4>
+<p>
+	This event is sent when a new document revision is detected. This event should
+	only be sent to report the latest revision of a document. This event includes only
+	the document identifier and the detected revision.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editCancel">editCancel</a></h4>
+<p>
+	This event is used to cancel the current document editor.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editClosed">editClosed</a></h4>
+<p>
+	This event is sent by the document editor when an editor session is terminated.
+	This event contains the following attributes:
 	<ul>
-		<li><b>addLayerToMap</b>:
-			This event is used to instruct maps to add a layer definition. 
-		</li>
-		<li><b>documentContentCreated</b>:
-			This event is sent when a new document is created. This event differs
-			from the "documentCreated" event in that it includes the document
-			itself.
-		</li>
-		<li><b>documentContentUpdated</b>:
-			This event is sent when an existing document is updated. This event differs
-			from the "documentUpdated" event in that it includes the document
-			itself.
-		</li>
-		<li><b>documentCreated</b>:
-			This event is sent when a new document is created. This is triggered by
-			server-side code. This event includes only the document identifier.
-		</li>
-		<li><b>documentDeleted</b>:
-			This event is sent when an existing document is deleted. This is triggered by
-			server-side code. This event includes only the document identifier.
-		</li>
-		<li><b>documentUpdated</b>:
-			This event is sent when an existing document is updated. This is triggered by
-			server-side code. This event includes only the document identifier.
-		</li>
-		<li><b>documentVersion</b>:
-			This event is sent when a new document revision is detected. This event should
-			only be sent to report the latest revision of a document. This event includes only
-			the document identifier and the detected revision.
-		</li>
-		<li><b>editCancel</b>:
-			This event is used to cancel the current document editor.
-		</li>
-		<li><b>editClosed</b>:
-			This event is sent by the document editor when an editor session is terminated.
-			This event contains the following attributes:
+		<li>docId: Document identifier of document that was edited</li>
+		<li>saved: Set to true if document was saved</li>
+		<li>inserted: Set to true if document was created</li>
+		<li>updated: Set to true if document was updated</li>
+		<li>deleted: Set to true if document was deleted</li>
+		<li>cancelled: Set to true if the editor session was cancelled</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editInitiate">editInitiate</a></h4>
+<p>
+	This event is used to initiate a document editing session. This event should
+	have one of the following two attributes:
+	<ul>
+		<li>doc: Contains the document for editing</li>
+		<li>feature: Contains the OpenLayers feature to be edited</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_featureCreated">featureCreated</a></h4>
+<p>
+	This event is sent when a new document containing a geometry is created.
+	This event includes the complete document.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></h4>
+<p>
+	This event is sent when an existing document, which contains a geometry, is updated.
+	This event includes the complete document.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_findOnMap">findOnMap</a></h4>
+<p>
+	This event should be sent when a particular feature, on the map, is seeked by the user.
+	As a result of this event, the map should center on the desired feature and highlight
+	it for the user to see. The following attributes are required on this event:
+	<ul>
+		<li>fid: Document identifier of the feature to be highlighted</li>
+		<li>x: X component (longitude) of the coordinate where the feature is to be found</li>
+		<li>y: Y component (latitude) of the coordinate where the feature is to be found</li>
+		<li>srsName: Name of coordinate system used to specify location of feature</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_focusOff">focusOff</a></h4>
+<p>
+	This event instructs the various observers that a document is out of focus.
+	'Focus' refers to a passing interest, such as hovering the mouse over a feature
+	represented by the document. When the focusOff event is received, previous actions taken
+	for underlying the 'focusOn' state should be cancelled.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_focusOn">focusOn</a></h4>
+<p>
+	This event instructs the various observers that a document is in focus.
+	'Focus' refers to a passing interest, such as hovering the mouse over a feature
+	represented by the document. By default, a focusOn event is generated as a result of a
+	'userFocusOn' event by the 'eventSupport' service. This behaviour can be modified if
+	the user's focus should be translated before the Nunaliit's widgets react. This event
+	contains the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document in focus</li>
+		<li>doc: Optional. Document in focus.</li>
+		<li>feature: Optional. Map feature associated with focus.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_focusOnSupplement">focusOnSupplement</a></h4>
+<p>
+	This event instructs the various observers that a new document must be added in focus.
+	This is usually as a result of another document being currently in focus from a 'focusOn'
+	event. This event has the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document that should be added in focus.</li>
+		<li>origin: Document identifier of the document that causes this supplement. If specified
+		            and different than the document currently in focus, the observer should
+		            disregard this event.</li>
+		<li>intent: Optional. Name of intent. This is the intent associated with the supplement.
+		            In the case of a map, the intent can describe a style to be used for the
+		            feature during the 'focusOnSupplement'.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_geometryModified">geometryModified</a></h4>
+<p>
+	This event is used only during a document editing session. It indicates that the geometry
+	associated with the edited document has been modified. This event has the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document being edited.</li>
+		<li>geom: Instance of OpenLayers Geometry. Represents the current state of the geometry.</li>
+		<li>proj: Instance of OpenLayers Projection. Projection associated with the geometry.</li>
+	</ul> 
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_getLayerIdentifiers">getLayerIdentifiers</a></h4>
+<p>
+	This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
+	application. This call is deprecated since 'getMapLayers' is more informative.
+	This event has the following attributes:
+	<ul>
+		<li>layerIdentifiers: (Output) Hash map of layer identifier to boolean. If set
+		                      the layer identifier is in use.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_getMapLayers">getMapLayers</a></h4>
+<p>
+	This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
+	application.
+	This event has the following attributes:
+	<ul>
+		<li>layers: (Output) Hash map of layer identifier to layer information object. The
+		             layer information object has the following attributes:
 			<ul>
-				<li>docId: Document identifier of document that was edited</li>
-				<li>saved: Set to true if document was saved</li>
-				<li>inserted: Set to true if document was created</li>
-				<li>updated: Set to true if document was updated</li>
-				<li>deleted: Set to true if document was deleted</li>
-				<li>cancelled: Set to true if the editor session was cancelled</li>
+				<li>id: identifier for layer</li>
+				<li>visible: Boolean set if layer is visible on at least one map</li>
 			</ul>
-		</li>
-		<li><b>editInitiate</b>:
-			This event is used to initiate a document editing session. This event should
-			have one of the following two attributes:
-			<ul>
-				<li>doc: Contains the document for editing</li>
-				<li>feature: Contains the OpenLayers feature to be edited</li>
-			</ul>
-		</li>
-		<li><b>featureCreated</b>:
-			This event is sent when a new document containing a geometry is created.
-			This event includes the complete document.
-		</li>
-		<li><b>featureUpdated</b>:
-			This event is sent when an existing document, which contains a geometry, is updated.
-			This event includes the complete document.
-		</li>
-		<li><b>findOnMap</b>:
-			This event should be sent when a particular feature, on the map, is seeked by the user.
-			As a result of this event, the map should center on the desired feature and highlight
-			it for the user to see. The following attributes are required on this event:
-			<ul>
-				<li>fid: Document identifier of the feature to be highlighted</li>
-				<li>x: X component (longitude) of the coordinate where the feature is to be found</li>
-				<li>y: Y component (latitude) of the coordinate where the feature is to be found</li>
-				<li>srsName: Name of coordinate system used to specify location of feature</li>
-			</ul>
-		</li>
-		<li><b>focusOff</b>:
-			This event instructs the various observers that a document is out of focus.
-			'Focus' refers to a passing interest, such as hovering the mouse over a feature
-			represented by the document. When the focusOff event is received, previous actions taken
-			for underlying the 'focusOn' state should be cancelled.
-		</li>
-		<li><b>focusOn</b>:
-			This event instructs the various observers that a document is in focus.
-			'Focus' refers to a passing interest, such as hovering the mouse over a feature
-			represented by the document. By default, a focusOn event is generated as a result of a
-			'userFocusOn' event by the 'eventSupport' service. This behaviour can be modified if
-			the user's focus should be translated before the Nunaliit's widgets react. This event
-			contains the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document in focus</li>
-				<li>doc: Optional. Document in focus.</li>
-				<li>feature: Optional. Map feature associated with focus.</li>
-			</ul>
-		</li>
-		<li><b>focusOnSupplement</b>:
-			This event instructs the various observers that a new document must be added in focus.
-			This is usually as a result of another document being currently in focus from a 'focusOn'
-			event. This event has the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document that should be added in focus.</li>
-				<li>origin: Document identifier of the document that causes this supplement. If specified
-				            and different than the document currently in focus, the observer should
-				            disregard this event.</li>
-				<li>intent: Optional. Name of intent. This is the intent associated with the supplement.
-				            In the case of a map, the intent can describe a style to be used for the
-				            feature during the 'focusOnSupplement'.</li>
-			</ul>
-		</li>
-		<li><b>geometryModified</b>:
-			This event is used only during a document editing session. It indicates that the geometry
-			associated with the edited document has been modified. This event has the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document being edited.</li>
-				<li>geom: Instance of OpenLayers Geometry. Represents the current state of the geometry.</li>
-				<li>proj: Instance of OpenLayers Projection. Projection associated with the geometry.</li>
-			</ul> 
-		</li>
-		<li><b>getLayerIdentifiers</b>:
-			This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
-			application. This call is deprecated since 'getMapLayers' is more informative.
-			This event has the following attributes:
-			<ul>
-				<li>layerIdentifiers: (Output) Hash map of layer identifier to boolean. If set
-				                      the layer identifier is in use.</li>
-			</ul>
-		</li>
-		<li><b>getMapLayers</b>:
-			This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
-			application.
-			This event has the following attributes:
-			<ul>
-				<li>layers: (Output) Hash map of layer identifier to layer information object. The
-				             layer information object has the following attributes:
-					<ul>
-						<li>id: identifier for layer</li>
-						<li>visible: Boolean set if layer is visible on at least one map</li>
-					</ul>
-				</li>
-			</ul>
-		</li>
-		<li><b>hashChanged</b>:
-			This event reports that the hash portion of the window location URL was modified.
-			This event has the following attributes:
-			<ul>
-				<li>hash: A String that is the new hash portion of the URL</li>
-			</ul>
-		</li>
-		<li><b>historyBack</b>:
-			This event instructs the Nunaliit client application to move the current window location
-			to the one prior found in the browser's history.
-		</li>
-		<li><b>historyForward</b>:
-			This event instructs the Nunaliit client application to move the current window location
-			to the one found next in the browser's history.
-		</li>
-		<li><b>languageSelect</b>:
-			This event instructs the Nunaliit client application change the language in use in the
-			page. In practice, this changes the cookie selecting the language and then reloads the
-			page.
-			This event has the following attributes:
-			<ul>
-				<li>lang: A String that represents the requested language</li>
-			</ul>
-		</li>
-		<li><b>login</b>:
-			This event reports that a user logged in.
-			This event has the following attributes:
-			<ul>
-				<li>user: Object that represents the user that logged in</li>
-			</ul>
-		</li>
-		<li><b>logout</b>:
-			This event reports that a user logged out.
-		</li>
-		<li><b>mapRedrawLayer</b>:
-			This event directs all maps to redraw a specific layer. This is useful
-			if attributes or styles were chnaged on some features.
-			This event has the following attributes:
-			<ul>
-				<li>layerId: Identifier for the layer to be redrawn.</li>
-			</ul>
-		</li>
-		<li><b>mapResetExtent</b>:
-			This event directs all maps to return the their initial extent.
-		</li>
-		<li><b>mapSetExtent</b>:
-			This event directs all maps to set their viewport to a new extent.
-			This event has the following attributes:
-			<ul>
-				<li>extent: Array of four numbers, representing the bounds of the new
-				            extent.</li>
-				<li>srsName: Name of the projection that the extent is expressed in.</li>
-			</ul>
-		</li>
-		<li><b>mapSetInitialExtent</b>:
-			This event directs all maps to set their initial extent to a new value.
-			This event has the following attributes:
-			<ul>
-				<li>extent: Array of four numbers, representing the bounds of the new
-				            extent.</li>
-				<li>srsName: Name of the projection that the extent is expressed in.</li>
-				<li>reset: (Optional) Boolean. If true, change the map extent as well as
-				            replacing initial one.</li>
-			</ul>
-		</li>
-		<li><b>playHoverSoundOff</b>:
-			This event directs the 'hover sound' service to stop playing an audio track
-			associated with a document.
-			This event has the following attributes:
-			<ul>
-				<li>doc: Document associated with an audio track.</li>
-			</ul>
-		</li>
-		<li><b>playHoverSoundOn</b>:
-			This event directs the 'hover sound' service to start playing an audio track
-			associated with a document. A document is associated with an audio track via
-			a reference attribute called "nunaliit_hoverSound". 
-			This event has the following attributes:
-			<ul>
-				<li>doc: Document associated with an audio track.</li>
-			</ul>
-		</li>
-		<li><b>replaceHash</b>:
-			This event directs the Nunaliit client application to replace the hash portion
-			of the current window location with the one given in the event. This should
-			alter the browser's history by replacing the current hash with the new one.
-			This event has the following attributes:
-			<ul>
-				<li>hash: A String that is the new hash portion of the URL</li>
-			</ul>
-		</li>
-		<li><b>searchInitiate</b>:
-			This event directs the search service to initiate a text search of the database.
-			Results of the text search are returned via a different event called 'searchResults'.
-			This event has the following attributes:
-			<ul>
-				<li>searchLine: A String representing the line entered in a text search box.</li>
-			</ul>
-		</li>
-		<li><b>searchResults</b>:
-			This event informs all observers of the result of a text search.
-			This event has the following attributes:
-			<ul>
-				<li>results: Object that contains all the information relating to the text search.</li>
-			</ul>
-		</li>
-		<li><b>selected</b>:
-			This event instructs the various observers that a document is selected.
-			'Selection' refers to an active interest in finding out details about a document.
-			In the user interface, this action is usually as a result of clicking on a map feature
-			or pushing a button requesting for details. By default, a selected event is generated as
-			a result of a 'userSelect' event by the event service. This behaviour can be modified if
-			the user's selection should be translated before the Nunaliit's widgets react. This event
-			contains the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document selected</li>
-				<li>doc: Optional. Document selected.</li>
-				<li>feature: Optional. Map feature associated with selection.</li>
-			</ul>
-		</li>
-		<li><b>selectedSupplement</b>:
-			This event instructs the various observers that a new document must be added to
-			the current selection.
-			This is usually as a result of another document being currently selected from a 'selected'
-			event. This event has the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document that should be added to the selection.</li>
-				<li>origin: Document identifier of the document that causes this supplement. If specified
-				            and different than the document currently selected, the observer should
-				            disregard this event.</li>
-			</ul>
-		</li>
-		<li><b>setHash</b>:
-			This event directs the Nunaliit client application to change the current window location
-			to an equivalent URL but with a new hash portion, one found in the event. This should
-			alter the browser's history by adding a new entry after the current one.
-			This event has the following attributes:
-			<ul>
-				<li>hash: A String that is the new hash portion of the URL</li>
-			</ul>
-		</li>
-		<li><b>setMapLayerVisibility</b>:
-			This event directs all maps associated with a layer to set the visibility of the displayed
-			layer.
-			This event has the following attributes:
-			<ul>
-				<li>layerId: Identifier of the layer that should be modified</li>
-				<li>visible: Boolean. If true, make layer visible. Otherwise, hide layer.</li>
-			</ul>
-		</li>
-		<li><b>start</b>:
-			This event indicates that the Nunaliit client application has started. This event is
-			sent at the end of configuration.
-		</li>
-		<li><b>unselected</b>:
-			This event instructs the various observers that a document is no longer selected.
-			'Selection' refers to an active interest in finding out details about a document.
-			When the unselected event is received, previous actions taken for underlying the 
-			'selected' state should be cancelled.
-		</li>
-		<li><b>userFocusOff</b>:
-			This event indicates that the user is no longer focusing on a document. 'Focus' refers to a passing
-			interest, such as hovering the mouse over a feature represented by the document.
-		</li>
-		<li><b>userFocusOn</b>:
-			This event indicates that the user is focusing on a document. 'Focus' refers to a passing
-			interest, such as hovering the mouse over a feature represented by the document.
-			By default, this event is translated into a 'focusOn' event by the event service. However,
-			in some circumstances, this behaviour might be altered.
-			This event contains the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document in focus</li>
-				<li>doc: Optional. Document in focus.</li>
-				<li>feature: Optional. Map feature associated with focus.</li>
-			</ul>
-		</li>
-		<li><b>userSelect</b>:
-			This event indicates that the user has selected a document. 'Selection' refers 
-			to an active interest in finding out details about a document. In the user interface, 
-			this action is usually as a result of clicking on a map feature or pushing a button 
-			requesting for details.
-			By default, this event is translated into a 'selected' event by the event service. However,
-			in some circumstances, this behaviour might be altered.
-			This event contains the following attributes:
-			<ul>
-				<li>docId: Document identifier of the document selected</li>
-				<li>doc: Optional. Document selected.</li>
-				<li>feature: Optional. Map feature associated with selection.</li>
-			</ul>
-		</li>
-		<li><b>userUnselect</b>:
-			This event indicates that the user un-selected a document. As a result, the 
-			document is no longer selected.
-			'Selection' refers to an active interest in finding out details about a document.
-			In the user interface, de-selection usually happens as a result of a selected map feature
-			being clicked on again.
 		</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_hashChanged">hashChanged</a></h4>
+<p>
+	This event reports that the hash portion of the window location URL was modified.
+	This event has the following attributes:
+	<ul>
+		<li>hash: A String that is the new hash portion of the URL</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_historyBack">historyBack</a></h4>
+<p>
+	This event instructs the Nunaliit client application to move the current window location
+	to the one prior found in the browser's history.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_historyForward">historyForward</a></h4>
+<p>
+	This event instructs the Nunaliit client application to move the current window location
+	to the one found next in the browser's history.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_languageSelect">languageSelect</a></h4>
+<p>
+	This event instructs the Nunaliit client application change the language in use in the
+	page. In practice, this changes the cookie selecting the language and then reloads the
+	page.
+	This event has the following attributes:
+	<ul>
+		<li>lang: A String that represents the requested language</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_login">login</a></h4>
+<p>
+	This event reports that a user logged in.
+	This event has the following attributes:
+	<ul>
+		<li>user: Object that represents the user that logged in</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_logout">logout</a></h4>
+<p>
+	This event reports that a user logged out.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></h4>
+<p>
+	This event directs all maps to redraw a specific layer. This is useful
+	if attributes or styles were chnaged on some features.
+	This event has the following attributes:
+	<ul>
+		<li>layerId: Identifier for the layer to be redrawn.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></h4>
+<p>
+	This event directs all maps to return the their initial extent.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></h4>
+<p>
+	This event directs all maps to set their viewport to a new extent.
+	This event has the following attributes:
+	<ul>
+		<li>extent: Array of four numbers, representing the bounds of the new
+		            extent.</li>
+		<li>srsName: Name of the projection that the extent is expressed in.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></h4>
+<p>
+	This event directs all maps to set their initial extent to a new value.
+	This event has the following attributes:
+	<ul>
+		<li>extent: Array of four numbers, representing the bounds of the new
+		            extent.</li>
+		<li>srsName: Name of the projection that the extent is expressed in.</li>
+		<li>reset: (Optional) Boolean. If true, change the map extent as well as
+		            replacing initial one.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></h4>
+<p>
+	This event directs the 'hover sound' service to stop playing an audio track
+	associated with a document.
+	This event has the following attributes:
+	<ul>
+		<li>doc: Document associated with an audio track.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_playHoverSoundOn">playHoverSoundOn</a></h4>
+<p>
+	This event directs the 'hover sound' service to start playing an audio track
+	associated with a document. A document is associated with an audio track via
+	a reference attribute called "nunaliit_hoverSound". 
+	This event has the following attributes:
+	<ul>
+		<li>doc: Document associated with an audio track.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_replaceHash">replaceHash</a></h4>
+<p>
+	This event directs the Nunaliit client application to replace the hash portion
+	of the current window location with the one given in the event. This should
+	alter the browser's history by replacing the current hash with the new one.
+	This event has the following attributes:
+	<ul>
+		<li>hash: A String that is the new hash portion of the URL</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></h4>
+<p>
+	This event directs the search service to initiate a text search of the database.
+	Results of the text search are returned via a different event called 'searchResults'.
+	This event has the following attributes:
+	<ul>
+		<li>searchLine: A String representing the line entered in a text search box.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_searchResults">searchResults</a></h4>
+<p>
+	This event informs all observers of the result of a text search.
+	This event has the following attributes:
+	<ul>
+		<li>results: Object that contains all the information relating to the text search.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_selected">selected</a></h4>
+<p>
+	This event instructs the various observers that a document is selected.
+	'Selection' refers to an active interest in finding out details about a document.
+	In the user interface, this action is usually as a result of clicking on a map feature
+	or pushing a button requesting for details. By default, a selected event is generated as
+	a result of a 'userSelect' event by the event service. This behaviour can be modified if
+	the user's selection should be translated before the Nunaliit's widgets react. This event
+	contains the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document selected</li>
+		<li>doc: Optional. Document selected.</li>
+		<li>feature: Optional. Map feature associated with selection.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_selectedSupplement">selectedSupplement</a></h4>
+<p>
+	This event instructs the various observers that a new document must be added to
+	the current selection.
+	This is usually as a result of another document being currently selected from a 'selected'
+	event. This event has the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document that should be added to the selection.</li>
+		<li>origin: Document identifier of the document that causes this supplement. If specified
+		            and different than the document currently selected, the observer should
+		            disregard this event.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_setHash">setHash</a></h4>
+<p>
+	This event directs the Nunaliit client application to change the current window location
+	to an equivalent URL but with a new hash portion, one found in the event. This should
+	alter the browser's history by adding a new entry after the current one.
+	This event has the following attributes:
+	<ul>
+		<li>hash: A String that is the new hash portion of the URL</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></h4>
+<p>
+	This event directs all maps associated with a layer to set the visibility of the displayed
+	layer.
+	This event has the following attributes:
+	<ul>
+		<li>layerId: Identifier of the layer that should be modified</li>
+		<li>visible: Boolean. If true, make layer visible. Otherwise, hide layer.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_start">start</a></h4>
+<p>
+	This event indicates that the Nunaliit client application has started. This event is
+	sent at the end of configuration.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_unselected">unselected</a></h4>
+<p>
+	This event instructs the various observers that a document is no longer selected.
+	'Selection' refers to an active interest in finding out details about a document.
+	When the unselected event is received, previous actions taken for underlying the 
+	'selected' state should be cancelled.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></h4>
+<p>
+	This event indicates that the user is no longer focusing on a document. 'Focus' refers to a passing
+	interest, such as hovering the mouse over a feature represented by the document.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userFocusOn">userFocusOn</a></h4>
+<p>
+	This event indicates that the user is focusing on a document. 'Focus' refers to a passing
+	interest, such as hovering the mouse over a feature represented by the document.
+	By default, this event is translated into a 'focusOn' event by the event service. However,
+	in some circumstances, this behaviour might be altered.
+	This event contains the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document in focus</li>
+		<li>doc: Optional. Document in focus.</li>
+		<li>feature: Optional. Map feature associated with focus.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userSelect">userSelect</a></h4>
+<p>
+	This event indicates that the user has selected a document. 'Selection' refers 
+	to an active interest in finding out details about a document. In the user interface, 
+	this action is usually as a result of clicking on a map feature or pushing a button 
+	requesting for details.
+	By default, this event is translated into a 'selected' event by the event service. However,
+	in some circumstances, this behaviour might be altered.
+	This event contains the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document selected</li>
+		<li>doc: Optional. Document selected.</li>
+		<li>feature: Optional. Map feature associated with selection.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userUnselect">userUnselect</a></h4>
+<p>
+	This event indicates that the user un-selected a document. As a result, the 
+	document is no longer selected.
+	'Selection' refers to an active interest in finding out details about a document.
+	In the user interface, de-selection usually happens as a result of a selected map feature
+	being clicked on again.
 </p>
