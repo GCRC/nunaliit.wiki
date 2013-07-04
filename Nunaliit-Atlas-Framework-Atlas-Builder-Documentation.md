@@ -74,6 +74,7 @@
 <li><a href="#atlas_content_module">Module Document</a></li>
 <li><a href="#atlas_content_map_styles">Map Styles</a></li>
 <li><a href="#atlas_content_schema_document">Schema Document</a></li>
+<li><a href="#atlas_content_schema_arrays">Arrays in Schema Templates</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
 <li><a href="#atlas_content_user_roles">User Roles</a></li>
@@ -1988,7 +1989,66 @@ following functions and accessors are available to a Handlebars template when in
 	(<b>html</b>).
 	For example: <i>{{#desc}}Description: {{#:localized}}.{{/:localized}}{{/desc}}</i>
 	</li>
+
+	<li><b>:array</b> : This is a function that prints HTML containing editor inputs for an array
+	found in a document. The syntax for the ":array" function is:
+	<i>{{#:array selector}}template{{/:array}}</i>, where <i>selector</i> is the name of
+	the field which is an array; and, <i>template</i> is a Handlebars template used to edit each
+	element of the array.
+	For example: <i>Layers: {{#:array nunaliit_layers}}&lt;div&gt;{{#:field}}.{{/:field}}&lt;/div&gt;{{/:array}}</i>
+	</li>
 </ul>
+</p>
+
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_schema_arrays">Arrays in Schema Templates</a></h3>
+
+<p>Arrays are supported in the templates provided by schemas. However, there is a
+special case when it comes to input forms. In fact, Handlebars.js supports the
+displaying of information found in arrays using the stock implementation. On the
+other hand, a special Nunaliit function is provided to deal with the input side
+of array elements.</p>
+
+<p>For the purpose of demonstration, the following object structure is used
+as document to be displayed and edited:
+<pre>
+{
+	"data":{
+		"title":"a Book"
+		,"authors":[
+			"John Smith"
+			,"Jane Doe"
+		]
+	}
+}
+</pre>
+</p>
+
+<p>To display the array of authors, a template using the Handlebars iteration
+primitives could be used:
+<pre>
+	{{#data}}
+		{{#authors}} &lt;!-- this iterates over all authors --&gt;
+			&lt;div&gt; {{.}} &lt;/div&gt;
+		{{/authors}}
+	{{/data}}
+</pre>
+</p>
+
+<p>However, when it comes to editing a document containing an array, some operations
+are required on the array itself: adding a new entry at the end of the array, deleting
+an item from an array and resorting the order of the array. By using the function :array,
+defined by Nunaliit, the proper HTML is added to manage the array operation. Within the
+:array tags, a proper template must be provided to handle each element of the array. The
+following is an example of a template to handle the input form for authors:
+<pre>
+	{{#data}}
+		{{#:array authors}} &lt;!-- this iterates over all authors, adding HTML to manage array --&gt;
+			&lt;div&gt; {{#:field}}.{{/:field}} &lt;/div&gt; &lt;!-- for an author name, use simple text input --&gt;
+		{{/:array}}
+	{{/data}}
+</pre>
 </p>
 
 <!-- .................................................................. -->
