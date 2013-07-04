@@ -1740,7 +1740,7 @@ can be tailored at run-time to suit the atlas' needs.</p>
    },
    "brief": "PlaceName({{#place}}{{name}}{{/place}})",
    "display": "&lt;div&gt;\n\t{{#place}}\n\t\t{{#name}}\n\t\t\t&lt;div&gt;\n\t\t\t\t&lt;div class=\"label n2_localize\"&gt;Name&lt;/div&gt;\n\t\t\t\t&lt;div class=\"value\"&gt;{{name}}&lt;/div&gt;\n\t\t\t\t&lt;div class=\"end\"&gt;&lt;/div&gt;\n\t\t\t&lt;/div&gt;\n\t\t{{/name}}\n\t\t{{#description}}\n\t\t\t&lt;div&gt;\n\t\t\t\t&lt;div class=\"label n2_localize\"&gt;Description&lt;/div&gt;\n\t\t\t\t&lt;div class=\"value n2s_preserveSpaces\"&gt;{{description}}&lt;/div&gt;\n\t\t\t\t&lt;div class=\"end\"&gt;&lt;/div&gt;\n\t\t\t&lt;/div&gt;\n\t\t{{/description}}\n\t\t{{/place}}\n\n\t&lt;/div&gt;",
-   "form": "&lt;div&gt;\n\t{{#place}}\n\t\t&lt;div&gt;\n\t\t\t&lt;div class=\"label n2_localize\"&gt;Name&lt;/div&gt;\n\t\t\t&lt;div class=\"value\"&gt;&lt;input type=\"text\" class=\"{{#:input}}name{{/:input}}\"/&gt;&lt;/div&gt;\n\t\t\t&lt;div class=\"end\"&gt;&lt;/div&gt;\n\t\t&lt;/div&gt;\n\t\t&lt;div&gt;\n\t\t\t&lt;div class=\"label n2_localize\"&gt;Description&lt;/div&gt;\n\t\t\t&lt;div class=\"value\"&gt;&lt;textarea class=\"{{#:input}}description{{/:input}}\"&gt;&lt;/textarea&gt;&lt;/div&gt;\n\t\t\t&lt;div class=\"end\"&gt;&lt;/div&gt;\n\t\t&lt;/div&gt;\n\t{{/place}}\n&lt;/div&gt;",
+   "form": "&lt;div&gt;\n\t{{#place}}\n\t\t&lt;div&gt;\n\t\t\t&lt;div class=\"label n2_localize\"&gt;Name&lt;/div&gt;\n\t\t\t&lt;div class=\"value\"&gt;{{#:field}}name{{/:field}}&lt;/div&gt;\n\t\t\t&lt;div class=\"end\"&gt;&lt;/div&gt;\n\t\t&lt;/div&gt;\n\t\t&lt;div&gt;\n\t\t\t&lt;div class=\"label n2_localize\"&gt;Description&lt;/div&gt;\n\t\t\t{{#:field}}description,textarea{{/:field}}&lt;/div&gt;\n\t\t\t&lt;div class=\"end\"&gt;&lt;/div&gt;\n\t\t&lt;/div&gt;\n\t{{/place}}\n&lt;/div&gt;",
    "export": [
        {
            "select": "place.name",
@@ -1834,12 +1834,12 @@ is what the "display" field from the example above would look like:
 	{{#place}}
 		&lt;div&gt;
 			&lt;div class="label n2_localize"&gt;Name&lt;/div&gt;
-			&lt;div class="value"&gt;&lt;input type="text" class="{{#:input}}name{{/:input}}"/&gt;&lt;/div&gt;
+			&lt;div class="value"&gt;{{#:field}}name{{/:field}}&lt;/div&gt;
 			&lt;div class="end"&gt;&lt;/div&gt;
 		&lt;/div&gt;
 		&lt;div&gt;
 			&lt;div class="label n2_localize"&gt;Description&lt;/div&gt;
-			&lt;div class="value"&gt;&lt;textarea class="{{#:input}}description{{/:input}}"&gt;&lt;/textarea&gt;&lt;/div&gt;
+			&lt;div class="value"&gt;{{#:field}}description,textarea{{/:field}}&lt;/div&gt;
 			&lt;div class="end"&gt;&lt;/div&gt;
 		&lt;/div&gt;
 		&lt;div&gt;
