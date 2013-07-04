@@ -94,6 +94,12 @@
 <ul>
 <li><a href="#atlas_l10n_ui">User Interface Strings</a></li>
 <li><a href="#atlas_l10n_obj_structure">Localized String Structure</a></li>
+<li><a href="#atlas_l10n_structure_in_schema">Displaying Localized String Structure in a Schema</a></li>
+<li><a href="#atlas_l10n_structure_in_form">Schema Forms with Localized String Structures</a></li>
+<li><a href="#atlas_l10n_db_strings">Localized Strings from Database</a></li>
+<li><a href="#atlas_l10n_file_strings">Localized Strings from Resource File</a></li>
+<li><a href="#atlas_l10n_javascript">Localized Strings in Javascript</a></li>
+<li><a href="#atlas_l10n_javascript_args">Localized Strings with Arguments</a></li>
 </ul>
 </li>
 <li><a href="#atlas_tools">Atlas Tools</a>
@@ -1968,7 +1974,7 @@ following functions and accessors are available to a Handlebars template when in
 	attribute. This function is preferred over <b>:input</b>. The syntax for the ":field" function is:
 	<i>{{#:field}}field-name[,field-option]...{{/:field}}</i>, where <i>field-name</i> is the name of
 	the field being editted; and, <i>field-option</i> is one or multiple of the possible options 
-	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized<b>).
+	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized</b>).
 	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
 	</li>
 
@@ -1980,7 +1986,7 @@ following functions and accessors are available to a Handlebars template when in
 	<i>{{#:localized}}name[,option]...{{/:localized}}</i>, where <i>name</i> is the name of
 	the attribute being displayed; and, <i>option</i> is one or multiple of the possible options 
 	(<b>html</b>).
-	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
+	For example: <i>{{#desc}}Description: {{#:localized}}.{{/:localized}}{{/desc}}</i>
 	</li>
 </ul>
 </p>
@@ -2450,7 +2456,7 @@ localizing these elements is to retrieve the text content from the element
 containing the "n2s_localize" and replacing it a localized version. If the localized
 version is not found, then the text is left unchanged.</p>
 
-<p>The process of modifying HTML elements this way is applied to the HTML 
+<p>The process of modifying HTML elements this way is applied to the whole HTML 
 document, at the start of Nunaliit, as well as all HTML fragments created
 by schema templating.</p>
 
@@ -2466,7 +2472,7 @@ On a French page, the described process would replace the fragment above to:
 </p>
 
 <p>When HTML is generated dynamically, it is possible to invoke the "showService"
-to replace all localized elements. The "showService" can be obtained from the
+to detect and replace all localized elements. The "showService" can be obtained from the
 configuration object provided in the application initialization. Here is an example:
 <pre>
 function main(config){
@@ -2487,7 +2493,7 @@ jQuery().ready(function() {
 
 <p>When text is stored in a document, it generally is stored using the Javascript 
 primitive type: String. In Nunaliit, when storing text that should be localized to various
-languages when displayed, a special structure is used: "localized string structure".</p>
+languages when displayed, a special structure is used: the "localized string structure".</p>
 
 <p>Here is an example of a document that stores textual information without locale
 information:
@@ -2512,6 +2518,188 @@ book = {
 }
 </pre>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_structure_in_schema">Displaying Localized String Structure in a Schema</a></h3>
+
+<p>The templating used by Nunaliit schema documents is based on Handlebars.js. Regular Javascript
+strings can be displayed easily with a mustache tag containing the name of the attribute. However,
+when a string is localizable, the "localized string structure" is used instead of the primitive type.
+In a Nunaliit schema, to display a string stored in localized string structure, a special function
+is needed: :localized</p>
+
+<p>For the following example, this document content is used:
+<pre>
+book = {
+	"title":{
+		"nunaliit_type":"localized"
+		,"en":"A Book"
+		,"fr":"Un Livre"
+	}
+	,"author":"John Smith"
+}
+</pre>
+</p>
+
+<p>Here is a possible schema to display this information:
+<pre>
+	&lt;div&gt;
+		Title: {{#:localized}}title{{/:localized}}
+	&lt;/div&gt;
+	&lt;div&gt;
+		Author: {{author}}
+	&lt;/div&gt;
+</pre>
+</p>
+
+<p>The schema presented above would work, even if the "title" attribute contained a primitive
+string. This is to allow the gradual conversion from primitive strings to localized string structures.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_structure_in_form">Schema Forms with Localized String Structures</a></h3>
+
+<p>In forms created using a schema, localized string structures must be handled in a special manner.
+As other attributes, the function used to display a form element is ":field". However, the "localized"
+option is needed, as well as initial language codes. The language codes are used to display the appropriate
+languages even if the language has not yet been filled.</p>
+
+<p>For the following example, this document content is used:
+<pre>
+book = {
+	"title":{
+		"nunaliit_type":"localized"
+		,"en":"A Book"
+		,"fr":"Un Livre"
+	}
+	,"author":"John Smith"
+}
+</pre>
+</p>
+
+<p>Here is a possible schema to provide input fields to gather this information:
+<pre>
+	&lt;div&gt;
+		Title: {{#:field}}title,localized=en+fr{{/:field}}
+	&lt;/div&gt;
+	&lt;div&gt;
+		Author: {{#:field}}author{{/:field}}
+	&lt;/div&gt;
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_db_strings">Localized Strings from Database</a></h3>
+
+<p>As a user navigates through the user interface (UI) provided by a Nunaliit atlas, various
+strings that need to be translated to the user's locale are encountered. The initial string, in
+English, is submitted to a repository along with the desired language. If the repository
+contains a suitable translation for the given English string in the desired language, then
+the string found in the UI is replaced with its appropriate translation. However, if the repository
+does not contain a suitable translation, then the original string is left in the UI (English).</p>
+
+<p>When a user is logged in and a missing translation is discovered, a translation request is
+submitted to the database. A translation request contains the initial Englih string as well as
+the language code for the locale that is missing the translation.</p>
+
+<p>Translation requests can be viewed by using the "localization" tool, a web application
+located along the Nunaliit pages at ./tools/translation.html</p>
+
+<p>Using this tool, an administrator can upload translations associated with the requests. Once
+a translation has been submitted to the database, it becomes available to all the instances
+of the current atlas.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_file_strings">Localized Strings from Resource File</a></h3>
+
+<p>It is possible to add a number of already translated strings to the Nunaliit
+framework by loading a resource file from the HTML file. An example of such a resource
+file follows:
+<pre>
+;(function($n2){
+
+var lang = 'fr';
+
+if( !$n2.l10n ) $n2.l10n = {};
+if( !$n2.l10n.strings ) $n2.l10n.strings = {};	
+if( !$n2.l10n.strings[lang] ) $n2.l10n.strings[lang] = {};
+
+function loadStrings(strings) {
+	var dic = $n2.l10n.strings[lang];
+	for(var key in strings) {
+		dic[key] = strings[key];
+	};
+};
+
+loadStrings({
+	,"definition":"définition"
+	,"author":"auteur"
+});
+
+})(nunaliit2);
+</pre>
+</p>
+
+<p>The example above shows how some English strings are translated to French.</p>
+
+<p>When using the "localization" tool, a web application
+located along the Nunaliit pages at ./tools/translation.html, it is possible to obtain
+the content above for the translated requests found in the database by using the option
+"Translated".</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_javascript">Localized Strings in Javascript</a></h3>
+
+<p>When a portion of Javascript creates dynamically DOM elements, the textual
+components of the DOM tree should be translated before they are inserted into the tree.
+The l10n Javascript library provides an API to request a translated string for the
+current locale based on an English string. The following example demonstrates this:
+<pre>
+	var okText = $n2.loc('OK','myPackage');
+	$('.select').text(okText);
+</pre>
+</p>
+
+<p>As demonstrated in the example above, a package name must be supplied when calling the
+localization routine. This information is recorded when a proper translation is not found in
+the repository and a translation request is recorded in the database. The package name helps
+in sorting which translated strings belong to a which resource file.</p>
+
+<p>Package names containing "nunaliit" are reserved for internal use.</p>
+
+<p>A good practice is to define a local function at the top each script that redirects
+"_loc" to the localization functions, including the approriate package name. This leads to
+more concise code and helps quickly identify the text portion that requires translation. The
+following example demonstrates this principle:
+<pre>
+;(function($n2){
+
+// Local function
+var _loc = function(str,args){ return $n2.loc(str,'myPackage',args); };
+
+$('.select').text( _loc('OK') );
+
+})(nunaliit2);
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_javascript_args">Localized Strings with Arguments</a></h3>
+
+<p>Arguments can be inserted in strings used for translation. Arguments are named and replace
+the portion of the string where the argument name is found, surrounded with curly braces. For example,
+the following script:
+<pre>
+	var text = $n2.loc('This round: {a}  Total: {b}','myPackage',{"a":1,"b":2});
+</pre>
+would yield, in the English locale, the following value for the variable text:
+<pre>
+This round: 1  Total: 2
+</pre>
+</p>
+
+<p>It is important to note that the arguments are passed as a dictionary of key-value pairs,
+transported in a Javascript object. When translating localized strings, the argument names
+must be left unchanged. In other words, argument names must not be translated.</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_tools">Atlas Tools</a></h2>
