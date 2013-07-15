@@ -19,6 +19,8 @@
 <li><a href="#webapp_event_types">Event Types</a>
 <ul>
 <li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
+<li><a href="#webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></li>
+<li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentCreated">documentCreated</a></li>
@@ -27,6 +29,7 @@
 <li><a href="#webapp_dispatcher_event_types_documentVersion">documentVersion</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
 <li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
+<li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureCreated">featureCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></li>
@@ -34,15 +37,11 @@
 <li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOn">focusOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOnSupplement">focusOnSupplement</a></li>
-<li><a href="#webapp_dispatcher_event_types_geometryModified">geometryModified</a></li>
-<li><a href="#webapp_dispatcher_event_types_getLayerIdentifiers">getLayerIdentifiers</a></li>
-<li><a href="#webapp_dispatcher_event_types_getMapLayers">getMapLayers</a></li>
 <li><a href="#webapp_dispatcher_event_types_hashChanged">hashChanged</a></li>
 <li><a href="#webapp_dispatcher_event_types_historyBack">historyBack</a></li>
 <li><a href="#webapp_dispatcher_event_types_historyForward">historyForward</a></li>
 <li><a href="#webapp_dispatcher_event_types_languageSelect">languageSelect</a></li>
-<li><a href="#webapp_dispatcher_event_types_login">login</a></li>
-<li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></li>
@@ -412,6 +411,20 @@ those events. The dispatcher offers the following features:
 	This event is used to instruct maps to add a layer definition. 
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></h4>
+<p>
+	This event reports that a user logged in.
+	This event has the following attributes:
+	<ul>
+		<li>user: Object that represents the user that logged in</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></h4>
+<p>
+	This event reports that a user logged out.
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></h4>
 <p>
 	This event is sent when a new document is created. This event differs
@@ -468,6 +481,17 @@ those events. The dispatcher offers the following features:
 		<li>deleted: Set to true if document was deleted</li>
 		<li>cancelled: Set to true if the editor session was cancelled</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></h4>
+<p>
+	This event is used only during a document editing session. It indicates that the geometry
+	associated with the edited document has been modified. This event has the following attributes:
+	<ul>
+		<li>docId: Document identifier of the document being edited.</li>
+		<li>geom: Instance of OpenLayers Geometry. Represents the current state of the geometry.</li>
+		<li>proj: Instance of OpenLayers Projection. Projection associated with the geometry.</li>
+	</ul> 
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_editInitiate">editInitiate</a></h4>
@@ -544,44 +568,6 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
-<h4><a name="webapp_dispatcher_event_types_geometryModified">geometryModified</a></h4>
-<p>
-	This event is used only during a document editing session. It indicates that the geometry
-	associated with the edited document has been modified. This event has the following attributes:
-	<ul>
-		<li>docId: Document identifier of the document being edited.</li>
-		<li>geom: Instance of OpenLayers Geometry. Represents the current state of the geometry.</li>
-		<li>proj: Instance of OpenLayers Projection. Projection associated with the geometry.</li>
-	</ul> 
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_getLayerIdentifiers">getLayerIdentifiers</a></h4>
-<p>
-	This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
-	application. This call is deprecated since 'getMapLayers' is more informative.
-	This event has the following attributes:
-	<ul>
-		<li>layerIdentifiers: (Output) Hash map of layer identifier to boolean. If set
-		                      the layer identifier is in use.</li>
-	</ul>
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_getMapLayers">getMapLayers</a></h4>
-<p>
-	This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
-	application.
-	This event has the following attributes:
-	<ul>
-		<li>layers: (Output) Hash map of layer identifier to layer information object. The
-		             layer information object has the following attributes:
-			<ul>
-				<li>id: identifier for layer</li>
-				<li>visible: Boolean set if layer is visible on at least one map</li>
-			</ul>
-		</li>
-	</ul>
-</p>
-
 <h4><a name="webapp_dispatcher_event_types_hashChanged">hashChanged</a></h4>
 <p>
 	This event reports that the hash portion of the window location URL was modified.
@@ -614,18 +600,20 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
-<h4><a name="webapp_dispatcher_event_types_login">login</a></h4>
+<h4><a name="webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></h4>
 <p>
-	This event reports that a user logged in.
+	This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
+	application.
 	This event has the following attributes:
 	<ul>
-		<li>user: Object that represents the user that logged in</li>
+		<li>layers: (Output) Hash map of layer identifier to layer information object. The
+		             layer information object has the following attributes:
+			<ul>
+				<li>id: identifier for layer</li>
+				<li>visible: Boolean set if layer is visible on at least one map</li>
+			</ul>
+		</li>
 	</ul>
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_logout">logout</a></h4>
-<p>
-	This event reports that a user logged out.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></h4>
