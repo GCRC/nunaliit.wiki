@@ -17,7 +17,6 @@
 <li><a href="#using">Using Nunaliit</a>
 <ul>
 <li><a href="#atlas_creation">Creating an Atlas</a></li>
-<li><a href="#atlas_update_user">Updating the User Database</a></li>
 <li><a href="#atlas_update">Updating and Running an Atlas</a></li>
 </ul>
 </li>
@@ -33,7 +32,6 @@
 <li><a href="#command_help">help</a></li>
 <li><a href="#command_create">create</a></li>
 <li><a href="#command_config">config</a></li>
-<li><a href="#command_update_user">update-user</a></li>
 <li><a href="#command_update">update</a></li>
 <li><a href="#command_run">run</a></li>
 <li><a href="#command_dump">dump</a></li>
@@ -332,16 +330,6 @@ can be specified using the "--atlas-dir" option, as shown here:</p>
 nunaliit --atlas-dir &lt;atlas-dir&gt; &lt;command&gt;
 </pre>
 
-<h3><a name="atlas_update_user">Updating the User Database</a></h3>
-
-<p>In CouchDb, a special database is used to track users called "_users". This database
-must be modified to work well with Nunaliit. Therefore, a command must be run once each time
-CouchDb is installed:</p>
-<pre>
-cd &lt;atlas-dir&gt;
-nunaliit update-user
-</pre>
-
 <h3><a name="atlas_update">Updating and Running an Atlas</a></h3>
 
 <p>Before running an atlas, the files found in the atlas directory must be propagated
@@ -480,15 +468,6 @@ without running the implicit "config" command.</li>
 
 <p>This command configures the atlas by asking the user a number of questions and
 setting the atlas configuration properties accordingly.</p>
-
-<h3><a name="command_update_user">update-user</a></h3>
-
-<pre>nunaliit [&lt;global-options&gt;] update-user</pre>
-
-<p>This command updates the database used to managed users on CouchDb. This updates
-is required for the proper functioning of the atlas framework.</p>
-
-<p>This command needs to be run only once for each CouchDb installation.</p>
 
 <h3><a name="command_update">update</a></h3>
 
