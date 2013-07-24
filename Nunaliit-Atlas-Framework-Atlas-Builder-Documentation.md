@@ -30,6 +30,7 @@
 <li><a href="#commands">Nunaliit Commands</a>
 <ul>
 <li><a href="#command_help">help</a></li>
+<li><a href="#command_version">version</a></li>
 <li><a href="#command_create">create</a></li>
 <li><a href="#command_config">config</a></li>
 <li><a href="#command_update">update</a></li>
@@ -445,6 +446,12 @@ validate_doc_update function, that are not already part of Nunaliit. </li>
 <p>This command provides general help about syntax and purpose, if a command is not
 specified. If a nunaliit command is specified as argument, help is reported
 about the syntax and purpose of the requested command.</p>
+
+<h3><a name="command_version">version</a></h3>
+
+<pre>nunaliit version</pre>
+
+<p>This command provides the version of the command line tool.</p>
 
 <h3><a name="command_create">create</a></h3>
 
