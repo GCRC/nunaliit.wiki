@@ -41,6 +41,9 @@
 <li><a href="#webapp_dispatcher_event_types_historyBack">historyBack</a></li>
 <li><a href="#webapp_dispatcher_event_types_historyForward">historyForward</a></li>
 <li><a href="#webapp_dispatcher_event_types_languageSelect">languageSelect</a></li>
+<li><a href="#webapp_dispatcher_event_types_login">login</a></li>
+<li><a href="#webapp_dispatcher_event_types_loginShowForm">loginShowForm</a></li>
+<li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
@@ -598,6 +601,29 @@ those events. The dispatcher offers the following features:
 	<ul>
 		<li>lang: A String that represents the requested language</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_login">login</a></h4>
+<p>
+	This event instructs the authentication service to attempt logging
+	in as a user.
+	This event has the following attributes:
+	<ul>
+		<li>username: A String that represents identifier for the user attempting to log in</li>
+		<li>password: The password associated with the user</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_loginShowForm">loginShowForm</a></h4>
+<p>
+	This event instructs the authentication service open a dialog with to accept authentication
+	credentials from a user.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_logout">logout</a></h4>
+<p>
+	This event instructs the authentication service log out the currently logged
+	in user.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></h4>
