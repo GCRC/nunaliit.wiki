@@ -1,3 +1,30 @@
+<h2>From version 2.1.1 to version 2.1.2</h2>
+
+<h3>Dynamic Atlas Content</h3>
+
+Prior to version 2.1.2, all modules stored in the database had to include a map. From
+version 2.1.2 and on, modules can omit declaring a map. However, for this feature to work,
+changes to files index.html and index.js must be done.
+
+Atlas instances created prior to 2.1.2 have an index.html file with the following tags to represent
+the content:
+```html
+<!--/CONTENT SECTION/-->
+<!-- Added New Container Div around body content-->
+<div class="nunaliit_content">
+	<div id="map" class="nunaliit_map">
+		<noscript>
+			<p>You appear to have disabled Javascript support in your browser. You have to enable Javascript for proper functioning of this site.</p>
+
+			<p>Votre fureteur ne semble pas supporter Javascript.  Vous devez permettre l'exécution de Javascript pour ce site.</p>
+		</noscript>
+	</div>
+	<div id="map_interaction_div" class="map_interaction"></div>
+	<div id="searchInput" class="nunaliit_searchInput"></div>
+	<div id="side" class="nunaliit_side"></div>
+</div>
+```
+
 <h2>From version 2.03 to version 2.1</h2>
 
 <h3>Handlebars</h3>
