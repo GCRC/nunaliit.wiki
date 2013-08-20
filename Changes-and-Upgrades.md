@@ -25,6 +25,85 @@ the content:
 </div>
 ```
 
+Starting in version 2.1.2, the html tags of the content div element are generated dynamically to adjust for modules that
+do not include maps. Instances of atlas that need this new feature should adjust the content portion a follows:
+
+```html
+<!--/CONTENT SECTION/-->
+<!-- Added New Container Div around body content-->
+<div id="content" class="nunaliit_content">
+	<noscript>
+		<p>You appear to have disabled Javascript support in your browser. You have to enable Javascript for proper functioning of this site.</p>
+
+		<p>Votre fureteur ne semble pas supporter Javascript.  Vous devez permettre l'exécution de Javascript pour ce site.</p>
+	</noscript>
+</div>
+```
+
+If the changes above are applied to the HTML file, then the following changes must also be performed to the file titled index.js.
+Prior to version 2.1.2, the file index.js contains a portion as follows:
+
+```js
+var moduleDisplay = new $n2.couchModule.ModuleDisplay({
+	moduleName: moduleName
+	,config: config
+	,titleName: 'title'
+	,moduleTitleName: 'module_title'
+	,sidePanelName: 'side'
+	,filterPanelName: 'filters'
+	,searchPanelName: 'searchInput'
+	,navigationName: 'navigation'
+	,navigationDoc: 'navigation.demo'
+	,languageSwitcherName: 'language_switcher'
+	,helpButtonName: 'help_button'
+	,onSuccess: function(){
+		config.start();
+			
+		if( bounds ) {
+			config.directory.dispatchService.send('index.js',{
+				type:'mapSetInitialExtent'
+				,extent: bounds
+				,srsName: srsName
+				,reset: true
+			});
+		};
+	}
+	,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
+});
+```
+This portion must be replaced with the following portion:
+
+```js
+var moduleDisplay = new $n2.couchModule.ModuleDisplay({
+	moduleName: moduleName
+	,config: config
+	,titleName: 'title'
+	,moduleTitleName: 'module_title'
+	,contentName: 'content'
+	,navigationName: 'navigation'
+	,navigationDoc: 'navigation.demo'
+	,languageSwitcherName: 'language_switcher'
+	,helpButtonName: 'help_button'
+	,onSuccess: function(){
+		config.start();
+			
+		if( bounds ) {
+			config.directory.dispatchService.send('index.js',{
+				type:'mapSetInitialExtent'
+				,extent: bounds
+				,srsName: srsName
+				,reset: true
+			});
+		};
+	}
+	,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
+});
+```
+As for the changes in the Javascript code, care must be taken in removing the parameters: sidePanelName, filterPanelName
+and searchPanelName. Also, the parameter 'contentName' must be added with the identifier of the content div element in
+the HTML file.
+
+
 <h2>From version 2.03 to version 2.1</h2>
 
 <h3>Handlebars</h3>
