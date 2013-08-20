@@ -2687,10 +2687,15 @@ loadStrings({
 
 <p>The example above shows how some English strings are translated to French.</p>
 
+<p>The Nunaliit framework automatically loads files for the currently selected language. 
+The pattern of the file name is nunaliit_lang.&lt;lang&gt;.js and should be located in the directory
+"htdocs" of the atlas. For example, if French was the currently selected language, the file
+"nunaliit_lang.fr.js" would be loaded.</p>
+
 <p>When using the "localization" tool, a web application
 located along the Nunaliit pages at ./tools/translation.html, it is possible to obtain
-the content above for the translated requests found in the database by using the option
-"Translated".</p>
+the content of a would be resource file based on the full-filled translation requests found in the 
+database by using the option "Translated".</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_l10n_javascript">Localized Strings in Javascript</a></h3>
