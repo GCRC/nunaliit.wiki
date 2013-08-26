@@ -211,23 +211,35 @@ sudo apt-get install openjdk-6-jdk
 <p>
 If you already have couchdb installed, you may choose to skip this section. Note that CouchDB 1.2 
 is currently what we use and test on. The Ubuntu 12.04 repository only contains version 1.0.1. 
-The following instructions are for using the <a href="https://github.com/iriscouch/build-couchdb">build-couchdb</a> to build and install the latest 
-Apache CouchDB (1.2 as of this writing) and it's dependencies. <strong>This will take a while. Paste and hit enter one line at a time.</strong>
+The following instructions are for building and installing Apache CouchDB (1.2.1 as of this writing) and it's dependencies. <strong>This will take a while. Work through it one line at a time.</strong>
 </p>
 <pre>
-sudo apt-get -y install build-essential help2man libz-dev zlib1g-dev libssl-dev rake texinfo flex
-sudo apt-get -y install dctrl-tools libsctp-dev libxslt1-dev libcap2-bin ed git
-sudo adduser --disabled-password couchdb
-sudo su - couchdb
-git clone git://github.com/iriscouch/build-couchdb
-cd build-couchdb
-git submodule init
-git submodule update
-exit
-cd /home/couchdb/build-couchdb
-sudo rake
-sudo chown -R couchdb:couchdb .
-sudo ln -s /home/couchdb/build-couchdb/build/etc/init.d/couchdb /etc/init.d/couchdb
+### make sure you have a couchdb user for the daemon, and couchb group also
+## get developer tools dependencies
+sudo apt-get install -y g++
+sudo apt-get install -y erlang-dev erlang-manpages erlang-base-hipe erlang-eunit erlang-nox erlang-xmerl erlang-inets
+### other packages that are not required but may be useful
+# - require GUI packages / X
+# sudo apt-get install -y erlang-observer erlang-appmon erlang-debugger erlang-et
+# - useful erlang tools to develop with
+# sudo apt-get install -y erlang-dialyzer erlang-percept erlang-typer erlang-edoc erlang-os-mon erlang-runtime-tools erlang-inviso erlang-tools
+
+### couchdb developer dependencies
+sudo apt-get install -y libmozjs185-dev libicu-dev libcurl4-gnutls-dev libtool
+### unpack source
+cd /tmp && wget http://archive.apache.org/dist/couchdb/1.2.1/apache-couchdb-1.2.1.tar.gz
+tar xvzf apache-couchdb-1.2.1.tar.gz
+cd apache-couchdb-*
+./configure && make
+### install
+sudo make install
+
+### remove leftovers from ubuntu packages (may not be necessary)
+sudo rm /etc/logrotate.d/couchdb /etc/init.d/couchdb
+
+### install logrotate and initd scripts
+sudo ln -s /usr/local/etc/logrotate.d/couchdb /etc/logrotate.d/couchdb
+sudo ln -s /usr/local/etc/init.d/couchdb  /etc/init.d
 sudo update-rc.d couchdb defaults
 </pre>
 <p>
