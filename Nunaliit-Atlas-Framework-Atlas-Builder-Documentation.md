@@ -241,11 +241,19 @@ sudo rm /etc/logrotate.d/couchdb /etc/init.d/couchdb
 sudo ln -s /usr/local/etc/logrotate.d/couchdb /etc/logrotate.d/couchdb
 sudo ln -s /usr/local/etc/init.d/couchdb  /etc/init.d
 sudo update-rc.d couchdb defaults
+
+# vi /etc/passwd here and change home directory to /usr/local/var/lib/couchdb/, couchdb user is created during make && make install
+
+# change file ownership from root to couchdb user and adjust permissions
+chown -R couchdb: /usr/local/var/{lib,log,run}/couchdb /usr/local/etc/couchdb
+chmod 0770 /usr/local/var/{lib,log,run}/couchdb/
+chmod 664 /usr/local/etc/couchdb/*.ini
+chmod 775 /usr/local/etc/couchdb/*.d
 </pre>
 <p>
-You must then enable the couchdb admin account and set the admin password at the end of `/home/couchdb/build-couchdb/build/etc/couchdb/local.ini`
+You must then enable the couchdb admin account and set the admin password at the end of `/usr/local/etc/couchdb/local.ini`
 <br/>
-Then set `bind_address = 0.0.0.0` in `/home/couchdb/build-couchdb/build/etc/couchdb/local.ini`
+Then set `bind_address = 0.0.0.0` in `/usr/local/etc/couchdb/local.ini`
 <br/>
 Finally, start couchdb with
 </p>
