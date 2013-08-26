@@ -215,7 +215,8 @@ The following instructions are for using the "build-couchdb" to build and instal
 Apache CouchDB (1.2 as of this writing) and it's dependancies.
 </p>
 <pre>
-sudo apt-get -y install help2man libz-dev zlib1g-dev libssl-dev rake
+sudo apt-get -y install help2man libz-dev zlib1g-dev libssl-dev rake texinfo flex dctrl-tools libsctp-dev libxslt1-dev libcap2-bin ed
+
 sudo apt-get -y install git
 sudo adduser --disabled-password couchdb
 sudo su - couchdb
