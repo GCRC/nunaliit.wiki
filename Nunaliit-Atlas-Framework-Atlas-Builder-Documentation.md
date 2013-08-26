@@ -212,7 +212,7 @@ sudo apt-get install openjdk-6-jdk
 If you already have couchdb installed, you may choose to skip this section. Note that CouchDB 1.2 
 is currently what we use and test on. The Ubuntu 12.04 repository only contains version 1.0.1. 
 The following instructions are for using the "build-couchdb" to build and install the latest 
-Apache CouchDB (1.2 as of this writing) and it's dependancies.
+Apache CouchDB (1.2 as of this writing) and it's dependencies. <strong>This will take a while. Paste and hit enter one line at a time.</strong>
 </p>
 <pre>
 sudo apt-get -y install build-essential help2man libz-dev zlib1g-dev libssl-dev rake texinfo flex
