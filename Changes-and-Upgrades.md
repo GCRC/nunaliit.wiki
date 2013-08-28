@@ -103,6 +103,74 @@ As for the changes in the Javascript code, care must be taken in removing the pa
 and searchPanelName. Also, the parameter 'contentName' must be added with the identifier of the content div element in
 the HTML file.
 
+<h3>n2s_externalMediaLink</h3>
+
+In 2.1.2, a new display class is supported: n2s_insertExternalMediaLink. This is to replace instances of the use of
+the class "n2s_externalMediaLink" in templates. Templates that use "n2s_externalMediaLink" should be upgraded to use
+"n2s_insertExternalMediaLink". Here is an example of a template that uses "n2s_externalMediaLink":
+
+```html
+{{#nunaliit_attachments}}
+	{{#files}}
+		{{#:iterate}}
+			{{#value}}
+				{{^source}}{{! do not include thumbnails !}}
+
+					{{#attachmentName}}
+	<div class="n2_mediaView">
+		<div class="n2s_insertMediaView">{{.}}</div>
+	</div>
+					{{/attachmentName}}
+
+					{{#originalAttachment}}
+
+	<div>
+		<a class="n2s_externalMediaLink" href="{{.}}"><span class="n2s_externalMediaLinkName">({{../originalName}})</span></a>
+	</div>
+					{{/originalAttachment}}
+					{{^originalAttachment}}
+						{{#attachmentName}}
+
+	<div>
+		<a class="n2s_externalMediaLink" href="{{.}}"><span class="n2s_externalMediaLinkName">({{../originalName}})</span></a>
+	</div>
+						{{/attachmentName}}
+						{{^attachmentName}}
+	<div>{{../originalName}}</div>
+						{{/attachmentName}}
+					{{/originalAttachment}}
+
+	<div style="clear:both"></div>
+				{{/source}}
+			{{/value}}
+		{{/:iterate}}
+	{{/files}}
+{{/nunaliit_attachments}}
+```
+
+Here is the same template using the class "n2s_insertExternalMediaLink":
+
+```html
+{{#nunaliit_attachments}}
+	{{#files}}
+		{{#:iterate}}
+			{{#value}}
+				{{^source}}{{! do not include thumbnails !}}
+
+					{{#attachmentName}}
+	<div class="n2_mediaView">
+		<div class="n2s_insertMediaView" nunaliit-attachment="{{.}}"> </div>
+	</div>
+	<div class="n2s_insertExternalMediaLink" nunaliit-attachment="{{.}}"> </div>
+					{{/attachmentName}}
+
+				{{/source}}
+			{{/value}}
+		{{/:iterate}}
+	{{/files}}
+{{/nunaliit_attachments}}
+```
+
 
 <h2>From version 2.03 to version 2.1</h2>
 

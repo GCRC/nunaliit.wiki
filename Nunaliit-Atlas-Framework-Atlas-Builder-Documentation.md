@@ -1908,9 +1908,9 @@ Nunaliit framework:
 	Nunaliit framework detects the class "n2s_insertUserName", it replaces the content of the element with
 	the display name associated with the user.</li>
 
-	<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the name to an attachment of the document in context.
-	When Nunaliit detects the class "n2s_insertMediaView", it replaces the content of the
+	<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
+	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
+	with the document in context. When Nunaliit detects the class "n2s_insertMediaView", it replaces the content of the
 	element with an icon that represents the attachment. If a thumbnail is available, the thumbnail is
 	used instead of the icon. Furthermore, when the icon or thumbnail is clicked by the user, the media
 	is displayed using a dialog.</li>
@@ -1921,7 +1921,16 @@ Nunaliit framework:
 	If the speaker icon is clicked, the hover sound is played. This is useful for environments with a touch
 	interface, where mouse hover is not generally dispatched to the atlas client.</li>
 
-	<li><b>n2s_externalMediaLink</b> : A HTML element with this class must contain an attribute named
+	<li><b>n2s_insertExternalMediaLink</b> : A HTML element with this class must contain an attribute named
+	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
+	with the document. If an attachment with the given name is detected, then element is populated with a link
+	(a element) to reach the media file directly. This is useful for user that intend to download the media
+	file. If the file originally uploaded to the database is available, then the original file is offered
+	by the link. When the link element is clicked, the user is warned that the atlas is about to be exited, 
+	before following the link. This class is generally used with &lt;div&gt; tags.</li>
+
+	<li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
+	instead. A HTML element with this class must contain an attribute named
 	"href". The "href" attribute must contain the name of an attachment associated with the document.
 	If an attachment with the given name is detected, then the "href" attribute is replaced with a full
 	path to access the attachment, directly. When the element is clicked, the user is warned that the
