@@ -2,9 +2,8 @@
 
 <p>Nunaliit depends on the following other projects:
 <ul>
-	<li><b>Java JDK</b> : The tools in Nunaliit are
-	built using Java. Therefore, a JDK must be install on the platform where
-	the framework is to be used. Java JDK version 6 or better is recommended.</li>
+	<li><b>Java</b> : Nunaliit server side code is written in Java. A Java Runtime Environment
+must be installed on the system where the framework is to be used. Java JRE version 6 or better is recommended. Note that to compile Nunaliit from source, a Java Development Kit (JDK) is required.</li>
 	
 	<li><b>CouchDb</b> : This version of Nunaliit stores
 	it information in CouchDb, a schema-less database. A version of CouchDb
