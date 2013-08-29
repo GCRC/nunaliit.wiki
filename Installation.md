@@ -162,4 +162,4 @@ sudo apt-get install libavcodec-extra-53
 !:mime  video/mp4
 </pre>
 
-<p>Once installed, return to the [[Nunaliit Atlas Framework Atlas Builder Documentation|Nunaliit Atlas Framework Atlas Builder Documentation]] to get started.</p>
+<p>Once installed, return to the [[Atlas Builder Documentation]] to get started.</p>
