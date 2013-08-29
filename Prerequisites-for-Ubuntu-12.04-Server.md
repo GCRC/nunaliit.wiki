@@ -1,6 +1,5 @@
-<h3><a name="prerequisites">Prerequisites for Ubuntu 12.04 Server</a></h3>
 
-<p>Please note: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
+<p>*Please note*: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
 
 <p>Nunaliit depends on the following other projects:
 <ul>
