@@ -55,7 +55,9 @@ must be installed on the system where the framework is to be used. Java JRE vers
 
 <p>Ubuntu 13.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. Other platforms can be used to run the framework as long as the prerequisites are met.</p>
 
-Recommended: [[Prerequisites for Ubuntu 13.04 Server]]
+<p>
+Recommended: [[Prerequisites for Ubuntu 13.04 Server]]<br/>
 Old: [[Prerequisites for Ubuntu 12.04 Server]]
+</p>
 
 <p>Once installed, return to the [[Atlas Builder Documentation]] to get started.</p>
