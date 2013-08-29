@@ -1,38 +1,15 @@
 <p><strong>Please note</strong>: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
-
-<p>Nunaliit depends on the following other projects:
-<ul>
-	<li><b>Java JDK</b> : The tools in Nunaliit are
-	built using Java. Therefore, a JDK must be install on the platform where
-	the framework is to be used. Java JDK version 6 or better is recommended.</li>
-	
-	<li><b>CouchDb</b> : This version of Nunaliit stores
-	it information in CouchDb, a schema-less database. A version of CouchDb
-	with a revision of 1.2 or better is recommended.</li>
-	
-	<li><b>ImageMagick</b> : The command-line tools from ImageMagick are called
-	to transform images uploaded to the atlas. ImageMagick with a version of 6.6
-	or better is recommended.</li>
-	
-	<li><b>FFMpeg</b> : The command-line tools from the FFMpeg suite are used
-	to transform video and audio files uploaded to the atlas. FFMpeg with a
-	version of 0.8 or better is recommended. Also, the CODECs necessary to FFMpeg
-	to handle X.264 are required </li>
-</ul>
+<p>
+Before starting, make sure your repositories and system are up to date:
+<pre>
+sudo apt-get update
+sudo apt-get dist-upgrade
+</pre>
+And consider rebooting if core libraries or kernel updates were part of the updates:
+<pre>
+sudo reboot
+</pre>
 </p>
-
-<p>Ubuntu 12.04 is recommended to run Nunaliit, since this is the
-platform where it is tested the most. Other platforms can be used to run the framework
-as long as the prerequisites are met.</p>
-
-<p>Besides installed prerequisites, Ubuntu 12.04 requires some configuration fixes
-so that the framework will function properly:
-<ul>
-	<li><b>File Magic Fix</b> : The file command tool is used to determine the type of
-	files uploaded to the atlas. However, some files are not recognized appropriately
-	without applying a fix to the magic file.</li>
-</ul>
-</p> 
 
 <h3><a name="jdk_ubuntu">Installing Java JDK on Ubuntu 12.04</a></h3>
 
