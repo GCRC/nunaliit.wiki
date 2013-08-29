@@ -10,7 +10,7 @@
 <p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
 
 <!-- ****************************************************************************** -->
-<h3><a name="prerequisites">Prerequisites</a></h3>
+<h2><a name="prerequisites">Installing Prerequisites</a></h2>
 
 <p>Nunaliit depends on having the following additional software installed. See below for some detailed instructions on installing these on the systems we use.
 <ul>
