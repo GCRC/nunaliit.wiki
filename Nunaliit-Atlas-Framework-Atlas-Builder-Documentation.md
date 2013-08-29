@@ -110,8 +110,7 @@
 
 <p>This documentation applies to the latest available version of Nunaliit (2.1). For
 notes on changes from previous releases and required upgrade procedures, visit the 
-<a href="https://github.com/GCRC/nunaliit/wiki/Changes-and-Upgrades">Changes and Upgrades</a>
-page.</p>
+[[Changes and Upgrades|Changes-and-Upgrades]] page.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="overview">Nunaliit Overview</a></h2>
@@ -128,9 +127,11 @@ Research Centre</a> at Carleton University in Ottawa, Canada.</p>
 <p>Please consider including a credit and link to Nunaliit if you use it so that we can grow our 
 community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have been developed to help.</p>
 
-<p>The <a href="http://nunaliit.org/">Nunaliit home page</a> is <a href="http://nunaliit.org/">http://nunaliit.org</a>.</p>
+<p>The Nunaliit home page is <a href="http://nunaliit.org/">http://nunaliit.org</a>.</p>
 
-<p>The documentation you are reading lives at <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation">https://github.com/GCRC/nunaliit/wiki/Nunaliit-Atlas-Framework-Documentation</a></p>
+<p>The documentation you are reading lives at <a href="https://github.com/GCRC/nunaliit/wiki/">https://github.com/GCRC/nunaliit/wiki/</a></p>
+
+<p>If you are interested in working on the development of Nunaliit itself, see the [[Developer Documentation|Developer Documentation]]
 
 <p>Nunaliit bugs, questions, and feature requests can be submitted in our 
 <a href="https://github.com/GCRC/nunaliit/issues">issue tracker</a>.</p>
