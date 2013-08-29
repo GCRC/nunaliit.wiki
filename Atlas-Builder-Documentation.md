@@ -139,7 +139,7 @@ community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining and Installing Nunaliit</a></h2>
 
-<p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
+<p>Please consult the [[Installation]] page.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="using">Using Nunaliit</a></h2>
