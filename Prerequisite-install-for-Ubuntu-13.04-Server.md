@@ -1,9 +1,20 @@
 <p><strong>Please note</strong>: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
+<p>
+Before starting, make sure your repositories and system are up to date:
+<pre>
+sudo apt-get update
+sudo apt-get dist-upgrade
+</pre>
+And consider rebooting if core libraries or kernel updates were part of the updates:
+<pre>
+sudo reboot
+</pre>
+</p>
 
 <h3><a name="jdk_ubuntu">Installing Headless Java JRE on Ubuntu 13.04</a></h3>
 
 <pre>
-sudo apt-get install openjdk-7-jre-headless
+sudo apt-get install -y openjdk-7-jre-headless
 </pre>
 
 <h3><a name="install_couchdb">Installing Couch DB on Ubuntu 13.04</a></h3>
@@ -26,14 +37,13 @@ sudo /etc/init.d/couchdb restart
 <h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 13.04</a></h3>
 
 <pre>
-sudo apt-get install imagemagick
+sudo apt-get install -y imagemagick
 </pre>
 
 <h3><a name="ffmpeg_ubuntu">Installing FFMpeg on Ubuntu 13.04</a></h3>
 
 <pre>
-sudo apt-get update
-sudo apt-get install ffmpeg
+sudo apt-get install -y ffmpeg
 </pre>
 
 <h3><a name="avcodec_ubuntu">Installing libavcodec-extra-53 on Ubuntu 13.04</a></h3>
