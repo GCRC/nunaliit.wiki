@@ -41,8 +41,8 @@ sudo apt-get install openjdk-6-jre-headless
 <h3><a name="install_couchdb">Installing <a href="http://couchdb.apache.org">Couch DB</a> on Ubuntu 13.04</a></h3>
 
 <pre>
-
 sudo apt-get install -y couchdb
+</pre>
 
 <p>
 You must then enable the couchdb admin account and set the admin password at the end of `/etc/couchdb/local.ini`
