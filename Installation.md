@@ -1,13 +1,9 @@
 <h2>Obtaining and Installing Nunaliit</h2>
 <ol>
-<li><a href="#obtaining">Obtaining Nunaliit</a></li>
 <li><a href="#prerequisites">Installing Prerequisites</a></li>
+<li><a href="#obtaining">Obtaining Nunaliit</a></li>
 <li><a href="#installing">Installing Nunaliit</a></li>
 </ol>
-<!-- ****************************************************************************** -->
-<h2><a name="obtaining">Obtaining Nunaliit</a></h2>
-
-<p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="prerequisites">Installing Prerequisites</a></h2>
@@ -46,6 +42,11 @@ must be installed on the system where the framework is to be used. Java JRE vers
 Recommended: [[Prerequisite install for Ubuntu 13.04 Server]]<br/>
 Old: [[Prerequisite install for Ubuntu 12.04 Server]]
 </p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="obtaining">Obtaining Nunaliit</a></h2>
+
+<p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="installing">Installing Nunaliit</a></h2>
