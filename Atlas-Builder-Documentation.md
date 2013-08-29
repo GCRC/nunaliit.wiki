@@ -139,7 +139,7 @@ community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining and Installing Nunaliit</a></h2>
 
-<p>Please consult the [[Installation]] page.</p>
+<p>Please consult the [[Installation]] page for a fresh installation. If you are upgrading from a previous release, it is important that you consult the [[Changes and Upgrades]] page to see what, if any, special steps must be taken. Then refer to the [[Nunaliit Commands - Upgrade|Atlas Builder Documentation#upgrade]] section of this document for documentation on Nunaliit's built-in upgrade command.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="using">Using Nunaliit</a></h2>
