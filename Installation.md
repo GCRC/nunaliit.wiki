@@ -1,17 +1,8 @@
 <h2>Obtaining and Installing Nunaliit</h2>
 <ol>
 <li><a href="#obtaining">Obtaining Nunaliit</a></li>
-<li><a href="#installing">Installing Nunaliit</a>
-<ul>
-<li><a href="#prerequisites">Prerequisites</a></li>
-<li><a href="#jdk_ubuntu">Installing Java JDK on Ubuntu 12.04</a></li>
-<li><a href="#install_couchdb">Installing CouchDb on Ubuntu 12.04</a></li>
-<li><a href="#imagemagick_ubuntu">Installing ImageMagick on Ubuntu 12.04</a></li>
-<li><a href="#ffmpeg_ubuntu">Installing FFMpeg on Ubuntu 12.04</a></li>
-<li><a href="#avcodec_ubuntu">Installing libavcodec-extra-53 on Ubuntu 12.04</a></li>
-<li><a href="#magic_ubuntu">Fixing Magic File on Ubuntu 12.04</a></li>
-</ul>
-</li>
+<li><a href="#prerequisites">Installing Prerequisites</a></li>
+<li><a href="#installing">Installing Nunaliit</a></li>
 </ol>
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining Nunaliit</a></h2>
@@ -19,18 +10,6 @@
 <p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
 
 <!-- ****************************************************************************** -->
-<h2><a name="installing">Installing Nunaliit</a></h2>
-
-<p>On a Linux installation, one must obtain the TAR file containing Nunaliit.
-Simply uncompress the installation file in a directory accessible to all that are to
-use it.</p>
-<pre>
-cd /usr/local
-tar -zxvf nunaliit2-couch-sdk-X.Y-nunaliit.tar.gz
-chmod -R o+r,o+x nunaliit2-couch-sdk-X.Y-nunaliit
-export PATH=$PATH:/usr/local/nunaliit2-couch-sdk-X.Y-nunaliit/bin
-</pre>
-
 <h3><a name="prerequisites">Prerequisites</a></h3>
 
 <p>Nunaliit depends on having the following additional software installed. See below for some detailed instructions on installing these on the systems we use.
@@ -68,4 +47,18 @@ Recommended: [[Prerequisite install for Ubuntu 13.04 Server]]<br/>
 Old: [[Prerequisite install for Ubuntu 12.04 Server]]
 </p>
 
+<!-- ****************************************************************************** -->
+<h2><a name="installing">Installing Nunaliit</a></h2>
+
+<p>On a Linux installation, one must obtain the TAR file containing Nunaliit.
+Simply uncompress the installation file in a directory accessible to all that are to
+use it.</p>
+<pre>
+cd /usr/local
+tar -zxvf nunaliit2-couch-sdk-X.Y-nunaliit.tar.gz
+chmod -R o+r,o+x nunaliit2-couch-sdk-X.Y-nunaliit
+export PATH=$PATH:/usr/local/nunaliit2-couch-sdk-X.Y-nunaliit/bin
+</pre>
+
+<!-- ****************************************************************************** -->
 <p>Once installed, return to the [[Atlas Builder Documentation]] to get started.</p>
