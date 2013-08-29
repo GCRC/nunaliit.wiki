@@ -1,14 +1,5 @@
 <p><strong>Please note</strong>: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
 
-<p>Besides installed prerequisites, Ubuntu 13.04 requires some configuration fixes
-so that the framework will function properly:
-<ul>
-	<li><b>File Magic Fix</b> : The file command tool is used to determine the type of
-	files uploaded to the atlas. However, some files are not recognized appropriately
-	without applying a fix to the magic file.</li>
-</ul>
-</p> 
-
 <h3><a name="jdk_ubuntu">Installing Headless Java JRE on Ubuntu 13.04</a></h3>
 
 <pre>
