@@ -38,7 +38,7 @@ so that the framework will function properly:
 sudo apt-get install openjdk-6-jre-headless
 </pre>
 
-<h3><a name="install_couchdb">Installing <a href="http://couchdb.apache.org">Couch DB</a> on Ubuntu 13.04</a></h3>
+<h3><a name="install_couchdb">Installing Couch DB on Ubuntu 13.04</a></h3>
 
 <pre>
 sudo apt-get install -y couchdb
@@ -48,6 +48,11 @@ sudo apt-get install -y couchdb
 You must then enable the couchdb admin account and set the admin password at the end of `/etc/couchdb/local.ini`
 <br/>
 Then set `bind_address = 0.0.0.0` in `/etc/couchdb/local.ini`
+<br/>
+Lastly, restart couchdb:
+<pre>
+sudo /etc/init.d/couchdb restart
+</pre>
 </p>
 
 <h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 13.04</a></h3>
