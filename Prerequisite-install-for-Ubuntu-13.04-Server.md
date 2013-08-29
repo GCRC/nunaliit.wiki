@@ -49,6 +49,7 @@ sudo apt-get install -y ffmpeg
 <h3><a name="avcodec_ubuntu">Installing libavcodec-extra-53 on Ubuntu 13.04</a></h3>
 
 <pre>
+sudo apt-get install -y ubuntu-restricted-extras
 sudo apt-get install -y libavformat-extra-53 libavcodec-extra-53
 </pre>
 
