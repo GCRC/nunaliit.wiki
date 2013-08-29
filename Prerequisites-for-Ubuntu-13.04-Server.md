@@ -70,12 +70,7 @@ sudo apt-get install ffmpeg
 <h3><a name="avcodec_ubuntu">Installing libavcodec-extra-53 on Ubuntu 13.04</a></h3>
 
 <pre>
-sudo wget http://www.medibuntu.org/sources.list.d/precise.list
-sudo wget http://www.medibuntu.org/sources.list.d/precise.list --output-document=/etc/apt/sources.list.d/medibuntu.list
-sudo apt-get update
-sudo apt-get install medibuntu-keyring
-sudo apt-get update
-sudo apt-get install libavcodec-extra-53
+sudo apt-get install -y libavformat-extra-53 libavcodec-extra-53
 </pre>
 
 <h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 13.04</a></h3>
