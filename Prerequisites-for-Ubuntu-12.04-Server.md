@@ -1,5 +1,4 @@
-
-<p>*Please note*: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
+<p><strong>Please note</strong>: Things can change and these instructions may no longer be applicable. If something isn't working, please consult the official documentation for the respective component to find the latest/greatest way of installing.</p>
 
 <p>Nunaliit depends on the following other projects:
 <ul>
