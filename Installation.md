@@ -33,7 +33,7 @@ export PATH=$PATH:/usr/local/nunaliit2-couch-sdk-X.Y-nunaliit/bin
 
 <h3><a name="prerequisites">Prerequisites</a></h3>
 
-<p>Nunaliit depends on the following other projects:
+<p>Nunaliit depends on having the following additional software installed. See below for some detailed instructions on installing these on the systems we use.
 <ul>
 	<li><b>Java</b> : Nunaliit server side code is written in Java. A Java Runtime Environment
 must be installed on the system where the framework is to be used. Java JRE version 6 or better is recommended. Note that to compile Nunaliit from source, a Java Development Kit (JDK) is required.</li>
@@ -53,11 +53,19 @@ must be installed on the system where the framework is to be used. Java JRE vers
 </ul>
 </p>
 
-<p>Ubuntu 13.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. Other platforms can be used to run the framework as long as the prerequisites are met.</p>
+<p>Besides installed prerequisites, some platforms may require small configuration changes so that the framework will function properly:
+<ul>
+	<li><b>File Magic Fix</b> : The file command tool is used to determine the type of
+	files uploaded to the atlas. However, some files are not recognized appropriately
+	without applying a fix to the magic file.</li>
+</ul>
+</p> 
+
+<p>Ubuntu 13.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. It may be possible to run Nunaliit on other platforms if the prerequisites are met.</p>
 
 <p>
-Recommended: [[Prerequisites for Ubuntu 13.04 Server]]<br/>
-Old: [[Prerequisites for Ubuntu 12.04 Server]]
+Recommended: [[Prerequisite install for Ubuntu 13.04 Server]]<br/>
+Old: [[Prerequisite install for Ubuntu 12.04 Server]]
 </p>
 
 <p>Once installed, return to the [[Atlas Builder Documentation]] to get started.</p>
