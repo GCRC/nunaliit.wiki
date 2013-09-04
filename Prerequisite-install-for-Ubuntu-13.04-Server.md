@@ -53,7 +53,7 @@ sudo apt-get install -y ubuntu-restricted-extras
 sudo apt-get install -y libavformat-extra-53 libavcodec-extra-53
 </pre>
 <p>
-Note that for some packages you may need to enable additional Ubuntu repositories in your Apt sources file /etc/apt/sources.list (e.g. "Multiverse" for ubuntu-restricted-extras).  Refer to the documentation for Ubuntu or other sources for more information on this process.
+Note that for some packages you may need to enable additional Ubuntu repositories in your Apt sources file (/etc/apt/sources.list - e.g. "Multiverse" repository for ubuntu-restricted-extras).  Refer to the documentation for Ubuntu or other sources for more information on this process.
 </p>  
 
 <h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 13.04</a></h3>
