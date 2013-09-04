@@ -1795,6 +1795,11 @@ Nunaliit framework:
 	If the document is not associated with any layer definition, then the element with the class
 	"n2s_clickAddLayerFromDefinition" is removed.</li>
 	
+	<li><b>n2s_convertTextUrlToLink</b> : When Nunaliit detects an element with the class
+	"n2s_convertTextUrlToLink", it searches all text nodes within this element for possible
+	URLs. For each found URLs, it replaces the text with an anchor element (&lt;a&gt;) with
+	a "href" attribute pointing to the URL.</li>
+	
 	<li><b>n2s_handleHover</b> : When Nunaliit detects an element with the class
 	"n2s_handleHover", it installs a "hover" event handler on the element. When the element is moused
 	over, an event is sent to the dispatcher informing that the context document is hovered. This generally
