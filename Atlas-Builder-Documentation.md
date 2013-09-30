@@ -1137,6 +1137,12 @@ be displayed.</p>
 					}
 					,"featurePopupDelayMs": 0
 					,"useHoverSound": true
+					,"clustering": {
+						"distance": 20
+						,"threshold": 1
+						,"disableDynamicClustering": false
+						,"clusterPointsOnly": false
+					}
 				}
 			]
 			,"styles":{
@@ -1294,6 +1300,13 @@ as an overlay. When defining an overlay, the overlay object is specified as foll
 	<li><b>options</b> : Object defining parameters. Based on the type of overlay.</li>
 	<li><b>featurePopupDelayMs</b> : A number that specifies the delay, in milliseconds,
 	between the time a mouse hovers over a feature and that the pop-up window is displayed.</li>
+	<li><b>clustering</b> : An object. If specified, a clustering algorithm is used to group
+	geometries that are close on the map. This object contains attributes to configure the
+	clustering algorithm: "distance", an integer representing the maximum distance, in pixels,
+	for two	geometries to be considered as a cluster; "threshold", an integer that represents
+	the minimum number of geometries in a cluster; "disableDynamicClustering", a boolean that
+	controls how small lines and polygons are clustered; and, "clusterPointsOnly", a boolean
+	that, if set, disable the clustering algorithm for lines and polygons.</li>
 </ul>
 </p>
 
