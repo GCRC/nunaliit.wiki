@@ -400,18 +400,33 @@ The service is ended by using CTRL-C</p>
 <pre>nunaliit [&lt;global-options&gt;] dump [&lt;dump-options&gt;]</pre>
 
 <p>This command takes a snapshot of some or all the documents found in the database
-associated with the atlas and stores it to disk. This snapshot can be later restored using
+associated with the atlas and stores them to disk. This snapshot can be later restored using
 the "restore" command.</p>
+
+<p>Specific documents can be selected for the dump using the options <b>--doc-id</b> or
+<b>--skeleton</b>. If no specific document is selected, then the dump process is performed
+over all documents found in the database.</p>
 
 <p>The options that can be specified for the dump command (&lt;dump-options&gt;)
 are defined as follows:
 <ul>
+
 <li><b>--dump-dir &lt;dir&gt;</b> : If this option is specified, it indicates the
 directory where the snapshot is to be stored. If this option is not specified,
 the dump command creates a dated sub-directory under the "dump" directory.</li>
+
 <li><b>--doc-id &lt;doc-id&gt;</b> : If this option is specified, it indicates 
-a document that is to be dumped. This option can be specified multiple times. If this
-option is not specified, then all documents are dumped.</li>
+a document that is to be dumped. This option can be specified multiple times.</li>
+
+<li><b>--skeleton</b> : If this option is specified, it indicates that the documents
+that form the atlas itself, not the documents that represent the data, are desired in
+the dump. This usually include the schema documents, the module documents, the navigation
+documents and documents specially marked as skeleton documents.</li>
+
+<li><b>--overwrite-docs</b> : If this option is specified, it implies the --skeleton option.
+Furthermore, it implies that the --dump-dir option is set to the "docs" directory of the
+atlas. This should be used to update the atlas implementation with the documents found
+in the database. One should make a copy of the atlas directory before using this option.</li>
 </ul>
 </p>
 
