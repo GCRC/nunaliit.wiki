@@ -1157,6 +1157,8 @@ be displayed.</p>
 						,"threshold": 1
 						,"disableDynamicClustering": false
 						,"clusterPointsOnly": false
+						,"minimumLinePixelSize": 20
+						,"minimumPolygonPixelSize": 20
 					}
 				}
 			]
@@ -1322,8 +1324,11 @@ as an overlay. When defining an overlay, the overlay object is specified as foll
 	clustering algorithm: "distance", an integer representing the maximum distance, in pixels,
 	for two	geometries to be considered as a cluster; "threshold", an integer that represents
 	the minimum number of geometries in a cluster; "disableDynamicClustering", a boolean that
-	controls how small lines and polygons are clustered; and, "clusterPointsOnly", a boolean
-	that, if set, disable the clustering algorithm for lines and polygons.</li>
+	controls how small lines and polygons are clustered; "clusterPointsOnly", a boolean
+	that, if set, disable the clustering algorithm for lines and polygons; "minimumLinePixelSize" 
+	and "minimumPolygonPixelSize", integers that represents the minimum size, in pixel, a line or
+	polygon feature must be to be rendered as a line or polygon, otherwise it is a rendered as
+	a point.</li>
 </ul>
 </p>
 
