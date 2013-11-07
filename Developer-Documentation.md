@@ -51,6 +51,8 @@
 <li><a href="#webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOn">playHoverSoundOn</a></li>
+<li><a href="#webapp_dispatcher_event_types_playSoundOff">playHoverSoundOff</a></li>
+<li><a href="#webapp_dispatcher_event_types_playSoundOn">playHoverSoundOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_replaceHash">replaceHash</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchResults">searchResults</a></li>
@@ -699,6 +701,27 @@ those events. The dispatcher offers the following features:
 	This event has the following attributes:
 	<ul>
 		<li>doc: Document associated with an audio track.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_playSoundOff">playHoverSoundOff</a></h4>
+<p>
+	This event directs the 'sound' service to stop playing an audio track
+	associated with an identifier.
+	This event has the following attributes:
+	<ul>
+		<li>id: Identifier associated with an audio track.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_playSoundOn">playHoverSoundOn</a></h4>
+<p>
+	This event directs the 'sound' service to start playing an audio track
+	associated with an identifier.
+	This event has the following attributes:
+	<ul>
+		<li>id: Identifier associated with an audio track.</li>
+		<li>url: URL pointing to the audio track.</li>
 	</ul>
 </p>
 
