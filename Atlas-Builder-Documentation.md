@@ -2398,6 +2398,14 @@ window.nunaliit_custom.configuration = function(config, callback){
 };
 </pre>
 </p>
+<p>
+To remove the language selection widget altogether, one can add the following CSS to css/atlas.css
+<pre>
+.nunaliit_header_language {
+    display: none;
+}
+</pre>
+</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_l10n">Multi-Language Support</a></h2>
