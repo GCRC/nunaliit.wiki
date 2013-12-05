@@ -41,6 +41,7 @@
 <li><a href="#webapp_dispatcher_event_types_historyBack">historyBack</a></li>
 <li><a href="#webapp_dispatcher_event_types_historyForward">historyForward</a></li>
 <li><a href="#webapp_dispatcher_event_types_languageSelect">languageSelect</a></li>
+<li><a href="#webapp_dispatcher_event_types_loadedModuleContent">loadedModuleContent</a></li>
 <li><a href="#webapp_dispatcher_event_types_login">login</a></li>
 <li><a href="#webapp_dispatcher_event_types_loginShowForm">loginShowForm</a></li>
 <li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
@@ -603,6 +604,12 @@ those events. The dispatcher offers the following features:
 	<ul>
 		<li>lang: A String that represents the requested language</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_loadedModuleContent">loadedModuleContent</a></h4>
+<p>
+	This event informs clients that the module content is now displayed. This event is generated
+	by the module service.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_login">login</a></h4>
