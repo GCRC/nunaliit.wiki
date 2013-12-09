@@ -2304,29 +2304,65 @@ to have all tools offered in the framework behave the same when a new document i
 
 <p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 
 and EPSG:900913 (needed for Google Maps). When other projections are needed by an atlas, they must be specified 
-in the atlas page. Here are the two steps to add a new projection to Nunaliit.</p>
+in the atlas page. Here are the steps required to add a new projection to Nunaliit.</p>
 
-<p>The first step is to create a file in your atlas that provides the definition. In this example, let's say 
-one creates a file at .../htdocs/epsg32661.js with the following content:
+<p>The first step is to add the projection definition to the nunaliit_custom.js file.
+In this example, let's say the projection to be added is EPSG:32661, then the definition
+would be:
 <pre>
 Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
 </pre>
 </p>
 
-<p>The definition string can be found online at <a href="http://spatialreference.org/">http://spatialreference.org/</a> 
-for most projection. Select the "proj4" definition and paste it in the appropriate place.</p>
-
-<p>The second step is to include proj4js.js and the new definition in your atlas. For this, edit the 
-file .../htdocs/index.html and include the following:
+<p>Following this example, the nunaliit_custom.js file would be modified as follows:
 <pre>
-&lt;script type="text/javascript" src="js-external/js/proj4js/lib/proj4js.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="epsg32661.js"&gt;&lt;/script&gt;
+;(function($,$n2){
+
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+	
+	config.directory.showService.options.preprocessDocument = function(doc) {
+		
+		return doc;
+	};
+	
+	
+	callback();
+};
+
+})(jQuery,nunaliit2);
 </pre>
 </p>
 
-<p>The final step is to using a projection is to specify the projection in the 
+<p>The definition string can be found online at <a href="http://spatialreference.org/">http://spatialreference.org/</a> 
+for most projection. Select the "Proj4js" format to obtain the correct definition string.</p>
+
+<p>The final step to using a projection is to specify the projection in the 
 <a href="#atlas_content_module">module document</a>. The name of the projection needs to be
 specified in the attribute titled "srsName" under nunaliit_module/map/coordinates.</p>
+
+<p>To continue the example above, the module document would contain the following
+fragment:
+<pre>
+{
+...
+	,"map":{
+		"coordinates": {
+			"initialBounds": [650000,-200000,1350000,220000]
+			,"autoInitialBounds": false
+			,"srsName":"EPSG:32661"
+		}
+	...
+	}
+...
+}
+</pre>
+</p>
 
 
 <!-- .................................................................. -->
