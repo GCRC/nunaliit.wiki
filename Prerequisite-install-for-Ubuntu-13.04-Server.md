@@ -32,6 +32,7 @@ Lastly, restart couchdb:
 <pre>
 sudo /etc/init.d/couchdb restart
 </pre>
+(Or on Ubuntu 13.10, sudo service couchdb restart)
 </p>
 
 <h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 13.04</a></h3>
