@@ -239,7 +239,7 @@ the "extra" directory.</p>
 <pre>
 cd /etc/init.d
 sudo ln -s &lt;atlas-dir&gt;/extra/nunaliit.sh nunaliit
-sudo update-rc.d [-n] nunaliit defaults 95
+sudo update-rc.d nunaliit defaults 95
 </pre>
 
 <h3><a name="daemon_configure">Configuring Daemon</a></h3>
