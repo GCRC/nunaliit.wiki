@@ -1179,6 +1179,9 @@ be displayed.</p>
 			"defaultSchemaName": "genericDoc"
 			,"newDocumentSchemaNames": "ALL_SCHEMAS" 
 		}
+		,"search":{
+			"disabled":false
+		}
 	}
 }
 </pre>
@@ -1215,6 +1218,10 @@ relating to a module. The keys that can be specified in a module object are:
 	then all schemas will be offered when a new document is created. Otherwise, the key
 	"newDocumentSchemaNames" should be associated with an array of strings, each string
 	specifying the name of a schema to be included at the creation process.</li>
+
+	<li><b>search</b> : If specified, this object is used to provide configuration information
+	to the search service. The key "disabled" can be defined, which specifies
+	if the search bar will be included in the display of the module.</li>
 </ul>
 </p>
 
