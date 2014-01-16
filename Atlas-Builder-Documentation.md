@@ -1572,6 +1572,17 @@ from documents known as "research_document" (schema name) are also styled differ
 which layer they appear on. Finally, if a geometry is associated with an intent named "red", then its
 fill colour is red (#ff0000).</p>
 
+<p>Currently, there are two intents defined by the Nunaliit framework: 'cluster' and 'find'. The use
+for those intent styles are as follows:
+<ul>
+	<li><b>cluster</b>: This is the style used when a number of geometries are combined as one on
+	the map. This usually happens given the proximity of the geometries.</li>
+
+	<li><b>find</b>: This is the style used when a geometry is currently highlighted as a result
+	of the 'Find on Map' button.</li>
+</ul> 
+</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_schema_document">Schema Document</a></h3>
