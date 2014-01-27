@@ -789,6 +789,9 @@ those events. The dispatcher offers the following features:
 		<li>origin: Document identifier of the document that causes this supplement. If specified
 		            and different than the document currently selected, the observer should
 		            disregard this event.</li>
+		<li>intent: Optional. String that specifies the name of an intent that should be associated with
+		            the selection. Intents are useful to style a map geometry a certain way, given the
+		            selection. This intent is reset when the select ends.</li>
 	</ul>
 </p>
 
