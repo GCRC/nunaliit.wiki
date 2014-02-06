@@ -35,6 +35,8 @@
 <li><a href="#configuration_logs">Logging</a></li>
 <li><a href="#configuration_multimedia">Multimedia</a></li>
 <li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
+<li><a href="#configuration_mail">Mail Service</a></li>
+<li><a href="#configuration_registration">User Registration</a></li>
 <li><a href="#configuration_notification">Notifications</a></li>
 </ul>
 </li>
@@ -569,28 +571,127 @@ atlas.restricted=true
 <p>The final step is to update the atlas. See the <a href="#command_update">update</a> command.</p>
 
 <!-- .............................................................................. -->
-<h3><a name="configuration_notification">Notifications</a></h3>
+<h3><a name="configuration_mail">Mail Service</a></h3>
 
-<p>The Nunaliit framework can send e-mail notifications for actions such as file upload
-approval. Before the framework can send any e-mails, the mail configuration file must be
-modified and the server must be restarted.</p>
+<p>The Nunaliit framework sends mail notifications to support user registration and upload
+notifications. For these services to work, the mail configuration parameters must be set
+correctly.</p>
 
 <p>The mail configuration file is named "mail.properties" and is located in the "config"
-sub-directory of the atlas. Here is an example for the mail configuration file:
+sub-directory of the atlas. Here is an excerpt from an example mail configuration file:
 <pre>
 mail.transport.protocol=smtp
-mail.smtp.host=smtp.yourcompany.com
+mail.smtp.host=<host>
 mail.smtp.port=25
+</pre>
+</p>
 
+<p>The example above works correctly for an SMTP server accepting un-authenticated requests
+on the standard port.</p>
+
+<p>Since Nunaliit uses JavaMail for mail delivery, it is possible to set any parameters
+valid for JavaMail 1.4 in the mail configuration file. Documentation about JavaMail
+can be found <a href="http://docs.oracle.com/javaee/6/api/javax/mail/package-summary.html">here</a>.</p>
+
+<p>If Nunaliit is installed on a platform where a SMTP server accepts any requests from local
+processes, it is possible to comment out all mail properties. By default, JavaMail connects
+to port 25 on "localhost"</p>
+
+<p>To specify a user name and password for authentication, the following properties must
+be added to the configuration file:
+<pre>
+mail.smtp.auth=true
+mail.smtp.user=<username>
+mail.smtp.password=<password>
+</pre>
+</p>
+
+<p>If configuring the mail service to use a SMTP server that supports STARTTLS, then the
+mail properties should be adjusted according to the following example:
+<pre>
+mail.transport.protocol=smtp
+mail.smtp.host=<host>
+mail.smtp.port=587
+mail.smtp.starttls.enable=true
+</pre>
+</p>
+
+<p>If configuring the mail service to use SMTP over SSL, then the mail properties should be
+adjusted according to the following example:
+<pre>
+mail.transport.protocol=smtp
+mail.smtp.host=<host>
+mail.smtp.port=465
+mail.smtp.socketFactory.port=465
+mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory
+</pre>
+</p>
+
+<p>Finally, to help debugging problems occurring with the mail service, the following
+property can be added so that JavaMail outputs explanations in the logs:
+<pre>
+mail.debug=true
+</pre>
+</p>
+
+<p>When the mail properties are changed, the server must be restarted for the changes to
+take effect.</p>
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_registration">User Registration</a></h3>
+
+<p>The Nunaliit framework sends e-mail messages during user auto-registration and password
+recovery. Before the user registration service can send e-mail notifications, the mail configuration
+file must be set correctly. See <a href="#configuration_mail">the mail configuration section</a>
+for more details.</p>
+
+<p>The configuration parameters relating to the user registration service are stored in the same file
+as the mail parameters. The configuration file is named "mail.properties" and is located in the "config"
+sub-directory of the atlas.</p>
+
+<p>Here is an example for the user registration properties:
+<pre>
+user.sendNotification=true
+user.sender=atlas@yourcompany.com|Atlas Server
+user.url.creation=http://atlas.yourcompany.com/tools/user_register.html
+user.url.passwordRecovery=http://atlas.yourcompany.com/tools/user_password_recovery.html
+</pre>
+</p>
+
+<p>The property <b>user.sendNotification</b> acts as a global switch to enable/disable e-mail
+notifications altogether, without disrupting any other properties.</p>
+
+<p>The property <b>user.sender</b> is a string that controls the "From" field in the notification
+e-mails. This string should contain the e-mail address of the server. If a display name is
+provided, it should follow the e-mail address, separated by a vertical bar ('|') character.</p>
+
+<p>The property <b>user.url.creation</b> is a string that should contain the URL for the user
+creation page. This URL is sent in the user registration notifications to help users reach
+back to the server.</p>
+
+<p>The property <b>user.url.passwordRecovery</b> is a string that should contain the URL for the user
+password recovery page. This URL is sent in the user recovery notifications to help users reach
+back to the server.</p>
+
+<!-- .............................................................................. -->
+<h3><a name="configuration_notification">Notifications</a></h3>
+
+<p>The Nunaliit framework can send e-mail notifications when uploaded files are waiting for
+approval. Before the framework can send upload notification e-mails, the mail configuration
+file must be set correctly. See <a href="#configuration_mail">the mail configuration section</a>
+for more details.</p>
+
+<p>The configuration parameters relating to the upload notifications are stored in the same file
+as the mail parameters. The configuration file is named "mail.properties" and is located in the "config"
+sub-directory of the atlas.</p>
+
+<p>Here is an example for the upload notification properties:
+<pre>
 upload.sendNotification=true
 upload.sender=atlas@yourcompany.com|Atlas Server
 upload.approval.url=http://atlas.yourcompany.com/upload_approval.html
 </pre>
 </p>
-
-<p>The properties <b>mail.transport.protocol</b>, <b>mail.smtp.host</b> and <b>mail.smtp.port</b>
-are defined by <a href="http://docs.oracle.com/javaee/6/api/javax/mail/package-summary.html">javax.mail</a>
-and documentation on the use of those properties can be found online.</p>
 
 <p>The property <b>upload.sendNotification</b> acts as a global switch to enable/disable e-mail
 notifications altogether, without disrupting any other properties.</p>
