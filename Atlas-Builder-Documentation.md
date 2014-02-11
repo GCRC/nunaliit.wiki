@@ -1272,6 +1272,10 @@ be displayed.</p>
 			}
 			,"addPointsOnly": false
 			,"toggleClick": true
+			,"layerSelector":{
+				"suppress": false
+				,"initiallyOpened": false
+			}
 		}
 		,"display":{
 			"defaultSchemaName":"genericDoc" 
@@ -1356,6 +1360,11 @@ following keys:
 	<li><b>styles</b> : This key must be associated with an object that describes the styling
 	of the geometries on the map. This object is complex in itself and is covered in its 
 	own <a href="#atlas_content_map_styles">section</a>.</li>
+
+	<li><b>layerSelector</b> : Object that specifies options relating to the layer selector.
+	If the option "suppress" is set, then the layer selector will not be drawn on the map.
+	If the option "initiallyOpened" is set, then the layer selector will initially be maximized
+	when the map is first drawn.</li>
 </ul>
 </p>
 
