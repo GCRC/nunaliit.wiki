@@ -21,6 +21,7 @@
 <li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
+<li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentCreated">documentCreated</a></li>
@@ -429,6 +430,19 @@ those events. The dispatcher offers the following features:
 <h4><a name="webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></h4>
 <p>
 	This event reports that a user logged out.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></h4>
+<p>
+	This is a synchronous call to query all caches for a particular document, based on 
+	a document identifier.
+	This event has the following attributes:
+	<ul>
+		<li>docId: (Input) String. Identifier of the document that is seeked.
+		</li>
+		<li>doc: (Output) The document found in cache. Null, if not found.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></h4>
