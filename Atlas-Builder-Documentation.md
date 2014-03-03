@@ -1446,6 +1446,8 @@ as an overlay. When defining an overlay, the overlay object is specified as foll
 	and "minimumPolygonPixelSize", integers that represents the minimum size, in pixel, a line or
 	polygon feature must be to be rendered as a line or polygon, otherwise it is a rendered as
 	a point.</li>
+	<li><b>visibility</b> : Optional Boolean. Determines if the layer is initially visible (true),
+	or not (false).</li>
 </ul>
 </p>
 
@@ -1468,8 +1470,6 @@ as an overlay. When defining an overlay, the overlay object is specified as foll
 	display feature. If not specified, defaults to 'the_geom'.</li>
 	<li><b>sourceSrsName</b> : Optional String. Specifies the projection name of the geometries
 	served by the WFS server. Defaults to 'EPSG:4326'</li>
-	<li><b>visibility</b> : Optional Boolean. Determines if the layer is initially visible (true),
-	or not (false).</li>
 	<li><b>filter</b> : Optional Object. Specifies a filter to select the features returned
 	by the WFS server.</li>
 </ul>
