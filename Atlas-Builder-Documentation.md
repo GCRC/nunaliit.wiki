@@ -79,6 +79,8 @@
 <li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
 <li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
 <li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
+<li><a href="#atlas_custom_user_agreement">User Agreement</a></li>
+<li><a href="#atlas_custom_user_questionnaire">User Questionnaire</a></li>
 </ul>
 </li>
 <li><a href="#atlas_l10n">Multi-Language Support</a>
@@ -105,6 +107,7 @@
 </ul>
 </li>
 <li><a href="#exporting_data">Exporting Data</a></li>
+</ol>
 </ol>
 
 <!-- ****************************************************************************** -->
@@ -2570,6 +2573,110 @@ To remove the language selection widget altogether, one can add the following CS
 }
 </pre>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_user_agreement">User Agreement</a></h3>
+
+<p>When an atlas is created, Nunaliit generates a document that holds a user
+agreement. By default, the generated user agreement is not enabled.</p>
+
+<p>To enable the user agreement, two modifications must be made to the
+user agreement document (identifier is org.nunaliit.user_agreement),
+located at &lt;atlas-dir&gt;/docs/org.nunaliit.user_agreement:
+<ul>
+	<li>Customize the text of the user agreement (nunaliit_user_agreement/content). This
+	is a localized string which can be offered in multiple languages.</li>
+	<li>Enable the user agreement by changing the "enabled" field from false to true. Within the
+	document, this is located at nunaliit_user_agreement/enabled</li>
+</ul>
+</p>
+
+<p>When the user agreement is in effect (enabled), a user must accept the agreement at user
+creation. If the user agreement is modified after a user is registered, then the user is prompted
+to accept a new agreement the next time he/she logs in.</p>
+
+<p>The last user agreement accepted is stored in the document associated with the user, in the
+user database, under the key nunaliit_accepted_user_agreements/&lt;atlas-name&gt;.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_user_questionnaire">User Questionnaire</a></h3>
+
+<p>It is possible to canvas users for a set of questions by installing a user
+questionnaire in the database. When a questionnaire is installed, users are prompted
+to answer questions found in the questionnaire at log in.</p>
+
+<p>The user questionnaire is an optional component which is not enabled by default when
+an atlas is created with Nunaliit. To enable this feature, a special document must be created.
+This special document is a schema with a name set to "nunaliit_user_questions". As a reminder,
+the name of a schema is not the document identifier.</p>
+
+<p>The schema used to hold the user questionnaire has to meet certain constraints:
+<ol>
+	<li>A version must be set (non-null) in the "create" section of the schema.</li>
+	<li>The schema must not be a root schema.</li>
+	<li>The schema name must be set to "nunaliit_user_questions"</li>
+</ol>
+</p>
+
+<p>Here is an example of a schema that, if installed, queries users at log in with a
+questionnaire:
+<pre>
+{
+   "_id": "schema.demo.user_questions",
+   "_rev": "2-83c7efa5585a58e9a580afc46f1899c2",
+   "name": "nunaliit_user_questions",
+   "isRootSchema": false,
+   "create": {
+       "version": 1,
+       "yob": null
+   },
+   "brief": "&lt;span class=\"n2s_localize\"&gt;User Questions&lt;/span&gt;",
+   "display": "&lt;div&gt;&lt;span class=\"n2s_localize\"&gt;Year of Birth&lt;/span&gt; : {{yob}}&lt;/div&gt;",
+   "form": "&lt;div&gt;&lt;span class=\"n2s_localize\"&gt;Year of Birth&lt;/span&gt; {{#:field}}yob{{/:field}}&lt;/div&gt;",
+   "label": "User Questions",
+   "extensions": [
+   ],
+   "nunaliit_schema": "schema",
+   "nunaliit_type": "schema"
+}
+</pre>
+</p>
+
+<p>When a questionnaire is installed, a user is prompted the first time they log in with
+a question form created from the special schema. When the questions are answered, the
+answers are saved in the document associated with the user in the user database. The
+answers are atlas specific and are saved in a key unique to the atlas where the answers
+were provided. The exact location of the answers are nunaliit_answers/&lt;atlas-name&gt;
+Here is an example of answers saved in a user document:
+<pre>
+{
+   "_id": "org.couchdb.user:user-123",
+   "_rev": "20-bea217173d22ef488fe4b49c766dd559",
+   "name": "user-123",
+   "type": "user",
+   "display": "Test User",
+   "roles": [],
+   "nunaliit_answers": {
+       "demo": {
+           "version": 1,
+           "yob": "1900"
+       }
+   }
+}
+</pre>
+</p>
+
+<p>It is important to note that the special schema operates directly on the object where
+the answers are saved and it is not required to de-reference the all the keys to the answers
+from the user document.</p>
+
+<p>After the questionnaire is created, it is possible to modify the questions that are asked.
+However, users that have already answered the previous questions will not be re-canvassed unless
+the version number saved in the schema is changed. It is therefore a good idea to increase
+the version number anytime the questionnaire schema is modified.</p>
+
+<p>If the questionnaire needs to be disabled after it is created, it is possible to do
+so without deleting the schema. Simply set the version number to 0.</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_l10n">Multi-Language Support</a></h2>
