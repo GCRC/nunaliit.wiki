@@ -49,7 +49,8 @@ sudo apt-get install -y ffmpeg
 <h3><a name="avcodec_ubuntu">Installing libav-tools on Ubuntu 14.04</a></h3>
 
 <pre>
-sudo apt-get install -y libav-tools ubuntu-restricted-extras libavcodec-extra-54 libavformat-extra-54
+sudo apt-get install -y libav-tools ubuntu-restricted-extras
+sudo apt-get install -y libavcodec-extra-54 libavformat-extra-54
 </pre>
 
 <h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 14.04</a></h3>
