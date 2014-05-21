@@ -40,12 +40,6 @@ sudo service couchdb restart
 sudo apt-get install -y imagemagick
 </pre>
 
-<h3><a name="ffmpeg_ubuntu">Installing libav on Ubuntu 14.04</a></h3>
-
-<pre>
-sudo apt-get install -y ffmpeg
-</pre>
-
 <h3><a name="avcodec_ubuntu">Installing libav-tools on Ubuntu 14.04</a></h3>
 
 <pre>
