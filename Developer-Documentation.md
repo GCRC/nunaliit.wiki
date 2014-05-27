@@ -19,9 +19,11 @@
 <li><a href="#webapp_event_types">Event Types</a>
 <ul>
 <li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
+<li><a href="#webapp_dispatcher_event_types_authIsLoggedIn">authIsLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
 <li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentContent">documentContent</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentCreated">documentCreated</a></li>
@@ -53,9 +55,12 @@
 <li><a href="#webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOn">playHoverSoundOn</a></li>
-<li><a href="#webapp_dispatcher_event_types_playSoundOff">playHoverSoundOff</a></li>
-<li><a href="#webapp_dispatcher_event_types_playSoundOn">playHoverSoundOn</a></li>
+<li><a href="#webapp_dispatcher_event_types_playSoundOff">playSoundOff</a></li>
+<li><a href="#webapp_dispatcher_event_types_playSoundOn">playSoundOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_replaceHash">replaceHash</a></li>
+<li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchResults">searchResults</a></li>
 <li><a href="#webapp_dispatcher_event_types_selected">selected</a></li>
@@ -64,6 +69,8 @@
 <li><a href="#webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></li>
 <li><a href="#webapp_dispatcher_event_types_start">start</a></li>
 <li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
+<li><a href="#webapp_dispatcher_event_types_userDocument">userDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_userDocumentComplete">userDocumentComplete</a></li>
 <li><a href="#webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_userFocusOn">userFocusOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
@@ -418,6 +425,15 @@ those events. The dispatcher offers the following features:
 	This event is used to instruct maps to add a layer definition. 
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_authIsLoggedIn">authIsLoggedIn</a></h4>
+<p>
+	This is a synchronous call to query if a user is currently logged in.
+	This event has the following attributes:
+	<ul>
+		<li>isLoggedIn: Boolean which is set to true if a user is currently logged in.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></h4>
 <p>
 	This event reports that a user logged in.
@@ -443,6 +459,12 @@ those events. The dispatcher offers the following features:
 		<li>doc: (Output) The document found in cache. Null, if not found.
 		</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentContent">documentContent</a></h4>
+<p>
+	This event is sent when a the content of a document is received. This event is sent whenever
+	the events "documentContentCreated" and "documentContentUpdated" are sent.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></h4>
@@ -725,7 +747,7 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
-<h4><a name="webapp_dispatcher_event_types_playSoundOff">playHoverSoundOff</a></h4>
+<h4><a name="webapp_dispatcher_event_types_playSoundOff">playSoundOff</a></h4>
 <p>
 	This event directs the 'sound' service to stop playing an audio track
 	associated with an identifier.
@@ -735,7 +757,7 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
-<h4><a name="webapp_dispatcher_event_types_playSoundOn">playHoverSoundOn</a></h4>
+<h4><a name="webapp_dispatcher_event_types_playSoundOn">playSoundOn</a></h4>
 <p>
 	This event directs the 'sound' service to start playing an audio track
 	associated with an identifier.
@@ -754,6 +776,41 @@ those events. The dispatcher offers the following features:
 	This event has the following attributes:
 	<ul>
 		<li>hash: A String that is the new hash portion of the URL</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_requestDocument">requestDocument</a></h4>
+<p>
+	This event requests that the content of a document be fetched from the database and
+	sent via the dispatch system using a "documentContent" event.
+	This event has the following attributes:
+	<ul>
+		<li>docId: Identifier for the document that should be fetched from the document database.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></h4>
+<p>
+	This event requests that the content of a user document be fetched from the user database and
+	sent via the dispatch system using a "userDocument" event. The content of the user document
+	is truncated to hide information which is not public. This request is meant to fetch information
+	that can publicly be shown about users given a userId.
+	This event has the following attributes:
+	<ul>
+		<li>userId: Identifier for the user for which the user database is queried.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></h4>
+<p>
+	This event requests that the content of a user document be fetched from the user database and
+	sent via the dispatch system using a "userDocumentComplete" event. Unlike the event "requestUserDocument",
+	the reply to this event is "userDocumentComplete" and contains the full user document, not truncated.
+	This request is meant to fetch private information about the current user and the content should not be 
+	displayed publicly. It should be restricted to the current user.
+	This event has the following attributes:
+	<ul>
+		<li>userId: Identifier for the user for which the user database is queried.</li>
 	</ul>
 </p>
 
@@ -843,6 +900,27 @@ those events. The dispatcher offers the following features:
 	'Selection' refers to an active interest in finding out details about a document.
 	When the unselected event is received, previous actions taken for underlying the 
 	'selected' state should be cancelled.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userDocument">userDocument</a></h4>
+<p>
+	This event contains the truncated version of a user document. This version of the user document
+	contains only information that can be released publicly about a user.
+	This event has the following attributes:
+	<ul>
+		<li>userDoc: Truncated version of the user document retrieved from the user database</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userDocumentComplete">userDocumentComplete</a></h4>
+<p>
+	This event contains the full version of a user document. This version of the user document
+	contains all the information associated with a user. This information is personal and should
+	be restricted to the current user. In general, this event is sent only for the current user.
+	This event has the following attributes:
+	<ul>
+		<li>userDoc: Full version of the user document retrieved from the user database</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></h4>
