@@ -1128,9 +1128,6 @@ is:
 	<li><b>couchEditor</b> : Javascript object that provides the functions to edit a
 	database document based on schemas.</li>
 
-	<li><b>popupHtmlFunction</b> : Javascript function called to generate pop-up
-	boxes on maps.</li>
-
 	<li><b>directory.authService</b> : Javascript object that provides authentication services.</li>
 
 	<li><b>directory.schemaRepository</b> : Javascript object that provides access to
