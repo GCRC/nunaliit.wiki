@@ -2569,7 +2569,7 @@ generated for a cluster) and the default behaviour is called for any other featu
 		
 		// If a cluster, say so
 		if( feature && feature.cluster && feature.cluster.length > 1 ){
-			opts.onSuccess('<p>This is a <b>cluster</b>!</p>');
+			opts.onSuccess('&lt;p&gt;This is a &lt;b&gt;cluster&lt;/b&gt;!&lt;/p&gt;');
 			return;
 		};
 		
