@@ -72,15 +72,23 @@
 </li>
 <li><a href="#atlas_custom">Atlas Customization</a>
 <ul>
+<li><a href="#atlas_custom_service">Custom Service</a></li>
+<li><a href="#atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></li>
+<li><a href="#atlas_custom_displayFormatTiled">Tiled Display Format</a></li>
+<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
+<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
+<li><a href="#atlas_custom_mapPopup">Custom Map Popup</a></li>
+<li><a href="#atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></li>
+<li><a href="#atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></li>
+<li><a href="#atlas_custom_authWidgetLabels">Change Labels on Authentication Widget</a></li>
 <li><a href="#atlas_custom_display">Custom Display</a></li>
 <li><a href="#atlas_custom_edit">Custom Editing</a></li>
 <li><a href="#atlas_custom_create">Custom Document Creation</a></li>
 <li><a href="#atlas_custom_projections">Custom Projections</a></li>
-<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
-<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
 <li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
 <li><a href="#atlas_custom_user_agreement">User Agreement</a></li>
 <li><a href="#atlas_custom_user_questionnaire">User Questionnaire</a></li>
+<li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
 </ul>
 </li>
 <li><a href="#atlas_l10n">Multi-Language Support</a>
@@ -108,7 +116,7 @@
 </li>
 <li><a href="#exporting_data">Exporting Data</a></li>
 </ol>
-</ol>
+
 
 <!-- ****************************************************************************** -->
 <h2><a name="introduction">Introduction</a></h2>
@@ -1000,10 +1008,13 @@ to one another.</p>
 	path is used by the framework to access all documents, views or other sevices
 	from the database. A document is located at /db/&lt;document-id&gt;</li>
 
+	<li><b>/submitDb</b> : This path is re-directed to the location of the submission
+	database, if one is associated with the atlas.</li>
+
 	<li><b>/servlet</b> : This path is re-directed to the various Java servlets that
 	form the "robot" component of the framework. Among those paths are: 
-	<b>/servlet/configuration</b>, <b>/servlet/upload</b>, <b>/servlet/progress</b> and 
-	<b>/servlet/export</b>.</li>
+	<b>/servlet/configuration</b>, <b>/servlet/upload</b>, <b>/servlet/progress</b>, 
+	<b>/servlet/user</b> and <b>/servlet/export</b>.</li>
 
 	<li><b>/config</b> : This path is not actually re-directed, but reserved to
 	hold a configuration script to specify the location of all resources.</li>
@@ -1100,7 +1111,7 @@ process. There are two options that can be specified:
 	object that contains all configuration information.</li>
 
 	<li><b>rootPath</b> : This is a string that specifies the relative path to the root
-	of the applicaiton. If not specified, the rootPath is assumed to be './'. This relative
+	of the application. If not specified, the rootPath is assumed to be './'. This relative
 	path should always end with a slash character. For all HTML documents in the root
 	directory, the default value is correct. For all HTML documents in direct sub-directories,
 	this value should be '../'.</li>
@@ -1122,47 +1133,79 @@ is:
 	<li><b>atlasDesign</b> : Javascript object configured to access the design document
 	"_design/atlas"	in the CouchDb database.</li>
 
+	<li><b>siteDesign</b> : Javascript object configured to access the design document
+	"_design/site"	in the CouchDb database.</li>
+
 	<li><b>mediaRelativePath</b> : String that depicts the relative path, from the current
 	application, to the directory where media files are uploaded.</li>
 
 	<li><b>couchEditor</b> : Javascript object that provides the functions to edit a
 	database document based on schemas.</li>
 
+	<li><b>documentSource</b> : Database abstraction for accessing document.</li>
+
 	<li><b>directory.authService</b> : Javascript object that provides authentication services.</li>
+
+	<li><b>directory.customService</b> : Javascript object that provides custom services. It accepts
+	and distributes named options.</li>
+
+	<li><b>directory.dispatchService</b> : Javascript object that communicates events throughout
+	the Nunaliit framework.</li>
+	
+	<li><b>directory.dispatchSupport</b> : Javascript object used to listen to some events and take
+	actions on them.</li>
+	
+	<li><b>directory.eventService</b> : Javascript object used to derive some events given
+	original ones. Among others, it translates events such as 'userSelect' to 'selected'.</li>
+
+	<li><b>directory.exportService</b> : Javascript object used to communicate with the export
+	servlet and provides services to export data from the atlas.</li>
+
+	<li><b>directory.geoNamesService</b> : Javascript object used to perform gazeteer services.</li>
+
+	<li><b>directory.historyMonitor</b> : Javascript object used to monitor the changes in
+	browser history.</li>
+
+	<li><b>directory.historyTracker</b> : Javascript object used to replay events relating to
+	changes in the browser's URL.</li>
+
+	<li><b>directory.hoverSoundService</b> : Javascript object which plays ambient sound
+	that is generally associated with hovering over a feature.</li>
+
+	<li><b>directory.languageService</b> : Javascript object which keeps track of currently
+	selected language and provides the translated strings to the rest of the Nunaliit
+	components.</li>
+	
+	<li><b>directory.notifierService</b> : Javascript object that monitors changes in the document
+	database. This object will be deprecated in future.</li>
+	
+	<li><b>directory.progressService</b> : Javascript object that communicates with the progress
+	servlet.</li>
+
+	<li><b>directory.requestService</b> : Javascript object that asynchronously retrieves documents
+	from the document database. The request service uses caches to minimize the
+	communication to the database.</li>
+
+	<li><b>directory.schemaEditorService</b> : Javascript object that provides a document editor
+	with the schema perspective.</li>
 
 	<li><b>directory.schemaRepository</b> : Javascript object that provides access to
 	all schemas defined in the atlas.</li>
 
+	<li><b>directory.searchService</b> : Javascript object that provides search services for
+	the atlas.</li>
+
+	<li><b>directory.serverSideNotifier</b> : Javascript object that provides functions
+	needed access notifications sent from the server.</li>
+
+	<li><b>directory.showService</b> : Javascript object that provides the functions needed
+	to display the content of a database document based on schemas.</li>
+
 	<li><b>directory.uploadService</b> : Javascript object that provides services to upload
 	files to the atlas.</li>
 
-	<li><b>directory.exportService</b> : Javascript object that provides services to export
-	data from the atlas.</li>
-
-	<li><b>directory.searchService</b> : Javascript object that provides search services for
-	the atlas.</li>
-	
-	<li><b>directory.cacheService</b> : Javascript object that retrieves documents cached from
-	the database.</li>
-	
-	<li><b>directory.requestService</b> : Javascript object that asynchronously retrieves documents
-	cached from	the database. The request service uses the cache service to minimize the
-	communication to the database.</li>
-	
-	<li><b>directory.dispatchSupport</b> : Javascript object used dispatch messages between all
-	services.</li>
-	
-	<li><b>directory.showService</b> : Javascript object that provides the functions needed
-	to display the content of a database document based on schemas.</li>
-	
-	<li><b>directory.schemaEditorService</b> : Javascript object that provides the functions
-	needed edit a schema.</li>
-	
-	<li><b>directory.serverSideNotifier</b> : Javascript object that provides functions
-	needed access notifications sent from the server.</li>
-	
-	<li><b>directory.hoverSoundService</b> : Javascript object which plays ambient sound
-	that is generally associated with hovering over a feature.</li>
+	<li><b>directory.userService</b> : Javascript object that provides communications to
+	the users servlet and information from the users database.</li>
 </ul>
 </p>
 
@@ -2175,23 +2218,62 @@ added to user documents. The following JSON structure is an example for a user d
    "nunaliit_emails": [
        "jsmith@company.com"
    ],
+   "nunaliit_validated_emails": [
+       "jsmith@company.com"
+   ],
    "nunaliit_options": {
        "vetterNotificationDaily": false,
        "vetterNotificationInstant": true
-   }
+   },
+   "nunaliit_accepted_user_agreements": {
+      "demo": {
+         "atlas": "demo",
+         "content": "This is an agreement between you, the user, and the provider...",
+         "time": 1400217619737
+      }
+   },
+   "nunaliit_answers": {
+      "postscrap": {
+         "favouriteColour": "red",
+         "version": 1
+      }
+   },
+   "nunaliit_atlases": {
+      "demo": {
+         "name": "demo",
+         "auth": true
+      }
+   } 
 }
 </pre>
 </p>
 
-<p>The attributes specific to Nunaliit are: "display", "nunaliit_emails" and "nunaliit_options".</p>
-
-<p>The <b>display</b> attribute is a string that contains the name of the user. This is the string
-that should be displayed when a user is reported in Nunaliit.</p>
-
-<p>The <b>nunaliit_emails</b> attribute is an array strings. Each string in the array represent
-an e-mail address associated with the user. These addresses can be used by the Nunaliit platform to
-inform the user via e-mail. For example, Nunaliit can inform certain users that uploaded files are waiting
-for approval.</p>
+<p>Some of the attributes found in the user document are specific to the Nunaliit framework:
+	<ul>
+		<li><b>display</b> : This attribute is a string that contains the name of the user. 
+		This is the string that should be displayed when a user is reported in Nunaliit.</li>
+		
+		<li><b>nunaliit_emails</b> and <b>nunaliit_validated_emails</b> : These attributes are an 
+		arrays of strings. Each string in the arrays represent an e-mail address associated with 
+		the user. These addresses can be used by the Nunaliit platform to inform the user via e-mail. 
+		The addresses stored in the array named "nunaliit_emails" are addresses provided by the user. 
+		The addresses found in the "nunaliit_validated_emails" are the ones that have been verified 
+		by the framework. This list can not be edited by the user.</li>
+		
+		<li><b>nunaliit_options</b> : This attribute is covered later in this section.</li>
+		
+		<li><b>nunaliit_accepted_user_agreements</b> : This attribute is used to keep track of
+		which atlases a user has accepted a user agreement. It also keeps track of the content of
+		the user agreement that the user actually agreed to.</li>
+		
+		<li><b>nunaliit_answers</b> : This attribute keeps trask, on a per-atlas basis, of the answers
+		given during the user questionnaire. The user questionnaire is an optional feature where users
+		are asked questions the first time they authenticate with the atlas.</li>
+		
+		<li><b>nunaliit_atlases</b> : This attribute keeps track of which atlas instance a user has
+		authenticated with.</li>
+	</ul> 
+</p>
 
 <p>The <b>nunaliit_options</b> attribute is a JSON object that contains various fields:
 <ul>
@@ -2303,6 +2385,292 @@ is fully populated by the time the custom configuration function is called.</p>
 
 <p>All web pages created by an atlas designer should include "nunaliit_custom.js" to
 provide the custom code an opportunity to run.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_service">Custom Service</a></h3>
+
+<p>A certain amount of customizations in the Nunaliit framework are transacted via
+the custom service. The custom service can record options from the atlas creator and
+offer them to the various components in the Nunaliit framework to modify the default behaviour.</p>
+
+<p>Options can be specified to the custom service in during the configuration of the Nunaliit
+framework. The best place to set options with the custom service is in the file "nunaliit_custom.js",
+located in the "htdocs" directory of the atlas.</p>
+
+<p>It is possible to install a configuration function which is called after the Nunaliit services
+are instantiated, but before the application main line is performed. This configuration function is
+given a configuration object, which contains all the services. The following excerpt of Javascript
+should be inserted into the file named "nunaliit_custom.js". It shows how to set an option with the
+custom service. 
+<pre>
+window.nunaliit_custom.configuration = function(config, callback){
+
+	var customService = null;
+	if( config && config.directory ){
+		customService = config.directory.customService;
+	};
+	
+	if( customService ){
+		customService.setOption('disableCreateUserButton',true);
+	};
+	
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+<p>The options are set on the custom service by using the customService.setOption() function. The
+first argument to this function is a string, which is the name of the option. The second argument could
+be of any type, and is dependent on the option.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></h3>
+
+<p>When Nunaliit first create an atlas, it offers default module and navigation documents. When
+the atlas is displayed, it displays the default module and navigation. To modifiy this behaviour
+and have the atlas display different modules and navigation, by default, options on the custom
+service can be used:
+	<ol>
+		<li><b>defaultModuleIdentifier</b> : This custom service option is a string and represents
+		the document identifier of the default module. By default, it is 'module.demo'.</li>
+
+		<li><b>defaultNavigationIdentifier</b> : This custom service option is a string and represents
+		the document identifier of the default navigation document. By default, it is 'navigation.demo'.</li>
+	</ol>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_displayFormatTiled">Tiled Display Format</a></h3>
+
+<p>When Nunaliit displays an atlas page and a document is selected, a display pane is used to
+given information about this document. By default, Nunaliit uses the "classic" display pane, where
+the document is shown and below it, the related documents.</p>
+
+<p>There is another format of display pane where the documents are represented by tiles and animation
+is used to move the tiles has selection is changed. This format is known as the "Tiled Display Format".</p>
+
+<p>The custom service is used to order Nunaliit to use the tiled diplsay format over the classic one:
+<pre>
+	customService.setOption('displayFormat','tiled');
+</pre>
+</p>
+
+<p>The tiled display format, by default, shows the related documents in tiles surrounding the selected
+one. However, the tiled display format is very flexible and can be configured using other options in the
+custom service:
+	<ol>
+		<li><b>relatedDocumentDiscoveryProcess</b> : This is an object that implements the interface
+		for requesting related documents. This controls what documents are deemed related to the
+		selected one.</li>
+
+		<li><b>displayDocumentInfoFunction</b> : This is a function that, given a set of document
+		identifiers, returns an information structure on each document found. This information
+		structure gives information which is relevant to sorting and filtering.</li>
+
+		<li><b>displaySortFunction</b> : This is a function that, given an array of information
+		structures, the array in a sorted order. This dictates the order in which the related information
+		is presented to the user.</li>
+
+		<li><b>displayFilterFactory</b> : This is an object that implements an interface where a new
+		filter can be created. A filter is used to minimize the number of tiles displayed and allow a user
+		to quickly narrow the number of displayed document to the relevant ones. A filter operates on the
+		information structures returned by the document info function.</li>
+	</ol>
+</p>
+
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_disableUserCreate">Disable User Creation Button</a></h3>
+
+<p>By default, when a user is prompted for authentication, a button offering to create a new
+user is made available in the login dialog. It is possible to use the custom service to
+remove this button.
+<pre>
+	customService.setOption('disableCreateUserButton',true);
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></h3>
+
+<p>By default, when a document is displayed, a button titled "Add Related Info" allows a user
+to add related information to the database. If a user is not logged in when the button is pressed,
+then the user is prompted to login.</p>
+
+<p>Having this button displayed all the time encourages new user to submit data. However, in some
+cases (locked-down atlas), having this button displayed all the time is confusing since most visitors
+to the atlas do not have the ability of posting any information. To display the "add related" button
+only to visitors that are logged in, the following option to the custom service can be used:
+<pre>
+	customService.setOption('restrictAddRelatedButtonToLoggedIn',true);
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_mapPopup">Custom Map Popup</a></h3>
+
+<p>When a user moves the mouse over a feature found on the map, a pop-up bubble is
+displayed over the map with brief information about the feature.</p>
+
+<p>It is possible to customize the information provided in the pop-up bubble by
+providing a special function via the custom service:
+<pre>
+	customService.setOption('mapFeaturePopupCallback',popUpFunction);
+</pre>
+</p>
+
+<p>The expected interface for the popUpFunction is:
+<pre>
+	function popUpFunction(opts_){
+		var opts = $n2.extend({
+			feature: null
+			,layerInfo: null
+			,onSuccess: function(html){}
+			,onError: function(err){}
+		},opts_);
+		
+		...
+	};
+</pre>
+</p>
+
+<p>When the pop-up function is called, it is provided with a map feature and a layerInfo object.
+The map feature contains the information displayed on the map. The layerInfo object contains
+information about the layer where the feature is displayed.</p>
+
+<p>The function is expected to compute a HTML fragment to be displayed in the pop-up bubble. When
+done computing the HTML fragment, the function providing in 'onSuccess' parameter should be called
+with the fragment returned as a text string. If no HTML should be display for the particular feature,
+'onSuccess' should be called with a parameter of null.</p>
+
+<p>The default function for pop-up display can be found here: nunaliit2.mapAndControls.DefaultPopupHtmlFunction().
+Also, a special function used to suppress the pop-up behaviour is declared at: 
+nunaliit2.mapAndControls.SuppressPopupHtmlFunction(). Therefore, to suppress all pop-ups:
+<pre>
+	customService.setOption('mapFeaturePopupCallback',nunaliit2.mapAndControls.SuppressPopupHtmlFunction);
+</pre>
+</p>
+
+<p>Here is an example where a pop-up function shows a special text for a cluster (by default, no pop-up is
+generated for a cluster) and the default behaviour is called for any other feature:
+<pre>
+	customService.setOption('mapFeaturePopupCallback',mySpecialPopUpFn);
+	
+	function mySpecialPopUpFn(opts_){
+		var opts = $n2.extend({
+			feature: null
+			,layerInfo: null
+			,onSuccess: function(html){}
+			,onError: function(err){}
+		},opts_);
+		
+		var feature = opts.feature;
+		
+		// If a cluster, say so
+		if( feature && feature.cluster && feature.cluster.length > 1 ){
+			opts.onSuccess('<p>This is a <b>cluster</b>!</p>');
+			return;
+		};
+		
+		// If not a cluster, revert to default behaviour
+		if( nunaliit2 
+		 && nunaliit2.mapAndControls
+		 && nunaliit2.mapAndControls.DefaultPopupHtmlFunction ){
+		 	nunaliit2.mapAndControls.DefaultPopupHtmlFunction(opts_);
+		} else {
+			// Not supposed to get here
+			opts.onSuccess(null);
+		};
+	};
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></h3>
+
+<p>It is possible to add automatic clustering to the map via options found in the module
+document. When clustering is enabled for a map, the default behaviour to clicking on cluster
+is to have the map zoom in on the cluster. This usually results in some of the features
+segregating from the cluster, allowing a user to explore each one individually.</p>
+
+<p>An optional behaviour is possible where all features making the cluster are selected when
+the cluster is clicked. This generally results in all the features (actually the docuemnts) making
+the cluster be displayed in the display pane.</p>
+
+<p>To enable this optional behaviour, the custom service is used, as follows:
+<pre>
+	customService.setOption('mapClusterClickCallback',nunaliit2.mapAndControls.MultiSelectClusterClickCallback);
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></h3>
+
+<p>When an atlas is first loaded, information is shown in the display pane which is usually
+a welcome message obtained from the module document. The same text is also shown when the last 
+selected document is unselected.</p>
+
+<p>The message displayed in the pane is already customizable, since its content can be modified
+in the module document. However, if a behaviour other than displaying static text is desired, it is
+possible to pass a special function via the custom service:
+<pre>
+	customService.setOption('moduleDisplayIntroFunction',myDisplayIntroFunction);
+</pre>
+</p>
+
+<p>The expected interface for this special function is:
+<pre>
+	function myDisplayIntroFunction(opts_){
+		var opts = $n2.extend({
+			elem: null
+			,config: null
+		},opts_);
+		
+		...
+	};
+</pre>
+</p>
+
+<p>The argument named 'elem' is the DOM element (in a jQuery set) where the information should
+be displayed. The argument 'config' contains the object passed during configuration with the 
+declaration of all services. This is sufficient to obtain the necessary information for
+displaying a welcome message.</p>
+
+<p>Here is a complete example:
+<pre>
+customService.setOption('moduleDisplayIntroFunction',function(opts_){
+	var opts = $n2.extend({
+		elem: null
+		,config: null
+	},opts_);
+	
+	$n2.log('config',opts.config);
+	
+	var $elem = opts.elem;
+	$elem.empty().text('Hello World!');
+});
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_authWidgetLabels">Change Labels on Authentication Widget</a></h3>
+
+<p>The authentication widget, the portion of the UI dedicated to logging in and out of the atlas,
+uses default text strings to prompt the user. The custom service can be used to configure other
+text strings:
+	<ol>
+		<li><b>authWidgetLoginLabel</b> : This custom service option is a string and represents
+		the label used on the button to allow a user to log in. By default, it is 'Login'. </li>
+
+		<li><b>authWidgetLogoutLabel</b> : This custom service option is a string and represents
+		the label used on the button to allow a user to log out. By default, it is 'Logout'. </li>
+
+		<li><b>authWidgetWelcomeLabel</b> : This custom service option is a string and represents
+		the text showed in the box next to the login/logout button. This is the text that replaces the
+		user name when the atlas is in 'logged out' state. By default, it is 'Welcome'. </li>
+	</ol>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_display">Custom Display</a></h3>
@@ -2494,54 +2862,6 @@ fragment:
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_custom_disableUserCreate">Disable User Creation Button</a></h3>
-
-<p>By default, when a user is prompted for authentication, a button offering to create a new
-user is made available in the login dialog. It is possible to use the customization file to
-remove this button. The following script demonstrate how to remove the "create user" button
-from the user interface:
-<pre>
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-
-	config.directory.customService.setOption('disableCreateUserButton',true);
-
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<!-- .................................................................. -->
-<h3><a name="atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></h3>
-
-<p>By default, when a document is displayed, a button titled "Add Related Info" allows a user
-to add related information to the database. If a user is not logged in when the button is pressed,
-then the user is prompted to login.</p>
-
-<p>Having this button displayed all the time encourages new user to submit data. However, in some
-cases (locked-down atlas), having this button displayed all the time is confusing since most visitors
-to the atlas do not have the ability of posting any information. To display the "add related" button
-only to visitors that are logged in, the following customization can be used:
-<pre>
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
-
-// This is the a custom function that can be installed and give opportunity
-// for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-
-	config.directory.customService.setOption('restrictAddRelatedButtonToLoggedIn',true);
-
-	// Done with configuration
-	callback();
-};
-</pre>
-</p>
-
-<!-- .................................................................. -->
 <h3><a name="atlas_custom_language_toggler">Language Toggling Widget</a></h3>
 
 <p>When the atlas page is drawn, if a language switcher is specified, then a language
@@ -2674,6 +2994,19 @@ the version number anytime the questionnaire schema is modified.</p>
 
 <p>If the questionnaire needs to be disabled after it is created, it is possible to do
 so without deleting the schema. Simply set the version number to 0.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></h3>
+
+<p>The search widget displayed in the atlas populated with an initial text string to indicate to
+the user that the widget can be used to search the atlas. By the default, the text string is:
+'search the atlas'.</p>
+
+<p>It is possible to change this string to any value via the custom service:
+<pre>
+	customService.setOption('searchWidgetText','Search');
+</pre>
+</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_l10n">Multi-Language Support</a></h2>
@@ -2867,7 +3200,7 @@ function loadStrings(strings) {
 };
 
 loadStrings({
-	,"definition":"définition"
+	,"definition":"d&eacute;finition"
 	,"author":"auteur"
 });
 
