@@ -103,6 +103,12 @@
 <li><a href="#atlas_l10n_javascript_args">Localized Strings with Arguments</a></li>
 </ul>
 </li>
+<li><a href="#submission_database">Submission Database</a>
+<ul>
+<li><a href="#submission_database_how_it_works">How does the Submission Database work?</a></li>
+<li><a href="#submission_database_configure">Configuring the Submission Database</a></li>
+</ul>
+</li>
 <li><a href="#atlas_tools">Atlas Tools</a>
 <ul>
 <li><a href="#atlas_tools_approval">Approval Page</a></li>
@@ -180,11 +186,12 @@ nunaliit create
 <p>The user must answer a number of questions relating to the atlas:</p>
 <pre>
 Enter location where atlas should be created: atlas1
-Created atlas directory at: /home/jpfiset/eclipse/couchdb/nunaliit/nunaliit2-couch-command/target/atlas1
-Copying templates from: /home/jpfiset/eclipse/couchdb/nunaliit/nunaliit2-couch-sdk/src/main/templates
+Created atlas directory at: /.../atlas1
+Copying templates from: /.../templates
 Enter the name of the atlas [atlas1]: 
 Enter the URL to CouchDB [http://127.0.0.1:5984/]: 
 Enter the name of the database where atlas resides [atlas1]: 
+Do you wish to manually verify each document submission?(Y/N) [N]:
 Enter the name of the admin user for CouchDB [admin]: 
 Enter the password for the admin user [admin_password]: password
 Enter the port where the atlas is served [8080]:
@@ -3274,6 +3281,88 @@ This round: 1  Total: 2
 <p>It is important to note that the arguments are passed as a dictionary of key-value pairs,
 transported in a Javascript object. When translating localized strings, the argument names
 must be left unchanged. In other words, argument names must not be translated.</p>
+
+<!-- ****************************************************************** -->
+<h2><a name="submission_database">Submission Database</a></h2>
+
+<p>One of the features in Nunaliit is to enforce a submission database. When this feature
+is enabled, all changes to the database are first recorded in a separate database, where
+the changes are held until approved. Once approved, the changes are migrated to the main
+document database.</p>
+
+<p>The submission database is a way to ensure that the content published by an atlas is approved
+before it is viewed by visitors. Without the use of a submission database, changes submitted by
+users are immediately available to visitors.</p>
+
+<p>Without the use of a submission database, controlling of the content published on an atlas
+can be achieved by restricting the users that can authenticate to the atlas. The submisson database
+allows accepting changes from a larger audience with jeopardizing the published information.</p>
+
+<!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
+<h3><a name="submission_database_how_it_works">How does the Submission Database work?</a></h3>
+
+<p>A visitor to the atlas is not able to submit changes to the database until he/she first authenticate
+with the atlas. Until a user is logged in, the user interface offered by Nunaliit do not present any
+button or widget that suggests that a user can make changes to the atlas.</p>
+
+<p>After logging in, a user specify changes to the database: new documents, modify or delete existing documents.
+However, when a submission database is employed, the changes are not applied to the document database. Instead,
+a new document, known as a submission, is created in the submission database. The submission document contains
+a copy of the new or modified document. However, the document which the submission is based on is left
+unchanged.</p>
+
+<p>As the submission document is saved in the submission database, a number of rules based on role are
+verified. A regular user of the atlas can add any new document. However, a regular user can only modify
+or delete documents that he/she created. If these rules are broken, the submissions are rejected before
+they are saved in the submission database.</p>
+
+<p>Submission documents that are stored in the submission database are monitored by the server application. The
+server application can make a number of decisions, based on the state of the submission document:
+<ul>
+	<li>If a regular user submitted the changes, an e-mail is sent to all users that are able to
+	approve the changes (users with the vetter role)</li>
+
+	<li>If the user that submitted the changes has the ability to approve changes (user with vetter role),
+	then the submission is automatically approved.</li>
+
+	<li>If the submission is approved, the server application attempts to merge the changes to the
+	document database. If the merge succeeds, then the changes are available in the atlas. If the
+	merge does not succeed, an e-mail is sent to all users that are able to approve changes (users
+	with vetter role) to notify the conflict.</li>
+</ul>
+</p>
+
+<p>Some users are given a special role, which is the vetter role. These users are known as "vetters".
+Vetters are notified by e-mail when new changes are submitted to the atlas, via the submission database.
+Also, they are notified when merging collisions occur. Vetters can use a special tool to approve or deny
+changes. The tool also allows a vetter to modify the submission before it is approved.</p>
+
+<p>Once a submission is approved by a vetter, the server application move the changes to the document
+database. At this point, it is available in the atlas.</p>
+
+<!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
+<h3><a name="submission_database_configure">Configuring the Submission Database</a></h3>
+
+<p>To enable the submission database, a special option must be set during the configuration of
+the atlas. Move to the atlas directory and re-run the configuration:
+<pre>
+$ nunaliit config
+</pre>
+</p>
+
+<p> During the configuration questions, enable the submission database. By default, the name of the
+submission database is the name of the document database appended with "submissions".
+<pre>
+Enter the name of the atlas [atlas1]: 
+Enter the URL to CouchDB [http://127.0.0.1:5984/]: 
+Enter the name of the main database where atlas resides [atlas1]: 
+Do you wish to manually verify each document submission?(Y/N) [N]: Y
+Enter the name of the database where submissions will be uploaded [atlas1submissions]: 
+Enter the name of the admin user for CouchDB [admin]: 
+Enter the password for the admin user [XXXXXX]: 
+Enter the port where the atlas is served [8080]: 
+</pre>
+</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_tools">Atlas Tools</a></h2>
