@@ -88,6 +88,7 @@
 <li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
 <li><a href="#atlas_custom_user_agreement">User Agreement</a></li>
 <li><a href="#atlas_custom_user_questionnaire">User Questionnaire</a></li>
+<li><a href="#atlas_custom_email_templates">E-mail Templates</a></li>
 <li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
 </ul>
 </li>
@@ -3001,6 +3002,133 @@ the version number anytime the questionnaire schema is modified.</p>
 
 <p>If the questionnaire needs to be disabled after it is created, it is possible to do
 so without deleting the schema. Simply set the version number to 0.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_email_templates">E-mail Templates</a></h3>
+
+<p>At times the Nunaliit server must contact users via e-mail messages. The subject line
+and content of these e-mail messages can be customized via e-mail templates. E-mail templates
+are a special type of documents which specifies the contents of a subject line and message body
+using Handlebars templates.</p>
+
+<p>The structure of an e-mail template document is explained using an example:
+<pre>
+{
+   "_id": "org.nunaliit.email_template.user_creation",
+   "nunaliit_email_template": {
+       "body": "&lt;html&gt;\n\t&lt;head&gt;\n\t\t&lt;title&gt;Nunaliit User Creation&lt;/title&gt; ... &lt;/p&gt;\n\t&lt;/body&gt;\n&lt;/html&gt;",
+       "subject": "Nunaliit User Creation"
+   },
+   "nunaliit_schema": "email_template",
+}	
+</pre>
+</p>
+
+<p>As show in the example, an e-mail template document names "email_template" as its schema and contains
+a structure under the key "nunaliit_email_template". The structure contains two string attributes:
+<ul>
+	<li><b>subject</b> : This is a Handlebars template that should yield to a plain text string. The
+	result of this template is used in the subject line of the e-mail message sent to the user.</li>
+	
+	<li><b>body</b> : This is a Handlebars template that should yield to a HTML string. The result
+	of this template is used in the HTML body of the message sent to the user.</li>
+</ul>
+</p>
+
+<p>As the subject line and body content are created from their templates, an object is provided to the
+Handlebars templates. This object conatins information appropriate to the message being sent. To continue
+the example provided above, the complete HTML template for body is reproduced, unescaped, here below:
+<pre>
+&lt;html&gt;
+	&lt;head&gt;
+		&lt;title&gt;Nunaliit User Creation&lt;/title&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;h1&gt;Nunaliit User Creation&lt;/h1&gt;
+		&lt;p&gt;Someone has requested to create a user for a Nunaliit Atlas. If it
+		was you, please follow the link below to complete the registration process.&lt;/p&gt;
+		&lt;p&gt;If you did not request a user to be created, simply disregard this e-mail.&lt;/p&gt;
+		&lt;p&gt;To complete the registration process, click on the link below, or paste
+		it in your favourite web browser.&lt;/p&gt;
+		&lt;p&gt;&lt;a href="{{link}}"&gt;{{link}}&lt;/a&gt;&lt;/p&gt;
+	&lt;/body&gt;
+&lt;/html&gt;	
+</pre>
+</p>
+
+<p>As shown in the body template, the text sent to the user contains a link which is inserted
+using the Handlebars tag "{{link}}".</p>
+
+<p>The following list describes the various e-mail templates and the object available to the Handlbars
+templates:
+	<ul>
+		<li><b>org.nunaliit.email_template.daily_vetter</b> : This template is used to create
+		a message sent to a vetter user, once a day, to remind that a number of vetting tasks
+		are outstanding. The object used to populate the template has the following attributes:
+			<ul>
+				<li>count : The number of outstanding vetting tasks</li>
+				<li>approvalPageLink : URL to the media approval page.</li>
+			</ul>
+		</li>
+
+		<li><b>org.nunaliit.email_template.password_recovery</b> : This template is used to create
+		a message sent to a user that has requested a password recovery. The object 
+		used to populate the template has the following attributes:
+			<ul>
+				<li>link : URL to the user recovery page, including the special token
+				to uniquely identify the user.</li>
+			</ul>
+		</li>
+
+		<li><b>org.nunaliit.email_template.password_reminder</b> : This template is used to create
+		a message sent to a user after it is first created. During the creation process, if the user
+		requests an e-mail with a password reminder, this message is created and sent. The object 
+		used to populate the template has the following attributes:
+			<ul>
+				<li>password : Password, in plain text, that the user entered.</li>
+			</ul>
+		</li>
+
+		<li><b>org.nunaliit.email_template.submission_approval</b> : This template is used to create
+		a message sent to a vetter when a new database change is uploaded to the submission
+		database. The object used to populate the template has the following attributes:
+			<ul>
+				<li>submissionDocId : Identifier for the submission document.</li>
+				<li>submissionPageLink : URL to the submission tool page.</li>
+			</ul>
+		</li>
+
+		<li><b>org.nunaliit.email_template.submission_rejection</b> : This template is used to create
+		a message sent to a user that submitted changes to the database that have been rejected by
+		a vetter. The object used to populate the template has the following attributes:
+			<ul>
+				<li>submissionDocId : Identifier for the submission document.</li>
+				<li>submissionPageLink : URL to the submission tool page.</li>
+				<li>rejectionReason : Text entered by vetter explaining the reason that the
+				submission was rejected.</li>
+			</ul>
+		</li>
+
+		<li><b>org.nunaliit.email_template.upload</b> : This template is used to create
+		a message sent to a vetter when a new media file was uploaded to the database. The object 
+		used to populate the template has the following attributes:
+			<ul>
+				<li>docId : Identifier for the document where the media file was uploaded</li>
+				<li>attachmentName : Name of the attachment that was uploaded</li>
+				<li>approvalPageLink : URL to the media approval page.</li>
+			</ul>
+		</li>
+
+		<li><b>org.nunaliit.email_template.user_creation</b> : This template is used to create
+		a message sent to a user to validate the user's e-mail at creation time. The object 
+		used to populate the template has the following attributes:
+			<ul>
+				<li>link : URL to the user creation page, including the special token
+				to uniquely identify the user.</li>
+			</ul>
+		</li>
+	</ul>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></h3>
