@@ -75,13 +75,14 @@
 <li><a href="#atlas_custom_service">Custom Service</a></li>
 <li><a href="#atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></li>
 <li><a href="#atlas_custom_displayFormatTiled">Tiled Display Format</a></li>
+<li><a href="#atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></li>
 <li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
 <li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
 <li><a href="#atlas_custom_mapPopup">Custom Map Popup</a></li>
 <li><a href="#atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></li>
 <li><a href="#atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></li>
 <li><a href="#atlas_custom_authWidgetLabels">Change Labels on Authentication Widget</a></li>
-<li><a href="#atlas_custom_display">Custom Display</a></li>
+<li><a href="#atlas_custom_document_display">Custom Document Display</a></li>
 <li><a href="#atlas_custom_edit">Custom Editing</a></li>
 <li><a href="#atlas_custom_create">Custom Document Creation</a></li>
 <li><a href="#atlas_custom_projections">Custom Projections</a></li>
@@ -2487,6 +2488,39 @@ custom service:
 	</ol>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></h3>
+
+<p>When using the "classic" display pane, it generally displays related information along with the 
+currently selected document. "Related" information means documents that are linked by the selected
+document and documents that link to the selected document.</p>
+
+<p>There is a customization that allows a replacment of the related information with comment thread.
+In this case, instead of showing all related information, only comments about the currently selected
+document are show in a discussion thread. When this customization is selected, user are prompted
+to enter comments instead of adding related information.</p>
+
+<p>The comment customization is appropriate for those atlas that are designed to gather feedback on 
+locations as opposed to letting the user discover relationships between entities.</p>
+
+<p>To enable the comment customization, the custom service is employed as follows:
+<pre>
+	var commentProcess = new $n2.couchDisplay.CommentRelatedInfo({
+		schema: null
+		,dispatchService: config.directory.dispatchService
+	});
+	config.directory.schemaRepository.getSchema({
+		name: 'demo_comment'
+		,onSuccess: function(schema){
+			commentProcess.commentSchema = schema;
+		}
+	});	
+	customService.setOption('displayRelatedInfoProcess',commentProcess);
+</pre>
+</p>
+
+<p>In the example above, the comment display process uses an atlas-specific schema for
+comments named 'demo_comment'. Each atlas must define its own schema to support comments.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_disableUserCreate">Disable User Creation Button</a></h3>
@@ -2681,7 +2715,7 @@ text strings:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_custom_display">Custom Display</a></h3>
+<h3><a name="atlas_custom_document_display">Custom Document Display</a></h3>
 
 <p>As part of custom configuration, it is possible to influence how a document appears by
 adding custom values to the document before it is displayed by the "ShowService". Schemas
