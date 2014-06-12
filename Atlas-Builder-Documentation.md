@@ -1751,6 +1751,36 @@ for those intent styles are as follows:
 	of the 'Find on Map' button.</li>
 </ul> 
 </p>
+<p>
+The following example of a cluster intent style defines a square marker labelled with the number of features contained in the cluster:
+<pre>
+...
+,"intents":{
+			"cluster":{
+				"base":{
+					"normal":{
+						"fillColor": "#ee9900",
+						"fontColor": "#ffffff",
+						"pointRadius": 14,
+						"fontFamily": "Courier New, monospace",
+						"fontSize": "14px",
+						"fontWeight": "bold",
+						"graphicName": "square",
+						"label": "${count}",
+						"labelAlign": "cm",
+						"labelOutlineColor": "#000000",
+						"labelOutlineWidth": 3,
+						"labelXOffset": "0",
+						"labelYOffset": "0",
+						"strokeColor": "#ffffff",
+						"strokeWidth":2 
+					}
+				}
+			}
+		}
+...
+</pre>
+</p>
 
 
 <!-- .................................................................. -->
