@@ -66,6 +66,7 @@
 <li><a href="#atlas_content_schema_document">Schema Document</a></li>
 <li><a href="#atlas_content_schema_arrays">Arrays in Schema Templates</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
+<li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
 <li><a href="#atlas_content_user_roles">User Roles</a></li>
 </ul>
@@ -2223,6 +2224,59 @@ contains three attributes:
 	<li><b>items</b>: (Optional) An array of navigation items. These items are sub-items
 	to the one being defined.</li>
 </ul> 
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_skeleton_document">Skeleton Document</a></h3>
+
+<p>Skeleton documents are a class of documents, rather than a type. They are the documents
+needed to structure the atlas and do not contain direct data that supports the story told
+by an atlas.</p>
+
+<p>During the "dump" command, it is possible to select only skeleton documents using a special
+option.</p>
+
+<p>The Nunaliit framework recognizes module, navigation and schema documents as 
+skeleton documents. To have other documents selected as "skeleton", one must mark them
+specially by setting the "nunaliit_skeleton" boolean field. The following example demonstrates
+a document that would be selected as a skeleton document:
+<pre>
+{
+	"_id": "12345"
+	,"nunaliit_skeleton": true
+	,"content": {
+		"text": "Just a test"
+	}
+}
+</pre>
+</p>
+
+<p>The "atlas" design document offers a view, named "skeleton-docs", to report all skeleton documents
+found in a database.</p>
+
+<p>If one wishes to create a new document type using a schema, where all instances of this type
+are considered skeleton documents, then the "nunaliit_skeleton" flag should be added to the
+"create" portion of the schema, as shown here:
+<pre>
+{
+   "_id": "myschema:placename",
+   "nunaliit_type": "schema",
+   "nunaliit_schema": "schema",
+   "name": "mySkeletonDoc",
+   "label": "My Skeleton Doc",
+   "isRootSchema": true,
+   "create": {
+       "content": {
+           "text": ""
+       },
+       "nunaliit_schema": "mySkeletonDoc",
+       "nunaliit_skeleton": true
+   },
+   "brief": ...,
+   "display": ...,
+   "form": ...
+}
+</pre>
 </p>
 
 <!-- .................................................................. -->
