@@ -19,6 +19,7 @@
 <li><a href="#webapp_event_types">Event Types</a>
 <ul>
 <li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
+<li><a href="#webapp_dispatcher_event_types_authCurrentUserDoc">authCurrentUserDoc</a></li>
 <li><a href="#webapp_dispatcher_event_types_authIsLoggedIn">authIsLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
@@ -70,9 +71,9 @@
 <li><a href="#webapp_dispatcher_event_types_start">start</a></li>
 <li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
 <li><a href="#webapp_dispatcher_event_types_userDocument">userDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_userDocumentComplete">userDocumentComplete</a></li>
 <li><a href="#webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_userFocusOn">userFocusOn</a></li>
+<li><a href="#webapp_dispatcher_event_types_userInfo">userInfo</a></li>
 <li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
 <li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></ul>
 </li>
@@ -423,6 +424,17 @@ those events. The dispatcher offers the following features:
 <h4><a name="webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></h4>
 <p>
 	This event is used to instruct maps to add a layer definition. 
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_authCurrentUserDoc">authCurrentUserDoc</a></h4>
+<p>
+	This event reports the user document (complete user document) of the user currently
+	logged in. This event is generally sent after the event "authLoggedIn". If a user
+	document is not available, or not accessible, then this event is not generated.
+	This event has the following attributes:
+	<ul>
+		<li>userDoc: Document associated with the currently logeed in user.</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_authIsLoggedIn">authIsLoggedIn</a></h4>
@@ -904,16 +916,6 @@ those events. The dispatcher offers the following features:
 
 <h4><a name="webapp_dispatcher_event_types_userDocument">userDocument</a></h4>
 <p>
-	This event contains the truncated version of a user document. This version of the user document
-	contains only information that can be released publicly about a user.
-	This event has the following attributes:
-	<ul>
-		<li>userDoc: Truncated version of the user document retrieved from the user database</li>
-	</ul>
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_userDocumentComplete">userDocumentComplete</a></h4>
-<p>
 	This event contains the full version of a user document. This version of the user document
 	contains all the information associated with a user. This information is personal and should
 	be restricted to the current user. In general, this event is sent only for the current user.
@@ -940,6 +942,16 @@ those events. The dispatcher offers the following features:
 		<li>docId: Document identifier of the document in focus</li>
 		<li>doc: Optional. Document in focus.</li>
 		<li>feature: Optional. Map feature associated with focus.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userInfo">userInfo</a></h4>
+<p>
+	This event contains the truncated version of a user document. This version of the user document
+	contains only information that can be released publicly about a user.
+	This event has the following attributes:
+	<ul>
+		<li>userInfo: Truncated version of the user document retrieved from the user database</li>
 	</ul>
 </p>
 
