@@ -59,6 +59,7 @@
 <li><a href="#webapp_dispatcher_event_types_playSoundOff">playSoundOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_playSoundOn">playSoundOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_replaceHash">replaceHash</a></li>
+<li><a href="#webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
@@ -788,6 +789,18 @@ those events. The dispatcher offers the following features:
 	This event has the following attributes:
 	<ul>
 		<li>hash: A String that is the new hash portion of the URL</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></h4>
+<p>
+	If the component nunaliit2.couchModule is used to geenrate a module, this event
+	is sent at the end of rendering to report the instance of ModuleDisplay that is
+	in use.
+	This event has the following attributes:
+	<ul>
+		<li>moduleDisplay: An Object which is the instance of ModuleDisplay in use to
+		generate the viewed module.</li>
 	</ul>
 </p>
 
