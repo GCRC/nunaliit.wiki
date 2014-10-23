@@ -2057,6 +2057,14 @@ Nunaliit framework:
 	to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
 	which should be set to a number that represents the maximum height in pixels. This widget
 	adds a link to expand and shrink the element.</li>
+	
+	<li><b>n2s_clickLogin</b> : When Nunaliit detects an element with the class
+	"n2s_clickLogin", it installs a click listener on the associated element. When the element
+	is clicked, the login form is shown.</li>
+	
+	<li><b>n2s_clickMapEdit</b> : When Nunaliit detects an element with the class
+	"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
+	is clicked, if a map si shown, it is changed into edit mode.</li>
 </ul>
 </p>
 
