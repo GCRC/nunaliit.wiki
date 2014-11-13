@@ -100,5 +100,9 @@ sudo ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enable
         ProxyPass / http://127.0.0.1:8080/
         ProxyPassReverse / http://127.0.0.1:8080/
 </VirtualHost>
+</pre>
 
+<p>Restart Apache2</p>
+<pre>
+sudo service apache2 restart
 </pre>
