@@ -79,10 +79,10 @@ sudo ln -s /etc/apache2/mods-available/reqtimeout.load /etc/apache2/mods-enabled
 sudo ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enabled/
 </pre>
 
-<p>Create a virtual host definition file in /etc/apache2/sites-available (make sure it looks something like nnn-whatever.conf where nnn is a number) and add something like the following to it (adjust for your atlas hostname, nunaliit port, directory path, etc.):</p>
+<p>Create a virtual host definition file in /etc/apache2/sites-available (make sure it looks something like 001-example.conf) and add something like the following to it (adjust for your atlas hostname, nunaliit port, directory path, etc.):</p>
 
 <pre>
-<VirtualHost *:80>
+&lt;VirtualHost *:80&gt;
         ServerAdmin admin@example.com
         ServerName example.com
 
@@ -92,14 +92,19 @@ sudo ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enable
 
         ProxyRequests Off
 
-        <Proxy *>
+        &lt;Proxy *&gt;
                 Order deny,allow
                 Allow from all
-        </Proxy>
+        &lt;/Proxy&gt;
 
         ProxyPass / http://127.0.0.1:8080/
         ProxyPassReverse / http://127.0.0.1:8080/
-</VirtualHost>
+&lt;/VirtualHost&gt;
+</pre>
+
+<p>Link to sites-enabled</p>
+<pre>
+ln -s /etc/apache2/sites-available/001-example.conf /etc/apache2/sites-enabled
 </pre>
 
 <p>Restart Apache2</p>
