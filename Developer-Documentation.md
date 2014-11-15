@@ -528,6 +528,13 @@ those events. The dispatcher offers the following features:
 <p>
 	This event is sent when a the content of a document is received. This event is sent whenever
 	the events "documentContentCreated" and "documentContentUpdated" are sent.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document.
+		</li>
+		<li>doc: Object. Content of document.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></h4>
@@ -535,6 +542,13 @@ those events. The dispatcher offers the following features:
 	This event is sent when a new document is created. This event differs
 	from the "documentCreated" event in that it includes the document
 	itself.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document that was created.
+		</li>
+		<li>doc: Object. Content of document that was created.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></h4>
@@ -542,24 +556,46 @@ those events. The dispatcher offers the following features:
 	This event is sent when an existing document is updated. This event differs
 	from the "documentUpdated" event in that it includes the document
 	itself.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document that was updated.
+		</li>
+		<li>doc: Object. Content of document that was updated.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentCreated">documentCreated</a></h4>
 <p>
 	This event is sent when a new document is created. This is triggered by
 	server-side code. This event includes only the document identifier.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document that was created.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentDeleted">documentDeleted</a></h4>
 <p>
 	This event is sent when an existing document is deleted. This is triggered by
 	server-side code. This event includes only the document identifier.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document that was deleted.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></h4>
 <p>
 	This event is sent when an existing document is updated. This is triggered by
 	server-side code. This event includes only the document identifier.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document that was updated.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_documentVersion">documentVersion</a></h4>
@@ -567,6 +603,13 @@ those events. The dispatcher offers the following features:
 	This event is sent when a new document revision is detected. This event should
 	only be sent to report the latest revision of a document. This event includes only
 	the document identifier and the detected revision.
+	This event has the following attributes:
+	<ul>
+		<li>docId: String. Identifier of the document.
+		</li>
+		<li>rev: String. Version of the document.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_editCancel">editCancel</a></h4>
