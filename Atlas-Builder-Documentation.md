@@ -2006,6 +2006,10 @@ Nunaliit framework:
 	used instead of the icon. Furthermore, when the icon or thumbnail is clicked by the user, the media
 	is displayed using a dialog.</li>
 
+	<li><b>n2s_insertFirstThumbnail</b> : When Nunaliit detects the class "n2s_insertFirstThumbnail", 
+	it replaces the content of the element with an &lt;img&gt; tag that points to the first thumbnail
+	found within the document in context. If no thumbnail is available, then the element is emptied.</li>
+
 	<li><b>n2s_insertHoverSoundIcon</b> : When Nunaliit detects an element with the class
 	"n2s_insertHoverSoundIcon", it verifies if a document is associated with a hover sound. If so,
 	it appends to the element with the class "n2s_insertHoverSoundIcon" an icon looking like a speaker.
