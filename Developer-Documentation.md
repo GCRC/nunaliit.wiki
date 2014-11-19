@@ -39,7 +39,8 @@
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureCreated">featureCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></li>
-<li><a href="#webapp_dispatcher_event_types_findOnMap">findOnMap</a></li>
+<li><a href="#webapp_dispatcher_event_types_find">find</a></li>
+<li><a href="#webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOn">focusOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOnSupplement">focusOnSupplement</a></li>
@@ -664,16 +665,27 @@ those events. The dispatcher offers the following features:
 	This event includes the complete document.
 </p>
 
-<h4><a name="webapp_dispatcher_event_types_findOnMap">findOnMap</a></h4>
+<h4><a name="webapp_dispatcher_event_types_find">find</a></h4>
 <p>
-	This event should be sent when a particular feature, on the map, is seeked by the user.
-	As a result of this event, the map should center on the desired feature and highlight
-	it for the user to see. The following attributes are required on this event:
+	This event should be sent when a particular document is seeked by the user.
+	As a result of this event, if a map or canvas is displayed, it should center 
+	make the features associated with the document more prominent to the user.
+	This event has the following attributes:
 	<ul>
-		<li>fid: Document identifier of the feature to be highlighted</li>
-		<li>x: X component (longitude) of the coordinate where the feature is to be found</li>
-		<li>y: Y component (latitude) of the coordinate where the feature is to be found</li>
-		<li>srsName: Name of coordinate system used to specify location of feature</li>
+		<li>docId: Document identifier of the document to be highlighted</li>
+		<li>doc: Document content</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></h4>
+<p>
+	This is a synchronous call to figure out if it makes sense to offer the user the option
+	to find a document. If a listener to this event computes that it is possible to find this
+	document, it sets the "isAvailable" flag to true.
+	This event has the following attributes:
+	<ul>
+		<li>doc: (Input) Document content</li>
+		<li>isAvailable: (Output) A boolean that should be initially false</li>
 	</ul>
 </p>
 
