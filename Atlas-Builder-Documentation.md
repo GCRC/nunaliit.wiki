@@ -1923,7 +1923,7 @@ is what the "display" field from the example above would look like:
 		{{#person}}
 			&lt;div&gt;
 				&lt;div class="label n2_localize"&gt;Person&lt;/div&gt;
-				&lt;div class="value n2s_preserveSpaces"&gt;{{.}}&lt;/div&gt;
+				&lt;div class="value"&gt;{{.}}&lt;/div&gt;
 				&lt;div class="end"&gt;&lt;/div&gt;
 			&lt;/div&gt;
 		{{/person}}
