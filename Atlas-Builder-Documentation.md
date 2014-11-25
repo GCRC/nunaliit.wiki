@@ -1909,17 +1909,24 @@ is what the "display" field from the example above would look like:
 		{{#name}}
 			&lt;div&gt;
 				&lt;div class="label n2_localize"&gt;Name&lt;/div&gt;
-				&lt;div class="value"&gt;{{name}}&lt;/div&gt;
+				&lt;div class="value"&gt;{{.}}&lt;/div&gt;
 				&lt;div class="end"&gt;&lt;/div&gt;
 			&lt;/div&gt;
 		{{/name}}
 		{{#description}}
 			&lt;div&gt;
 				&lt;div class="label n2_localize"&gt;Description&lt;/div&gt;
-				&lt;div class="value n2s_preserveSpaces"&gt;{{description}}&lt;/div&gt;
+				&lt;div class="value n2s_preserveSpaces"&gt;{{.}}&lt;/div&gt;
 				&lt;div class="end"&gt;&lt;/div&gt;
 			&lt;/div&gt;
 		{{/description}}
+		{{#person}}
+			&lt;div&gt;
+				&lt;div class="label n2_localize"&gt;Person&lt;/div&gt;
+				&lt;div class="value n2s_preserveSpaces"&gt;{{.}}&lt;/div&gt;
+				&lt;div class="end"&gt;&lt;/div&gt;
+			&lt;/div&gt;
+		{{/person}}
 	{{/place}}
 &lt;/div&gt;
 </pre>
@@ -1940,7 +1947,7 @@ is what the "display" field from the example above would look like:
 			&lt;div class="end"&gt;&lt;/div&gt;
 		&lt;/div&gt;
 		&lt;div&gt;
-			&lt;select class="{{#:input}}testvalue{{/:input}}"&gt;
+			&lt;select class="{{#:input}}person{{/:input}}"&gt;
 				&lt;option value="amos"&gt;Amos&lt;/option&gt;
 				&lt;option value="jp"&gt;JP&lt;/option&gt;
 				&lt;option value="peter"&gt;Peter&lt;/option&gt;
