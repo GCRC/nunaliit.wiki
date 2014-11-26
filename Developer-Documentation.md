@@ -1294,7 +1294,7 @@ loaded correctly.</p>
 <h3><a name="webapp_customWidget">Custom Widget</a></h3>
 
 <p>It is possible to create custom widgets to add to the standard display offered by Nunaliit.
-For a custom widgets to be displayed properly, they must be declared in a module document
+For custom widgets to be displayed properly, they must be declared in a module document
 and Javascript code must be supplied to handle them.</p>
 
 <p>A custom widget must have a unique type. The type is a string. Since Nunaliit is providing
