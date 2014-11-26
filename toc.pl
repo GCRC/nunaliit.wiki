@@ -69,6 +69,11 @@ sub TocFromFile
 			}
 		}
 	}
+
+	if( $opened > 0 ){
+		print qq|</li>\n|;
+		--$opened;	
+	}	
 	
 	while( $currentLevel > $firstLevel ){
 		print qq|</ul>\n</li>\n|;
