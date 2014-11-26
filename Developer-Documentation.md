@@ -1328,7 +1328,7 @@ The following is an example of a module document that invokes a widget of type "
 		,"search":{
 			"disabled":false
 		}
-		,"widgtes": [
+		,"widgets": [
 			{
 				"type": "abc_legend"
 				,"text": "Testing ABC Legend"
@@ -1348,10 +1348,10 @@ element in a widget object is "type". All others are defined by the widget handl
 <p>The detection of a widget handler and the calling of it is done via the dispatcher. Two events
 are used for this purpose:
 <ul>
-	<li>widgetIsTypeAvailable : This event is used by Nunaliit to find out if a widget handler
+	<li><b>widgetIsTypeAvailable</b> : This event is used by Nunaliit to find out if a widget handler
 	is available to support the requested widget type and options. If a handler is available, then
 	handler is called for displaying the widget using the event "widgetDisplay"</li>
-	<li>widgetDisplay : This event is used to notify a widget handler to draw the desired widget.</li>
+	<li><b>widgetDisplay</b> : This event is used to notify a widget handler to draw the desired widget.</li>
 </ul>
 </p>
 
