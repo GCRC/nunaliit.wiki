@@ -31,6 +31,8 @@
 <li><a href="#webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentCreated">documentCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentDeleted">documentDeleted</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentListQuery">documentListQuery</a></li>
+<li><a href="#webapp_dispatcher_event_types_documentListResults">documentListResults</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentVersion">documentVersion</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
@@ -97,6 +99,12 @@
 <li><a href="#webapp_customWidget_module">Module Document</a></li>
 <li><a href="#webapp_customWidget_events">Widget Events</a></li>
 <li><a href="#webapp_customWidget_nunaliitCustom">Nunaliit Custom</a></li>
+</ul>
+</li>
+<li><a href="#webapp_customDocumentList">Custom Document List</a>
+<ul>
+<li><a href="#webapp_customDocumentList_htmlClasses">HTML Classes</a></li>
+<li><a href="#webapp_customDocumentList_nunaliitCustom">Nunaliit Custom</a></li>
 </ul>
 </li>
 </ul>
@@ -601,6 +609,48 @@ those events. The dispatcher offers the following features:
 	This event has the following attributes:
 	<ul>
 		<li>docId: String. Identifier of the document that was deleted.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentListQuery">documentListQuery</a></h4>
+<p>
+	This event is sent when a list of documents is required. This event includes
+	the list type and the list name. When the list of documents is available, it is
+	sent via the event "documentListResults".
+	This event has the following attributes:
+	<ul>
+		<li>listType: String. Method used to retrieve a list. The Nunaliit framework
+		defines only: 'layer'.
+		</li>
+		<li>listName: String. Name of the list. This is dependent on the list type. For
+		the type 'layer', this is the identifier for the layer to be retrieve. As well,
+		for type 'layer', this can be a comma seperated list of layer identifiers.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_documentListResults">documentListResults</a></h4>
+<p>
+	This event is sent when a list of documents has been requested and retrieved. This is
+	an answer to the event "documentListQuery". This event includes the list type and the 
+	list name that were requested in the query. It also includes a list of document ids that
+	are the results of the query. Also, it is possible that the component where this message
+	originates also have the documents. If this is the case, the event also includes the
+	documents themselves.
+	This event has the following attributes:
+	<ul>
+		<li>listType: String. Method used to retrieve a list. The Nunaliit framework
+		defines only: 'layer'.
+		</li>
+		<li>listName: String. Name of the list. This is dependent on the list type. For
+		the type 'layer', this is the identifier for the layer to be retrieve. As well,
+		for type 'layer', this can be a comma seperated list of layer identifiers.
+		</li>
+		<li>docIds: Array of Strings. Identifiers of the documentd that match the original
+		query.
+		</li>
+		<li>docs: (Optional) Array of Objects. Documents that match the original query.
 		</li>
 	</ul>
 </p>
@@ -1427,3 +1477,95 @@ window.nunaliit_custom.configuration = function(config, callback){
 <p>It is important to note that the content element must not be overwritten. Instead, widgets must
 append themselves to the content element since many other widgets are present.</p>
 
+<!-- =========================================================================================== -->
+<h3><a name="webapp_customDocumentList">Custom Document List</a></h3>
+
+<p>It is possible to create custom document lists. This is useful for application where different
+relations want to be explored.</p>
+
+<p>A custom document list must have a unique type. The type is a string. Since Nunaliit is providing
+document lists from the stock implementation, it is important that the designer of a custom 
+document list chooses a name that will not collide with any other. Therefore, a naming method using a 
+specific prefix is preferred.
+For example, if your company is named "ABC" and you are developping a special document list, an
+acceptable list type would be "abc_tags"</p>
+
+<h4><a name="webapp_customDocumentList_htmlClasses">HTML Classes</a></h4>
+
+<p>In general, a list of documents is displayed via the use of a special HTML class 
+(n2s_insertDocumentList) interpreted by Nunaliit. To include the special document list 
+in the module introduction page, one should add the following HTML fragment to the 
+introduction content:
+
+<pre>
+	&lt;div class="n2s_insertDocumentList" n2-list-type="abc_tags" n2-list-name="public"&gt;&lt;/div&gt;
+</pre>
+</p>
+
+
+<h4><a name="webapp_customDocumentList_nunaliitCustom">Nunaliit Custom</a></h4>
+
+<p>The creation of new document lists requires some Javascript code. This section shows how
+a new document list can be designed within the file named "nunaliit_custom.js". The implementation
+of new document lists is not restricted to this file. However, this is the less disruptive location.
+In the following example, a document list of type "abc_tags" is developed, where all documents
+associated with a layer identifier (specified using the attribute "n2-list-name") are retrieved and
+returned as results:
+
+<pre>
+;(function($,$n2){
+
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+var DH = 'nunaliit_custom';
+var atlasDesign = null;
+var dispatchService = null;
+
+function handleDocumentListQuery(m){
+	if( m.listType === 'abc_tags' ){
+		var layerId = m.listName;
+		
+		atlasDesign.queryView({
+			viewName: 'layers'
+			,startkey: layerId
+			,endkey: layerId
+			,include_docs: true
+			,onSuccess: function(rows){
+				var docIds = [];
+				var docs = [];
+				for(var i=0,e=rows.length; i&lt;e; ++i){
+					docIds.push( rows[i].id );
+					docs.push( rows[i].doc );
+				};
+				dispatchService.send(DH,{
+					type: 'documentListResults'
+					,listType: m.listType
+					,listName: m.listName
+					,docIds: docIds
+					,docs: docs
+				});
+			}
+			,onError: function(err){
+				$n2.log('Unable to retrieve document list ('+m.listType+'/'+m.listName+')',err);
+			}
+		});
+	};
+};
+
+// This is the a custom function that can be installed and give opportunity
+// for an atlas to configure certain components before modules are displayed
+window.nunaliit_custom.configuration = function(config, callback){
+	
+	atlasDesign = config.atlasDesign;
+	
+	dispatchService = config.directory.dispatchService;
+	if( dispatchService ){
+		dispatchService.register(DH,'documentListQuery',handleDocumentListQuery);
+	};
+	
+	callback();
+};
+
+})(jQuery,nunaliit2);
+</pre>
+</p>

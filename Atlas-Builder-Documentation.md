@@ -2076,6 +2076,14 @@ Nunaliit framework:
 	<li><b>n2s_clickMapEdit</b> : When Nunaliit detects an element with the class
 	"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
 	is clicked, if a map si shown, it is changed into edit mode.</li>
+	
+	<li><b>n2s_insertDocumentList</b> : When Nunaliit detects an element with the class
+	"n2s_insertDocumentList", it empties the element and replaces its content with a list
+	of reference links according to the requested list. The list of documents displayed is
+	based on the list type and a name. The list type is specified using the attribute "n2-list-type".
+	The list name is specified using the attribute "n2-list-name". The Nunaliit framework provides
+	the list type "layer". When "layer" is specified as the list type, the list name should
+	be a comma-seperated list of layer identifiers.</li>
 </ul>
 </p>
 
