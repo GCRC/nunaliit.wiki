@@ -1377,26 +1377,24 @@ function handleWidgetIsAvailable(m){
 function handleWidgetDisplay(m){
 	if( m.widgetType === 'abc_legend' ){
 		
-		var text = '';
+		var $content = $('#'+m.contentId);
+		var label = "Default widget label";
 		if( m.widgetOptions ){
 			if( m.widgetOptions.text ){
-				text = m.widgetOptions.text; // option taken from module document
+				label = m.widgetOptions.text;
 			};
 		};
-
-		// Here is the display code...
 		
-		// The widget must be appended to the content element		
-		var $content = $('#'+options.contentId);
-
 		var id = $n2.getUniqueId();
 		
 		var $div = $('&lt;div&gt;')
 			.attr('id',id)
-			.text(text)
+			.text(label)
 			.css('position','absolute')
 			.css('bottom','0px')
 			.css('left','0px')
+			.css('color','#000000')
+			.css('background-color','#ffffff')
 			.appendTo($content);
 		
 		$('&lt;button&gt;')

@@ -1984,9 +1984,9 @@ Nunaliit framework:
 	accepted using a &lt;textarea&gt; tag in the "form" of the schema. This way, newline characters
 	inserted by users during document editting are displayed in other perspectives.</li>
 
-	<li><b>n2_briefDisplay</b> : A HTML element with this class must contain only one child, which is
+	<li><b>n2s_briefDisplay</b> : A HTML element with this class must contain only one child, which is
 	a text node. The content of the text node should be the identifier for a database document. When the
-	Nunaliit framework detects the class "n2_briefDisplay", it replaces the content of the element with
+	Nunaliit framework detects the class "n2s_briefDisplay", it replaces the content of the element with
 	a brief description of the referenced document.</li>
 
 	<li><b>n2s_referenceLink</b> : A HTML element with this class must contain only one child, which is
