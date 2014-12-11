@@ -94,6 +94,15 @@
 <li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
 </ul>
 </li>
+<li><a href="#atlas_dates">Handling of Dates</a>
+<ul>
+<li><a href="#atlas_dates_syntax">Date Syntax</a></li>
+<li><a href="#atlas_dates_structure">Object Structure</a></li>
+<li><a href="#atlas_dates_form">Schema Form</a></li>
+<li><a href="#atlas_dates_display">Schema Display</a></li>
+<li><a href="#atlas_dates_search">Searching for Dates</a></li>
+</ul>
+</li>
 <li><a href="#atlas_l10n">Multi-Language Support</a>
 <ul>
 <li><a href="#atlas_l10n_ui">User Interface Strings</a></li>
@@ -3287,6 +3296,172 @@ the user that the widget can be used to search the atlas. By the default, the te
 	customService.setOption('searchWidgetText','Search');
 </pre>
 </p>
+
+<!-- ****************************************************************** -->
+<h2><a name="atlas_dates">Handling of Dates</a></h2>
+
+<p>The Nunaliit Atlas Framework provides the ability to record and display
+dates, and query documents based on dates recorded in them. The interpretation of 
+dates within the framework attempts to mimick the way dates are conveyed by humans
+to facilitate the process of recording them.</p>
+
+<p>In Nunaliit, all recorded dates are interpreted as a time interval. As a result,
+the precision of the time interval is proportional to the precision of the given date.
+For example:
+<ul>
+	<li>If a user was to record a date simply as a year like "2009", Nunaliit interprets this
+	as a time interval spanning from January 1st, 2009 to December 31st, 2009.</li>
+	<li>If a user was to record a date using a year-month format, such as "2009-08", Nunaliit 
+	interprets this as a time interval spanning from August 1st, 2009 to August 31st, 2009.</li>
+	<li>If a user was to record a date using a format that specifies minutes, such as 
+	"2009-08-05 10:02", Nunaliit interprets this as a time interval spanning from 10:02:00 to 
+	10:02:59 on August 5th, 2009.</li>
+</ul>
+</p>
+
+<p>Within Nunaliit, in every instance where a date is accepted, a date range can be provided.
+A date range differs from a date in that instead of a single instance of a date, two dates
+are provided: one to define the start of the range and one to define the end. A date range is
+generally displayed as two dates separated by a slash character, such as "2009/2011". In this
+example, Nunaliit would interpret this instance as a time interval from January 1st, 2009 tp
+December 31st, 2011.</p>
+
+<p>Nunaliit also supports the concept of "on-going" date intervals. An on-going date refers to
+an activity which has began at a set point in the past, but continues to the present, without
+a set ending time. For example, if one wanted to record the fact that someone has been employed
+since 2008, and is still employed to this day, one could record "2008/-" in any location where a
+date is accepted. In this example, Nunaliit would interpret the date as a time interval that spans
+from January 1st, 2008 to now.</p>
+
+<p>Because of this interpretation of time, it is useless to build forms that ask for a start and end
+date. Instead, one date entry is preferred where the time interval can be expressed more fully.</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h3><a name="atlas_dates_syntax">Date Syntax</a></h3>
+
+<p>When entering a date on a form, in a date field, a number of acceptable syntax is allowed
+to the user. Any date field accepts a time-interval. Here is the definition of a time-interval:
+<pre>
+  time-interval := date-time '/' date-time-or-now
+                 | date-time;
+
+  date-time-or-now := date-time
+                    | '-';
+
+  date-time := date [ time ]
+  
+  date := YYYY-MM-DD
+        | YYYY-MM
+        | YYYY;
+  
+  time := hh:mm:ss
+        | hh:mm;
+</pre>
+</p>
+
+<p>Examples of entries that meet this syntax:
+<ul>
+	<li>2001-03-11 22:05</li>
+	<li>2003-04-19 / -</li>
+	<li>1990 / 1999</li>
+</ul>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h3><a name="atlas_dates_structure">Object Structure</a></h3>
+
+<p>Nunaliit indexes all dates found in every document stored in the database.
+This allows to find any document that match a queried date interval. For this
+process to work correctly, dates must be recorded in structure format recognized
+by the framework.</p>
+
+<p>A date element has the following structure:
+<pre>
+{
+	"nunaliit_type":"date"
+	,"date": "2002 / -"
+	,"min": 1009861200000
+	,"max": 1009861200000
+	,"ongoing": true
+	,"index": 23
+}
+</pre>
+<ul>
+	<li><b>nunaliit_type</b> : For a date structure, this must be set to "date".</li>
+	<li><b>date</b> : This is the string that was originally entered by the user. This is useful
+	in case the user wishes to edit and modify the original date.</li>
+	<li><b>min</b> : This is a number that represents the lower boundary time of the date
+	interval. The time is represented as the number of seconds, since January 1st, 1970.</li>
+	<li><b>max</b> : This is a number that represents the higher boundary time of the date
+	interval. The time is represented as the number of seconds, since January 1st, 1970. If
+	the attribute "ongoing" is set (true), then "max" is not required.</li>
+	<li><b>ongoing</b> : This is a boolean. If set, it means that the date is on-going. In this
+	case, the "max" parameter is superfluous.</li>
+	<li><b>index</b> : This is a number used by the Nunaliit framework to index the date
+	intervals. When a date is saved to the database, this parameter must not be present.
+	Only the Nunaliit server should be populating this attribute.</li>
+</ul>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h3><a name="atlas_dates_form">Schema Form</a></h3>
+
+<p>Populating a date structure in a document is facilitated by the use of a schema form.
+In schema forms, a special date field is provided to manage date elements. The following
+document structure helps illustrate the example:
+<pre>
+{
+	"_id": "xxx"
+	,"_rev": "yyy"
+	,"employment":{
+		"period":{
+			"nunaliit_type":"date"
+			,"date": "2002 / -"
+			,"min": 1009861200000
+			,"max": 1009861200000
+			,"ongoing": true
+			,"index": 23
+		}
+	}
+}
+</pre>
+</p>
+
+<p>Based on the previous document structure, the following schema form would manage
+the date element:
+<pre>
+{{#employment}}
+	Date: {{#:field}}period,date{{/:field}}
+{{/employment}}
+</pre>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h3><a name="atlas_dates_display">Schema Display</a></h3>
+
+<p>Since a copy of the string entered by the original user is saved in the "date" attribute,
+displaying a date interval requires only the display of that attribute. The following schema
+display is based on the previous example:
+<pre>
+{{#employment}}
+	{{#period}}
+		Date: {{date}}
+	{{/period}}
+{{/employment}}
+</pre>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h3><a name="atlas_dates_search">Searching for Dates</a></h3>
+
+<p>The search box (the one used for text search) can be utilized to query
+for documents that match a date interval. In a search box, a date or a date
+range can be entered along with other search terms.</p>
+
+<p>For example, the search terms "test 1980/1990" would return all documents
+that contain the word "test" and had a date that intersects with the period
+from 1-Jan-1980 to 31-Dec-1990.</p>
+
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_l10n">Multi-Language Support</a></h2>
