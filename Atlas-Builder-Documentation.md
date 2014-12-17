@@ -71,6 +71,11 @@
 <li><a href="#atlas_content_user_roles">User Roles</a></li>
 </ul>
 </li>
+<li><a href="#atlas_widget">Module Widgets</a>
+<ul>
+<li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
+</ul>
+</li>
 <li><a href="#atlas_custom">Atlas Customization</a>
 <ul>
 <li><a href="#atlas_custom_service">Custom Service</a></li>
@@ -1339,6 +1344,7 @@ be displayed.</p>
 				,"initiallyOpened": false
 			}
 		}
+		,"canvas": null
 		,"display":{
 			"defaultSchemaName":"genericDoc" 
 		}
@@ -1349,6 +1355,13 @@ be displayed.</p>
 		,"search":{
 			"disabled":false
 		}
+		,"widgets":[
+			{
+				"type": "createDocument"
+				,"showAsLink": true
+				,"containerId": "module_title_bar"
+			}
+		]
 	}
 }
 </pre>
@@ -1389,6 +1402,17 @@ relating to a module. The keys that can be specified in a module object are:
 	<li><b>search</b> : If specified, this object is used to provide configuration information
 	to the search service. The key "disabled" can be defined, which specifies
 	if the search bar will be included in the display of the module.</li>
+
+	<li><b>widgets</b> : If specified, this array is used to provide define additional widgets
+	displayed by the module. A widget is a graphical representation which may include controls.
+	The array contains object, each of which must have the compulsory attribute "type". The
+	widget type defines what widget is added to the display of the module. The order of the
+	array defines the order in which the widgets are created. All other attributes in the widget
+	definition object are dependent on the type of the requested widget.</li>
+
+	<li><b>canvas</b> : If specified, this object defines the main canvas (map, graph) of the
+	module. This option is mutually exclusive with the "map" attribiute. Therefore, one must
+	specify "map" or "canvas", but not both.</li>
 </ul>
 </p>
 
@@ -2459,6 +2483,46 @@ control access are:
 	<li><b>&lt;atlas&gt;_user</b>: This atlas role should be given to "Atlas Users" and
 	is useful only for a "locked-down" atlas. A locked-down atlas restricts the creation
 	of new documents to Atlas Users.</li>
+</ul>
+</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="atlas_widget">Module Widgets</a></h2>
+
+<p>Widgets are graphical representations,
+which may include controls, that can be added to the rendered display in Nunaliit.
+Widgets can be defined in a module document using the "widgets" array. Each entry
+in this array is a configuration definition for a particular widget. This section
+deals with the widgets offered by Nunaliit and the required configuration objects.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_createDocument">Create Document Widget</a></h3>
+
+<p>The create document widget adds a button to the display. When the button is pressed
+by the user, the process of creating a new document is initiated.</p>
+
+<p>The configuration object for the create document widget is examplified here:
+<pre>
+	{
+		"type": "createDocument"
+		,"showAsLink": true
+		,"containerId": "module_title_bar"
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>type</b> : This is a required attribute and must be set to the string "createDocument"</li>
+	
+	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
+	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
+	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
+	
+	<li><b>containerId</b> : This is an optional string attribute. By default, if this attribute is
+	not defined, the widget is added to the DOM tree as a child of the content element. If this
+	attribute is defined, it specifies the identifier of the element where the widget should be
+	appended.</li>
 </ul>
 </p>
 
