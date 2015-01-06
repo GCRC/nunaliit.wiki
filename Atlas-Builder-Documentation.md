@@ -1357,7 +1357,7 @@ be displayed.</p>
 		}
 		,"widgets":[
 			{
-				"type": "createDocument"
+				"widgetType": "createDocument"
 				,"showAsLink": true
 				,"containerId": "module_title_bar"
 			}
@@ -1405,7 +1405,7 @@ relating to a module. The keys that can be specified in a module object are:
 
 	<li><b>widgets</b> : If specified, this array is used to provide define additional widgets
 	displayed by the module. A widget is a graphical representation which may include controls.
-	The array contains object, each of which must have the compulsory attribute "type". The
+	The array contains object, each of which must have the compulsory attribute "widgetType". The
 	widget type defines what widget is added to the display of the module. The order of the
 	array defines the order in which the widgets are created. All other attributes in the widget
 	definition object are dependent on the type of the requested widget.</li>
@@ -2504,25 +2504,25 @@ by the user, the process of creating a new document is initiated.</p>
 <p>The configuration object for the create document widget is examplified here:
 <pre>
 	{
-		"type": "createDocument"
-		,"showAsLink": true
+		"widgetType": "createDocument"
 		,"containerId": "module_title_bar"
+		,"showAsLink": true
 	}
 </pre>
 </p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>type</b> : This is a required attribute and must be set to the string "createDocument"</li>
-	
-	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
-	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
-	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
+	<li><b>widgetType</b> : This is a required attribute and must be set to the string "createDocument"</li>
 	
 	<li><b>containerId</b> : This is an optional string attribute. By default, if this attribute is
 	not defined, the widget is added to the DOM tree as a child of the content element. If this
 	attribute is defined, it specifies the identifier of the element where the widget should be
 	appended.</li>
+	
+	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
+	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
+	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
 </ul>
 </p>
 
