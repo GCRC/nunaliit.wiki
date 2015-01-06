@@ -1254,7 +1254,7 @@ is an example of a module document that invokes a canvas of type "abc_graph":
 			"disabled":false
 		}
 		,"canvas": {
-			"type": "abc_graph"
+			"canvasType": "abc_graph"
 			,"text": "Testing ABC Graph"
 		}
 	}
@@ -1264,7 +1264,7 @@ is an example of a module document that invokes a canvas of type "abc_graph":
 </p>
 
 <p>The above example shows an option ("text") destined for the canvas handler. The only mandatory
-element in the canvas object is "type". All others are defined by the canvas handler.</p>
+element in the canvas object is "canvasType". All others are defined by the canvas handler.</p>
 
 <h4><a name="webapp_customCanvas_events">Canvas Events</a></h4>
 
@@ -1380,7 +1380,7 @@ The following is an example of a module document that invokes a widget of type "
 		}
 		,"widgets": [
 			{
-				"type": "abc_legend"
+				"widgetType": "abc_legend"
 				,"text": "Testing ABC Legend"
 			}
 		]
@@ -1391,7 +1391,7 @@ The following is an example of a module document that invokes a widget of type "
 </p>
 
 <p>The above example shows an option ("text") destined for the widget handler. The only mandatory
-element in a widget object is "type". All others are defined by the widget handler, itself.</p>
+element in a widget object is "widgetType". All others are defined by the widget handler, itself.</p>
 
 <h4><a name="webapp_customWidget_events">Widget Events</a></h4>
 
