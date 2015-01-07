@@ -2489,24 +2489,70 @@ control access are:
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_widget">Module Widgets</a></h2>
 
-<p>Widgets are graphical representations,
-which may include controls, that can be added to the rendered display in Nunaliit.
-Widgets can be defined in a module document using the "widgets" array. Each entry
-in this array is a configuration definition for a particular widget. This section
-deals with the widgets offered by Nunaliit and the required configuration objects.</p>
+<p>Widgets are graphical representations, which may include controls, that can be added to 
+the rendered display in Nunaliit. Widgets can be defined in a module document using the 
+"widgets" array. Each entry in this array is a widget definition for a particular widget, 
+which includes configuration information.</p>
+
+<p>The following example shows a portion of the module definition which includes configuration
+of widgets:
+<pre>
+	{
+		...
+		"widgets":[
+			{
+				"widgetType": "example_abc"
+				,"containerId": "elemId"
+			}
+			,{
+				"widgetType": "example_def"
+				,"containerClass": "aDisplayClass"
+			}
+		]
+		...
+	}
+</pre>
+</p>
+
+<p>Every widget definition includes a compulsory attribute: "widgetType". This attribute is a
+string which identifies the type of widget the user is interested in having displayed by Nunaliit.
+There are a number of pre-defined widget types. It is also possible to have custom widget types
+implemented by an atlas. In all cases, if a widget definition includes a widget type which is not
+recognized, the definition is ignored and the expected widget is not displayed.</p>
+
+<p>A widget definition can optionally include an attribute named "containerId". This attribute is a
+string, which should be set to an HTML element identifier (id). This indicates to
+Nunaliit where the widget should be displayed. If the element associated with the identifier is not found, 
+then the widget is not displayed.</p>
+
+<p>A widget definition can optionally include an attribute named "containerClass". This attribute is a
+string, which should be set a class name found on one or multiple HTML elements. When the container 
+class attribute is specified, the entire HTML tree is searched for elements that indicate this class 
+name. For each found element, a widget is created and appended to the element. If no element is not 
+found with the specified class name, then the widget is not displayed.</p>
+
+<p>If a widget definition does not include a "containerId" attribute nor a "containerClass" attribute,
+then one instance of the widget is created at the default location, which is the content pane found in
+the layout.</p>
+
+<p>Besides the attributes specified above, a number of other attributes can or must be specified. However,
+these other attributes are dependent on the widget type and are imposed by each widget. Refer to the
+documentation associated with each widget type.</p>
+
+<p>This remainder of this section deals with the widgets offered by Nunaliit and the requirements for 
+the associated configuration objects.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_createDocument">Create Document Widget</a></h3>
 
-<p>The create document widget adds a button to the display. When the button is pressed
+<p>The "create document" widget adds a button to the display. When the button is pressed
 by the user, the process of creating a new document is initiated.</p>
 
 <p>The configuration object for the create document widget is examplified here:
 <pre>
 	{
 		"widgetType": "createDocument"
-		,"containerId": "module_title_bar"
-		,"showAsLink": true
+		,"showAsLink": false
 	}
 </pre>
 </p>
@@ -2515,15 +2561,21 @@ by the user, the process of creating a new document is initiated.</p>
 <ul>
 	<li><b>widgetType</b> : This is a required attribute and must be set to the string "createDocument"</li>
 	
-	<li><b>containerId</b> : This is an optional string attribute. By default, if this attribute is
-	not defined, the widget is added to the DOM tree as a child of the content element. If this
-	attribute is defined, it specifies the identifier of the element where the widget should be
-	appended.</li>
-	
 	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
 	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
 	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
 </ul>
+</p>
+
+<p>If you wish to have the create document widget displayed in the module title bar, the
+following definition is probably preferred:
+<pre>
+	{
+		"widgetType": "createDocument"
+		,"containerClass": "nunaliit_module_title"
+		,"showAsLink": true
+	}
+</pre>
 </p>
 
 <!-- ****************************************************************************** -->
