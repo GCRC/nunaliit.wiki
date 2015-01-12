@@ -1354,6 +1354,7 @@ be displayed.</p>
 		}
 		,"search":{
 			"disabled":false
+			,"constraint": null
 		}
 		,"widgets":[
 			{
@@ -1400,8 +1401,11 @@ relating to a module. The keys that can be specified in a module object are:
 	specifying the name of a schema to be included at the creation process.</li>
 
 	<li><b>search</b> : If specified, this object is used to provide configuration information
-	to the search service. The key "disabled" can be defined, which specifies
-	if the search bar will be included in the display of the module.</li>
+	to the search service. The attribute "disabled" (boolean) can be defined, which specifies
+	if the search bar will be included in the display of the module. The attribute "constraint",
+	if specified, is a string which identifies the constraint imposed on the search results. If
+	a layer identifier is specified, then only documents posted on that layer are reported from
+	in search results.</li>
 
 	<li><b>widgets</b> : If specified, this array is used to provide define additional widgets
 	displayed by the module. A widget is a graphical representation which may include controls.
