@@ -1046,19 +1046,26 @@ those events. The dispatcher offers the following features:
 
 <h4><a name="webapp_dispatcher_event_types_selected">selected</a></h4>
 <p>
-	This event instructs the various observers that a document is selected.
-	'Selection' refers to an active interest in finding out details about a document.
+	This event instructs the various observers that one or multiple documents are selected.
+	'Selection' refers to an active interest in finding out details about documents.
 	In the user interface, this action is usually as a result of clicking on a map feature
 	or pushing a button requesting for details. By default, a selected event is generated as
 	a result of a 'userSelect' event by the event service. This behaviour can be modified if
 	the user's selection should be translated before the Nunaliit's widgets react. This event
 	contains the following attributes:
 	<ul>
-		<li>docId: Document identifier of the document selected</li>
+		<li>docId: Identifier for the selected document</li>
+		<li>docIds: Identifiers for the selected documents</li>
 		<li>doc: Optional. Document selected.</li>
+		<li>docs: Optional. Documents selected.</li>
 		<li>feature: Optional. Map feature associated with selection.</li>
 	</ul>
 </p>
+<p>This event MUST supply one of the two attributes: docId or docIds. The attributes "doc" and
+"docs" are optional. However, "doc" should only be supplied if "docId" is present. Similarly,
+"docs" should only be supplied if "docIds" is present.
+</p>
+<p>If future versions of Nunaliit, the attributes "doc" and "docId" might become obsolete.</p>
 
 <h4><a name="webapp_dispatcher_event_types_selectedSupplement">selectedSupplement</a></h4>
 <p>
