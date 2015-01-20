@@ -1497,7 +1497,7 @@ object associated with a WMS layer must specify the following options:
 </p>
 
 <p>A "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
-object associated with a OMS layer does not require any other option. However, the following options can be specified:
+object associated with a OSM layer does not require any other option. However, the following options can be specified:
 <ul>
 	<li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer</li>
 </ul>
