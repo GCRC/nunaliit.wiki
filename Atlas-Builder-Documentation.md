@@ -1484,15 +1484,17 @@ depending on the type of background. The possible background types are: "Bing", 
 </p>
 
 <p>A "wms" background layer refers to a layer that is served from a WMS server. The
-object associated with a WMS layer must specify the following options:
+object associated with a WMS layer can specify the following options:
 <ul>
-	<li><b>url</b> : The URL of the WMS server</li>
+	<li><b>url</b> : Required. The URL of the WMS server</li>
 
 	<li><b>layers</b> : Required. A string containing a list of comma-separated layer names, to
 	be assembled by the WMS server.</li>
 
 	<li><b>styles</b> : Required. A string containing a list of comma-separated style names, to
 	apply style to each named layer.</li>
+
+	<li><b>srsName</b> : Optional. Sets the projection associated with the layer.</li>
 </ul>
 </p>
 
