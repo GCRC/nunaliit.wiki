@@ -129,7 +129,17 @@
 <li><a href="#atlas_tools">Atlas Tools</a>
 <ul>
 <li><a href="#atlas_tools_approval">Approval Page</a></li>
-<li><a href="#atlas_tools_modification">Modification Tool</a></li>
+<li><a href="#atlas_tools_modification">Modification Tool</a>
+<ul>
+<li><a href="#atlas_tools_modification_js_filtering">Javascript Filtering</a></li>
+<li><a href="#atlas_tools_modification_js_transform">Document Transformation</a></li>
+<li><a href="#atlas_tools_modification_filter_examples">Filter Examples</a>
+<ul>
+<li><a href="#atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#importing_data">Importing Data</a>
@@ -3977,7 +3987,7 @@ a single document.</li>
 tool.</li>
 </ul>
 
-<h4>Javascript Filtering</h4>
+<h4><a name="atlas_tools_modification_js_filtering">Javascript Filtering</a></h4>
 
 <p>When creating a new query or when refining an existing query, it is possible to use a
 Javascript function to filter the documents to be selected. This is a very powerful approach
@@ -4000,7 +4010,7 @@ function(doc){
 </pre>
 </p>
 
-<h4>Document Transformation</h4>
+<h4><a name="atlas_tools_modification_js_transform">Document Transformation</a></h4>
 
 <p>When transforming documents from a query, a Javascript function is used to perform the
 modifications. The Javascript function is given three arguments:
@@ -4027,6 +4037,50 @@ function(doc,onTransformedFn,onSkippedFn){
 };
 </pre>
 </p>
+
+<h4><a name="atlas_tools_modification_filter_examples">Filter Examples</a></h4>
+
+<h5><a name="atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></h5>
+
+<pre>
+function(doc){
+    if( doc 
+     && doc.nunaliit_geom ){
+        if( !doc.nunaliit_geom.wkt ){
+            return true;
+        };
+
+        var geom = OpenLayers.Geometry.fromWKT(doc.nunaliit_geom.wkt);
+        if( !geom ){
+            return true;
+        } else if( !isValidOlGeom(geom) ) {
+            return true;
+        };
+    };
+
+    function isValidOlGeom(geom){
+        if( geom.components ){
+            for(var i=0,e=geom.components.length; i&lt;e; ++i){
+                var c = geom.components[i];
+                if( !isValidOlGeom(c) ){
+                    return false;
+                };
+            };
+        } else {
+            if( geom.x !== geom.x ){
+                return false;
+            };
+            if( geom.y !== geom.y ){
+                return false;
+            };
+        };
+	
+        return true;
+    };
+
+    return false;
+}
+</pre>
 
 <!-- ****************************************************************************** -->
 <h2><a name="importing_data">Importing Data</a></h2>
