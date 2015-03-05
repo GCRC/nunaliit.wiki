@@ -4056,6 +4056,12 @@ function(doc){
         } else if( !isValidOlGeom(geom) ) {
             return true;
         };
+
+        var openCount = countChar(doc.nunaliit_geom.wkt,'(');
+        var closeCount = countChar(doc.nunaliit_geom.wkt,')');
+        if( openCount != closeCount ){
+            return true;
+        };   
     };
 
     function isValidOlGeom(geom){
@@ -4074,8 +4080,12 @@ function(doc){
                 return false;
             };
         };
-	
+
         return true;
+    };
+
+    function countChar(str,c){
+        return str.split(c).length - 1;
     };
 
     return false;
