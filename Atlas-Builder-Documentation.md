@@ -74,6 +74,7 @@
 <li><a href="#atlas_widget">Module Widgets</a>
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
+<li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
 </ul>
 </li>
 <li><a href="#atlas_custom">Atlas Customization</a>
@@ -1397,9 +1398,14 @@ relating to a module. The keys that can be specified in a module object are:
 	structures.</li>
 
 	<li><b>display</b> : If specified, this object is used to provide configuration information
-	to the display process. Only one key can be defined: "defaultSchemaName", which specifies
-	the name of the schema used if the display process attempts to show a document that is not
-	associated with any schema.</li>
+	to the display process. The possible options are:
+		<ul>
+			<li><i>type</i> : specifies the type of display process. There are two possible
+			values: <b>classic</b> and <b>tiled</b>.</li>
+			<li><i>defaultSchemaName</i> : specifies the name of the schema used if the diplsay 
+			process attempts to show a document that is not associated with any schema.</li>
+		</ul>
+	</li>
 
 	<li><b>edit</b> : If specified, this object is used to provide configuration information
 	to the document editor. The key "defaultSchemaName" can be defined, which specifies
@@ -2594,6 +2600,43 @@ following definition is probably preferred:
 </pre>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></h3>
+
+<p>The "polar stereographic projection selector" widget adds a graphic representation of the north
+to enable a user to select one of the polar stereographic projections used in a module. When specifying this
+widget, the graphic is displayed only if a number of conditions are met:
+<ol>
+	<li>Multiple base layers must be specified in the map</li>
+	<li>Each base layer must specify a different projection</li>
+	<li>Each base layer must specify a polar stereographic projection</li>
+</ol>
+</p>
+
+<p>The configuration object for this widget is examplified here:
+<pre>
+	{
+		"widgetType": "polarStereographicProjectionSelector"
+		,"imageLocation": "nunaliit2/images/arctic.svg"
+		,"imageRotation": 0
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+	"polarStereographicProjectionSelector"</li>
+	
+	<li><b>imageLocation</b> : This is an optional string attribute. If set, it specifies the relative
+	path to the image used to represent the arctic.</li>
+	
+	<li><b>imageRotation</b> : This is an optional numbaer attribute. If set, it specifies the angle,
+	in degrees, to the prime meridian in the image.</li>
+</ul>
+</p>
+
+
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_custom">Atlas Customization</a></h2>
 
@@ -2711,9 +2754,29 @@ the document is shown and below it, the related documents.</p>
 <p>There is another format of display pane where the documents are represented by tiles and animation
 is used to move the tiles has selection is changed. This format is known as the "Tiled Display Format".</p>
 
-<p>The custom service is used to order Nunaliit to use the tiled diplsay format over the classic one:
+<p>There are two ways to specify that the tiled display is desired: atlas-wide or module-specific.</p>
+
+<p>The custom service is used to order Nunaliit to use the tiled display format across the entire atlas. In
+the nunaliit_custom.js file, add the following line:
 <pre>
 	customService.setOption('displayFormat','tiled');
+</pre>
+</p>
+
+<p>If the tiled display process is to be used with a set of modules (not atlas wide), then each
+module document must be modified accordingly. Here is an exaample:
+<pre>
+{
+	...
+	"nunaliit_module":{
+		...
+		"display":{
+			"type": "tiled"
+		}
+		...
+	}
+	...
+}
 </pre>
 </p>
 
