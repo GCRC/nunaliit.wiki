@@ -48,3 +48,20 @@ ln -s /etc/apache2/sites-available/001-example.conf /etc/apache2/sites-enabled
 <pre>
 sudo service apache2 restart
 </pre>
+
+<h3>Optional Note:</h3>
+<p>In order to put a site behind Apache basic authentication, you will need to do a couple additional things.</p>
+<p>Add mod_headers</p>
+<pre>
+sudo ln -s /etc/apache2/mods-available/headers.load /etc/apache2/mods-enabled/
+</pre>
+<p>Add directives to your apache config file similar to the following. See the apache httpd docs for more info.</p>
+<pre>
+<Location />
+   AuthName "Example Atlas"
+   AuthType Basic
+   AuthUserFile /home/nunaliit/atlas.example/htaccess
+   Require valid-user
+</Location>
+RequestHeader unset Authorization
+</pre>
