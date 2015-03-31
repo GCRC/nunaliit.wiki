@@ -85,6 +85,7 @@
 <li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetDisplay">widgetDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetIsTypeAvailable">widgetIsTypeAvailable</a></li>
+<li><a href="#webapp_dispatcher_event_types_windowResized">windowResized</a></li>
 </ul>
 </li>
 <li><a href="#webapp_customCanvas">Custom Canvas</a>
@@ -110,7 +111,6 @@
 </ul>
 </li>
 </ol>
-
 
 <h2><a name="sdk">SDK Structure</a></h2>
 
@@ -1223,6 +1223,11 @@ those events. The dispatcher offers the following features:
 		to satisfy the type and options presented.
 		</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_windowResized">windowResized</a></h4>
+<p>
+	This event is sent when the window is rezised. This event has no attribute.
 </p>
 
 <!-- =========================================================================================== -->
