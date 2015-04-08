@@ -24,6 +24,8 @@
 <li><a href="#command_config">config</a></li>
 <li><a href="#command_update">update</a></li>
 <li><a href="#command_run">run</a></li>
+<li><a href="#command_add_schema">add-schema</a></li>
+<li><a href="#command_update_schema">update-schema</a></li>
 <li><a href="#command_dump">dump</a></li>
 <li><a href="#command_restore">restore</a></li>
 <li><a href="#command_upgrade">upgrade</a></li>
@@ -65,6 +67,7 @@
 <li><a href="#atlas_content_map_styles">Map Styles</a></li>
 <li><a href="#atlas_content_schema_document">Schema Document</a></li>
 <li><a href="#atlas_content_schema_arrays">Arrays in Schema Templates</a></li>
+<li><a href="#atlas_content_schema_definition">Schema Definition</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
@@ -442,6 +445,76 @@ by the service is specified during configuration.</p>
 The service is ended by using CTRL-C</p>
 
 <p>Log messages are also sent to a file located in the "logs" directory</p>
+
+
+<h3><a name="command_add_schema">add-schema</a></h3>
+
+<pre>nunaliit [&lt;global-options&gt;] add-schema [&lt;add-schema-options&gt;]</pre>
+
+<p>This creates a new schema for the atlas. More specifically, it creates a new directory
+under the "docs" directory. The content of this new directory is a set of files that represent a
+schema document. The command add-schema performs
+operations on disk alone and does not affect the database in any way. To push the created schema
+to the database, one must first execute the command "update".</p>
+
+<p>The options that can be specified for the add-schema command (&lt;add-schema-options&gt;)
+are defined as follows:
+<ul>
+
+<li><b>--id &lt;name&gt;</b> : Either this option or the <b>--def</b> must be specified.
+If this option is provided, it contributes to the name of the schema. It is good practice to
+have schema names be specific to an atlas, to avoid name collision. Therefore, the name of
+a schema is &lt;group&gt;_&lt;id&gt;. The <b>--id</b> option provides the tail of the name.</li>
+
+<li><b>--group &lt;name&gt;</b> : This option is considered only if the <b>--id</b> option
+is specified. The group option contributes to the name. However, if this option is not specified,
+it defaults to the name of the atlas.</li>
+
+<li><b>--def &lt;file&gt;</b> : Either this option or the <b>--id</b> must be specified.
+If this option is specified, it locates a file that contains a schema definition. This file is then
+used to gather all information needed to create a new schema.</li>
+
+</ul>
+</p>
+
+<p>The add-schema command is useful to create a skeleton schema. After a schema is create this
+way, a user should edit and augment the file "definition.json", found in the new directory. Then,
+the command "update-schema" should be used to modified the schema, based on the definition.</p>
+
+<p>See <a href="#atlas_content_schema_definition">Schema Definition</a> for more information 
+on schema defitions.</p>
+
+
+<h3><a name="command_update_schema">update-schema</a></h3>
+
+<pre>nunaliit [&lt;global-options&gt;] update-schema [&lt;update-schema-options&gt;]</pre>
+
+<p>This refreshes the content of a schema based on its definition. More specifically, it 
+reads a schema definition file (definition.json) from the atlas directory and updates the
+associated files accordingly. This does not modify the content of the database in any way.</p>
+
+<p>The options that can be specified for the update-schema command (&lt;update-schema-options&gt;)
+are defined as follows:
+<ul>
+
+<li><b>--name &lt;name&gt;</b> : This is the name of the schema that should be refreshed.
+When spcified, the atlas directory is searched for a schema that matches the given name. If
+found, the definition file associated with the schema is loaded and all files derived from the
+definition are recreated.</li>
+
+<li><b>--all</b> : When this option is specified, all schemas defined on disk that have
+a schema definition file are refreshed. One must use the command "update" to push the changes 
+that have been accomplished using the update-schema command.</li>
+
+</ul>
+</p>
+
+<p>When a schema is refreshed, the definition file is loaded (definition.json) and all derived files
+are re-created from the informaition provided in the definition.</p>
+
+<p>See <a href="#atlas_content_schema_definition">Schema Definition</a> for more information 
+on schema defitions.</p>
+
 
 <h3><a name="command_dump">dump</a></h3>
 
@@ -1951,6 +2024,11 @@ can be tailored at run-time to suit the atlas' needs.</p>
 	<li><b>relatedSchema</b> : Optional array. This array contains strings, which are names of other
 	schemas. During the operation of the atlas, when a user is adding information relating to
 	a document, this array is used to figure which schemas can be used to relate this new information.</li>
+
+	<li><b>definiton</b> : Optional object. This structure contains the definition for the schema. A
+	schema definition is an alternate view of the schema where all information needed to produce the
+	other schema attributes can be found. See <a href="#atlas_content_schema_definition">Schema Definition</a>
+	for more information.</li>
 </ul>
 </p>
 
@@ -2242,6 +2320,236 @@ following is an example of a template to handle the input form for authors:
 		{{/:array}}
 	{{/data}}
 </pre>
+</p>
+
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_schema_definition">Schema Definition</a></h3>
+
+<p>The creation and maintenance of schemas can be quite daunting. This is because there are multiple
+fields that must be kept synchronized with the attributes carried by documents of that schema. To help
+with the synchronization of all these fields, a tool has been developed to alleviate the work: the commands
+<a href="#command_add_schema">add-schema</a> and <a href="#command_update_schema">update-schema</a>.</p>
+
+<p>These two commands, with the help of a schema definition file, can create and updates schemas based
+on simpler means to define what is expected to be found in documents of that schema type. A schema 
+definition is a JSON structure that specifies the information needed to produce a schema. If a schema is
+derived from such a definition, then the definition can be found in the "definition" attribute. This means
+that when a schema is stored on disk, its definition, if present, can be found in a file named 
+"definition.json".</p>
+
+<p>The structure of a schema definition is shown in the following example:
+<pre>
+{
+	"group": "demo"
+	,"id": "doc"
+	,"label": "Document"
+	,"relatedSchemas": [ "demo_media" ]
+	,"initialLayers": [ "public" ]
+	,"attributes": [
+		{...}
+		,{...}
+	]
+}
+</pre>
+</p>
+
+<p>The top attributes for the schema definition are defined as follows:
+<ul>
+
+<li><b>group</b> : This is a string and should be the name of the atlas, or some other name to represent
+the group under which this schema falls under. This helps avoiding collisions in the global
+schema name space.</li>
+
+<li><b>id</b> : String which is the unique identifier for this schema under the given group. 
+The resulting schema name if the concatenation of the group name and the schema identifier: 
+&lt;group&gt;_&lt;id&gt;.</li>
+
+<li><b>label</b> : This is a string presented to users of the atlas when referring to this schema.</li>
+
+<li><b>relatedSchemas</b> : This is an array of strings. Each entry in this array represents the name
+of a schema which is related to this one.</li>
+
+<li><b>initialLayers</b> : This is an array of strings. Each entry in this array represents a layer identifier
+which is added to a document of this schema when first created.</li>
+
+<li><b>attributes</b> : This is an array of objects. Each entry in this array represents an attribute
+definition. The set of attribute definitions specifies the information carried by documents associated with 
+this schema. This array of attribute definitions is the bulk of the schema definition.</li>
+
+</ul>
+</p>
+
+<p>An example of an attribute definition is given here:
+<pre>
+{
+	"id": "title"
+	,"label":"Title"
+	,"type": "string"
+	,"includedInBrief": true
+}
+</pre>
+</p>
+
+<p>The top attributes for an attribute definition are defined as follows:
+<ul>
+
+<li><b>id</b> : This is a compulsory string that represents the name of the attribute under which information
+is stored in documents associated with the schema.</li>
+
+<li><b>label</b> : This is a string presented to users of the atlas when referring to this attribute.</li>
+
+<li><b>type</b> : This is a compulsory string that represents the type of the attribute. Possible values are:
+<ul>
+	<li>string</li>
+	<li>textarea</li>
+	<li>date</li>
+	<li>reference</li>
+	<li>array</li>
+	<li>selection</li>
+	<li>checkbox</li>
+	<li>checkbox_group</li>
+	<li>file</li>
+	<li>title</li>
+</ul>
+</li>
+
+<li><b>includedInBrief</b> : This is a boolean. If true, this attribute is included in the "brief"
+portion of the schema. If includedInBrief is not specified, then it is assumed that it is set to false.</li>
+
+<li><b>excludedFromDisplay</b> : This is a boolean. If true, this attribute is excluded from the "display"
+portion of the schema. If excludedFromDisplay is not specified, then it is assumed that it is set to false.</li>
+
+<li><b>excludedFromForm</b> : This is a boolean. If true, this attribute is excluded from the "form"
+portion of the schema. If excludedFromForm is not specified, then it is assumed that it is set to false.</li>
+
+<li><b>elementType</b> : This is a string. "elementType" must be specified if "type" is set to "array".
+"elementType" represents the type of the items in the array. It can take one of the following values:
+<ul>
+	<li>string</li>
+	<li>textarea</li>
+	<li>date</li>
+	<li>reference</li>
+</ul>
+</li>
+
+<li><b>searchFunction</b> : This is a string. This option is considered only if "type" is set to
+"reference". This is the name of the function used to bring up a dialog to set a reference in the
+"form" version of the schema.</li>
+
+<li><b>options</b> : This is an array of objects. "options" are considered only if the "type"
+is set to "selection". Each entry in the array represents an option in the selection box.</li>
+
+<li><b>checkboxes</b> : This is an array of objects. "checkboxes" are considered only if the "type"
+is set to "checkbox_group". Each entry in the array represents a checkbox in the group.</li>
+
+</ul>
+</p>
+
+<p>Each object in the "options" array have the following structure:
+<ul>
+	<li><b>label</b> : This is a string. It must be specified. This is the text presented to
+	the user for this selection option.</li>
+
+	<li><b>value</b> : This is a string. It must be specified. This is the text used as value in
+	the document when this selection option is chosen.</li>
+
+	<li><b>isDefault</b> : This is a boolean. If not specified, it is assumed to be false. This
+	attribute should be set on a single selection option. This is the selection option that is
+	first shown to the user when no value is set.</li>
+</ul>
+</p>
+
+<p>Each object in the "checkboxes" array have the following structure:
+<ul>
+	<li><b>id</b> : This is a string. It must be specified. This is the name of the attribute,
+	in the document, where the state of the checkbox is stored.</li>
+
+	<li><b>label</b> : This is a string. It must be specified. This is the text presented to the
+	user to inform about this checkbox.</li>
+</ul>
+</p>
+
+<p>The following is a complete example of creating a new schema using this approach:
+<ol>
+	<li>nunaliit add-schema --group demo --id place</li>
+	<li>Edit the file .../docs/schema.demo_place/definition.json and modify the content:
+		<pre>
+{
+	"group": "demo"
+	,"id": "place"
+	,"label": "Place"
+	,"relatedSchemas": [ "place_media" ]
+	,"initialLayers": [ "places" ]
+	,"attributes":[
+		{
+			"type":"title"
+			,"label":"Place"
+			,"includedInBrief":true
+		}
+		,{
+			"type":"string"
+			,"id":"name"
+			,"label":"Name"
+			,"includedInBrief":true
+		}
+		,{
+			"type":"textarea"
+			,"id":"description"
+			,"label":"Description"
+		}
+		,{
+			"type":"date"
+			,"id":"period"
+			,"label":"Period"
+		}
+		,{
+			"type":"reference"
+			,"id":"author"
+			,"label":"Author"
+		}
+		,{
+			"type":"selection"
+			,"id":"type"
+			,"label":"Type"
+			,"options":[
+				{
+					"label": "City"
+					,"value": "city"
+				}
+				,{
+					"label": "Village"
+					,"value": "village"
+				}
+			]
+		}
+		,{
+			"type":"checkbox"
+			,"id":"verified"
+			,"label":"Has been verified"
+		}
+		,{
+			"type":"checkbox_group"
+			,"id":"attributes"
+			,"label":"Attributes"
+			,"checkboxes": [
+				{
+					"id": "has_library"
+					,"label": "Has a library"
+				}
+				,{
+					"id": "has_postoffice"
+					,"label": "Has a post office"
+				}
+			]
+		}
+	]
+}
+		</pre>
+	</li>
+	<li>nunaliit update-schema --name demo_place</li>
+	<li>nunaliit update</li>
+</ol>
 </p>
 
 <!-- .................................................................. -->
