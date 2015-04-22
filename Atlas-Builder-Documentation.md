@@ -148,6 +148,12 @@
 </li>
 <li><a href="#importing_data">Importing Data</a>
 <ul>
+<li><a href="#importing_data_profile">Import Profile</a>
+<ul>
+<li><a href="#importing_data_profile_json">JSON Import Profile</a></li>
+<li><a href="#importing_data_profile_geojson">GeoJSON Import Profile</a></li>
+</ul>
+</li>
 <li><a href="#importing_data_geojson">GeoJSON Import</a></li>
 </ul>
 </li>
@@ -4472,6 +4478,231 @@ Browser", where any documents can be created.</p>
 
 <p>However, when a large amount of data needs to be imported, then the manual approach is not
 suitable. This section deals with the methods available to import data.</p>
+
+<!-- .................................................................. -->
+<h3><a name="importing_data_profile">Import Profile</a></h3>
+
+<p>The Nunaliit framework offers a tool page to import data using a profile, known as
+"Import Profile". Import profiles are documents that dictate how external data sets are
+imported to the database employed by the framework. The import tool page is located
+at &lt;url&gt;/tools/import.html</p>
+
+<p>The advantages of using import profiles are:
+<ul>
+	<li>Different formats are supported: JSON and GeoJSON.</li>
+	<li>Data sets can be re-synchronized over time. This means that if a data set is re-imported
+	later, the changes in the external values are taken into account and propagated to the
+	database. Collisions are detected and presented to the user for resolution.</li>
+</ul>
+</p>
+
+<p>During the import, the content of the input data set is broken into a list of
+import entries. A document is created for each import entry. On subsequent imports,
+each entry is matched to the associated document and the appropriate updates are performed.</p>
+
+<p>Each import entry contributes properties and, optionally, a geometry. During import, those
+properties are copied to the desired location in the database document.</p>
+
+<p>For each data set to be imported, an import profile must be created. Here is an example
+of an import profile:
+<pre>
+{
+   "_id": "import_profile.demo_test",
+   "nunaliit_import_profile": {
+       "nunaliit_type": "import_profile",
+       "id": "demo_test",
+       "label": {
+           "nunaliit_type": "localized",
+           "en": "Demo Test"
+       },
+       "type": "geojson",
+       "options": {
+       },
+       "operations": [
+           "copyAllAndFixNames(demo_test)"
+       ],
+       "schemaName": "demo_test",
+       "layerName": "public"
+   }
+}
+</pre>
+</p>
+
+<p>The main section of the import profile document is the structure "nunaliit_import_profile".
+In fact, this structure contains all the information conveyed by the import profile. The attributes
+of this structure are defined here:
+<ul>
+	<li><b>nunaliit_type</b> : For an import profile, this must be set to the string "import_profile".</li>
+
+	<li><b>id</b> : This is a compulsory string. This is the identifier for the import profile. It must
+	be unique among all import profiles.</li>
+
+	<li><b>label</b> : This is a localized string structure. It is optional. It represents the text
+	shown to a user when selecting this import profile.</li>
+
+	<li><b>type</b> : This is a compulsory string. It represents the type of data set imported
+	using this profile. Possible values are: "json" and "geojson".</li>
+
+	<li><b>options</b> : This is an optional object structure. It content is dependent on the
+	type of the import profile.</li>
+
+	<li><b>operations</b> : This is an array of operation strings. The operation strings are
+	specifying how the data is copied from the data set into documents.</li>
+
+	<li><b>schemaName</b> : This is an optional string. It represents the name of the schema
+	assigned to documents created by the import profile.</li>
+
+	<li><b>layerName</b> : This is an optional string. It represents the identifier of the layer
+	assigned to documents created by the import profile.</li>
+</ul>
+</p>
+
+<p>The possible operation strings are:
+<ul>
+	<li><b>copyAll(&lt;key&gt;)</b> : This operation copies all properties found in import
+	entry to a location specified by &lt;key&gt;.</li>
+
+	<li><b>copyAllAndFixNames(&lt;key&gt;)</b> : This operation copies all properties found 
+	in import entry to a location specified by &lt;key&gt;, similar to "copyAll". However,
+	the attribute names are corrected to be more compatible with JSON. One such correction is
+	to replace spaces found in the attribute name with underscores.</li>
+
+	<li><b>assign(&lt;key&gt;, '&lt;prop-name&gt;')</b> : This operation copies a single property
+	from the import entry to the target document. The name of the property to be copied is
+	specified by '&lt;prop-name&gt;'. The location in the database document where the property
+	is copied to is specified by the selector &lt;key&gt;.</li>
+
+	<li><b>reference(&lt;key&gt;, '&lt;prop-name&gt;')</b> : This operation copies a single property
+	from the import entry to the target document, similar to "assign". However, the resulting
+	value in the database document is a reference to the property value.</li>
+
+	<li><b>importReference(&lt;key&gt;, '&lt;prop-id&gt;', '&lt;import-id&gt;')</b> : This operation 
+	copies a single property from the import entry to the target document, similar to "reference". 
+	However, this operation references other documents that were previously imported. The string
+	'&lt;prop-id&gt;' specifies the name of the import profile. The string '&lt;import-id&gt;'
+	is the name of the property in the import entry that supplies the import identifier.</li>
+</ul>
+</p>
+
+<h4><a name="importing_data_profile_json">JSON Import Profile</a></h4>
+
+<p>When the type of the import profile is "json", then the "options" structure is
+defined with the following attributes:
+<ul>
+	<li><b>idAttribute</b> : This is a compulsory string. This is the name of the property
+	that specifies a unique value for each import entry.</li>
+</ul> 
+</p>
+
+<p>As a complete example for importing JSON data, here is a set of steps to test JSON import:</p>
+
+<p>1. Create an import profile document: 
+<pre>
+{
+   "_id": "import_profile.demo",
+   "nunaliit_import_profile": {
+       "nunaliit_type": "import_profile",
+       "id": "demo",
+       "label": {
+           "nunaliit_type": "localized",
+           "en": "Demo Doc"
+       },
+       "type": "json",
+       "operations": [
+           "copyAllAndFixNames(demo_doc)",
+       ],
+       "options": {
+           "idAttribute": "id"
+       },
+       "schemaName": "demo_doc",
+       "layerName": "public"
+   }
+}
+</pre>
+</p>
+
+<p>2. Import JSON data: 
+<pre>
+[
+{"id":"0001","title":"Test Import 0001","description":"Description 1"}
+,
+{"id":"0002","title":"Test Import 0002","description":"Description 2"}
+]
+</pre>
+</p>
+
+<h4><a name="importing_data_profile_geojson">GeoJSON Import Profile</a></h4>
+
+<p>When the type of the import profile is "geojson", then the "options" structure is
+defined with the following attributes:
+<ul>
+	<li><b>idAttribute</b> : This is an optional string. This is the name of the property
+	that specifies a unique value for each import entry. This is needed only if the 
+	GeoJSON features do not include the "id" attribute.</li>
+</ul> 
+</p>
+
+<p>As a complete example for importing GeoJSON data, here is a set of steps to test import:</p>
+
+<p>1. Create an import profile document: 
+<pre>
+{
+   "_id": "import_profile.demo_test",
+   "nunaliit_import_profile": {
+       "nunaliit_type": "import_profile",
+       "id": "demo_test",
+       "label": {
+           "nunaliit_type": "localized",
+           "en": "Demo Test"
+       },
+       "type": "geojson",
+       "options": {
+       },
+       "operations": [
+           "copyAllAndFixNames(demo_test)"
+       ],
+       "schemaName": "demo_test",
+       "layerName": "public"
+   }
+}
+</pre>
+</p>
+
+<p>2. Import GeoJSON data: 
+<pre>
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "id": 1,
+            "properties": {
+                "gid": 1,
+                "PID": "9-18-3",
+                "BCT": "BCT126",
+                "OWNER_TYPE": "A",
+                "LOCNO": 0,
+                "LOCEXT": "",
+                "STREET": "CROSBY LANE",
+                "ACQUIRED": "5/7/2010",
+                "GRANTOR": "John A. SPARGO",
+                "UPLAND": 0,
+                "WETLAND": 3.96,
+                "TOTAL": 3.96,
+                "HABITAT": "salt marsh"
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -70.03209,
+                    41.78278
+                ]
+            }
+        }
+    ]
+}
+</pre>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="importing_data_geojson">GeoJSON Import</a></h3>
