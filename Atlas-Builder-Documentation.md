@@ -80,6 +80,11 @@
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
 </ul>
 </li>
+<li><a href="#atlas_canvas">Module Canvas</a>
+<ul>
+<li><a href="#atlas_canvas_customSvg">Custom SVG Canvas</a></li>
+</ul>
+</li>
 <li><a href="#atlas_custom">Atlas Customization</a>
 <ul>
 <li><a href="#atlas_custom_service">Custom Service</a></li>
@@ -1510,7 +1515,7 @@ relating to a module. The keys that can be specified in a module object are:
 	definition object are dependent on the type of the requested widget.</li>
 
 	<li><b>canvas</b> : If specified, this object defines the main canvas (map, graph) of the
-	module. This option is mutually exclusive with the "map" attribiute. Therefore, one must
+	module. This option is mutually exclusive with the "map" attribute. Therefore, one must
 	specify "map" or "canvas", but not both.</li>
 </ul>
 </p>
@@ -2948,6 +2953,285 @@ widget, the graphic is displayed only if a number of conditions are met:
 	<li><b>imageRotation</b> : This is an optional numbaer attribute. If set, it specifies the angle,
 	in degrees, to the prime meridian in the image.</li>
 </ul>
+</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="atlas_canvas">Module Canvas</a></h2>
+
+<p>A canvas is a graphical representation, which may include controls, that is the main visual
+vehicle for information. If a canvas is specified, it takes the place of the geographical
+map.</p>
+
+<p>A canvas can be defined in a module document using the "canvas" key. If a canvas is specified,
+then the map key can not be included. Both "canvas" and "map" are mutually exclusive.</p>
+
+<p>The following module document demonstrates the inclusion of a fake canvas:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		,"introduction": {
+			"type": "html"
+			,"content": "&lt;div class=\"intro\"&gt;&lt;b&gt;Welcome to a Nunaliit atlas served from CouchDB&lt;/b&gt;&lt;br/&gt;&lt;a href=\"./tools/index.html\"&gt;Nunaliit Tools&lt;/a&gt;&lt;/div&gt;"
+		}
+		,"canvas": {
+			"canvasType": "typeOfCanvas"
+		}
+		,"display":{
+			"defaultSchemaName":"genericDoc" 
+		}
+		,"edit":{
+			"defaultSchemaName": "genericDoc"
+			,"newDocumentSchemaNames": "ALL_SCHEMAS" 
+		}
+		,"search":{
+			"disabled":false
+			,"constraint": null
+		}
+		,"widgets":[
+			{
+				"widgetType": "createDocument"
+				,"showAsLink": true
+				,"containerId": "module_title_bar"
+			}
+		]
+	}
+}
+</pre>
+</p>
+
+<p>The content of the canvas structure is dependent on the type of canvas. However, one key
+must always be present: "canvasType". This is a string that describes the kind of canvas
+desired. All other attributes in the canvas structure are interpreted based on the value of
+"canvasType".</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_customSvg">Custom SVG Canvas</a></h3>
+
+<p>The "customSvg" canvas allows a module designer to replace the map with a custom SVG
+image used to interact with the underlying data. When this canvas type is specified, a
+SVG file must be provided. When the module is displayed, the specified SVG file is loaded
+and presented to the user. There are means to capture user interactions with the image and
+affect the behaviour of the atlas accordingly. Furthermore, it is possible to change the 
+styling of the image based on changes in the atlas.</p>
+
+<p>The customSvg canvas is designed to import SVG files created by other tools (Inkscape, OmniGraffle)
+and integrate the image with the behaviour of the atlas.</p>
+
+<p>A customSvg canvas is specified in a module document by using the canvas type "customSvg", as
+demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas": {
+			"canvasType": "customSvg"
+			,"svgAttachment": "image.svg"
+			,"cssAttachment": "style.css"
+			,"elemIdToDocId":{
+				"g3044":"2f6cf81060bfa0bcb5214a4e68403233"
+				,"g3037":"2f6cf81060bfa0bcb5214a4e6840a227"
+			}
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a customSvg canvas strcture are defined
+here:
+<ul>
+	<li><b>canvasType</b> : This is a required string and must be set to "customSvg"</li>
+
+	<li><b>svgAttachment</b> : This is a required string. It represents the attachment name
+	for the SVG file. The SVG file must be an attachment to the module document.</li>
+
+	<li><b>cssAttachment</b> : This is an optional attribute. If specified, it must be a string. 
+	It represents the attachment name for a CSS file. The content of the CSS file is loaded and
+	included within the SVG file.</li>
+
+	<li><b>elemIdToDocId</b> : This is an optional attribute. If specified, it must be an object
+	which is a dictionary of strings. This dictionary is used to match portions of the SVG image
+	with documents found in the atlas. The keys represent identifiers of SVG elements found in
+	the file. The values represent identifiers for documents that are associated with the portions
+	of the SVG image.</li>
+</ul>
+</p>
+
+<p>When the module is displayed, the SVG file is loaded and inserted in the canvas portion of
+the viewport. Then, the content of the SVG image is scanned and portions are associated with
+documents in the database. The associations between SVG elements and documents are bi-directional.
+Mouse events with SVG elements are captured and the appropriate events for the associated document
+are sent via the dispatcher. On the other hand, when events are received for documents that are
+associated with SVG elements, those SVG elements are modified with classes that represent the
+interactions.</p>
+
+<p>The are two methods for associating SVG elements with database documents: using in-line attributes 
+and using a dictionary. If someone is creating a SVG file manually (without the use of a tool), the 
+in-line attributes approach is probably the easier. In this approach, to associate a SVG element to 
+a document, one must add the class "n2canvas_linkDocId" to the element and an attribute named 
+"n2-doc-id" that specifies the document identifier. Here is an example of a SVG file where in-line
+attributes are used:
+<pre>
+&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"&gt;
+ 
+&lt;svg
+	xmlns="http://www.w3.org/2000/svg" 
+	version="1.1"
+	width="100%" 
+	height="100%" 
+	viewBox="0 0 236 120"
+	class="n2canvas_unselect"
+	&gt;
+
+	&lt;style type="text/css" &gt;
+		 &lt;![CDATA[
+			.normal {
+				fill: lime;
+				stroke: black;
+				stroke-width: 1;
+			}
+
+			.n2canvas_hovered {
+				fill: blue;
+			}
+			
+			.n2canvas_selected {
+				stroke: yellow;
+			}
+		]]&gt;
+	&lt;/style&gt;
+
+	&lt;rect 
+		x="14" 
+		y="10" 
+		width="100" 
+		height="100"
+		class="normal n2canvas_linkDocId"
+		n2-doc-id="0cab53021976eba1d41e66479206aa97"
+		/&gt;
+
+	&lt;circle 
+		cx="150" 
+		cy="55"
+		r="50" 
+		class="normal n2canvas_linkDocId"
+		n2-doc-id="327130f3851bfc0e0c5e025c7b04639c"
+		/&gt;
+&lt;/svg&gt;
+</pre>
+</p>
+
+<p>If the SVG file is produced by a tool, it might be incovenient augmenting the resulting
+file with in-line attributes since these attributes might be removed by the tool if an
+edit of the image is required. In that case, an association dictionary is preferred. To
+specify an association dictionary, a structure named "elemdIdToDocId" must be added to
+the definition of the customSvg canvas. The keys of the dictionary represent identifiers
+of elements found in the SVG element. The values represent identifiers for documents found
+in the database. Here is an example of a SVG file:
+<pre>
+&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"&gt;
+ 
+&lt;svg
+	xmlns="http://www.w3.org/2000/svg" 
+	version="1.1"
+	width="100%" 
+	height="100%" 
+	viewBox="0 0 236 120"
+	class="n2canvas_unselect"
+	&gt;
+
+	&lt;style type="text/css" &gt;
+		 &lt;![CDATA[
+			.normal {
+				fill: lime;
+				stroke: black;
+				stroke-width: 1;
+			}
+
+			.n2canvas_hovered {
+				fill: blue;
+			}
+			
+			.n2canvas_selected {
+				stroke: yellow;
+			}
+		]]&gt;
+	&lt;/style&gt;
+
+	&lt;rect 
+		id="g1001"
+		x="14" 
+		y="10" 
+		width="100" 
+		height="100"
+		class="normal"
+		/&gt;
+
+	&lt;circle 
+		id="g1002"
+		cx="150" 
+		cy="55"
+		r="50" 
+		class="normal"
+		/&gt;
+&lt;/svg&gt;
+</pre>
+To continue this example, here is the canvas structure that includes an association
+dictionary:
+<pre>
+{
+	"canvasType": "customSvg"
+	,"svgAttachment": "image.svg"
+	,"elemIdToDocId":{
+		"g1001":"0cab53021976eba1d41e66479206aa97"
+		,"g1002":"327130f3851bfc0e0c5e025c7b04639c"
+	}
+}
+</pre>
+</p>
+
+<p>To provide visual cues to the user of the atlas, the styles of the SVG elements must be
+modified to represent the interactions. To achieve this, the Nunaliit framework changes the
+classes specified on the SVG elements to represent the state of the associated document. The
+following classes are added or removed:
+<ul>
+	<li><b>n2canvas_hovered</b> : This class is added to a SVG element when the associated
+	document is in focus. When the document goes out of focus, this class is removed.</li>
+
+	<li><b>n2canvas_selected</b> : This class is added to a SVG element when the associated
+	document is selected. When the document becomes unselected, this class is removed.</li>
+
+	<li><b>n2canvas_selectedHovered</b> : This class is added to a SVG element when the associated
+	document is both selected and in focus. When either conditions becomes false, this class is 
+	removed. When this class is present, both classes "n2canvas_hovered" and "n2canvas_selected"
+	are also present.</li>
+</ul>
+</p>
+
+<p>Since the only changes made to the SVG elements as a result of user interactions are the additions
+and removals of classes, the visual changes must be defined using a cascading style sheet (CSS). There
+are two main approaches to inserting CSS in the SVG file. The first is to edit the file and insert
+a style block. However, this is not pratical if using an external tool to modify the file, since
+the CSS block might not be retained. The second approach is to store the CSS content in a file
+attached to the module and specify the name of the attachment in the customSvg canvas definition
+using the cssAttachment attribute. If a CSS file is specified, then the content is loaded and inserting in a style block within
+the SVG content.</p>
+
+<p>Example of a file containing CSS content is shown here:
+<pre>
+.n2canvas_hovered {
+	fill: blue;
+}
+
+.n2canvas_selected {
+	stroke: yellow;
+}
+</pre>
 </p>
 
 
