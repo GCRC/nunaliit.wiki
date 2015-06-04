@@ -1258,9 +1258,6 @@ is:
 	<li><b>mediaRelativePath</b> : String that depicts the relative path, from the current
 	application, to the directory where media files are uploaded.</li>
 
-	<li><b>couchEditor</b> : Javascript object that provides the functions to edit a
-	database document based on schemas.</li>
-
 	<li><b>documentSource</b> : Database abstraction for accessing document.</li>
 
 	<li><b>directory.authService</b> : Javascript object that provides authentication services.</li>
@@ -1273,6 +1270,9 @@ is:
 	
 	<li><b>directory.dispatchSupport</b> : Javascript object used to listen to some events and take
 	actions on them.</li>
+
+	<li><b>directory.editService</b> : Javascript object that provides the functions to edit a
+	database document based on schemas.</li>
 	
 	<li><b>directory.eventService</b> : Javascript object used to derive some events given
 	original ones. Among others, it translates events such as 'userSelect' to 'selected'.</li>

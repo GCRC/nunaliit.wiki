@@ -75,6 +75,7 @@
 <li><a href="#webapp_dispatcher_event_types_selectedSupplement">selectedSupplement</a></li>
 <li><a href="#webapp_dispatcher_event_types_setHash">setHash</a></li>
 <li><a href="#webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></li>
+<li><a href="#webapp_dispatcher_event_types_showPreprocessElement">showPreprocessElement</a></li>
 <li><a href="#webapp_dispatcher_event_types_start">start</a></li>
 <li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
 <li><a href="#webapp_dispatcher_event_types_userDocument">userDocument</a></li>
@@ -1103,6 +1104,18 @@ those events. The dispatcher offers the following features:
 	<ul>
 		<li>layerId: Identifier of the layer that should be modified</li>
 		<li>visible: Boolean. If true, make layer visible. Otherwise, hide layer.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_showPreprocessElement">showPreprocessElement</a></h4>
+<p>
+	This is a synchronous call. It is called when the show service is about to fix all supported classes
+	such as 'n2s_localize' and 'n2s_insertMediaView'. This event contains the top element being fixed
+	and the document in context, if any. This allows an atlas builder to create custom display classes.
+	This event has the following attributes:
+	<ul>
+		<li>elem: jQuery element that is observed</li>
+		<li>doc: Optional. Document currently in context, if any.</li>
 	</ul>
 </p>
 
