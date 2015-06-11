@@ -622,7 +622,7 @@ those events. The dispatcher offers the following features:
 	This event has the following attributes:
 	<ul>
 		<li>listType: String. Method used to retrieve a list. The Nunaliit framework
-		defines only: 'layer'.
+		defines: 'layer' and 'schema'.
 		</li>
 		<li>listName: String. Name of the list. This is dependent on the list type. For
 		the type 'layer', this is the identifier for the layer to be retrieve. As well,
@@ -642,7 +642,7 @@ those events. The dispatcher offers the following features:
 	This event has the following attributes:
 	<ul>
 		<li>listType: String. Method used to retrieve a list. The Nunaliit framework
-		defines only: 'layer'.
+		defines: 'layer' and 'schema'.
 		</li>
 		<li>listName: String. Name of the list. This is dependent on the list type. For
 		the type 'layer', this is the identifier for the layer to be retrieve. As well,
