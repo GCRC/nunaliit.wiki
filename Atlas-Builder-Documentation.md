@@ -102,6 +102,7 @@
 <li><a href="#atlas_custom_create">Custom Document Creation</a></li>
 <li><a href="#atlas_custom_projections">Custom Projections</a></li>
 <li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
+<li><a href="#atlas_custom_add_language">Add Supported Language</a></li>
 <li><a href="#atlas_custom_user_agreement">User Agreement</a></li>
 <li><a href="#atlas_custom_user_questionnaire">User Questionnaire</a></li>
 <li><a href="#atlas_custom_email_templates">E-mail Templates</a></li>
@@ -3845,6 +3846,24 @@ To remove the language selection widget altogether, one can add the following CS
 }
 </pre>
 </p>
+
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_add_language">Add Supported Language</a></h3>
+
+<p>To add a supported language to the atlas, one must provide the name of the language (its
+label) and the language code associated with it. This is generally done in the nunaliit_custom.js
+file. Here is an example: 
+<pre>
+var langDef = {
+    code: 'xx',
+    name: 'Language X'
+};
+
+config.directory.languageService.addLanguage(langDef);
+</pre>
+</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_user_agreement">User Agreement</a></h3>
