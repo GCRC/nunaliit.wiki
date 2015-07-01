@@ -2266,15 +2266,15 @@ following functions and accessors are available to a Handlebars template when in
 	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
 	</li>
 
-	<li><b>:localized</b> : This is a function that prints HTML to report a localized string from a document.
+	<li><b>:localize</b> : This is a function that prints HTML to report a localized string from a document.
 	In Nunaliit, if a string found in a document must contain versions for multiple language, then a special
-	structure can be used to report the various languages. The ":localized" function is used to display
+	structure can be used to report the various languages. The ":localize" function is used to display
 	the most appropriate language available, and if not generate the appropriate markup to show that a fallback
-	language was used. The syntax for the ":localized" function is:
-	<i>{{#:localized}}name[,option]...{{/:localized}}</i>, where <i>name</i> is the name of
+	language was used. The syntax for the ":localize" function is:
+	<i>{{#:localize}}name[,option]...{{/:localize}}</i>, where <i>name</i> is the name of
 	the attribute being displayed; and, <i>option</i> is one or multiple of the possible options 
 	(<b>html</b>).
-	For example: <i>{{#desc}}Description: {{#:localized}}.{{/:localized}}{{/desc}}</i>
+	For example: <i>{{#desc}}Description: {{#:localize}}.{{/:localize}}{{/desc}}</i>
 	</li>
 
 	<li><b>:array</b> : This is a function that prints HTML containing editor inputs for an array
@@ -4370,7 +4370,7 @@ book = {
 strings can be displayed easily with a mustache tag containing the name of the attribute. However,
 when a string is localizable, the "localized string structure" is used instead of the primitive type.
 In a Nunaliit schema, to display a string stored in localized string structure, a special function
-is needed: :localized</p>
+is needed: :localize</p>
 
 <p>For the following example, this document content is used:
 <pre>
@@ -4388,7 +4388,7 @@ book = {
 <p>Here is a possible schema to display this information:
 <pre>
 	&lt;div&gt;
-		Title: {{#:localized}}title{{/:localized}}
+		Title: {{#:localize}}title{{/:localize}}
 	&lt;/div&gt;
 	&lt;div&gt;
 		Author: {{author}}
