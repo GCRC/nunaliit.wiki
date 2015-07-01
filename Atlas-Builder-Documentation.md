@@ -2156,11 +2156,15 @@ Nunaliit framework:
 	with the document in context. When Nunaliit detects the class "n2s_insertMediaView", it replaces the content of the
 	element with an icon that represents the attachment. If a thumbnail is available, the thumbnail is
 	used instead of the icon. Furthermore, when the icon or thumbnail is clicked by the user, the media
-	is displayed using a dialog.</li>
+	is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be supplied to specify
+	which document contains the attachment. If "nunaliit-document" is not specified, then the document in
+	context is used.</li>
 
 	<li><b>n2s_insertFirstThumbnail</b> : When Nunaliit detects the class "n2s_insertFirstThumbnail", 
 	it replaces the content of the element with an &lt;img&gt; tag that points to the first thumbnail
-	found within the document in context. If no thumbnail is available, then the element is emptied.</li>
+	found within a document. If no thumbnail is available, then the element is emptied. 
+	Optionally, the attribute "nunaliit-document" can be supplied to specify which document contains the 
+	thumbnail. If "nunaliit-document" is not specified, then the document in context is used.</li>
 
 	<li><b>n2s_insertHoverSoundIcon</b> : When Nunaliit detects an element with the class
 	"n2s_insertHoverSoundIcon", it verifies if a document is associated with a hover sound. If so,
@@ -2444,6 +2448,10 @@ portion of the schema. If excludedFromForm is not specified, then it is assumed 
 	<li>reference</li>
 </ul>
 </li>
+
+<li><b>referenceType</b> : This is an optional string. This option is considered only if "type" is set to
+"reference". If specified, influences how a reference is displayed. If set to "thumbnail", then
+the first thumbnail found in the referenced document is shown.</li>
 
 <li><b>searchFunction</b> : This is a string. This option is considered only if "type" is set to
 "reference". This is the name of the function used to bring up a dialog to set a reference in the
