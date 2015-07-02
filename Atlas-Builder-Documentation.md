@@ -2419,6 +2419,7 @@ is stored in documents associated with the schema.</li>
 <ul>
 	<li>string</li>
 	<li>textarea</li>
+	<li>localized</li>
 	<li>date</li>
 	<li>reference</li>
 	<li>array</li>
@@ -2444,6 +2445,7 @@ portion of the schema. If excludedFromForm is not specified, then it is assumed 
 <ul>
 	<li>string</li>
 	<li>textarea</li>
+	<li>localized</li>
 	<li>date</li>
 	<li>reference</li>
 </ul>
