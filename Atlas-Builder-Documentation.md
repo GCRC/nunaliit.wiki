@@ -2441,6 +2441,9 @@ portion of the schema. If excludedFromDisplay is not specified, then it is assum
 <li><b>excludedFromForm</b> : This is a boolean. If true, this attribute is excluded from the "form"
 portion of the schema. If excludedFromForm is not specified, then it is assumed that it is set to false.</li>
 
+<li><b>urlsToLinks</b> : This is a boolean. This option is applicable for "string", "localized", "textarea" and
+"localizedtextarea". If true, when the field is displayed, the URLs are converted to links.</li>
+
 <li><b>elementType</b> : This is a string. "elementType" must be specified if "type" is set to "array".
 "elementType" represents the type of the items in the array. It can take one of the following values:
 <ul>
