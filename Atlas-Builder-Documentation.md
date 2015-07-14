@@ -68,6 +68,14 @@
 <li><a href="#atlas_content_schema_document">Schema Document</a></li>
 <li><a href="#atlas_content_schema_arrays">Arrays in Schema Templates</a></li>
 <li><a href="#atlas_content_schema_definition">Schema Definition</a></li>
+<li><a href="#atlas_content_schema_custom_type">Schema Custom Type</a>
+<ul>
+<li><a href="#atlas_content_schema_custom_type_name">Naming Convention</a></li>
+<li><a href="#atlas_content_schema_custom_type_definition">Definition File</a></li>
+<li><a href="#atlas_content_schema_custom_type_display">Display of Custom Type</a></li>
+<li><a href="#atlas_content_schema_custom_type_form">Custom Type in Schema Forms</a></li>
+</ul>
+</li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
@@ -2116,7 +2124,7 @@ how the templating works within Nunaliit:
 for certain classes and modifies the HTML tags accordingly. Here is a list of the classes understood by the
 Nunaliit framework:
 <ul>
-	<li><b>n2_localize</b> : HTML elements that have the class n2_localize have the text child element
+	<li><b>n2s_localize</b> : HTML elements that have the class n2_localize have the text child element
 	replaced by text found to translate the initial text to the language in which the page is displayed.
 	Nunaliit offers tools to define string replacements from the native English strings, to
 	any other language. If the atlas page is displayed in a language other than English, that the language
@@ -2225,7 +2233,7 @@ Nunaliit framework:
 	<li><b>n2s_clickMapEdit</b> : When Nunaliit detects an element with the class
 	"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
 	is clicked, if a map si shown, it is changed into edit mode.</li>
-	
+
 	<li><b>n2s_insertDocumentList</b> : When Nunaliit detects an element with the class
 	"n2s_insertDocumentList", it empties the element and replaces its content with a list
 	of reference links according to the requested list. The list of documents displayed is
@@ -2233,6 +2241,17 @@ Nunaliit framework:
 	The list name is specified using the attribute "n2-list-name". The Nunaliit framework provides
 	the list type "layer". When "layer" is specified as the list type, the list name should
 	be a comma-seperated list of layer identifiers.</li>
+
+	<li><b>n2s_custom</b> : When Nunaliit detects an element with the class
+	"n2s_custom", it dispatches a 'showCustom' message to find a handler to populate the
+	content of this element. When the class 'n2s_custom' is used, a number of attributes are
+	expected on the element. The attribute "nunaliit-custom" should be set to a name representing
+	the type of information that should be displayed. The optional attribute "nunaliit-document" can
+	be used to specify which document should be used to generate the content. In the case of a schema,
+	this attribute is not necessary since the document in context is expected to be displayed.
+	Finally, the attribute "nunaliit-selector" should be used if the portion of the document to
+	be displayed must be specified. The syntax of the selector should follow that produced by
+	nunaliit2.objectSelector.</li>
 </ul>
 </p>
 
@@ -2429,6 +2448,7 @@ is stored in documents associated with the schema.</li>
 	<li>checkbox_group</li>
 	<li>file</li>
 	<li>title</li>
+	<li>custom</li>
 </ul>
 </li>
 
@@ -2459,6 +2479,9 @@ portion of the schema. If excludedFromForm is not specified, then it is assumed 
 <li><b>referenceType</b> : This is an optional string. This option is considered only if "type" is set to
 "reference". If specified, influences how a reference is displayed. If set to "thumbnail", then
 the first thumbnail found in the referenced document is shown.</li>
+
+<li><b>customType</b> : This is a string that must be provided if the type is set to "custom". This
+represents the name of the custom type.</li>
 
 <li><b>searchFunction</b> : This is a string. This option is considered only if "type" is set to
 "reference". This is the name of the function used to bring up a dialog to set a reference in the
@@ -2578,6 +2601,185 @@ is set to "checkbox_group". Each entry in the array represents a checkbox in the
 	<li>nunaliit update</li>
 </ol>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_schema_custom_type">Schema Custom Type</a></h3>
+<p>Schemas supports a variety of types: strings, localized strings, dates, numbers and references.
+When this set of types is insufficient for an application, it is possible to define a
+custom type. Custom types require a number of steps to be enabled in Nunaliit. This section
+covers those requirements.</p>
+
+<p>It is important to note that custom types are available for any type other than the primary
+Javascript types. Nunaliit does not support custom types that translate to a primary type.</p>
+
+<h4><a name="atlas_content_schema_custom_type_name">Naming Convention</a></h4>
+<p>Within Nunaliit, there is a location used to store types. This location is accessible
+by all components using Nunaliit. Therefore, the name of a custom type must be unique. Therefore,
+we suggest that all names for custom types be prefixed with the name of the company or project
+creating the type. For example, if company ABC was creating a new type of string, the name of the
+custom type should probably be something like 'abcString'.</p>
+
+<p>Names of custom types should be made of alphanumeric characters, including the underscore
+character (_). All other special character should be avoided.</p>
+
+<h4><a name="atlas_content_schema_custom_type_definition">Definition File</a></h4>
+<p>If a definition file is used to generate a schema where a custom type is used, then the
+attribute type should be set to "custom" and the field "customType" should be set to the name
+of the custom type. For example:
+<pre>
+{
+	"group": "abc"
+	,"id": "place"
+	,"label": "Place"
+	,"relatedSchemas": []
+	,"initialLayers": []
+	,"attributes":[
+		{
+			"type":"title"
+			,"label":"Place"
+			,"includedInBrief":true
+		}
+		,{
+			"type":"custom"
+			,"id":"name"
+			,"label":"Name"
+			,"includedInBrief":true
+			,"customType": "abcString"
+		}
+	]
+}
+</pre>
+</p>
+
+<h4><a name="atlas_content_schema_custom_type_display">Display of Custom Type</a></h4>
+<p>In the brief and display portion of a schema, a custom type is displayed via the services of
+the show service. In fact, the HTML generated by the brief and display portion of the schema
+should include an element with the class "n2s_custom" and the attribute "nunaliit-custom" set
+to the name of the custom type. Finally, the element should specify where the instance of the custom
+type is found in the document using the attribute "nunaliit-selector". The content of the latter
+attribute can be automatically generated using the {{#:selector}} helper function provided by
+Nunaliit. Here is an example:
+<pre>
+{{#abc_place}}
+	{{#name}}
+		&lt;div class="abc_place_name"&gt;
+			&lt;div class="label n2s_localize"&gt;Name&lt;/div&gt;
+			&lt;div class="value n2s_custom" nunaliit-custom="abcString" nunaliit-selector="{{#:selector}}.{{/:selector}}"&gt;&lt;/div&gt;
+			&lt;div class="end"&gt;&lt;/div&gt;
+		&lt;/div&gt;
+	{{/name}}
+{{/abc_place}}
+</pre>
+</p>
+
+<p>When the show service detects the "n2s_custom" tag, it dispatches a message of type 'showCustom'
+with the value of the custom type and the location where it should be displayed. Therefore, one
+must register for this message and display the value appropriately. The file nunaliit-custom.js
+should be used to register for the message and handle it. Here is an example:
+<pre>
+function handleShowCustom(m){
+	var $elem = m.elem;
+	var doc = m.doc;
+	var customType = m.customType;
+	var selector = m.selector;
+	var showService = m.showService;
+	
+	if( 'abcString' == customType 
+	 && $elem 
+	 && doc ){
+		var value = doc;
+		if( selector ){
+			value = selector.getValue(doc);
+		};
+		
+		$elem.empty();
+		
+		if( value && value.str ){
+			$elem.text( '***' + value.str + '***' );
+		};
+	};
+};
+
+window.nunaliit_custom.configuration = function(config, callback){
+
+	config.directory.dispatchService.register('abc', 'showCustom', handleShowCustom);
+	
+	callback();
+};
+</pre>
+</p>
+
+<h4><a name="atlas_content_schema_custom_type_form">Custom Type in Schema Forms</a></h4>
+<p>In the form portion of a schema, a custom type is handled by the {{#:field}} helper function,
+as any other type. However, one of the attributes of the field should be "custom", which is
+set to the name of the custom type.
+Here is an example:
+<pre>
+{{#abc_place}}
+	&lt;div class="abc_place_name"&gt;
+		&lt;div class="label n2s_localize"&gt;Name&lt;/div&gt;
+		&lt;div class="value"&gt;{{#:field}}name,custom=abcString{{/:field}}&lt;/div&gt;
+		&lt;div class="end"&gt;&lt;/div&gt;
+	&lt;/div&gt;
+{{/abc_place}}
+</pre>
+</p>
+
+<p>Similar to the display portion of the schema, some Javascript code is required to handle the
+form aspects of the custom type. A handler must be registered with the schema components of Nunaliit.
+This is accomplished by defining a function and registering it via the function 
+nunaliit2.schema.registerCustomFieldHandler(). Here is an example:
+<pre>
+
+function abcStringFieldHandler(opts_){
+	var opts = $n2.extend({
+		elem: null
+		,doc: null
+		,obj: null
+		,selector: null
+		,customType: null
+		,callbackFn: null
+	},opts_);
+	
+	var $elem = opts.elem;
+	var doc = opts.doc;
+	var selector = opts.selector;
+	
+	var $input = $('<input>')
+		.attr('type','text')
+		.appendTo($elem)
+		.change(function(e){
+			var $input = $(this);
+			var str = $input.val();
+			var value = {'abc':true,'str':str};
+			selector.setValue(doc,value);
+			opts.callbackFn(value);
+			return true;
+		});
+	
+	var value = selector.getValue(doc);
+	if( value && value.str ){
+		$input.val(value.str);
+	};
+};
+
+window.nunaliit_custom.configuration = function(config, callback){
+
+	$n2.schema.registerCustomFieldHandler({
+		customType: 'abcString' // name of custom type
+		,handler: abcStringFieldHandler // function called when form for custom type is needed
+	});
+	
+	callback();
+};
+</pre>
+</p>
+
+<p>The handler is given the responsibility to create HTML, at the given location (elem), to
+accept information from the user. When the user changes the input, the new information should
+be stored in the document (doc) at the location specified by the selector (selector). It is
+important to call the callback function (callbackFn) every time the value is changed to
+give the opportunity to the other views of the document to update themselves.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>

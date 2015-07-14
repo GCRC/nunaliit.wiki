@@ -75,6 +75,7 @@
 <li><a href="#webapp_dispatcher_event_types_selectedSupplement">selectedSupplement</a></li>
 <li><a href="#webapp_dispatcher_event_types_setHash">setHash</a></li>
 <li><a href="#webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></li>
+<li><a href="#webapp_dispatcher_event_types_showCustom">showCustom</a></li>
 <li><a href="#webapp_dispatcher_event_types_showPreprocessElement">showPreprocessElement</a></li>
 <li><a href="#webapp_dispatcher_event_types_start">start</a></li>
 <li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
@@ -1104,6 +1105,21 @@ those events. The dispatcher offers the following features:
 	<ul>
 		<li>layerId: Identifier of the layer that should be modified</li>
 		<li>visible: Boolean. If true, make layer visible. Otherwise, hide layer.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_showCustom">showCustom</a></h4>
+<p>
+	This is a synchronous call. It is called when the show service is requested to display a
+	custom type. Listeners to this event have an opportunity to display the requested content
+	at the specified location,
+	This event has the following attributes:
+	<ul>
+		<li>elem: jQuery element where the content should be displayed</li>
+		<li>customType: A string that is the name of the custom type</li>
+		<li>doc: Document that should be used to display the content</li>
+		<li>selector: Optional. Instance of $n2.objectSelector.ObjectSelector() that 
+		defines the portion of the document that is of interest</li>
 	</ul>
 </p>
 
