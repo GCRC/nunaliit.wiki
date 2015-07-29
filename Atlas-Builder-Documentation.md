@@ -91,6 +91,7 @@
 <li><a href="#atlas_canvas">Module Canvas</a>
 <ul>
 <li><a href="#atlas_canvas_customSvg">Custom SVG Canvas</a></li>
+<li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
 </ul>
 </li>
 <li><a href="#atlas_custom">Atlas Customization</a>
@@ -3258,7 +3259,7 @@ demonstrated below:
 </pre>
 </p>
 
-<p>The attributes that should be specified in a customSvg canvas strcture are defined
+<p>The attributes that should be specified in a customSvg canvas structure are defined
 here:
 <ul>
 	<li><b>canvasType</b> : This is a required string and must be set to "customSvg"</li>
@@ -3450,6 +3451,43 @@ the SVG content.</p>
 	stroke: yellow;
 }
 </pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_referenceBrowser">Reference Browser Canvas</a></h3>
+
+<p>The "referenceBrowser" canvas shows all the relationships between a number of selected
+documents. The relations are shown in a sortable tabular format that allows a user to perform
+analysis. Documents are selected based on schemas.</p>
+
+<p>A reference browser canvas is specified in a module document by using the canvas type "referenceBrowser", as
+demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas": {
+			"canvasType": "referenceBrowser"
+			,"schemaNames": [
+				"demo_doc"
+				,"demo_media"
+			]
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a referenceBrowser canvas structure are defined
+here:
+<ul>
+	<li><b>canvasType</b> : This is a required string and must be set to "referenceBrowser"</li>
+
+	<li><b>schemaNames</b> : This is a required array of strings. It represents the schemas selected.
+	All documents associated with these schemas are loaded in the browser.</li>
+</ul>
 </p>
 
 
