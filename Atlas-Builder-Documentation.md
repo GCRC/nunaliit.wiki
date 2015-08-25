@@ -3283,8 +3283,8 @@ here:
 	of the SVG image.</li>
 
 	<li><b>unselectIds</b> : This is an optional attribute. If specified, it must be an array
-	of strings. Each string in the array represent the SVG element identifiers that should
-	be associated with unselecting the current document.</li>
+	of strings. Each string in the array represents a SVG element identifier that should
+	be associated with performing a de-selection.</li>
 </ul>
 </p>
 
