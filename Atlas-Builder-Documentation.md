@@ -3254,6 +3254,9 @@ demonstrated below:
 				"g3044":"2f6cf81060bfa0bcb5214a4e68403233"
 				,"g3037":"2f6cf81060bfa0bcb5214a4e6840a227"
 			}
+			,"unselectIds":[
+				"g3013"
+			]
 		}
 		...
 	}
@@ -3278,6 +3281,10 @@ here:
 	with documents found in the atlas. The keys represent identifiers of SVG elements found in
 	the file. The values represent identifiers for documents that are associated with the portions
 	of the SVG image.</li>
+
+	<li><b>unselectIds</b> : This is an optional attribute. If specified, it must be an array
+	of strings. Each string in the array represent the SVG element identifiers that should
+	be associated with unselecting the current document.</li>
 </ul>
 </p>
 
@@ -3346,7 +3353,7 @@ attributes are used:
 </pre>
 </p>
 
-<p>If the SVG file is produced by a tool, it might be incovenient augmenting the resulting
+<p>If the SVG file is produced by a tool, it might be inconvenient augmenting the resulting
 file with in-line attributes since these attributes might be removed by the tool if an
 edit of the image is required. In that case, an association dictionary is preferred. To
 specify an association dictionary, a structure named "elemdIdToDocId" must be added to
@@ -3454,6 +3461,13 @@ the SVG content.</p>
 }
 </pre>
 </p>
+
+<p>There are instances when clicking on a particular SVG element should un-select all documents
+currently selected. For example, if the background of the image is clicked, the desired behaviour
+might be to return to the state previous to any document selected. In the approach using in-line 
+attributes, this effect can be accomplished by adding the class 'n2canvas_unselect' to the elements
+providing the de-selection. In the approach using an association dictionary, this effect is achieved
+by listing the SVG identifiers in the section 'unselectIds' of the canvas definition.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_canvas_referenceBrowser">Reference Browser Canvas</a></h3>
