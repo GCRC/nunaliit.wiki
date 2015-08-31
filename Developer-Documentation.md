@@ -61,6 +61,9 @@
 <li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></li>
+<li><a href="#webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></li>
+<li><a href="#webapp_dispatcher_event_types_navigationGetCurrent">navigationGetCurrent</a></li>
+<li><a href="#webapp_dispatcher_event_types_navigationReportCurrent">navigationReportCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOn">playHoverSoundOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_playSoundOff">playSoundOff</a></li>
@@ -963,6 +966,45 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></h4>
+<p>
+	This is a synchronous call. It is called to request information about the currently
+	displayed module.
+	This event has the following attributes:
+	<ul>
+		<li>moduleId: (Output) String. The identifier for the currently displayed module.
+		</li>
+		<li>doc: (Output) Object. Document that contains the information about the module.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_navigationGetCurrent">navigationGetCurrent</a></h4>
+<p>
+	This is a synchronous call. It is called to request information about the currently
+	displayed navigation.
+	This event has the following attributes:
+	<ul>
+		<li>navigationId: (Output) String. The identifier for the currently displayed navigation.
+		</li>
+		<li>navigationDoc: (Output) Object. Document that contains the information about the navigation.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_navigationReportCurrent">navigationReportCurrent</a></h4>
+<p>
+	This event reports that a information about navigation is loaded and used as the current
+	content menu.
+	This event has the following attributes:
+	<ul>
+		<li>navigationId: (String. The identifier for the currently displayed navigation.
+		</li>
+		<li>navigationDoc: Object. Document that contains the information about the navigation.
+		</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></h4>
 <p>
 	This event directs the 'hover sound' service to stop playing an audio track
@@ -1022,6 +1064,7 @@ those events. The dispatcher offers the following features:
 	is sent when the module document is loaded.
 	This event has the following attributes:
 	<ul>
+		<li>moduleId: A string representing the identifier of the currently displayed module.</li>
 		<li>doc: The document containing the module definition.</li>
 		<li>module: The instance of class Module, which can be used to interpret the
 		module document.</li>
