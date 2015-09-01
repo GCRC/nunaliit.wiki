@@ -76,6 +76,13 @@
 <li><a href="#atlas_content_schema_custom_type_form">Custom Type in Schema Forms</a></li>
 </ul>
 </li>
+<li><a href="#atlas_content_showService">Show Service</a>
+<ul>
+<li><a href="#atlas_content_showService_invoking">Invoking the Show Service</a></li>
+<li><a href="#atlas_content_showService_context">Context Document</a></li>
+<li><a href="#atlas_content_showService_classes">Classes</a></li>
+</ul>
+</li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
@@ -2112,158 +2119,15 @@ is what the "display" field from the example above would look like:
 </pre>
 </p>
 
-<p>Handlebars defines how, given a context JSON object (a database document), a HTML fragment is generated
-based on the values found in the object. However, there are two other key concepts necessary to understand
-how the templating works within Nunaliit:
-<ol>
-	<li>Element classes understood by Nunaliit</li>
-	<li>Handlebars functions provided by Nunaliit</li>
-</ol>
-</p>
-
-<p>Once a HTML fragment is generated using the Handlebars templating, Nunaliit analyzes the result
-for certain classes and modifies the HTML tags accordingly. Here is a list of the classes understood by the
-Nunaliit framework:
-<ul>
-	<li><b>n2s_localize</b> : HTML elements that have the class n2_localize have the text child element
-	replaced by text found to translate the initial text to the language in which the page is displayed.
-	Nunaliit offers tools to define string replacements from the native English strings, to
-	any other language. If the atlas page is displayed in a language other than English, that the language
-	is supported by a translation page and that the string found as child of the element is associated with
-	a translated replacement, then that replacement is used to populate the text of the element with the
-	"n2_localize" class.</li>
-
-	<li><b>n2s_preserveSpaces</b> : HTML elements that have the class n2s_preserveSpaces are modified
-	so that newline characters are respected. n2s_preserveSpaces is generally used on fields that are
-	accepted using a &lt;textarea&gt; tag in the "form" of the schema. This way, newline characters
-	inserted by users during document editting are displayed in other perspectives.</li>
-
-	<li><b>n2s_briefDisplay</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a database document. When the
-	Nunaliit framework detects the class "n2s_briefDisplay", it replaces the content of the element with
-	a brief description of the referenced document.</li>
-
-	<li><b>n2s_referenceLink</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a database document.  When the
-	Nunaliit framework detects the class "n2s_referenceLink", it replaces the content of the element with
-	a brief description of the referenced document. Furthermore, the content is clickable and when clicked,
-	a selection to this document is dispatched to the framework. In general, this results in the new
-	document becoming the focus of the atlas.</li>
-
-	<li><b>n2s_insertTime</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be a number that represents time, according to the
-	Javascript Date convention. When Nunaliit detects the class "n2s_insertTime", it replaces
-	the content of the element with textual representation of the time based on the user's locale.</li>
-
-	<li><b>n2s_insertUserName</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a database user. When the
-	Nunaliit framework detects the class "n2s_insertUserName", it replaces the content of the element with
-	the display name associated with the user.</li>
-
-	<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
-	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
-	with the document in context. When Nunaliit detects the class "n2s_insertMediaView", it replaces the content of the
-	element with an icon that represents the attachment. If a thumbnail is available, the thumbnail is
-	used instead of the icon. Furthermore, when the icon or thumbnail is clicked by the user, the media
-	is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be supplied to specify
-	which document contains the attachment. If "nunaliit-document" is not specified, then the document in
-	context is used.</li>
-
-	<li><b>n2s_insertFirstThumbnail</b> : When Nunaliit detects the class "n2s_insertFirstThumbnail", 
-	it replaces the content of the element with an &lt;img&gt; tag that points to the first thumbnail
-	found within a document. If no thumbnail is available, then the element is emptied. 
-	Optionally, the attribute "nunaliit-document" can be supplied to specify which document contains the 
-	thumbnail. If "nunaliit-document" is not specified, then the document in context is used.</li>
-
-	<li><b>n2s_insertHoverSoundIcon</b> : When Nunaliit detects an element with the class
-	"n2s_insertHoverSoundIcon", it verifies if a document is associated with a hover sound. If so,
-	it appends to the element with the class "n2s_insertHoverSoundIcon" an icon looking like a speaker.
-	If the speaker icon is clicked, the hover sound is played. This is useful for environments with a touch
-	interface, where mouse hover is not generally dispatched to the atlas client.</li>
-
-	<li><b>n2s_insertExternalMediaLink</b> : A HTML element with this class must contain an attribute named
-	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
-	with the document. If an attachment with the given name is detected, then element is populated with a link
-	(a element) to reach the media file directly. This is useful for user that intend to download the media
-	file. If the file originally uploaded to the database is available, then the original file is offered
-	by the link. When the link element is clicked, the user is warned that the atlas is about to be exited, 
-	before following the link. This class is generally used with &lt;div&gt; tags.</li>
-
-	<li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
-	instead. A HTML element with this class must contain an attribute named
-	"href". The "href" attribute must contain the name of an attachment associated with the document.
-	If an attachment with the given name is detected, then the "href" attribute is replaced with a full
-	path to access the attachment, directly. When the element is clicked, the user is warned that the
-	atlas is about to be exited, before following the link. This class is generally used with anchor
-	(&lt;a&gt;) tags.</li>
-	
-	<li><b>n2s_clickFindGeometryOnMap</b> : When Nunaliit detects an element with the class
-	"n2s_clickFindGeometryOnMap", it verifies if the document in context is associated with a geometry.
-	If so, it installs a "click" event handler on the element. When the element is clicked, the map
-	is centred on the geometry. If the document is not associated with any geometry, then the element
-	with the class "n2s_clickFindGeometryOnMap" is removed.</li>
-	
-	<li><b>n2s_clickAddLayerFromDefinition</b> : When Nunaliit detects an element with the class
-	"n2s_clickAddLayerFromDefinition", it verifies if the document in context is associated with a layer
-	definition. If so, it installs a "click" event handler on the element. When the element is clicked,
-	the map is added with a new layer based on the layer definition found in the context document.
-	If the document is not associated with any layer definition, then the element with the class
-	"n2s_clickAddLayerFromDefinition" is removed.</li>
-	
-	<li><b>n2s_convertTextUrlToLink</b> : When Nunaliit detects an element with the class
-	"n2s_convertTextUrlToLink", it searches all text nodes within this element for possible
-	URLs. For each found URLs, it replaces the text with an anchor element (&lt;a&gt;) with
-	a "href" attribute pointing to the URL.</li>
-	
-	<li><b>n2s_handleHover</b> : When Nunaliit detects an element with the class
-	"n2s_handleHover", it installs a "hover" event handler on the element. When the element is moused
-	over, an event is sent to the dispatcher informing that the context document is hovered. This generally
-	results in behaviour specific to an atlas, such as playing "hover sound" or changing the colours
-	of associated geometries on the map.</li>
-	
-	<li><b>n2s_installMaxHeight</b> : When Nunaliit detects an element with the class
-	"n2s_installMaxHeight", it installs a widget within the element to truncate the content
-	to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
-	which should be set to a number that represents the maximum height in pixels. This widget
-	adds a link to expand and shrink the element.</li>
-	
-	<li><b>n2s_clickLogin</b> : When Nunaliit detects an element with the class
-	"n2s_clickLogin", it installs a click listener on the associated element. When the element
-	is clicked, the login form is shown.</li>
-	
-	<li><b>n2s_clickMapEdit</b> : When Nunaliit detects an element with the class
-	"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
-	is clicked, if a map si shown, it is changed into edit mode.</li>
-
-	<li><b>n2s_insertDocumentList</b> : When Nunaliit detects an element with the class
-	"n2s_insertDocumentList", it empties the element and replaces its content with a list
-	of reference links according to the requested list. The list of documents displayed is
-	based on the list type and a name. The list type is specified using the attribute "n2-list-type".
-	The list name is specified using the attribute "n2-list-name". The Nunaliit framework provides
-	the list type "layer". When "layer" is specified as the list type, the list name should
-	be a comma-seperated list of layer identifiers.</li>
-
-	<li><b>n2s_custom</b> : When Nunaliit detects an element with the class
-	"n2s_custom", it dispatches a 'showCustom' message to find a handler to populate the
-	content of this element. When the class 'n2s_custom' is used, a number of attributes are
-	expected on the element. The attribute "nunaliit-custom" should be set to a name representing
-	the type of information that should be displayed. The optional attribute "nunaliit-document" can
-	be used to specify which document should be used to generate the content. In the case of a schema,
-	this attribute is not necessary since the document in context is expected to be displayed.
-	Finally, the attribute "nunaliit-selector" should be used if the portion of the document to
-	be displayed must be specified. The syntax of the selector should follow that produced by
-	nunaliit2.objectSelector.</li>
-</ul>
-</p>
-
-<p>Besides pre-defined HTML classes, Nunaliit adds functions and special accessors
-to context Javascript objects before the are processed by the Handlebars templating process. All The
-following functions and accessors are available to a Handlebars template when in use with the Nunaliit schemas:
+<p>A Handlebars template defines how a given JSON object, a database document, is scanned to generate
+a HTML fragment to represent the object. All functions offered by Handlebars are available to the templates.
+Furthermore, in the context of the Nunaliit framework, some accessors and built-in functions are added
+to help with the processing of documents and generation of forms:
 <ul>
 	<li><b>:parent</b> : Accesses the parent object structure. Example <i>{{#:parent}}{{name}}{{/:parent}}</i>
 	displays the name attribute from the parent's object structure.</li>
 
-	<li><b>:iterate</b> : For an object structure, returns an array an objects. Each object contains
+	<li><b>:iterate</b> : For an object structure, returns an array of objects. Each object contains
 	two keys: "key" and "value". This is a way to iterate over all key-value pairs defined in an object.</li>
 
 	<li><b>:empty</b> : Returns true for an object that contains no key.</li>
@@ -2281,7 +2145,7 @@ following functions and accessors are available to a Handlebars template when in
 	<li><b>:field</b> : This is a function that prints HTML containing editor inputs for a given document
 	attribute. This function is preferred over <b>:input</b>. The syntax for the ":field" function is:
 	<i>{{#:field}}field-name[,field-option]...{{/:field}}</i>, where <i>field-name</i> is the name of
-	the field being editted; and, <i>field-option</i> is one or multiple of the possible options 
+	the field being edited; and, <i>field-option</i> is one or multiple of the possible options 
 	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized</b>).
 	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
 	</li>
@@ -2305,6 +2169,11 @@ following functions and accessors are available to a Handlebars template when in
 	For example: <i>Layers: {{#:array nunaliit_layers}}&lt;div&gt;{{#:field}}.{{/:field}}&lt;/div&gt;{{/:array}}</i>
 	</li>
 </ul>
+</p>
+
+<p>Once a HTML fragment is generated using the Handlebars templating, the Show Service is called on the 
+result to modify the HTML tags according to a set of rules. See the section on the 
+<a href="#atlas_content_showService">Show Service</a> for more details.
 </p>
 
 
@@ -2784,6 +2653,259 @@ be stored in the document (doc) at the location specified by the selector (selec
 important to call the callback function (callbackFn) every time the value is changed to
 give the opportunity to the other views of the document to update themselves.</p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_content_showService">Show Service</a></h3>
+
+<p>Nunaliit provides the "Show Service" in its configuration. The Show Service is logic
+that tranforms HTML according to a set of rules. The rules are defined by HTML classes assigned
+to elements. The Show Service scans the HTML content for those special classes and performs
+transformations accordingly.</p>
+
+<p>The following example demonstrates how the Show Service can be used to insert a translation
+into a HTML fragment:
+<pre>
+	&lt;span class="n2s_localize"&gt;Title&lt;/span&gt;
+</pre>
+If the above HTML was processed by the Show Service, then the word "Title" would be replaced by
+an equivalent word in the currently selected language. Obviously, if the currently selected language
+is English, then the word would remain unchanged. However, if the currently selected language was
+French, then the content of the "span" element would be replaced with "Titre". Note that the translation
+occurs only if a translation is found in the localization dictionary.
+</p>
+
+<p>In general, the classes used by the Show Service have a prefix of "n2s_".</p>
+
+
+<h4><a name="atlas_content_showService_invoking">Invoking the Show Service</a></h4>
+
+<p>The Show Service can be retrieved in the configuration object via the directory object.</p>
+
+<p>The Show Service is invoked after a schema is used to generate HTML and after the introduction
+text is displayed. Therefore, any HTML specified in a schema or in a module introduction can take advantage
+of the classes understood by the Show Service.</p>
+
+<p>It is possible to call the Show Service directly via the function "fixElementAndChildren". Here
+is an example of obtaining the Show Service in nunaliit_custom.js and asking it to transform some
+HTML: 
+<pre>
+window.nunaliit_custom.configuration = function(config, callback){
+
+	var showService = null;
+	if( config && config.directory ){
+		showService = config.directory.showService;
+	};
+
+	var doc = null;	
+	if( showService ){
+		showService.fixElementAndChildren($('#fixme'), {}, doc);
+	};
+	
+	// Done with configuration
+	callback();
+};
+</pre>
+</p>
+
+
+<h4><a name="atlas_content_showService_context">Context Document</a></h4>
+
+<p>Some transformations performed by the Show Service need a document in context. For example,
+the class "n2s_insertFirstThumbnail" requests that the first thumbnail associated with a
+document be displayed. In this case, no action can be taken unless a document is specified.</p>
+
+<p>When invoking the Show Service directly, by calling the function "fixElementAndChildren", the
+caller can specify the context document.</p>
+
+<p>When the Show Service is invoked by the schema translation process, then the document used
+during the schema translation is offered as the context.</p>
+
+<p>If the Show Service is not invoked directly and there is no context document (introduction text),
+or if the document in context is not the one desired, it is possible to use the HTML
+attribute "nunaliit-document" to indicate the identifier of the document that should be used
+in context.</p>
+
+<p>In the following example, a portion of the introduction text is made to react to user events
+associated with a particular document. The document in question has the identifier "12345".
+<pre>
+	&lt;div&gt;
+		&lt;span class="n2s_userEvents" nunaliit-document="12345"&gt;This document&lt;/span&gt;
+	&lt;/div&gt;
+</pre>
+</p>
+
+
+<h4><a name="atlas_content_showService_classes">Classes</a></h4>
+
+<p>The following list describes the classes understood by the Show Service:
+<ul>
+	<li><b>n2s_briefDisplay</b> : A HTML element with this class must contain only one child, which is
+	a text node. The content of the text node should be the identifier for a document. When the
+	Show Service detects the class "n2s_briefDisplay", it replaces the content of the element with
+	a brief description of the referenced document.</li>
+	
+	<li><b>n2s_clickAddLayerFromDefinition</b> : When the Show Service detects an element with the class
+	"n2s_clickAddLayerFromDefinition", it verifies if the document in context is associated with a layer
+	definition. If so, it installs a "click" event handler on the element. When the element is clicked,
+	the map is added with a new layer based on the layer definition found in the context document.
+	If the document is not associated with any layer definition, then the element with the class
+	"n2s_clickAddLayerFromDefinition" is removed.</li>
+	
+	<li><b>n2s_clickDelete</b> : When the Show Service detects an element with the class
+	"n2s_clickDelete", it installs a "click" event handler on the element. When the element is clicked,
+	the process to delete the context document is initiated.</li>
+	
+	<li><b>n2s_clickEdit</b> : When the Show Service detects an element with the class
+	"n2s_clickEdit", it installs a "click" event handler on the element. When the element is clicked,
+	an edit session associated with the context document is initiated.</li>
+	
+	<li><b>n2s_clickFindGeometryOnMap</b> : When the Show Service detects an element with the class
+	"n2s_clickFindGeometryOnMap", it verifies if the document in context is associated with a geometry.
+	If so, it installs a "click" event handler on the element. When the element is clicked, the map
+	is centred on the geometry. If the document is not associated with any geometry, then the element
+	with the class "n2s_clickFindGeometryOnMap" is removed.</li>
+	
+	<li><b>n2s_clickLogin</b> : When the Show Service detects an element with the class
+	"n2s_clickLogin", it installs a click listener on the associated element. When the element
+	is clicked, the login form is shown.</li>
+	
+	<li><b>n2s_clickMapEdit</b> : When the Show Service detects an element with the class
+	"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
+	is clicked, if a map is shown, it is changed into edit mode.</li>
+	
+	<li><b>n2s_convertTextUrlToLink</b> : When the Show Service detects an element with the class
+	"n2s_convertTextUrlToLink", it searches all text nodes within this element for possible
+	URLs. For each found URLs, it replaces the text with an anchor element (&lt;a&gt;) with
+	a "href" attribute pointing to the URL.</li>
+
+	<li><b>n2s_custom</b> : When the Show Service detects an element with the class
+	"n2s_custom", it dispatches a 'showCustom' message to find a handler to populate the
+	content of this element. When the class 'n2s_custom' is used, a number of attributes are
+	expected on the element. The attribute "nunaliit-custom" should be set to a name representing
+	the type of information that should be displayed. The optional attribute "nunaliit-document" can
+	be used to specify the context document. In the case of a schema,
+	this attribute is not necessary since the document in context is expected to be displayed.
+	Finally, the attribute "nunaliit-selector" should be used if a portion of the document to
+	be displayed must be specified. The syntax of the selector should follow that produced by
+	nunaliit2.objectSelector.</li>
+
+	<li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
+	instead.</li>
+	
+	<li><b>n2s_handleHover</b> : When the Show Service detects an element with the class
+	"n2s_handleHover", it installs a "hover" event handler on the element. When the element is moused
+	over, an event is sent to the dispatcher informing that the context document is hovered. This generally
+	results in behaviour specific to an atlas, such as playing "hover sound" or changing the colours
+	of associated geometries on the map.</li>
+
+	<li><b>n2s_insertDocumentList</b> : When the Show Service detects an element with the class
+	"n2s_insertDocumentList", it empties the element and replaces its content with a list
+	of reference links according to the requested list. The list of documents displayed is
+	based on the list type and a name. The list type is specified using the attribute "n2-list-type".
+	The list name is specified using the attribute "n2-list-name". Here is a list of types
+	offered by Nunaliit:
+	<ul>
+		<li><b>layer</b> : When the list type is "layer", then the attribute "n2-list-name" should
+		be set to a comma separated list of layer identifiers. All documents found on those layers
+		are displayed in the list.</li>
+		<li><b>schema</b> : When the list type is "schema", then the attribute "n2-list-name" should
+		be set to a comma separated list of schema names. All documents associated with those
+		schemas are displayed in the list.</li>
+	</ul></li>
+
+	<li><b>n2s_insertExternalMediaLink</b> : A HTML element with this class must contain an attribute named
+	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
+	with the context document. If an attachment with the given name is detected, then the element is populated 
+	with a link (&lt;a&gt; element) to reach the media file directly. This is useful for user that intend to 
+	download the media file. If the file originally uploaded to the database is available, then the original 
+	file is offered by the link. When the link element is clicked, the user is warned that the atlas is about to 
+	be exited, before following the link. This class is generally used with &lt;div&gt; tags.</li>
+
+	<li><b>n2s_insertFirstThumbnail</b> : When the Show Service detects the class "n2s_insertFirstThumbnail", 
+	it replaces the content of the element with an &lt;img&gt; tag that points to the first thumbnail
+	found within a document. If no thumbnail is available, then the element is emptied. 
+	Optionally, the attribute "nunaliit-document" can be supplied to specify which document contains the 
+	thumbnail. If "nunaliit-document" is not specified, then the document in context is used.</li>
+
+	<li><b>n2s_insertHoverSoundIcon</b> : When the Show Service detects an element with the class
+	"n2s_insertHoverSoundIcon", it verifies if the context document is associated with a hover sound. If so,
+	it appends the element with an icon looking like a speaker.
+	If the speaker icon is clicked, the hover sound is played. This is useful for environments with a touch
+	interface, where mouse hover is not generally dispatched to the atlas client.</li>
+
+	<li><b>n2s_insertLayerName</b> : A HTML element with this class must contain only one child, which is
+	a text node. The content of the text node should be the identifier for a layer. When the
+	Show Service detects the class "n2s_insertLayerName", it replaces the content of the element with
+	the name associated with the layer.</li>
+
+	<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
+	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment 
+	associated with the document in context. When the Show Service detects the class "n2s_insertMediaView", 
+	it replaces the content of the element with an icon that represents the attachment. If a thumbnail is 
+	available, the thumbnail is used instead of the icon. Furthermore, when the icon or thumbnail is clicked 
+	by the user, the media is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be 
+	supplied to specify	which document contains the attachment. If "nunaliit-document" is not specified, then 
+	the document in context is used.</li>
+
+	<li><b>n2s_insertTime</b> : A HTML element with this class must contain only one child, which is
+	a text node. The content of the text node should be a number that represents time, according to the
+	Javascript Date convention. When the Show Service detects the class "n2s_insertTime", it replaces
+	the content of the element with textual representation of the time based on the user's locale.</li>
+
+	<li><b>n2s_insertUserName</b> : A HTML element with this class must contain only one child, which is
+	a text node. The content of the text node should be the identifier for a database user. When the
+	Show Service detects the class "n2s_insertUserName", it replaces the content of the element with
+	the display name associated with the user.</li>
+	
+	<li><b>n2s_installMaxHeight</b> : When the Show Service detects an element with the class
+	"n2s_installMaxHeight", it installs a widget within the element to truncate the content
+	to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
+	which should be set to a number that represents the maximum height in pixels. This widget
+	adds a link to expand and shrink the element.</li>
+	
+	<li><b>n2s_installTiledImageClick</b> : This tranformation is specialized for documents that contain
+	tiled map resources as attachments. The HTML element with the class "n2s_installTiledImageClick"
+	should also have an attribute "nunaliit-attachment", which should be set to the directory name at the
+	root of all tiles. These tiles must all be uploaded as attachments to the context document. Finally,
+	the context document should also have an attachment called "tilemapresource.xml', which is a file
+	that conforms to the TMS (Tile Map Service). The show service installs a click handler on the element.
+	When the click handler is invoked, a display is rendered to show the tiled map.</li>
+
+	<li><b>n2s_localize</b> : HTML elements that have the class n2_localize have the text child element
+	replaced by text found to translate the initial text to the language in which the page is displayed.
+	Nunaliit offers tools to define string replacements from the native English strings, to
+	any other language. If the atlas page is displayed in a language other than English, that the language
+	is supported by a translation page and that the string found as child of the element is associated with
+	a translated replacement, then that replacement is used to populate the text of the element with the
+	"n2_localize" class.</li>
+
+	<li><b>n2s_preserveSpaces</b> : HTML elements that have the class n2s_preserveSpaces are modified
+	so that newline characters are respected. n2s_preserveSpaces is generally used in schema fields that are
+	accepted using a &lt;textarea&gt; tag in the "form" of the schema. This way, newline characters
+	inserted by users during document editing are displayed in other perspectives.</li>
+
+	<li><b>n2s_referenceLink</b> : A HTML element with this class must contain only one child, which is
+	a text node. The content of the text node should be the identifier for a database document.  When the
+	Nunaliit framework detects the class "n2s_referenceLink", it replaces the content of the element with
+	a brief description of the referenced document. Furthermore, the content is clickable and when clicked,
+	a selection to this document is dispatched to the framework. In general, this results in the new
+	document becoming the focus of the atlas.</li>
+
+	<li><b>n2s_select</b> : A HTML element containing this class must also have an attribute named "n2-choice".
+	When the show service detects this situation, it finds all children of the original element with a class
+	"n2s_choice". All the children are removed except for a child that has a matching "n2-choice" attribute.
+	Finally, the show service removes the child associated with the class "n2s_choiceDefault", unless no
+	matching choice was found. This is useful for creating a portion of HTML where only one of multiple
+	possible children is desired.</li>
+
+	<li><b>n2s_userEvents</b> : A HTML element containing this class is linked to the context document.
+	From this point on, when a user mouses over the element, the "userFocusOn" event is dispatched within
+	Nunaliit. Similarly, when a user clicks on the element, the "userSelect" event is dispatched. Finally,
+	when the user intention changes within Nunaliit, the classes "nunaliit_hovered", "nunaliit_selected"
+	and "nunaliit_found" are added, or removed, from the HTML element, following the user's intention.
+	Optional attributes "nunaliit-disable-click" and "nunaliit-disable-hover" can be set to "true" to prevent
+	the appropriate events from being dispatched.</li>
+</ul>
+</p>
 <!-- .................................................................. -->
 <h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>
 
