@@ -5117,51 +5117,93 @@ function(doc,onTransformedFn,onSkippedFn){
 
 <pre>
 function(doc){
-    if( doc 
-     && doc.nunaliit_geom ){
-        if( !doc.nunaliit_geom.wkt ){
-            return true;
-        };
+	function isValidOlGeom(geom){
+		if( geom.components ){
+			for(var i=0,e=geom.components.length; i<e; ++i){
+				var c = geom.components[i];
+				if( !isValidOlGeom(c) ){
+					return false;
+				};
+			};
+		} else {
+			if( geom.x !== geom.x ){
+				return false;
+			};
+			if( geom.y !== geom.y ){
+				return false;
+			};
+		};
+		
+		return true;
+	};
 
-        var geom = OpenLayers.Geometry.fromWKT(doc.nunaliit_geom.wkt);
-        if( !geom ){
-            return true;
-        } else if( !isValidOlGeom(geom) ) {
-            return true;
-        };
+	function countChar(str,c){
+		return str.split(c).length - 1;
+	};
+	
+	function log(str){
+		if( console && 'function' === typeof console.log ){
+			console.log(str);
+		};
+	};
 
-        var openCount = countChar(doc.nunaliit_geom.wkt,'(');
-        var closeCount = countChar(doc.nunaliit_geom.wkt,')');
-        if( openCount != closeCount ){
-            return true;
-        };   
-    };
+	if( doc && doc.nunaliit_geom ){
+		if( 'geometry' !== doc.nunaliit_geom.nunaliit_type ){
+			log(doc._id + ' invalid nunaliit_type');
+			return true;
+		};
+		if( 'object' !== typeof doc.nunaliit_geom.bbox ){
+			log(doc._id + ' no bbox');
+			return true;
+		};
+		if( 4 !== doc.nunaliit_geom.bbox.length ){
+			log(doc._id + ' invalid length on bbox');
+			return true;
+		};
+		for(var i=0,e=doc.nunaliit_geom.bbox.length; i<e; ++i){
+			if( 'number' !== typeof doc.nunaliit_geom.bbox[i] ){
+				log(doc._id + ' bbox without a number');
+				return true;
+			};
+		};
+		if( 'string' !== typeof doc.nunaliit_geom.wkt ){
+			log(doc._id + ' no wkt');
+			return true;
+		};
+		if( doc.nunaliit_geom.wkt.length < 1 ){
+			log(doc._id + ' empty wkt');
+			return true;
+		};
 
-    function isValidOlGeom(geom){
-        if( geom.components ){
-            for(var i=0,e=geom.components.length; i&lt;e; ++i){
-                var c = geom.components[i];
-                if( !isValidOlGeom(c) ){
-                    return false;
-                };
-            };
-        } else {
-            if( geom.x !== geom.x ){
-                return false;
-            };
-            if( geom.y !== geom.y ){
-                return false;
-            };
-        };
-
-        return true;
-    };
-
-    function countChar(str,c){
-        return str.split(c).length - 1;
-    };
-
-    return false;
+		// Balance the parentheses in WKT
+		var openCount = countChar(doc.nunaliit_geom.wkt,'(');
+		var closeCount = countChar(doc.nunaliit_geom.wkt,')');
+		if( openCount != closeCount ){
+			log(doc._id + ' wkt with unbalanced parentheses');
+			return true;
+		};   
+		
+		// Parse WKT if OpenLayers is available
+		if( OpenLayers 
+		 && OpenLayers.Geometry 
+		 && 'function' === typeof OpenLayers.Geometry.fromWKT ){
+			try {
+				var geom = OpenLayers.Geometry.fromWKT(doc.nunaliit_geom.wkt);
+				if( !geom ){
+					log(doc._id + ' OpenLayers return null geometry');
+					return true;
+				} else if( !isValidOlGeom(geom) ){
+					log(doc._id + ' OpenLayers geometry is not valid');
+					return true;
+				};
+			} catch(e){
+				log(doc._id + ' error during OpenLayers parsing');
+				return true;
+			};
+		};
+	};
+	
+	return false;
 }
 </pre>
 
