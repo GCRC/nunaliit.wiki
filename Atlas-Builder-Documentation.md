@@ -5119,7 +5119,7 @@ function(doc,onTransformedFn,onSkippedFn){
 function(doc){
 	function isValidOlGeom(geom){
 		if( geom.components ){
-			for(var i=0,e=geom.components.length; i<e; ++i){
+			for(var i=0,e=geom.components.length; i&lt;e; ++i){
 				var c = geom.components[i];
 				if( !isValidOlGeom(c) ){
 					return false;
@@ -5160,7 +5160,7 @@ function(doc){
 			log(doc._id + ' invalid length on bbox');
 			return true;
 		};
-		for(var i=0,e=doc.nunaliit_geom.bbox.length; i<e; ++i){
+		for(var i=0,e=doc.nunaliit_geom.bbox.length; i&lt;e; ++i){
 			if( 'number' !== typeof doc.nunaliit_geom.bbox[i] ){
 				log(doc._id + ' bbox without a number');
 				return true;
@@ -5170,7 +5170,7 @@ function(doc){
 			log(doc._id + ' no wkt');
 			return true;
 		};
-		if( doc.nunaliit_geom.wkt.length < 1 ){
+		if( doc.nunaliit_geom.wkt.length &lt; 1 ){
 			log(doc._id + ' empty wkt');
 			return true;
 		};
