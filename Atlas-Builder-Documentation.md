@@ -5070,9 +5070,12 @@ to select document. However, one must be able to code Javascript.</p>
 is to return true, for document that should be selected, or false, for documents that should be
 rejected.</p>
 
+<p>The Javascript function is also given a configuration object to access services offered by Nunaliit
+and the modification tool.</p>
+
 <p>The following function selects documents that are associated with layer "a" or layer "b":
 <pre>
-function(doc){
+function(doc, config){
    var layers = doc.nunaliit_layers; // nunaliit_layers is an array
    if( layers ){
       if( layers.indexOf('a') >= 0 ) return true;
@@ -5099,12 +5102,16 @@ transformations are completed on a document, the proper callback must be invoked
 the execution of the function it is discovered that the document should remain unchanged, then
 the skip callback must be invoked. Only one of the two callbacks should be called.</p>
 
-<p>If no callback is invoked, then the transformation process quits.</p>
+<p>If no callback is invoked, then the transformation process stalls.</p>
+
+<p>Finally, the transformation function is given a configuration object which provides
+access to all services offered by Nunaliit and the modification tool. This is useful to
+query other views or documents prior to modifying the current document.</p>
 
 <p>The following example function shows how it is possible to assign a set of documents to
 the "genericDoc" schema:
 <pre>
-function(doc,onTransformedFn,onSkippedFn){
+function(doc,onTransformedFn,onSkippedFn,config){
    doc.nunaliit_schema = "genericDoc";
    onTransformedFn();
 };
@@ -5116,7 +5123,7 @@ function(doc,onTransformedFn,onSkippedFn){
 <h5><a name="atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></h5>
 
 <pre>
-function(doc){
+function(doc, config){
 	function isValidOlGeom(geom){
 		if( geom.components ){
 			for(var i=0,e=geom.components.length; i&lt;e; ++i){
@@ -5144,6 +5151,9 @@ function(doc){
 	function log(str){
 		if( console && 'function' === typeof console.log ){
 			console.log(str);
+		};
+		if( config && 'function' === typeof config.log ){
+			config.log(str);
 		};
 	};
 
