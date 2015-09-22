@@ -113,6 +113,7 @@
 <li><a href="#atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></li>
 <li><a href="#atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></li>
 <li><a href="#atlas_custom_authWidgetLabels">Change Labels on Authentication Widget</a></li>
+<li><a href="#atlas_custom_simplifiedGeometry">Change limits on Simplified Geometry Requests</a></li>
 <li><a href="#atlas_custom_document_display">Custom Document Display</a></li>
 <li><a href="#atlas_custom_edit">Custom Editing</a></li>
 <li><a href="#atlas_custom_create">Custom Document Creation</a></li>
@@ -3720,6 +3721,44 @@ window.nunaliit_custom.configuration = function(config, callback){
 first argument to this function is a string, which is the name of the option. The second argument could
 be of any type, and is dependent on the option.</p>
 
+<p>Here is a list of custom options currently supported by Nunaliit:
+<ul>
+	<li>authWidgetLoginLabel</li>
+	<li>authWidgetLogoutLabel</li>
+	<li>authWidgetWelcomeLabel</li>
+	<li>disableCreateUserButton</li>
+	<li>displayBriefInRelatedInfo</li>
+	<li>displayDocumentInfoFunction</li>
+	<li>displayFilterFactory</li>
+	<li>displayFormat</li>
+	<li>displayOnlyRelatedSchemas</li>
+	<li>displayPostProcessFunctions</li>
+	<li>displayRelatedInfoFunction</li>
+	<li>displayRelatedInfoProcess</li>
+	<li>displaySortFunction</li>
+	<li>editorEnableAddFile</li>
+	<li>editorSuppressFormView</li>
+	<li>editorSuppressSlideView</li>
+	<li>editorSuppressTreeView</li>
+	<li>mapClusterClickCallback</li>
+	<li>mapFeaturePopupCallback</li>
+	<li>mapFeaturePopupCallback</li>
+	<li>mapGetStyleFunctionForLayer</li>
+	<li>mapLabelCancelEdit</li>
+	<li>mapLabelEditFeature</li>
+	<li>moduleDisplayIntroFunction</li>
+	<li>relatedDocumentDiscoveryProcess</li>
+	<li>restrictAddRelatedButtonToLoggedIn</li>
+	<li>restrictReplyButtonToLoggedIn</li>
+	<li>searchButtonText</li>
+	<li>searchWidgetText</li>
+	<li>simplifiedGeometriesSizeLimit</li>
+	<li>simplifiedGeometriesTimeLimit</li>
+</ul>	
+</p>
+
+<p>Some of these options are discussed, below.</p>
+
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></h3>
 
@@ -4019,6 +4058,23 @@ text strings:
 		the text showed in the box next to the login/logout button. This is the text that replaces the
 		user name when the atlas is in 'logged out' state. By default, it is 'Welcome'. </li>
 	</ol>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_simplifiedGeometry">Change limits on Simplified Geometry Requests</a></h3>
+
+<p>When the client (browser) makes simplified geometry requests to the server,
+it passes limits as to the size of the response and the amount of time required
+to respond. These limits can be modified via the custom service.
+<ul>
+	<li><b>simplifiedGeometriesSizeLimit</b> : This is a number specifying the
+	maximum number of bytes that should be returned by the simplified geometry
+	services when querying for attachments.</li>
+	
+	<li><b>simplifiedGeometriesTimeLimit</b> : This is a number specifying the
+	maximum number of milliseconds that the simplified geometry
+	services should spend responding to the request.</li>
+</ul>
 </p>
 
 <!-- .................................................................. -->
