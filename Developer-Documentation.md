@@ -128,6 +128,7 @@
 <ul>
 <li><a href="#server_simplifyGeometry_servlet">Simplified Geometry Servlet</a></li>
 <li><a href="#server_simplifyGeometry_robot">Simplified Geometry Robot</a></li>
+<li><a href="#server_simplifyGeometry_lifecycle">Life Cycle of a Geometry</a></li>
 </ul>
 </li>
 </ul>
@@ -1893,3 +1894,147 @@ limits can be adjusted using the Custom Service options:
 <!-- =========================================================================================== -->
 <h4><a name="server_simplifyGeometry_robot">Simplified Geometry Robot</a></h4>
 
+<p>The Simplified Geometry Robot (nunaliit2-couch-onUpload) monitors the
+database for documents that have a geometry structure (nunaliit_geom) without
+a "simplified" attribute. These documents are the ones where a geometry was 
+submitted but not yet processed by the robot.</p>
+
+<p>When the robot detects a geometry that needs simplification, it performs
+the following activities:
+<ol>
+	<li>Previous attachments containing geometries are removed. These
+	attachments are identified by a content type equal to 
+	"text/nunaliit2_geometry"</li>
+	<li>The original geometry is obtained from the "wkt" attribute of
+	the geometry structure. The WKT is parsed into an in-memory geometry.</li>
+	<li>The original geometry is saved, as WKT, into its own attachment. The
+	attachment is given a name that begins with "nunaliit2_geom_" and a content
+	type of "text/nunaliit2_geometry". The attachment contains only the WKT, without
+	any other decoration. The name of the attachment is saved in the 
+	"simplified.original" attribute of the geometry structure.</li>
+	<li>A number of simplified geometries are computed from the original one.
+	The simplified geometries are computed for a pre-determined set of
+	resolutions. Only significant simplifications are retained.</li>
+	<li>Each retained simplification is stored in its own attachment. Similar
+	to the original geometry, the attachment is given a name that starts with
+	"nunaliit2_geom_", is associated with a content type of "text/nunaliit2_geometry"
+	and includes only the WKT. However, prior to saving a simplification, the
+	decimals found in the geometry are truncated to a number of significant digits.
+	For each saved simplification, an entry is added in the geometry structure
+	under "simplified.resolutions". For each entry, the key is the name of the
+	attachment while the value is the resolution for which the simplification
+	was performed.</li>
+	<li>The simplification with for the greatest resolution (the one that is the least
+	precise) is saved in the "wkt" attribute of the geometry structure. Note
+	that the decimals for the inline WKT are NOT truncated, as with other
+	simplifications. The resolution for the inline geometry is saved in the
+	geometry struture under the key "simplified.reported_resolution".</li>
+	<li>The geometry bounds are computed from the original geometry and the
+	"bbox" attribute of the geometry structure is updated, accordingly.</li>
+	<li>The document is saved.</li>
+</ol>
+</p>
+
+<p>The simplification process is designed to decrease the bandwidth required to
+transmit a geometry while preserving the visual accuracy when displayed in a web
+browser. Also, the simplification process must be executed in a timely manner so
+as to make simplifications available shortly after a geometry is added to the database.
+The following paragraphs explain the simplification process.</p>
+
+<p><b>Simplification of a Point</b> A point is never simplified.</p>
+
+<p><b>Simplification of a Line String</b> A line string is an array of points. The
+simplification of a line string is to iterate over each of its points and
+remove the points that are within the distance of the resolution from the previous
+point. This way, the simplified line string contains at most one point per pixel,
+when displayed on the screen at the given resolution. If the simplification yields a
+line string that contains only one point, then the line string is converted to a point
+geometry. This is normal since the complete line string falls within one pixel,
+when displayed at the given resolution.
+</p>
+
+<p><b>Simplification of a Polygon</b> A polygon is an array of linear rings. For the
+purpose of the simplification process, a linear ring can be considered equivalent to
+a line string. In a polygon, the first linear ring represents the outer limits of
+a polygon. The other linear rings represent the inner portion of the polygon which
+should be removed from the polygon. The simplification of a polygon is to perform
+a simplification similar to the line string on the first linear ring. If the first 
+linear ring turns into a point, then the polygon, as a whole, is replace by a point.
+If the first linear ring remains a ring, then the other linear rings are also 
+simplified using the technique for linear strings. However, subsequent linear rings
+that are transformed into points are removed from the resulting polygon. Therefore,
+the simplification of a polygon can become either another polygon or a point.</p>
+
+<p><b>Simplification of a Multi-Point</b> A multi-point is a geometry made up
+of multiple points. The simplification of a multi-point is similar to that of a 
+line string, where points that fall within the resolution of another are are
+removed. The resulting simplification can yield another multi-point, or to a simple
+point if all points of a multi-point are within the resolution from one another.
+</p>
+
+<p><b>Simplification of a Multi Line String</b> A multi line string is a geometry 
+made up of multiple line strings. The simplification of a multi line string is 
+the iteration over each line string and simplifying, independently, each line string.
+Each resulting line string can be converted to either a line string or to a point.
+If the resulsting conversions contain more than one line string, then the simplification
+is a multi line string composed of those line strings (points are dropped). If
+the resulting conversions contain one line string, then the simplification is this
+line string (points are dropped). If all conversions yield to points, then the
+simplification is a multi-point or point, depending on the number of converted points.
+Therefore, the simplification of a multi line string can yield a multi line string, 
+a line string, a multi point or a point geometry.
+</p>
+
+<p><b>Simplification of a Multi Polygon</b> A multi polygon is a geometry 
+made up of multiple polygons. The simplification of a multi polygon is 
+the iteration over each polygon and simplifying, independently, each polygon.
+Each resulting polygon can be converted to either a polygon or a point.
+If the resulsting conversions contain more than one polygon, then the simplification
+is a multi polygon composed of those polygons (points are dropped). If
+the resulting conversions contain one polygon, then the simplification is this
+polygon (points are dropped). If all conversions yield to points, then the
+simplification is a multi-point or point, depending on the number of converted points.
+Therefore, the simplification of a multi polygon can yield a multi polygon, 
+a polygon, a multi point or a point geometry.
+</p>
+
+<p><b>Simplification of a Geometry Collection</b> A Geometry Collection is a set 
+of assorted geometries, including other geometry collections.
+The simplification of a geometry collection starts with the gathering of all
+component geometries. These geometries are combined into a multi polygon, a multi
+line string and a multi point. Each of these three multi geometries are simplified,
+according to the rules of their class. The resulting simplifications are disassembled
+into the component geometries which are re-assembled into a geometry collection.
+</p>
+
+<p>The simplification of a geometry into multiple versions for each pre-determined
+resolutions takes some short-cuts. The resolutions are sorted in ascending order
+(most precise to least precise). Then, iterating over each resolution, a simpification
+is generated. For the first resolution, the geometry used as input to the
+simplification process is the original geometry. However, for subsequent resolution,
+the geometry used as input to the simplification process is the simplified geometry
+from the previous resolution.</p>
+
+<p>While iterating over the resolutions, only the significant simplifications are
+retained. This means that if a simplification is equal to the simplification for the
+previous resolution, the it is not deemed significant and dropped. This diminishes
+the number of geometries fetched by the client without affecting precision.</p>
+
+<p>Finally, before storing the simplified geometries to attachments, the decimal
+on the coordinates are truncated to a number of digits that are significant to the
+resolution. In some cases, the transmission of insignificant decimal digits affect
+the communication performance when the geometries are fetched by the client.</p>
+
+<p>However, the truncation of decimal digits DOES NOT apply to the inline geometry.
+This is important since the geometry sent along with the document is the first one
+displayed to the map until the version appropriate to the resolution is fetched.
+When this initial geometry is shown, it is possible for the map to be at a much
+higher resolution than that which the initial geometry is intended for. Therefore,
+to diminish the effect of "movement" when the current geometry is replaced by the
+version appropriate to the resolution, all decimal digit are preserved in the
+inline geometry.</p>
+
+<!-- =========================================================================================== -->
+<h4><a name="server_simplifyGeometry_lifecycle">Life Cycle of a Geometry</a></h4>
+
+<p></p>
