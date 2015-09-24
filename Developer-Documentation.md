@@ -2037,4 +2037,28 @@ inline geometry.</p>
 <!-- =========================================================================================== -->
 <h4><a name="server_simplifyGeometry_lifecycle">Life Cycle of a Geometry</a></h4>
 
+<p>This is an example of the operations that occur on a geometry structure:
+<ul>
+	<li>A document is created and a new geometry structure is created by the map canvas. The
+	geometry structure contains the attributes: nunaliit_type, wkt and bbox.</li>
+	<li>The document is saved. As the document is saved, the CouchDB validate_doc_update function
+	in the atlas design document is called. The "wkt" attribute is verified for a valid Well-Known
+	Text value.</li>
+	<li>Once the document is saved, the robot detects that a document was uploaded with a geometry
+	that needs to be simplified. This detection is based on the fact that a geometry structure is
+	present in the document and that the structure does not contain a "simplified" attribute.</li>
+	<li>The robot performs a simplification on the geometry and saves the document. At this point,
+	the geometry structure contains the "simplified" attribute.</li>
+	<li>The client browser is informed that a new version of the document is available. The updated
+	version is loaded. The map canvas get the inline geometry from the updated document and replaces,
+	if necessary, the geometry displayed on the map canvas with the one found in the document.</li>
+	<li>The map canvas requests the geometry appropriate for the current resolution. Once received,
+	the simplified geometry is used to replace the current one.</li>
+	<li>At a later time, when the document is edited and the map canvas is used to modify geometry, the
+	geometry structure is updated with a new value for the "wkt" and "bbox" attributes. When this happens,
+	the "simplified" attribute is removed from geometry structure.</li>
+	<li>When the document is saved again, the robot process is restarted.</li>
+</ul>
+</p>
+
 <p></p>
