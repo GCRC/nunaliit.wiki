@@ -39,6 +39,7 @@
 <li><a href="#webapp_dispatcher_event_types_documentVersion">documentVersion</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
 <li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
+<li><a href="#webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></li>
 <li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureCreated">featureCreated</a></li>
@@ -770,6 +771,19 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></h4>
+<p>
+	This event can be sent by any process wishing to create a new document based on a geometry.
+	It is generally sent by a map canvas. This events is equivalent to "editInitiate".
+	This event contains the following attributes:
+	<ul>
+		<li>geometry: An instance of OpenLayers.Geometry. This is the geometry that
+		should be used to initialize the new document.</li>
+		<li>projection: An instance of OpenLayers.Projection. This represents the projection
+		that expresses the geometry given in the event.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></h4>
 <p>
 	This event is used only during a document editing session. It indicates that the geometry
@@ -784,10 +798,9 @@ those events. The dispatcher offers the following features:
 <h4><a name="webapp_dispatcher_event_types_editInitiate">editInitiate</a></h4>
 <p>
 	This event is used to initiate a document editing session. This event should
-	have one of the following two attributes:
+	have the following attribute:
 	<ul>
 		<li>doc: Contains the document for editing</li>
-		<li>feature: Contains the OpenLayers feature to be edited</li>
 	</ul>
 </p>
 
