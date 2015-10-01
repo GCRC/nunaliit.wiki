@@ -2360,6 +2360,15 @@ represents the name of the custom type.</li>
 "reference". This is the name of the function used to bring up a dialog to set a reference in the
 "form" version of the schema.</li>
 
+<li><b>disableMaxHeight</b> : This is a boolean. This attribute is considered only if "type" is set to
+"textarea" or "localizedtextarea". In general, a text area is displayed with a maximum height. Setting
+this attribute to true disables this function.</li>
+
+<li><b>maxHeight</b> : This is an integer that represents a number of pixels. This attribute is considered
+only if "type" is set to "textarea" or "localizedtextarea". When a text area is displayed with a maximum
+height, default height, in pixel, is applied. The number specified by this attribute replaces the default
+height.</li>
+
 <li><b>options</b> : This is an array of objects. "options" are considered only if the "type"
 is set to "selection". Each entry in the array represents an option in the selection box.</li>
 
