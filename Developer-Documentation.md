@@ -42,6 +42,7 @@
 <li><a href="#webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></li>
 <li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
+<li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureCreated">featureCreated</a></li>
 <li><a href="#webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_find">find</a></li>
@@ -801,6 +802,27 @@ those events. The dispatcher offers the following features:
 	have the following attribute:
 	<ul>
 		<li>doc: Contains the document for editing</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></h4>
+<p>
+	This event is sent by the editor when the effective document is computed for edit.
+	When starting an edit session, an updated version of the document is retrieved from the database. In
+	some cases, the original document needs to be rebuilt. For example, if the document contains a geometry,
+	then the version of the document saved in the database contains a simplified geometry. When the
+	editor starts, the original geometry is also fetched and reinserted in the document so that the editor
+	displays the original information. The event 'editReportOriginalDocument' reports the rebuilt document.
+	This event has the following attribute:
+	<ul>
+		<li>docId: A compulsory String which is the document identifier for the edited document.</li>
+		<li>doc: An compulsory Object which is the content of the document being edited. This content
+		is the effective content and might differ to what was provided in 'editInitiate' as well as what
+		is found in the database.</li>
+		<li>geometry: Optional. An instance of OpenLayers.Geometry which represents the geometry found
+		in the document, if any.</li>
+		<li>projection: Optional. Must be provided if 'geometry' is specified. An instance of
+		OpenLayers.Projection which represents the projection in which the geometry is expressed in.</li>
 	</ul>
 </p>
 
