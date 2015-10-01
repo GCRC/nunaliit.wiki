@@ -2309,9 +2309,7 @@ and "geometry".</li>
 <li><b>type</b> : This is a compulsory string that represents the type of the attribute. Possible values are:
 <ul>
 	<li>string</li>
-	<li>textarea</li>
 	<li>localized</li>
-	<li>localizedtextarea</li>
 	<li>date</li>
 	<li>reference</li>
 	<li>array</li>
@@ -2325,6 +2323,11 @@ and "geometry".</li>
 </ul>
 </li>
 
+<li><b>textarea</b> : This is a boolean. If set, then when this attribute is shown in an editor, a
+textarea is used to capture the content. When displayed, the spaces entered in the editor are preserved
+for printed out. For textarea attributes, the maximum height is respected (see maxHeight and 
+disableMaxHeight)</li>
+
 <li><b>includedInBrief</b> : This is a boolean. If true, this attribute is included in the "brief"
 portion of the schema. If includedInBrief is not specified, then it is assumed that it is set to false.</li>
 
@@ -2334,16 +2337,14 @@ portion of the schema. If excludedFromDisplay is not specified, then it is assum
 <li><b>excludedFromForm</b> : This is a boolean. If true, this attribute is excluded from the "form"
 portion of the schema. If excludedFromForm is not specified, then it is assumed that it is set to false.</li>
 
-<li><b>urlsToLinks</b> : This is a boolean. This option is applicable for "string", "localized", "textarea" and
-"localizedtextarea". If true, when the field is displayed, the URLs are converted to links.</li>
+<li><b>urlsToLinks</b> : This is a boolean. This option is applicable for "string" and "localized". If true, 
+when the field is displayed, the URLs are converted to links.</li>
 
 <li><b>elementType</b> : This is a string. "elementType" must be specified if "type" is set to "array".
 "elementType" represents the type of the items in the array. It can take one of the following values:
 <ul>
 	<li>string</li>
-	<li>textarea</li>
 	<li>localized</li>
-	<li>localizedtextarea</li>
 	<li>date</li>
 	<li>reference</li>
 </ul>
@@ -2360,13 +2361,13 @@ represents the name of the custom type.</li>
 "reference". This is the name of the function used to bring up a dialog to set a reference in the
 "form" version of the schema.</li>
 
-<li><b>disableMaxHeight</b> : This is a boolean. This attribute is considered only if "type" is set to
-"textarea" or "localizedtextarea". In general, a text area is displayed with a maximum height. Setting
-this attribute to true disables this function.</li>
+<li><b>disableMaxHeight</b> : This is a boolean. This attribute is considered only if "textarea" is set.
+In general, a string with "textarea" is displayed with a maximum height. Setting this attribute to 
+true disables this function.</li>
 
 <li><b>maxHeight</b> : This is an integer that represents a number of pixels. This attribute is considered
-only if "type" is set to "textarea" or "localizedtextarea". When a text area is displayed with a maximum
-height, default height, in pixel, is applied. The number specified by this attribute replaces the default
+only if "textarea" is set. When a text area is displayed with a maximum
+height, a default height, in pixel, is applied. The number specified by this attribute replaces the default
 height.</li>
 
 <li><b>options</b> : This is an array of objects. "options" are considered only if the "type"
@@ -2426,9 +2427,10 @@ is set to "checkbox_group". Each entry in the array represents a checkbox in the
 			,"includedInBrief":true
 		}
 		,{
-			"type":"textarea"
+			"type":"string"
 			,"id":"description"
 			,"label":"Description"
+			,"textarea": true
 		}
 		,{
 			"type":"date"
