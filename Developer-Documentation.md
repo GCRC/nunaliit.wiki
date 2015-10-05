@@ -23,9 +23,9 @@
 <li><a href="#webapp_dispatcher_event_types_authIsLoggedIn">authIsLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></li>
 <li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
+<li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasDisplay">canvasDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasIsTypeAvailable">canvasIsTypeAvailable</a></li>
-<li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayIsTypeAvailable">displayIsTypeAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayRender">displayRender</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContent">documentContent</a></li>
@@ -58,11 +58,14 @@
 <li><a href="#webapp_dispatcher_event_types_login">login</a></li>
 <li><a href="#webapp_dispatcher_event_types_loginShowForm">loginShowForm</a></li>
 <li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapSwitchToEditMode">mapSwitchToEditMode</a></li>
+<li><a href="#webapp_dispatcher_event_types_modelCreate">modelCreate</a></li>
 <li><a href="#webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_navigationGetCurrent">navigationGetCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_navigationReportCurrent">navigationReportCurrent</a></li>
@@ -71,8 +74,8 @@
 <li><a href="#webapp_dispatcher_event_types_playSoundOff">playSoundOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_playSoundOn">playSoundOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_replaceHash">replaceHash</a></li>
-<li><a href="#webapp_dispatcher_event_types_reportModuleDocument">reportModuleDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></li>
+<li><a href="#webapp_dispatcher_event_types_reportModuleDocument">reportModuleDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
@@ -84,14 +87,19 @@
 <li><a href="#webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></li>
 <li><a href="#webapp_dispatcher_event_types_showCustom">showCustom</a></li>
 <li><a href="#webapp_dispatcher_event_types_showPreprocessElement">showPreprocessElement</a></li>
+<li><a href="#webapp_dispatcher_event_types_simplifiedGeometryReport">simplifiedGeometryReport</a></li>
+<li><a href="#webapp_dispatcher_event_types_simplifiedGeometryRequest">simplifiedGeometryRequest</a></li>
 <li><a href="#webapp_dispatcher_event_types_start">start</a></li>
 <li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
 <li><a href="#webapp_dispatcher_event_types_userDocument">userDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_userFocusOn">userFocusOn</a></li>
 <li><a href="#webapp_dispatcher_event_types_userInfo">userInfo</a></li>
+<li><a href="#webapp_dispatcher_event_types_userIntentChanged">userIntentChanged</a></li>
+<li><a href="#webapp_dispatcher_event_types_userIntentGetCurrent">userIntentGetCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
 <li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></li>
+<li><a href="#webapp_dispatcher_event_types_waitReport">waitReport</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetDisplay">widgetDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetIsTypeAvailable">widgetIsTypeAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_windowResized">windowResized</a></li>
@@ -515,6 +523,19 @@ those events. The dispatcher offers the following features:
 	This event reports that a user logged out.
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></h4>
+<p>
+	This is a synchronous call to query all caches for a particular document, based on 
+	a document identifier.
+	This event has the following attributes:
+	<ul>
+		<li>docId: (Input) String. Identifier of the document that is seeked.
+		</li>
+		<li>doc: (Output) The document found in cache. Null, if not found.
+		</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_canvasDisplay">canvasDisplay</a></h4>
 <p>
 	This event instructs a canvas handler to display itself to a portion of the
@@ -558,19 +579,6 @@ those events. The dispatcher offers the following features:
 		</li>
 		<li>isAvailable: (Output) Is initially false. Should be set to true by a handler able
 		to satisfy the type and options presented.
-		</li>
-	</ul>
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></h4>
-<p>
-	This is a synchronous call to query all caches for a particular document, based on 
-	a document identifier.
-	This event has the following attributes:
-	<ul>
-		<li>docId: (Input) String. Identifier of the document that is seeked.
-		</li>
-		<li>doc: (Output) The document found in cache. Null, if not found.
 		</li>
 	</ul>
 </p>
@@ -962,6 +970,18 @@ those events. The dispatcher offers the following features:
 	in user.
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></h4>
+<p>
+	This message is sent by the map canvas when a new geometry is added to a document 
+	being edited. This document editor should add the geometry to the document.
+	This event has the following attributes:
+	<ul>
+		<li>geometry: Instance of OpenLayers.Geometry. Geometry that should be added to the
+		document.</li>
+		<li>projection: Instance of OpenLayers.Projection. Projection used to express the geometry.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></h4>
 <p>
 	This is a synchronous call to obtain all layer identifiers in use within the Nunaliit client
@@ -1014,6 +1034,30 @@ those events. The dispatcher offers the following features:
 		<li>srsName: Name of the projection that the extent is expressed in.</li>
 		<li>reset: (Optional) Boolean. If true, change the map extent as well as
 		            replacing initial one.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapSwitchToEditMode">mapSwitchToEditMode</a></h4>
+<p>
+	When this event is received by the map canvas, it changed the mode of the map canvas to
+	"Edit Mode", which waits for the user to select a feature (editInitiate on associated
+	document) or draw a new geometry (editCreateFromGeometry). This is a programmatic way
+	of starting the process equivalent to clicking on the "Add or Edit Feature" button.
+	This event has no attribute.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_modelCreate">modelCreate</a></h4>
+<p>
+	This is a synchronous call. It is used to create a new model.
+	This event has the following attributes:
+	<ul>
+		<li>modelType: (Input) String. The type of model to create.</li>
+		<li>modelId: (Input) String. Identifier for the new model.
+		<li>modelOptions: (Input) Object. Options associated with the model creation.</li>
+		<li>config: (Input) Object. Configuration object provided by Nunaliit.</li>
+		<li>moduleDisplay: (Input) Object. Instance of ModuleDisplay that is creating the model.</li>
+		<li>created: (Output) Boolean. Should be set by the model if it was created.</li>
+		</li>
 	</ul>
 </p>
 
@@ -1109,6 +1153,18 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></h4>
+<p>
+	If the component nunaliit2.couchModule is used to geenrate a module, this event
+	is sent at the end of rendering to report the instance of ModuleDisplay that is
+	in use.
+	This event has the following attributes:
+	<ul>
+		<li>moduleDisplay: An Object which is the instance of ModuleDisplay in use to
+		generate the viewed module.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_reportModuleDocument">reportModuleDocument</a></h4>
 <p>
 	If the component nunaliit2.couchModule is used to generate a module, this event
@@ -1119,18 +1175,6 @@ those events. The dispatcher offers the following features:
 		<li>doc: The document containing the module definition.</li>
 		<li>module: The instance of class Module, which can be used to interpret the
 		module document.</li>
-		<li>moduleDisplay: An Object which is the instance of ModuleDisplay in use to
-		generate the viewed module.</li>
-	</ul>
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></h4>
-<p>
-	If the component nunaliit2.couchModule is used to geenrate a module, this event
-	is sent at the end of rendering to report the instance of ModuleDisplay that is
-	in use.
-	This event has the following attributes:
-	<ul>
 		<li>moduleDisplay: An Object which is the instance of ModuleDisplay in use to
 		generate the viewed module.</li>
 	</ul>
@@ -1279,6 +1323,47 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_simplifiedGeometryReport">simplifiedGeometryReport</a></h4>
+<p>
+	This event reports a number of simplified geometries that were previously requested using the
+	'simplifiedGeometryRequest' event. Multiple 'simplifiedGeometryReport' events can be generated from
+	a single 'simplifiedGeometryRequest', since the service can return before the request is completely
+	fullfilled.
+	This event has the following attributes:
+	<ul>
+		<li>simplifiedGeometries: Array. This is an array of simplified geometry.</li>
+	</ul>
+	A simplified geometry has the following structure:
+	<pre>
+	{
+		id: &lt;string: document id for request&gt;
+		,attName: &lt;string: attachment name for the document&gt;
+		,wkt: &lt;string: WKT for the geometry&gt;
+		,proj: &lt;Optional OpenLayers.Projection: Projection used to report geometry&gt;
+	}
+	</pre>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_simplifiedGeometryRequest">simplifiedGeometryRequest</a></h4>
+<p>
+	This event requests a number of simplified geometries. When requesting a simplified geometry, a
+	document must be identified along with an attachment name. The response to this event is one or
+	multiple 'simplifiedGeometryReport' events. This is because the simplified geometry service can
+	return partial responses to improve responsiveness.
+	This event has the following attributes:
+	<ul>
+		<li>geometriesRequested: Array. This is an array of simplified geometry requests.</li>
+		<li>requester: String. Identifier unique to the requester.</li>
+	</ul>
+	A simplified geometry request has the following structure:
+	<pre>
+	{
+		id: &lt;string: document id for request&gt;
+		,attName: &lt;string: attachment name for the document&gt;
+	}
+	</pre>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_start">start</a></h4>
 <p>
 	This event indicates that the Nunaliit client application has started. This event is
@@ -1334,6 +1419,45 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_userIntentChanged">userIntentChanged</a></h4>
+<p>
+	This event is generated by the user intent service and indicates that a change in the user intention 
+	has been detected. This is usually as a result of the events 'selected', 'focusOn', 'unselected',
+	'focusOff', 'selectedSupplement', 'focusOnSupplement' and 'find'. The user intent service keeps track
+	of all those events and combine them into a digest.
+	This event contains the following attributes:
+	<ul>
+		<li>intentMap: Object. Map of intention nodes keyed by identifier (document id).</li>
+		<li>changes: Array. Array of intention nodes. These are the nodes that have had a change
+		in intention since last report.</li>
+	</ul>
+	The structure of an intention node is as follows:
+	<pre>
+	{
+		n2_id: &lt;string: identifier for document associated with intention&gt;
+		,n2_selected: &lt;boolean: true if document is selected&gt;
+		,n2_selectedIntent: &lt;string: intention of selection, if provided&gt;
+		,n2_hovered: &lt;boolean: true if document is in focus&gt;
+		,n2_hoveredIntent: &lt;string: intention on focus, if provided&gt;
+		,n2_found: &lt;boolean: true if document is currently found (via find button)&gt;
+		,n2_intent: &lt;string: intention, if one is provided.&gt;
+	}
+	</pre>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userIntentGetCurrent">userIntentGetCurrent</a></h4>
+<p>
+	This is a synchronous call. The user intent service answers this event by installing on the
+	message the current intention map.
+	This event has the following attributes:
+	<ul>
+		<li>intentMap: (Output) Object. This is a map of intention nodes keyed by 
+		identifier (document id).</li>
+	</ul>
+	For the the structure of an intention node, see 
+	<a href="#webapp_dispatcher_event_types_userIntentChanged">userIntentChanged</a>.
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_userSelect">userSelect</a></h4>
 <p>
 	This event indicates that the user has selected a document. 'Selection' refers 
@@ -1357,6 +1481,18 @@ those events. The dispatcher offers the following features:
 	'Selection' refers to an active interest in finding out details about a document.
 	In the user interface, de-selection usually happens as a result of a selected map feature
 	being clicked on again.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_waitReport">waitReport</a></h4>
+<p>
+	This event informs the wait service that a process is waiting on a long process.
+	This event has the following attributes:
+	<ul>
+		<li>requester: String. Identifier unique to the waiting process</li>
+		<li>name: String. A name that represents what is waited for.</li>
+		<li>label: String or Localized String. A label to display to the end user the progress on waiting.</li>
+		<li>count: Number. A number representing the number of units being waited for.</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_widgetDisplay">widgetDisplay</a></h4>
