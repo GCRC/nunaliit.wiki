@@ -93,6 +93,8 @@
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
+<li><a href="#atlas_widget_mapTimeLine">Timeline</a></li>
+<li><a href="#atlas_widget_mapTimeLine">Timeline Associated with a Map</a></li>
 </ul>
 </li>
 <li><a href="#atlas_canvas">Module Canvas</a>
@@ -3309,6 +3311,116 @@ widget, the graphic is displayed only if a number of conditions are met:
 	in degrees, to the prime meridian in the image.</li>
 </ul>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_mapTimeLine">Timeline</a></h3>
+
+<p>A timeline is dependent on one of two models: TimeFilter or TimeTransform. In fact, those two
+models analyze the incoming documents for date structures and adjust the range of time according
+to what is reported.</p>
+
+<p>The timeline widget has two functions. First, it reports the range currently available in the
+model. Second, it actuates the user intended interval. In this second function, the timeline widget
+changes the interval reported by the model.</p>
+
+<p>Here is an example of a timeline widget along with a TimeFilter model:
+<pre>
+{
+	...
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"couchDb"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+				]
+			}
+			,{
+				"modelType":"timeFilter"
+				,"modelId": "timeFilter"
+				,"sourceModelId": "documentModel"
+			}
+		]
+		,"widgets":[
+			{
+				"widgetType": "timeline"
+				,"sourceModelId": "timeFilter"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_mapTimeLine">Timeline Associated with a Map</a></h3>
+
+<p>The technology built to display a map, mapAndControl, is much older than some of the
+models and widgets. Therefore, to use timelines with maps, a bridge is required.</p>
+
+<p>Mainly, once a map is defined, a model to retrieve the same documents as the map is required.
+Then, a timeTransform model is needed along with a bridge between the timeTransform model and
+the map.</p>
+
+<p>Here is an example:
+<pre>
+{
+	...
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"couchDb"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+				]
+			}
+			,{
+				"modelType":"timeTransform"
+				,"modelId": "timeTransform"
+				,"sourceModelId": "documentModel"
+			}
+		]
+		,"widgets":[
+			{
+				"widgetType": "timeline"
+				,"sourceModelId": "timeTransform"
+			}
+			,{
+				"widgetType": "timeTransformToMapAndControlBridge"
+				,"sourceModelId": "timeTransform"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_canvas">Module Canvas</a></h2>
