@@ -93,8 +93,8 @@
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
-<li><a href="#atlas_widget_mapTimeLine">Timeline</a></li>
-<li><a href="#atlas_widget_mapTimeLine">Timeline Associated with a Map</a></li>
+<li><a href="#atlas_widget_timeLine">Timeline</a></li>
+<li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
 </ul>
 </li>
 <li><a href="#atlas_canvas">Module Canvas</a>
@@ -3313,7 +3313,7 @@ widget, the graphic is displayed only if a number of conditions are met:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_mapTimeLine">Timeline</a></h3>
+<h3><a name="atlas_widget_timeLine">Timeline</a></h3>
 
 <p>A timeline is dependent on one of two models: TimeFilter or TimeTransform. In fact, those two
 models analyze the incoming documents for date structures and adjust the range of time according
@@ -3366,7 +3366,7 @@ changes the interval reported by the model.</p>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_mapTimeLine">Timeline Associated with a Map</a></h3>
+<h3><a name="atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></h3>
 
 <p>The technology built to display a map, mapAndControl, is much older than some of the
 models and widgets. Therefore, to use timelines with maps, a bridge is required.</p>
