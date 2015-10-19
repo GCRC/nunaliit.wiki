@@ -2925,7 +2925,8 @@ associated with a particular document. The document in question has the identifi
 
 <p>A Table of Content (TOC) can be stored in a "navigation document" and be rendered as
 part of the atlas interface. Details on how the navigation document is selected and where
-it is display is specified with the <a href="#atlas_content_module">module document</a>.</p>
+it is displayed is specified with the <a href="#atlas_custom_moduleNavigation">default module and 
+navigation documents</a>.</p>
 
 <p>To explain the structure of the navigation document, an example is offered:
 <pre>
@@ -2957,6 +2958,14 @@ it is display is specified with the <a href="#atlas_content_module">module docum
 					}
 				]
 			}
+			,{
+				"title": {
+					"nunaliit_type":"localized"
+					,"en":"Test Module"
+					,"fr":"Module d'Essai"
+				}
+				,"module": "module.test"
+			}
 		]
 	}
 }
@@ -2967,21 +2976,35 @@ it is display is specified with the <a href="#atlas_content_module">module docum
 associated with an object structure, the navigation structure. The navigation structure
 contains three attributes:
 <ul>
-	<li><b>nunaliit_type</b>: Must be set with a string that contains "navigation".</li>
-	<li><b>title</b>: The title attribute can either be a string that contains the title
-	of the entire atlas, or a localized string structure.</li>
-	<li><b>items</b>: An array of objects, where each object represents a navigation item.</li>
+	<li><b>nunaliit_type</b>: (Compulsory String) Must be set with a string that contains "navigation".</li>
+	<li><b>title</b>: (Compulsory String or Localized String) The title attribute can either be a string 
+	that contains the title of the entire atlas, or a localized string structure.</li>
+	<li><b>items</b>: (Compulsory Array) An array of objects, where each object represents a navigation item.</li>
 </ul> 
 </p>
 
-<p>Each navigation item is a JSON object that contains three attributes:
+<p>Each navigation item is a JSON object that contains some of these attributes:
 <ul>
-	<li><b>title</b>: The title attribute can either be a string that contains the title
+	<li><b>title</b>: (Compulsory String or Localized String) The title attribute can either be a string that contains the title
 	of the module (item), or a localized string structure.</li>
-	<li><b>href</b>: URL associated with the item.</li>
-	<li><b>items</b>: (Optional) An array of navigation items. These items are sub-items
+	<li><b>href</b>: (Optional String) Full URL associated with the item. Either "href" or "module" must
+	be specified, but not both. When this item is selected, the full URL is used to jump to the new
+	"page".</li>
+	<li><b>module</b>: (Optional String) Module identifier associated with the item. Either "href" or "module" must
+	be specified, but not both. When this item is selected, a new URL is computed and used to find the
+	new "page". The new URL is computed by taking the current URL and replacing the "module" parameter to
+	the value of the module identifier.</li>
+	<li><b>items</b>: (Optional Array) An array of navigation items. These items are sub-items
 	to the one being defined.</li>
 </ul> 
+</p>
+
+<p>The navigation document used by an atlas can be specified in two manners:
+	<ol>
+		<li>By specifying the navigation document identifier in the URL by using the parameter "navigation".</li>
+		<li>By specifying the navigation document identifier in the custom service using the option 
+		"defaultNavigationIdentifier".</li>
+	</ol>
 </p>
 
 <!-- .................................................................. -->
