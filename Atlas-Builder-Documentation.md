@@ -2372,6 +2372,12 @@ only if "textarea" is set. When a text area is displayed with a maximum
 height, a default height, in pixel, is applied. The number specified by this attribute replaces the default
 height.</li>
 
+
+<li><b>uploadOptional</b> : This is a boolean value that represents if a file attribute is optional
+when a document is created. This attribute is considered
+only if the type is "file". If ommitted, then a file upload is required in order to create a new
+document.</li>
+
 <li><b>options</b> : This is an array of objects. "options" are considered only if the "type"
 is set to "selection". Each entry in the array represents an option in the selection box.</li>
 
