@@ -2149,7 +2149,8 @@ to help with the processing of documents and generation of forms:
 	attribute. This function is preferred over <b>:input</b>. The syntax for the ":field" function is:
 	<i>{{#:field}}field-name[,field-option]...{{/:field}}</i>, where <i>field-name</i> is the name of
 	the field being edited; and, <i>field-option</i> is one or multiple of the possible options 
-	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized</b>).
+	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized</b>,
+	<b>placeholder</b>).
 	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
 	</li>
 
@@ -2372,11 +2373,15 @@ only if "textarea" is set. When a text area is displayed with a maximum
 height, a default height, in pixel, is applied. The number specified by this attribute replaces the default
 height.</li>
 
-
 <li><b>uploadOptional</b> : This is a boolean value that represents if a file attribute is optional
 when a document is created. This attribute is considered
 only if the type is "file". If ommitted, then a file upload is required in order to create a new
 document.</li>
+
+<li><b>placeholder</b> : This is a string. This attribute is considered only if the type is "string". 
+If provided, it represents the "placeholder" attribute of the &lt;input&gt; or &lt;textarea&gt; elements
+used in the form to accept entry of this attribute. In other words, it the input field is blank, it
+offers a suggestion as to what to enter.</li>
 
 <li><b>options</b> : This is an array of objects. "options" are considered only if the "type"
 is set to "selection". Each entry in the array represents an option in the selection box.</li>
