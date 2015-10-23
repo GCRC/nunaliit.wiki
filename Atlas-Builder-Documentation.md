@@ -2762,7 +2762,7 @@ associated with a particular document. The document in question has the identifi
 	a text node. The content of the text node should be the identifier for a document. When the
 	Show Service detects the class "n2s_briefDisplay", it replaces the content of the element with
 	a brief description of the referenced document.</li>
-	
+
 	<li><b>n2s_clickAddLayerFromDefinition</b> : When the Show Service detects an element with the class
 	"n2s_clickAddLayerFromDefinition", it verifies if the document in context is associated with a layer
 	definition. If so, it installs a "click" event handler on the element. When the element is clicked,
@@ -2811,6 +2811,11 @@ associated with a particular document. The document in question has the identifi
 	<li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
 	instead.</li>
 	
+	<li><b>n2s_fullDisplay</b> : A HTML element with this class must contain an attribute named
+	"nunaliit-document" which contains the identifier of a document. When the
+	Show Service detects the class "n2s_fullDisplay", it replaces the content of the element with
+	a full description of the referenced document.</li>
+
 	<li><b>n2s_handleHover</b> : When the Show Service detects an element with the class
 	"n2s_handleHover", it installs a "hover" event handler on the element. When the element is moused
 	over, an event is sent to the dispatcher informing that the context document is hovered. This generally
