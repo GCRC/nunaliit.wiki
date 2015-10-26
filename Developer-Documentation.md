@@ -43,8 +43,6 @@
 <li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_featureCreated">featureCreated</a></li>
-<li><a href="#webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_find">find</a></li>
 <li><a href="#webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
@@ -832,18 +830,6 @@ those events. The dispatcher offers the following features:
 		<li>projection: Optional. Must be provided if 'geometry' is specified. An instance of
 		OpenLayers.Projection which represents the projection in which the geometry is expressed in.</li>
 	</ul>
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_featureCreated">featureCreated</a></h4>
-<p>
-	This event is sent when a new document containing a geometry is created.
-	This event includes the complete document.
-</p>
-
-<h4><a name="webapp_dispatcher_event_types_featureUpdated">featureUpdated</a></h4>
-<p>
-	This event is sent when an existing document, which contains a geometry, is updated.
-	This event includes the complete document.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_find">find</a></h4>
