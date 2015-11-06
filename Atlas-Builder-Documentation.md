@@ -2880,6 +2880,10 @@ associated with a particular document. The document in question has the identifi
 	a text node. The content of the text node should be the identifier for a database user. When the
 	Show Service detects the class "n2s_insertUserName", it replaces the content of the element with
 	the display name associated with the user.</li>
+
+	<li><b>n2s_insertWidget</b> : A HTML element with this class has its content replaced with a widget.
+	The type of widget is specified by the attribute "nunaliit-widget". The configuration for the
+	widget is specified as a JSON object within the HTML element.</li>
 	
 	<li><b>n2s_installMaxHeight</b> : When the Show Service detects an element with the class
 	"n2s_installMaxHeight", it installs a widget within the element to truncate the content

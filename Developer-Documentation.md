@@ -916,6 +916,35 @@ those events. The dispatcher offers the following features:
 	to the one found next in the browser's history.
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_historyGetState">historyGetState</a></h4>
+<p>
+	This is a synchronous call to obtain the current location history.
+	This event has the following attributes:
+	<ul>
+		<li>state: (Output) An object describing the current state of the history.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_historyHashModified">historyHashModified</a></h4>
+<p>
+	This event informs all listeners that the location of the page is changed. It reports the
+	new hash found in the href.
+	This event has the following attributes:
+	<ul>
+		<li>hash: A String that is the new hash portion of the URL</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_historyReportState">historyReportState</a></h4>
+<p>
+	This event is sent every time the history state is changed. It reports the new state
+	of the location history.
+	This event has the following attributes:
+	<ul>
+		<li>state: An object describing the current state of the history.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_languageSelect">languageSelect</a></h4>
 <p>
 	This event instructs the Nunaliit client application change the language in use in the
