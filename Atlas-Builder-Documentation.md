@@ -167,6 +167,11 @@
 <li><a href="#atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></li>
 </ul>
 </li>
+<li><a href="#atlas_tools_modification_other_examples">Other Examples</a>
+<ul>
+<li><a href="#atlas_tools_modification_other_examples_dbStruct">Database Structure</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
