@@ -5434,6 +5434,69 @@ function(doc, config){
 }
 </pre>
 
+<h4><a name="atlas_tools_modification_other_examples">Other Examples</a></h4>
+
+<h5><a name="atlas_tools_modification_other_examples_dbStruct">Database Structure</a></h5>
+
+<p>The following script is a filter script that selects no document. The purpose of the script is to accumulate
+information about the database and report it. Information about the structure of each document is drawn from
+all the examined documents. The resulting information is printed in the debugging console and installed
+at window.attributesMap.</p>
+<pre>
+function(doc){
+	var attributesMap = window.attributesMap;
+	if( !attributesMap ){
+		attributesMap = {};
+		window.attributesMap = attributesMap;
+		$n2.log('attributes',attributesMap);
+	};
+	
+	var selectors = $n2.objectSelector.findSelectors(doc,function(obj){return true;});
+	for(var i=0,e=selectors.length; i&lt;e; ++i){
+		var selector = selectors[i];
+		var value = selector.getValue(doc);
+		
+		if( typeof value === 'number' ){
+			insert(selector,'_number');
+		} else if( typeof value === 'string' ){
+			if( value !== '' ){
+				insert(selector,'_string');
+			} else {
+				insert(selector,'_stringEmpty');
+			};
+		} else if( null === value ){
+			insert(selector,'_null');
+		} else if( typeof value === 'object' ){
+			insert(selector,'_object');
+		} else if( typeof value === 'function' ){
+			insert(selector,'_function');
+		};
+	};
+	
+	function insert(selector, type){
+		var keys = selector.selectors;
+		
+		var info = attributesMap;
+		for(var i=0,e=keys.length; i&lt;e; ++i){
+			var key = keys[i];
+			if( !info[key] ){
+				info[key] = {};
+			};
+			
+			info = info[key];
+		};
+		
+		if( typeof info[type] === 'number' ){
+			info[type] = info[type] + 1;
+		} else {
+			info[type] = 1;
+		};
+	};
+	
+	return false;
+}
+</pre>
+
 <!-- ****************************************************************************** -->
 <h2><a name="importing_data">Importing Data</a></h2>
 
