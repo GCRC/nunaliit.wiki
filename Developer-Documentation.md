@@ -247,16 +247,6 @@ the TAR file is preferred.</p>
 			This is a servlet that implements custom queries to a SQL database. Queries
 			can be defined in configuration files and requested from the wen application. 
 		</li>
-		<li><b>nunaliit2-atlas-couch</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			This sub-module assembles a WAR file that can be used to deploy an atlas
-			based on CouchDb.
-		</li>
-		<li><b>nunaliit2-atlas-relations</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			This sub-module assembles a WAR file that can be used to deploy an atlas
-			based on JDBC.
-		</li>
 		<li><b>nunaliit2-auth-common</b>:
 			<i>Not used in Nunaliit Couch SDK.</i>
 			Jar library that provides classes and functions common to all authentication
@@ -272,10 +262,6 @@ the TAR file is preferred.</p>
 			This sub-module provides a web filter used to manage user authentication
 			by using HTTP authentication to track users.
 		</li>
-		<li><b>nunaliit2-contributions</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			Servlet used to accept user contributions in atlas implementations based on JDBC.
-		</li>
 		<li><b>nunaliit2-couch-application</b>:
 			Web application project that contains resources for building the
 			_design/atlas CouchDb Design Document. This sub-module contains all the code associated
@@ -289,10 +275,9 @@ the TAR file is preferred.</p>
 			Implements the "nunaliit" command-line utility used in the Nunaliit SDK. This is the
 			main entry point for the Nunaliit SDK. 
 		</li>
-		<li><b>nunaliit2-couch-config</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			Servlet used to configure other servlets when the project is used to create a WAR deployed
-			on a servlet container.
+		<li><b>nunaliit2-couch-date</b>:
+			Provides a servlet used to index all dates handled by Nunaliit and perform date-related
+			research. 
 		</li>
 		<li><b>nunaliit2-couch-export</b>:
 			Servlet that provides exporting of data from a CouchDb database.
@@ -317,10 +302,14 @@ the TAR file is preferred.</p>
 			This sub-module assembles the "nunaliit" command-line utility with resource files required
 			at run-time. This is the sub-module that generates the "Nunaliit Couch SDK".
 		</li>
-		<li><b>nunaliit2-couch-server</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			This is a WAR sub-module used to assemble the necessary parts to create a Web application,
-			deployable on a Servlet Container, for an atlas based on CouchDb.
+		<li><b>nunaliit2-couch-simplifiedGeometry</b>:
+			This is a servlet that detects new geometries and create simplifications for them. This
+			servlet also answers requests for specific geometries.
+		</li>
+		<li><b>nunaliit2-couch-submission</b>:
+			This servlet implements a robot thread to deal with the submission database. When a submission
+			database is in use, any change to documents are first submitted to the submission database fro approval.
+			The submission robot may approve some changes automatically based on the submitter's roles. 
 		</li>
 		<li><b>nunaliit2-couch-user</b>:
 			Implements a servlet used to access user information from _users database, in CouchDb.
@@ -377,14 +366,13 @@ the TAR file is preferred.</p>
 		<li><b>nunaliit2-json</b>:
 			Java library that provides supporting functions in handling JSON.
 		</li>
+		<li><b>nunaliit2-mail</b>:
+			This sub-module provides libraries to send SMTP messages. It also provides a servlet that
+			accept web mail forms from end users.
+		</li>
 		<li><b>nunaliit2-multimedia</b>:
 			Java library that provides interface to command-line utilities that handle
 			multimedia files, such as avconv (formerly ffmpeg), ImageMagick and file (linux).
-		</li>
-		<li><b>nunaliit2-onUpload</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			Plug-in for upload service dedicated to handling uploaded files in a atlas
-			configured for JDBC database.
 		</li>
 		<li><b>nunaliit2-progress</b>:
 			Servlet that provides progress information to the web client. Mostly used during
@@ -394,17 +382,16 @@ the TAR file is preferred.</p>
 			<i>Not used in Nunaliit Couch SDK.</i>
 			Servlet used to accept text search requests for atlas based on JDBC database.
 		</li>
+		<li><b>nunaliit2-security</b>:
+			This sub-module provides librabries that implements encoding and protocols used to
+			perform security-specific tasks.
+		</li>
 		<li><b>nunaliit2-upload</b>:
 			Servlet that provide the capability of uploading files. It accepts an upload listening
 			plug-in which is triggered when a new file is uploaded.
 		</li>
 		<li><b>nunaliit2-utils</b>:
 			Java library that provides general common functions.
-		</li>
-		<li><b>nunaliit2-war-relations</b>:
-			<i>Not used in Nunaliit Couch SDK.</i>
-			This is a WAR sub-module used to assemble the necessary parts to create a Web application,
-			deployable on a Servlet Container, for an atlas based on JDBC.
 		</li>
 	</ul>
 </p>
@@ -734,6 +721,18 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_documentSourceFromDocument">documentSourceFromDocument</a></h4>
+<p>
+	This is a synchronous call to obtain a document source, from a given document.
+	If a document source recognizes the document in the event as one of its own,
+	then it sets itself as the event attribute 'documentSource'.
+	This event has the following attributes:
+	<ul>
+		<li>doc: (Input) Document for which a document source is seeked.</li>
+		<li>documentSource: (Output) An instance of document source.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></h4>
 <p>
 	This event is sent when an existing document is updated. This is triggered by
@@ -985,6 +984,12 @@ those events. The dispatcher offers the following features:
 	in user.
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_mailShowMailForm">mailShowMailForm</a></h4>
+<p>
+	This event instructs the mail service to show the online web mail form. This event
+	does not have any attribute.
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></h4>
 <p>
 	This message is sent by the map canvas when a new geometry is added to a document 
@@ -1076,6 +1081,36 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_modelGetInfo">modelGetInfo</a></h4>
+<p>
+	This is a synchronous call. It is used to get information about an existing model.
+	This event has the following attributes:
+	<ul>
+		<li>modelId: (Input) String. Identifier for the model.
+		<li>modelInfo: (Output) Object. An object that describes the model.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_modelGetState">modelGetState</a></h4>
+<p>
+	This is a synchronous call. It is used to obtain the current state of a model.
+	This event has the following attributes:
+	<ul>
+		<li>modelId: (Input) String. Identifier for the model.
+		<li>state: (Output) Object. Current state of the model.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_modelStateUpdated">modelStateUpdated</a></h4>
+<p>
+	This event is sent by a model when its state is updated. It reports the new state.
+	This event has the following attributes:
+	<ul>
+		<li>modelId: String. Identifier for the model reporting the new state.
+		<li>state: Object. Current state of the model.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></h4>
 <p>
 	This is a synchronous call. It is called to request information about the currently
@@ -1154,6 +1189,18 @@ those events. The dispatcher offers the following features:
 	<ul>
 		<li>id: Identifier associated with an audio track.</li>
 		<li>url: URL pointing to the audio track.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_preDocCreation">preDocCreation</a></h4>
+<p>
+	This is a synchronous call. When a document is created from a schema, this event is sent to
+	give recipients a chance to modify the document before it is saved.
+	This event has the following attributes:
+	<ul>
+		<li>doc: (Input) Object. Document about to be created./li>
+		<li>relatedDoc: (Input) Optional Object. If the new document is related to another one, then
+		this attribute is used to reported the related document.</li>
 	</ul>
 </p>
 
@@ -1369,6 +1416,35 @@ those events. The dispatcher offers the following features:
 	<ul>
 		<li>geometriesRequested: Array. This is an array of simplified geometry requests.</li>
 		<li>requester: String. Identifier unique to the requester.</li>
+	</ul>
+	A simplified geometry request has the following structure:
+	<pre>
+	{
+		id: &lt;string: document id for request&gt;
+		,attName: &lt;string: attachment name for the document&gt;
+	}
+	</pre>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_splashShowSplashPage">splashShowSplashPage</a></h4>
+<p>
+	This event requests that the splash screen be shown to the user. If a splash widget is available,
+	it should display itself.
+	This event does not have any attribute.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_splashWidgetSetPages">splashWidgetSetPages</a></h4>
+<p>
+	This event sets the configuration of a splash page widget. If a splash page widget is
+	available, it should re-configure itself according to the information found in the
+	event.
+	This event has the following attributes:
+	<ul>
+		<li>pages: Array of strings or array of localized strings. The strings represent
+		the content of the pages to the presented to the user on the splash screen.</li>
+		<li>version: Optional Number. Version for the splash page</li>
+		<li>cookieName: Optional String. Name of cookie used to keep track is user has seen
+		the splash page.</li>
 	</ul>
 	A simplified geometry request has the following structure:
 	<pre>

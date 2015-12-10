@@ -95,6 +95,7 @@
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
 <li><a href="#atlas_widget_timeLine">Timeline</a></li>
 <li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
+<li><a href="#atlas_widget_splashPage">Splash Page</a></li>
 </ul>
 </li>
 <li><a href="#atlas_canvas">Module Canvas</a>
@@ -126,6 +127,7 @@
 <li><a href="#atlas_custom_user_questionnaire">User Questionnaire</a></li>
 <li><a href="#atlas_custom_email_templates">E-mail Templates</a></li>
 <li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
+<li><a href="#atlas_custom_mailForm">Custom Mail Form</a></li>
 </ul>
 </li>
 <li><a href="#atlas_dates">Handling of Dates</a>
@@ -2867,6 +2869,11 @@ associated with a particular document. The document in question has the identifi
 	Show Service detects the class "n2s_insertLayerName", it replaces the content of the element with
 	the name associated with the layer.</li>
 
+	<li><b>n2s_insertMailFormButton</b> : A HTML element with this class has its content replaced with
+	a link that opens a web mail form, when selected. The link is displayed only if the mail service
+	is configured to send web mail. The attribute 'nunaliit-label' can be added to the element to 
+	specify the text displayed by the link.</li>
+
 	<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
 	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment 
 	associated with the document in context. When the Show Service detects the class "n2s_insertMediaView", 
@@ -2875,6 +2882,11 @@ associated with a particular document. The document in question has the identifi
 	by the user, the media is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be 
 	supplied to specify	which document contains the attachment. If "nunaliit-document" is not specified, then 
 	the document in context is used.</li>
+	
+	<li><b>n2s_insertShowSplashPageButton</b> : A HTML element with this class has its content 
+	replaced with a link that opens the splash page, when clicked. The link is displayed only if the 
+	splash page widget is present. The attribute 'nunaliit-label' can be added to the element to 
+	specify the text displayed by the link.</li>
 
 	<li><b>n2s_insertTime</b> : A HTML element with this class must contain only one child, which is
 	a text node. The content of the text node should be a number that represents time, according to the
@@ -2895,7 +2907,7 @@ associated with a particular document. The document in question has the identifi
 	to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
 	which should be set to a number that represents the maximum height in pixels. This widget
 	adds a link to expand and shrink the element.</li>
-	
+
 	<li><b>n2s_installTiledImageClick</b> : This tranformation is specialized for documents that contain
 	tiled map resources as attachments. The HTML element with the class "n2s_installTiledImageClick"
 	should also have an attribute "nunaliit-attachment", which should be set to the directory name at the
@@ -2938,6 +2950,11 @@ associated with a particular document. The document in question has the identifi
 	and "nunaliit_found" are added, or removed, from the HTML element, following the user's intention.
 	Optional attributes "nunaliit-disable-click" and "nunaliit-disable-hover" can be set to "true" to prevent
 	the appropriate events from being dispatched.</li>
+
+	<li><b>n2s_wikiTransform</b> : A HTML element containing this class is expected to contain text
+	with Wiki markup. When the Show Service detects this element, the text is converted to HTML using
+	the wiki markup processor. The content of the original element is replaced with the HTML
+	markup.</li>
 </ul>
 </p>
 <!-- .................................................................. -->
@@ -3464,6 +3481,106 @@ the map.</p>
 </pre>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_splashPage">Splash Page</a></h3>
+
+<p>Many sites feature a help splash page the first time a sit eis visited. Nunaliit offers
+this function via the use of a widget. If the splash page widget is configured for a module,
+then the first time this module is visited, the splash page is shown to the user.</p>
+
+<p>In fact, the splash page can be made of multiple screens (pages) that a user can
+click through before dismissing.</p>
+
+<p>The splash page widget can be specified, like any other widgets, by adding a widget configuration
+object in the "widgets" array of the module document, as shown here:
+<pre>
+{
+	"widgetType": "splashPage"
+	,"title": {
+		"nunaliit_type":"localized"
+		,"en": "Help"
+		,"fr": "Aide"
+	}
+	,"dialogWidth": 800
+	,"version": 1
+	,"cookieName": "NunaliitSplashDontShow"
+	,"pages": [
+		{
+			"nunaliit_type": "localized"
+			,"en": "This is the help page"
+			,"fr": "C'est votre page d'aide"
+		}
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the attributes found in the splash page configurtion object:
+<ul>
+	<li>widgetType : Required string that must be set to 'splashPage'.</li>
+	<li>title : Optional string that specifies the title of the splash dialog. If not
+	set, defaults to "Welcome". This can be a localized string or a regular string.</li>
+	<li>dialogWidth : Optional number. It specifies the width of the dialog.</li>
+	<li>version : Optional number. This is the version of the splash page. If the splash page 
+	is later changed, this version can be increased. Users that have not yet seen this version 
+	of the splash page will be shown the page, again, at the next visit.</li>
+	<li>cookieName : Optional string. This is the name of the cookie, installed in the
+	user's browser, to keep track of whether the splash page has been seen, or not.</li>
+	<li>pages : Optional array of strings or array of localized strings. This array contains the
+	content of the pages displayed to in the splash screen.</li>
+</ul>
+</p>
+
+<p>The pages for the splash screen can be defined in the module document. However, this might
+not be the best approach:
+<ul>
+	<li>It means that the pages must be copied in all modules</li>
+	<li>It means that the content of the pages is fixed and can not be derived from
+	information found the in the database.</li>
+</ul>
+</p>
+
+<p>Another approach is to set the pages for the splash screen in the nunaliit_custom.js file.
+This approach ensures that all modules using the splash screen are synchronized. Also, the
+pages for the splash screen can be generated from information found in the database.</p>
+
+<p>Here is an example where the splash pages are set from the nunaliit_custom.js file. This example
+uses the dispatcher event 'splashWidgetSetPages':
+<pre>
+
+var g_dispatchService = null;
+
+//++++++++++++++++++++++++++++++++++++++++++++++
+function handleStart(m){
+	g_dispatchService.send(DH,{
+		type: 'splashWidgetSetPages'
+		,pages: [
+			{
+				"nunaliit_type": "localized"
+				,"en": "This is the help page"
+				,"fr": "C'est votre page d'aide"
+			}
+		]
+		,version: 2
+		,cookieName: 'myAtlasSplash'
+	});
+};
+
+//++++++++++++++++++++++++++++++++++++++++++++++
+window.nunaliit_custom.configuration = function(config, callback){
+	
+	// Dispatch service
+	if( config.directory.dispatchService ){
+		g_dispatchService = config.directory.dispatchService;
+		
+		// Handler called when atlas starts
+		g_dispatchService.register('obi','start',handleStart);
+	};
+	
+	callback();
+};
+</pre>
+</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_canvas">Module Canvas</a></h2>
@@ -4708,6 +4825,21 @@ templates:
 				to uniquely identify the user.</li>
 			</ul>
 		</li>
+
+		<li><b>org.nunaliit.email_template.form_email</b> : This template is used to send e-mails
+		to recipients registered for "Form Submission E-mails". This is when a user submits an
+		e-mail to the Nunaliit Atlas using an on-line form. The object 
+		used to populate the template has the following attributes:
+			<ul>
+				<li>atlasName : Name of the atlas where form was submitted</li>
+				<li>destination : Destination for the e-mail. This represents a group
+				of users registered to receive those notifications.</li>
+				<li>subject : The subject of the message</li>
+				<li>body : The text of the message</li>
+				<li>contactInfo : This is a string representing the contact information.</li>
+			</ul>
+		Other attributes can be available, based on the options given in the form e-mail dialog.
+		</li>
 	</ul>
 </p>
 
@@ -4721,6 +4853,65 @@ the user that the widget can be used to search the atlas. By the default, the te
 <p>It is possible to change this string to any value via the custom service:
 <pre>
 	customService.setOption('searchWidgetText','Search');
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_mailForm">Custom Mail Form</a></h3>
+
+<p>Nunaliit allows a user to send e-mails to administrators via an on-line web form.
+The form contains fields for contact information and message. An atlas can change the
+contact information requested by specifying custom fields.</p>
+
+<p>To specify a field, an object with proper options must be provided. Here is an example:
+<pre>
+{
+	"name": "contact_info"
+	,"label": "Contact Information"
+	,"placeholder": "Information to contact you"
+	,"required": true
+	,"textarea": true
+}
+</pre>
+The meaning for each attribute for a field object is as follows:
+<ul>
+	<li>name : Required string. Name of the field. This is transmitted to the server.</li>
+	<li>label : Required string. The label associated with the field. This should be localized.</li>
+	<li>placeholder : Optional string. Explanation for the field. This should be localized.</li>
+	<li>required : Optional boolean. If set, the user must fill the field before submitting the mail form.</li>
+	<li>textarea : Optional boolean. If set, a textarea is used for entry of the field.</li>
+</ul>
+</p>
+
+<p>When customizing the contact information, an array of fields must be specified using the
+custom option 'mailFormContactFields'. Here is an example of how this can be accomplished within
+the nunaliit_custom.js file:
+<pre>
+		customService.setOption('mailFormContactFields', [
+			{
+				"name": "last_name"
+				,"label": _loc('Last Name')
+				,"required": true
+			}
+			,{
+				"name": "first_name"
+				,"label": _loc('First Name')
+				,"required": true
+			}
+			,{
+				"name": "email"
+				,"label": _loc('E-Mail')
+				,"required": true
+			}
+		]);
+</pre>
+</p>
+
+<p>There are two other aspects of the web mail form that can be controlled by customization:
+the form title and the mail subject. Here is an example for those:
+<pre>
+		customService.setOption('mailFormTitle', _loc('Contact Us Form'));
+		customService.setOption('mailFormSubject', 'Contact Us Form');
 </pre>
 </p>
 
