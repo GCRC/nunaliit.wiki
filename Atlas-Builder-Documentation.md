@@ -128,6 +128,7 @@
 <li><a href="#atlas_custom_email_templates">E-mail Templates</a></li>
 <li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
 <li><a href="#atlas_custom_mailForm">Custom Mail Form</a></li>
+<li><a href="#atlas_custom_googleAnalytics">Google Analytics</a></li>
 </ul>
 </li>
 <li><a href="#atlas_dates">Handling of Dates</a>
@@ -4914,6 +4915,28 @@ the form title and the mail subject. Here is an example for those:
 		customService.setOption('mailFormSubject', 'Contact Us Form');
 </pre>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_googleAnalytics">Google Analytics</a></h3>
+
+<p>If you are using Google Analytics to track usage of your site, some events
+are defined by Nunaliit to keep track of loaded modules and selected documents.</p>
+
+<p>To integrate Google Analytics in your Nunaliit site, adapt and add the following
+code to the nunaliit_custom.js file:
+<pre>
+	// Google Analytics
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+	ga('create', 'UA-XXXXXX-Y', 'mydomain.com');
+	ga('send', 'pageview');
+</pre>
+</p>
+
+<p>Particular attention is needed on the line with the "create" command, where the
+appropriate tracking ID and host domain is needed.</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_dates">Handling of Dates</a></h2>
