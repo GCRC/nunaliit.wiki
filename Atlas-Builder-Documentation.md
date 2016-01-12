@@ -146,8 +146,10 @@
 <li><a href="#atlas_l10n_obj_structure">Localized String Structure</a></li>
 <li><a href="#atlas_l10n_structure_in_schema">Displaying Localized String Structure in a Schema</a></li>
 <li><a href="#atlas_l10n_structure_in_form">Schema Forms with Localized String Structures</a></li>
-<li><a href="#atlas_l10n_db_strings">Localized Strings from Database</a></li>
-<li><a href="#atlas_l10n_file_strings">Localized Strings from Resource File</a></li>
+<li><a href="#atlas_l10n_service">Localization Service</a></li>
+<li><a href="#atlas_l10n_db_strings">Translations from Database</a></li>
+<li><a href="#atlas_l10n_file_strings">Translation Files</a></li>
+<li><a href="#atlas_l10n_fixing_english">Fixing an English string</a></li>
 <li><a href="#atlas_l10n_javascript">Localized Strings in Javascript</a></li>
 <li><a href="#atlas_l10n_javascript_args">Localized Strings with Arguments</a></li>
 </ul>
@@ -5107,9 +5109,15 @@ from 1-Jan-1980 to 31-Dec-1990.</p>
 <!-- ****************************************************************** -->
 <h2><a name="atlas_l10n">Multi-Language Support</a></h2>
 
-<p>The Nunaliit Atlas Framework provides multi-language support to the atlas
-it publishes. This support includes translation of the User Interface (UI),
-as well as for content found in the database.</p>
+<p>The Nunaliit Atlas Framework provides multi-language support. Atlases published
+using Nunaliit can offer translations for all elements found in the User Interface (UI)
+as well as designated data found in the database.</p>
+
+<p>The Nunaliit UI is designed in English and can be translated by specifying translations
+in other languages for each encountered English string. These translations can be stored
+in the database or consolidated into translation files.</p>
+
+<p>Nunaliit ships with French translation files.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_l10n_ui">User Interface Strings</a></h3>
@@ -5253,28 +5261,50 @@ book = {
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_l10n_db_strings">Localized Strings from Database</a></h3>
+<h3><a name="atlas_l10n_service">Localization Service</a></h3>
 
 <p>As a user navigates through the user interface (UI) provided by a Nunaliit atlas, various
 strings that need to be translated to the user's locale are encountered. The initial string, in
-English, is submitted to a repository along with the desired language. If the repository
+English, is submitted to the localization service along with the desired language. If the service
 contains a suitable translation for the given English string in the desired language, then
-the string found in the UI is replaced with its appropriate translation. However, if the repository
-does not contain a suitable translation, then the original string is left in the UI (English).</p>
+the string found in the UI is replaced with its appropriate translation. However, if the localization
+service does not contain a suitable translation, then the original string is left in the UI (English).
+</p>
 
-<p>When a user is logged in and a missing translation is discovered, a translation request is
-submitted to the database. A translation request contains the initial Englih string as well as
-the language code for the locale that is missing the translation.</p>
+<p>The localization service employs two methods to find translations:
+<ol>
+	<li>It loads a number of translation files</li>
+	<li>It loads translations found in the database</li>
+</ol>
+</p>
 
-<p>Translation requests can be viewed by using the "localization" tool, a web application
-located along the Nunaliit pages at ./tools/translation.html</p>
+<p>When a user is logged in and a missing translation is discovered, the localization service
+submits a translation request to the database. A translation request contains the initial Englih
+string as well as the language code for the locale that is missing the translation.</p>
 
-<p>Using this tool, an administrator can upload translations associated with the requests. Once
-a translation has been submitted to the database, it becomes available to all the instances
-of the current atlas.</p>
+<p>In this manner, it is possible to discover the stings that have been missed during the
+localization process.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_l10n_file_strings">Localized Strings from Resource File</a></h3>
+<h3><a name="atlas_l10n_db_strings">Translations from Database</a></h3>
+
+<p>It is possible to provide translations to the localization service via the "localization" 
+tool, a web application located along the Nunaliit pages at ./tools/translation.html</p>
+
+<p>Using this tool, an administrator can upload new translations associated with the 
+translation requests submitted by the localization service. Once a translation has been 
+submitted to the database, it becomes available to all the instances of the atlas.</p>
+
+<p>This is particularly useful to circumvent the generation of a new translation file and is
+meant to quickly correct errors found in atlas pages. However, this method is not as efficient
+as using a translation file. Therefore, after a number of translations have been captured
+using the database method, the translations should be moved to a translation file.</p>
+
+<p>The web localization tool provides a way to display the content what an equivalent
+translation file would have.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_file_strings">Translation Files</a></h3>
 
 <p>It is possible to add a number of already translated strings to the Nunaliit
 framework by loading a resource file from the HTML file. An example of such a resource
@@ -5313,8 +5343,27 @@ The pattern of the file name is nunaliit_lang.&lt;lang&gt;.js and should be loca
 
 <p>When using the "localization" tool, a web application
 located along the Nunaliit pages at ./tools/translation.html, it is possible to obtain
-the content of a would be resource file based on the full-filled translation requests found in the 
+the content of a would be translation file based on the full-filled translation requests found in the 
 database by using the option "Translated".</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_l10n_fixing_english">Fixing an English string</a></h3>
+
+<p>Using a translation file, it is possible to fix an error found in an English string.
+The translation file "nunaliit_lang.en.js" is loaded when the current locale is English.
+Although initially empty, it is possible to provide some content to provide a translation
+from English to English. For the sake of an example, if one wishes to fix a typo from
+"Wrang" to "Wrong", the following content can be used:
+<pre>
+;(function($n2){
+
+$n2.l10n.addLocalizedStrings("en",{
+"Wrang":"Wrong"
+});
+
+})(nunaliit2);
+</pre>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_l10n_javascript">Localized Strings in Javascript</a></h3>
