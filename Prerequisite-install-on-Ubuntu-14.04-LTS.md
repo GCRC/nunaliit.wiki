@@ -32,6 +32,9 @@ Lastly, restart couchdb:
 <pre>
 sudo service couchdb restart
 </pre>
+<br/>
+Note: If the atlas will need to simplify large geometries and a timeout error is reported, the os_process_timeout value may need to be increased. E.g. 'os_process_timeout = 50000' in '/etc/couchdb/local.ini'
+<br/>
 </p>
 
 <h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 14.04</a></h3>
