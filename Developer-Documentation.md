@@ -44,6 +44,7 @@
 <li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_editTriggerSave">editTriggerSave</a></li>
 <li><a href="#webapp_dispatcher_event_types_find">find</a></li>
 <li><a href="#webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
@@ -840,6 +841,12 @@ those events. The dispatcher offers the following features:
 		<li>projection: Optional. Must be provided if 'geometry' is specified. An instance of
 		OpenLayers.Projection which represents the projection in which the geometry is expressed in.</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editTriggerSave">editTriggerSave</a></h4>
+<p>
+	This event is used to force the current document editor to perform a save action. It is equivalent
+	to pressing the "save" button in the form. This event does not contain any attributes.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_find">find</a></h4>
