@@ -192,7 +192,14 @@
 <li><a href="#importing_data_geojson">GeoJSON Import</a></li>
 </ul>
 </li>
-<li><a href="#exporting_data">Exporting Data</a></li>
+<li><a href="#exporting_data">Exporting Data</a>
+<ul>
+<li><a href="#exporting_data_geojson">Exporting GeoJSON Format</a></li>
+<li><a href="#exporting_data_csv">Exporting CSV Format</a></li>
+<li><a href="#exporting_data_tool_select">Modification Tool</a></li>
+<li><a href="#exporting_data_tool_export">Export Tool</a></li>
+</ul>
+</li>
 </ol>
 
 
@@ -6081,8 +6088,16 @@ points of a layer.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="exporting_data">Exporting Data</a></h2>
 
-<p>Nunaliit provides a method to export data in GeoJSON format via the <a href="#atlas_tools_modification">Modify Tool</a>. Some preparations are required to
-have the proper properties exported.</p>
+<p>Nunaliit provides two methods to export data out of Nuanliit. On of these method is via the 
+<a href="#atlas_tools_modification">Modify Tool</a>, while the other is via the "Export Tool"
+(look under tools page).</p>
+
+<p>Both these methods allow exporting of data into GeoJSON and CSV format. Some preparations are
+required to enable export of documents and depending on the intended format, these preparations
+differ slightly.</p>
+
+
+<h3><a name="exporting_data_geojson">Exporting GeoJSON Format</a></h3>
 
 <p>When a document is exported in GeoJSON format, the schema associated with the document is examined
 and the property "export" is fetched. This property controls which attributes from the
@@ -6127,8 +6142,61 @@ a schema that specifies exported attributes.</p>
 </ul>
 </p>
 
+<p>When exporting in GeoJSON format, a document is skipped if it does not contain a geometry.</p>
+
+
+<h3><a name="exporting_data_csv">Exporting CSV Format</a></h3>
+
+<p>The process of exporting data in CSV format is very similar to the one exporting in GeoJSON
+format. The main difference is that the schema property used to control exported attributes is
+named "csvExport" instead of "export". The following is an example of a schema containing the
+required information to export in CSV format:</p>
+
+<pre>
+{
+   "_id": "schema.place",
+   "nunaliit_type": "schema",
+   "nunaliit_schema": "schema",
+   "brief": ...,
+   "display": ...,
+   "form": ...,
+   "isRootSchema": true,
+   "csvExport": [
+       {
+           "select": "place.name",
+           "label": "name",
+           "type": "text"
+       },
+       {
+           "select": "place.description",
+           "label": "description",
+           "type": "text"
+       },
+       {
+           "label": "geom",
+           "type": "geometry"
+       }
+   ]
+}
+</pre>
+
+<p>In CSV format, to export the geometry associated with a document, the type "geometry" must
+be used in the csvExport entries. When "geometry" is specified, the "select" property must not
+be provided.</p>
+
+
+<h3><a name="exporting_data_tool_select">Modification Tool</a></h3>
+
 <p>Using the modification tool, a user can export data by selecting a set of document via a query.
 Once this is done and that the list of documents is listed, the button titled "Export Geometries"
-initiates the export process. During this process, a GeoJSON file is downloaded from Nunaliit
-containing a feature for most documents selected. Documents that do not have a geometry and
-are associated with a schema that does not contain export information are skipped.</p>
+initiates the export process. During this process, a file of the appropriate format is downloaded from Nunaliit
+containing an entry for most documents selected. Documents that are associated with a schema that 
+does not contain the required export information are skipped.</p>
+
+
+<h3><a name="exporting_data_tool_export">Export Tool</a></h3>
+
+<p>Using the export tool, a user can export data by selecting a schema type or a layer.
+Based on the selection, the list of associated documents is retrieved and displayed (or downloaded)
+in the selected format by accessing the appropriate controls. During the export process, documents 
+that are associated with a schema that does not contain the required export information are skipped.</p>
