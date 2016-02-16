@@ -179,6 +179,12 @@
 </li>
 </ul>
 </li>
+<li><a href="#atlas_tools_debug">Debug Page</a>
+<ul>
+<li><a href="#atlas_tools_debug_badProxy">Bad Proxy</a></li>
+<li><a href="#atlas_tools_debug_logging">Event Logging</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li><a href="#importing_data">Importing Data</a>
@@ -5771,6 +5777,40 @@ function(doc){
 	return false;
 }
 </pre>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_tools_debug">Debug Page</a></h3>
+
+<p>There exists a tool page to configure parameters specific to a browser, known as
+the Debug Page. The Debug Page is located at <atlas>/tools/debug.html</p>
+
+<p>The configuration parameters as discussed below.</p>
+
+
+<h4><a name="atlas_tools_debug_badProxy">Bad Proxy</a></h4>
+
+<p>When this parameter is enabled, Nunaliit tries to reach resources using a different
+URL for each attempt. This is to circumvent caching proxy servers. This parameter should
+be set only if you experience strange behaviour from Nunaliit or errors relating to
+update conflicts.</p>
+
+<p>Since Nunaliit relies heavily on a RESTful API, it is susceptible to badly configured
+caching proxy server. Setting this parameter and reloading the Nunaliit page should fix
+issues with those servers.</p>
+
+<p>Note that one should not turn on this parameter if it is not warranted since it greatly
+reduce performance.</p>
+
+
+<h4><a name="atlas_tools_debug_logging">Event Logging</a></h4>
+
+<p>When this parameter is enabled, Nunaliit prints to the console an entry for each dispatching
+event that is sent. This is useful if one is attempting to track the reason behind an
+unexpected behaviour displayed by Nunaliit. </p>
+
+<p>This is a debugging tool and one should not turn on this parameter if it is not warranted since
+it greatly reduce performance.</p>
+
 
 <!-- ****************************************************************************** -->
 <h2><a name="importing_data">Importing Data</a></h2>
