@@ -42,6 +42,7 @@
 <li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></li>
 <li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
+<li><a href="#webapp_dispatcher_event_types_editGetState">editGetState</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_editTriggerSave">editTriggerSave</a></li>
@@ -108,6 +109,7 @@
 <li><a href="#webapp_dispatcher_event_types_userIntentChanged">userIntentChanged</a></li>
 <li><a href="#webapp_dispatcher_event_types_userIntentGetCurrent">userIntentGetCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
+<li><a href="#webapp_dispatcher_event_types_userSelectCancelled">userSelectCancelled</a></li>
 <li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></li>
 <li><a href="#webapp_dispatcher_event_types_waitReport">waitReport</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetDisplay">widgetDisplay</a></li>
@@ -810,6 +812,15 @@ those events. The dispatcher offers the following features:
 		<li>docId: Document identifier of the document being edited.</li>
 		<li>geom: Instance of OpenLayers Geometry. Represents the current state of the geometry.</li>
 		<li>proj: Instance of OpenLayers Projection. Projection associated with the geometry.</li>
+	</ul> 
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editGetState">editGetState</a></h4>
+<p>
+	This is a synchronous event used to find out the state of the editor. 
+	This event has the following attributes:
+	<ul>
+		<li>isEditing: (Output) Boolean. Set if an editor is currently editing a document.</li>
 	</ul> 
 </p>
 
@@ -1581,6 +1592,13 @@ those events. The dispatcher offers the following features:
 		<li>doc: Optional. Document selected.</li>
 		<li>feature: Optional. Map feature associated with selection.</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_userSelectCancelled">userSelectCancelled</a></h4>
+<p>
+	This event is sent if the event 'userSelect' could not be translated into a 'selected'
+	event. This might happen if an editor is currently editing a document.
+	This event does not contain any attribute.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_userUnselect">userUnselect</a></h4>
