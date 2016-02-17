@@ -52,7 +52,7 @@ sudo apt-get install -y libavcodec-extra-54 libavformat-extra-54
 
 <h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 14.04</a></h3>
 
-<p>Edit the file /etc/magic and add the following lines to it:</p>
+<p>Edit the file /etc/magic and append the following lines to it:</p>
 
 <pre>
 4       string          ftyp            ISO Media
