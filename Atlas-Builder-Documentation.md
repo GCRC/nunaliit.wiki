@@ -89,7 +89,8 @@
 <li><a href="#atlas_content_user_roles">User Roles</a></li>
 </ul>
 </li>
-<li><a href="#atlas_model">Module Models</a></li>
+<li><a href="#atlas_model">Module Models</a>
+<ul>
 <li><a href="#atlas_model_couchDbDataSource">CouchDB Data Source</a></li>
 <li><a href="#atlas_model_timeFilter">Time Filter</a></li>
 <li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
@@ -98,6 +99,8 @@
 <li><a href="#atlas_model_filter">Filter</a></li>
 <li><a href="#atlas_model_timeTransform">Time Transform</a></li>
 <li><a href="#atlas_model_union">Union Model</a></li>
+</ul>
+</li>
 <li><a href="#atlas_widget">Module Widgets</a>
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
@@ -3312,7 +3315,7 @@ updating of documents. Therefore, the models defined in a module could be referr
 unique modelId.</p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_couchDbDataSource">CouchDB Data Source</a></h2>
+<h3><a name="atlas_model_couchDbDataSource">CouchDB Data Source</a></h3>
 
 <p>A CouchDB Data Source is a model that retrieves documents from the back end CouchDB
 database. It selects the retrieved documents based on selectors. All documents obtained
@@ -3349,7 +3352,7 @@ is an example of a configuration object:
 of selectors: one selector based on layers and one based on schemas.</p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_timeFilter">Time Filter</a></h2>
+<h3><a name="atlas_model_timeFilter">Time Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter is based on a time interval.</p>
@@ -3391,7 +3394,7 @@ set for a time filter is to employ a widget. See the <a href="#atlas_widget_time
 for more details.</p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_noTimeFilter">No-Time Filter</a></h2>
+<h3><a name="atlas_model_noTimeFilter">No-Time Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that do not
@@ -3418,7 +3421,7 @@ is an example of a configuration object:
 </p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_schemaFilter">Schema Filter</a></h2>
+<h3><a name="atlas_model_schemaFilter">Schema Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that are associated
@@ -3456,7 +3459,7 @@ is an example of a configuration object:
 and presented to observers. All other documents are filtered out.</p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_referenceFilter">Reference Filter</a></h2>
+<h3><a name="atlas_model_referenceFilter">Reference Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that are associated
@@ -3495,7 +3498,7 @@ matches one of the configured document identifiers, the the document is allowed 
 All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_filter">Filter</a></h2>
+<h3><a name="atlas_model_filter">Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that are associated
@@ -3542,7 +3545,7 @@ used for testing each document. The possible built-in funcitons are:
 </p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_timeTransform">Time Transform</a></h2>
+<h3><a name="atlas_model_timeTransform">Time Transform</a></h3>
 
 <p>This is a transform model, meaning that it connects to another model, a source model,
 and tranforms documents from it. In this case, the documents are augmented with information
@@ -3609,7 +3612,7 @@ The work performed by the time transform is stored in a special attribute on the
 </p>
 
 <!-- .................................................................. -->
-<h2><a name="atlas_model_union">Union Model</a></h2>
+<h3><a name="atlas_model_union">Union Model</a></h3>
 
 <p>This is a utility model that accepts documents from multiple models and merge them into
 one set of managed documents. Observers of this model are given the merged perspective.</p>
