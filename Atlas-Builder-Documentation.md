@@ -89,9 +89,19 @@
 <li><a href="#atlas_content_user_roles">User Roles</a></li>
 </ul>
 </li>
+<li><a href="#atlas_model">Module Models</a></li>
+<li><a href="#atlas_model_couchDbDataSource">CouchDB Data Source</a></li>
+<li><a href="#atlas_model_timeFilter">Time Filter</a></li>
+<li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
+<li><a href="#atlas_model_schemaFilter">Schema Filter</a></li>
+<li><a href="#atlas_model_referenceFilter">Reference Filter</a></li>
+<li><a href="#atlas_model_filter">Filter</a></li>
+<li><a href="#atlas_model_timeTransform">Time Transform</a></li>
+<li><a href="#atlas_model_union">Union Model</a></li>
 <li><a href="#atlas_widget">Module Widgets</a>
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
+<li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
 <li><a href="#atlas_widget_timeLine">Timeline</a></li>
 <li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
@@ -3261,6 +3271,377 @@ control access are:
 </p>
 
 <!-- ****************************************************************************** -->
+<h2><a name="atlas_model">Module Models</a></h2>
+
+<p>Models are software entities that can be observed. Readers familiar with the
+Model-View-Controller concept can readily understand the value of models within Nunaliit.</p>
+
+<p>A module can specify a number of models to be employed by Nunaliit. Other components, such
+as widgets, canvas, or other models can observe a model defined this way. These connections
+are expressed within the module definition via the use of model identifiers.</p>
+
+<p>Models defined within a module are managing a set of documents. As such, each model report
+changes to the set of documents to observers. Changes usually include addtions, removals and the
+updating of documents. Therefore, the models defined in a module could be referred to as
+"document models".</p>
+
+<p>Document models come in four general categories:
+<ul>
+	<li><b>Data Sources</b> : Data sources are models that obtain documents from external
+	entities. For example, a couchDbDataSource fetches documents from a back end CouchDb
+	database.</li>
+
+	<li><b>Filters</b> : Filters are models that connect to other models and restrict the
+	list of reported document based on a filter algorithm.</li>
+
+	<li><b>Filters</b> : Filters are models that connect to other models and restrict the
+	list of reported document based on a filter algorithm. As filters are dependent on
+	the state of another model, their configuration usually requires a "source model", which
+	specifies the identifier of the model to provide a state (document set).</li>
+
+	<li><b>Transforms</b> : Transforms are models that connect to other models and makes 
+	modifications to the observed documents. These modifications are then visible to
+	obervers of the tranforms.</li>
+
+	<li><b>Utilities</b> : Some models do not fall in the other categories and perform specialized
+	operations. These models can be referred to as utlity models.</li>
+</ul>
+</p>
+
+<p>Models can be referenced by identifiers. Each defined model must be associated with a
+unique modelId.</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_couchDbDataSource">CouchDB Data Source</a></h2>
+
+<p>A CouchDB Data Source is a model that retrieves documents from the back end CouchDB
+database. It selects the retrieved documents based on selectors. All documents obtained
+from selectors are merged into one set which are then visible to any observers (other
+models, widgets or canvas).</p>
+
+<p>A CouchDB Data Source is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "couchDbDataSource"
+	,"modelId": "databaseDocuments"
+	,"selectors": [
+		{
+			"type": "couchDbLayer"
+			,"name": "Public"
+			,"options": {
+				"layerId": "public"
+			}
+		}
+		,{
+			"type": "couchDbSchema"
+			,"name": "Demo Documents"
+			,"options": {
+				"schemaName": "demo_doc"
+			}
+		}
+	]
+}
+</pre>
+</p>
+
+<p>At least one selector must be specified for CouchDB Data Source. There are currently two type
+of selectors: one selector based on layers and one based on schemas.</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_timeFilter">Time Filter</a></h2>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter is based on a time interval.</p>
+
+<p>The time filter model is associated with a time interval. Each document presented by 
+the source model is scanned for date structures. If any of the date structure found this way
+intersects with the time interval set for the model, then the document is retained and passed
+to observers. The documents that do not match the model's time interval are removed from the
+managed set, or in toher words, filtered out.</p>
+
+<p>A time filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "timeFilter"
+	,"modelId": "time"
+	,"sourceModelId":"databaseDocuments"
+	,"range": "2011-05-01/-"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "timeFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+	<li><b>range</b> : Optional string. Defines the range that the time filter operates over.</li>
+</ul>
+</p>
+
+<p>When a time filter is first built, the allowed interval is the full range that is set. If a range
+is not set, then range is computed as the union of all intervals observed in documents presented from
+the source model.</p>
+
+<p>The interval used by a time filter can be controlled dynamically. One way to change the interval
+set for a time filter is to employ a widget. See the <a href="#atlas_widget_timeLine">Timeline Widgt</a>
+for more details.</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_noTimeFilter">No-Time Filter</a></h2>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows documents that do not
+contain any date structure.</p>
+
+<p>A no-time filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "noTimeFilter"
+	,"modelId": "noTime"
+	,"sourceModelId":"databaseDocuments"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "noTimeFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_schemaFilter">Schema Filter</a></h2>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows documents that are associated
+with a specified schema and filters the other ones out.</p>
+
+<p>A schema filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "schemaFilter"
+	,"modelId": "demoDocs"
+	,"sourceModelId":"databaseDocuments"
+	,"schemaName": "demo_doc"
+	,"schemaNames": [
+		"demo_media"
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+	<li><b>schemaName</b> : Optional string. This is the name of a schema. Documents associated with 
+	this schema are allowed through the filter.</li>
+	<li><b>schemaNames</b> : Optional array of strings. Each string in the array is a schema name.
+	Documents associated with these schemas are allowed through the filter.</li>
+</ul>
+</p>
+
+<p>Documents that are associated with any of the specified schemas are allowed through the filter
+and presented to observers. All other documents are filtered out.</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_referenceFilter">Reference Filter</a></h2>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows documents that are associated
+with a specified reference and filters the other ones out.</p>
+
+<p>A reference filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "referenceFilter"
+	,"modelId": "docsWithReference"
+	,"sourceModelId":"databaseDocuments"
+	,"reference": "062e30d43cbd3d8529f199880506085a"
+	,"references": [
+		"0cab53021976eba1d41e664792062b54"
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+	<li><b>reference</b> : Optional string. This is the identifier for a document.</li>
+	<li><b>references</b> : Optional array of strings. Each string in the array is a document
+	identifier.</li>
+</ul>
+</p>
+
+<p>The filter is associated with a number of document identifiers established at configuration.
+Each document observed from the source model is scanned from all references If any of the references
+matches one of the configured document identifiers, the the document is allowed through the filter.
+All other observed documents are filtered out.</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_filter">Filter</a></h2>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows documents that are associated
+with a specified reference and filters the other ones out.</p>
+
+<p>A reference filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "filter"
+	,"modelId": "conditional"
+	,"sourceModelId":"databaseDocuments"
+	,"condition": "doc.demo_doc.description"
+	,"useBuiltInFunction": "all"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+	<li><b>condition</b> : Optional string. This string is parsed and a condition is generated from it. </li>
+	<li><b>useBuiltInFunction</b> : Optional string. Name of a built-in function.</li>
+</ul>
+</p>
+
+<p>Only one of "condition" or "useBuiltInFunction" should be specified.</p>
+
+<p>If "condition" is used, then the filter tests each observed document against this condition. If
+the condition return a value that is considered "true", then the document is allowed through. Otherwise,
+it is filtered out.</p>
+
+<p>If the filter is configured with "useBuiltInFunction", then the specified built-in function is
+used for testing each document. The possible built-in funcitons are:
+<ul>
+	<li><b>all</b> : All documents are allowed</li>
+	<li><b>none</b> : All documents are filtered out</li>
+	<li><b>withDates</b> : All documents that contain a date structure are allowed</li>
+	<li><b>withoutDates</b> : All documents that contain a date structure are filtered out</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_timeTransform">Time Transform</a></h2>
+
+<p>This is a transform model, meaning that it connects to another model, a source model,
+and tranforms documents from it. In this case, the documents are augmented with information
+relating to a time interval.</p>
+
+<p>The time transform model is associated with a time interval. Each document presented by 
+the source model is scanned for date structures. The date structures are compared to the
+configured time interval and the document is augmented with information on how well the document
+matches.</p>
+
+<p>A time transform is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "timeTransform"
+	,"modelId": "time"
+	,"sourceModelId":"databaseDocuments"
+	,"range": "2011-05-01/-"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "timeTransform"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the transform observes</li>
+	<li><b>range</b> : Optional string. Defines the range that the time transform operates over.</li>
+</ul>
+</p>
+
+<p>When a time transformed is first built, the allowed interval is the full range that is set. If a range
+is not set, then range is computed as the union of all intervals observed in documents presented from
+the source model.</p>
+
+<p>The interval used by a time filter can be controlled dynamically. One way to change the interval
+set for a time filter is to employ a widget. See the <a href="#atlas_widget_timeLine">Timeline Widget</a>
+for more details.</p>
+
+<p>All documents observed from the source model are made available to observers of the time transform.
+The work performed by the time transform is stored in a special attribute on the document, named 
+"_n2TimeTransform". The content of the object stored at _n2TimeTransform is:
+<pre>
+{
+	"intersects": <boolean>
+	,"intervalSize": <number>
+	,"intersectionSize": <number>
+	,"filterIntervalSize": <number>
+}
+</pre>
+</p>
+
+<p>The information found in the _n2TimeTransform object is explained here:
+<ul>
+	<li><b>intersects</b> : Boolean. Set to true if any of the date structures intersects with the
+	model's time interval. Otherwise, false.</li>
+	<li><b>intervalSize</b> : Number. The size of the interval reported by the date structures found
+	in the document.</li>
+	<li><b>intersectionSize</b> : Number. The size of the inersection between the time interval reported
+	by the document and the one examined by the time transform.</li>
+	<li><b>filterIntervalSize</b> : Number. The size of the interval examined by the transform model.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h2><a name="atlas_model_union">Union Model</a></h2>
+
+<p>This is a utility model that accepts documents from multiple models and merge them into
+one set of managed documents. Observers of this model are given the merged perspective.</p>
+
+<p>A union model is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "union"
+	,"modelId": "allDocs"
+	,"sourceModelIds": [
+		"time"
+		,"noTime"
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "union"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelIds</b> : Required array of strings. Identifiers of the models that the 
+	union model observes</li>
+</ul>
+</p>
+
+<p>All documents reported by the observed models are reported to the observers of the union
+model.</p>
+
+<!-- ****************************************************************************** -->
 <h2><a name="atlas_widget">Module Widgets</a></h2>
 
 <p>Widgets are graphical representations, which may include controls, that can be added to 
@@ -3346,6 +3727,48 @@ following definition is probably preferred:
 <pre>
 	{
 		"widgetType": "createDocument"
+		,"containerClass": "nunaliit_module_title"
+		,"showAsLink": true
+	}
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></h3>
+
+<p>The "create document from schema" widget adds a button to the display. When the button is pressed
+by the user, the process of creating a new document based on the configured schema is initiated.</p>
+
+<p>Here is an example for the configuration object required for this widget:
+<pre>
+	{
+		"widgetType": "createDocumentFromSchema"
+		,"schemaName": "demo_doc"
+		,"showAsLink": false
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+	"createDocumentFromSchema"</li>
+
+	<li><b>schemaName</b> : This is an required string attribute. This is the name of the schema
+	that should be used to create a new document.</li>
+	
+	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
+	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
+	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
+</ul>
+</p>
+
+<p>If you wish to have this widget displayed in the module title bar, then the following
+configuration should be used:
+<pre>
+	{
+		"widgetType": "createDocumentFromSchema"
+		,"schemaName": "demo_doc"
 		,"containerClass": "nunaliit_module_title"
 		,"showAsLink": true
 	}
