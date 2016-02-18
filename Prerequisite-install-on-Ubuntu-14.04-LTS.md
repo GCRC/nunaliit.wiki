@@ -33,8 +33,6 @@ Lastly, restart couchdb:
 sudo service couchdb restart
 </pre>
 <br/>
-Note: If the atlas will need to simplify large geometries and a timeout error is reported, the os_process_timeout value may need to be increased. E.g. 'os_process_timeout = 50000' in '/etc/couchdb/local.ini'
-<br/>
 </p>
 
 <h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 14.04</a></h3>
@@ -46,13 +44,12 @@ sudo apt-get install -y imagemagick
 <h3><a name="avcodec_ubuntu">Installing libav-tools on Ubuntu 14.04</a></h3>
 
 <pre>
-sudo apt-get install -y libav-tools ubuntu-restricted-extras
-sudo apt-get install -y libavcodec-extra-54 libavformat-extra-54
+sudo apt-get install -y libav-tools ubuntu-restricted-extras libavformat-extra-54
 </pre>
 
 <h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 14.04</a></h3>
 
-<p>Edit the file /etc/magic and add the following lines to it:</p>
+<p>Edit the file /etc/magic and append the following lines to it:</p>
 
 <pre>
 4       string          ftyp            ISO Media
