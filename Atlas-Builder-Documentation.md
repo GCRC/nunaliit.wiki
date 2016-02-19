@@ -3279,9 +3279,9 @@ control access are:
 <p>Models are software entities that can be observed. Readers familiar with the
 Model-View-Controller concept can readily understand the value of models within Nunaliit.</p>
 
-<p>A module can specify a number of models to be employed by Nunaliit. Other components, such
-as widgets, canvas, or other models can observe a model defined this way. These connections
-are expressed within the module definition via the use of model identifiers.</p>
+<p>A module document can specify a number of models to be used by Nunaliit while displaying that
+module. Other components, such as widgets, canvas, or other models can observe models defined this 
+way. These connections are expressed within the module definition via the use of model identifiers.</p>
 
 <p>Models defined within a module are managing a set of documents. As such, each model report
 changes to the set of documents to observers. Changes usually include addtions, removals and the
@@ -3311,8 +3311,69 @@ updating of documents. Therefore, the models defined in a module could be referr
 </ul>
 </p>
 
-<p>Models can be referenced by identifiers. Each defined model must be associated with a
-unique modelId.</p>
+<p>The models defined within a module document are specified in the module structure within
+an array called "models". Here is an excerpt of a module document specifying models:
+<pre>
+{
+	...
+	"nunaliit_module": {
+		...
+		"models": [
+			{
+				"modelType":"couchDbDataSource"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+					,{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "approved"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Approved"
+						}
+						,"visibility": true
+					}
+				]
+			}
+			,{
+				"modelType":"timeFilter"
+				,"modelId": "documentsFilteredByTime"
+				,"sourceModelId": "documentModel"
+				,"range": "2000/2020"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>Within the "models" array, a number of configuration objects are inserted, one for each
+model defined within the module. Each object defining a model must include the following attributes:
+<ul>
+	<li><b>modelType</b> : Required string. Type of model being defined.</li>
+	<li><b>modelId</b> : Required string. Identifier used to distinguish this model from all
+	others defined in the same module.</li>
+</ul>
+</p>
+
+<p>Besides the two compulsory attributes (modelType and modelId), a number of other attributes can 
+or must be specified. However, these other attributes are dependent on the model type and are 
+imposed by each model. Refer to the documentation associated with each model type.</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_couchDbDataSource">CouchDB Data Source</a></h3>
@@ -3390,7 +3451,7 @@ is not set, then range is computed as the union of all intervals observed in doc
 the source model.</p>
 
 <p>The interval used by a time filter can be controlled dynamically. One way to change the interval
-set for a time filter is to employ a widget. See the <a href="#atlas_widget_timeLine">Timeline Widgt</a>
+set for a time filter is to employ a widget. See the <a href="#atlas_widget_timeLine">Timeline Widget</a>
 for more details.</p>
 
 <!-- .................................................................. -->
@@ -3684,9 +3745,9 @@ Nunaliit where the widget should be displayed. If the element associated with th
 then the widget is not displayed.</p>
 
 <p>A widget definition can optionally include an attribute named "containerClass". This attribute is a
-string, which should be set a class name found on one or multiple HTML elements. When the container 
+string, which should be set to a class name found on one or multiple HTML elements. When the container 
 class attribute is specified, the entire HTML tree is searched for elements that indicate this class 
-name. For each found element, a widget is created and appended to the element. If no element is not 
+name. For each found element, a widget is created and appended to the element. If no element is 
 found with the specified class name, then the widget is not displayed.</p>
 
 <p>If a widget definition does not include a "containerId" attribute nor a "containerClass" attribute,
@@ -3697,7 +3758,7 @@ the layout.</p>
 these other attributes are dependent on the widget type and are imposed by each widget. Refer to the
 documentation associated with each widget type.</p>
 
-<p>This remainder of this section deals with the widgets offered by Nunaliit and the requirements for 
+<p>The remainder of this section deals with the widgets offered by Nunaliit and the requirements for 
 the associated configuration objects.</p>
 
 <!-- .................................................................. -->
@@ -3779,11 +3840,121 @@ configuration should be used:
 </p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_widget_couchDbSelector">CouchDb Selector</a></h3>
+
+<p>This widget displays a panel where different CouchDbDataSource selectors can be
+enable/disable. Disabling a selector renders the documents managed by that selector invisible
+to the observers. In general, it hides the information from these documents from the map or
+canvas displayed to the user.</p>
+
+<p>The CouchDbSelector widget must be used in conjunction with a CouchDbDataSource model.
+Here is an example of a module document where a CouchDbDataSource model and a CouchDbSelector
+widget are in use:
+<pre>
+{
+	...
+	"nunaliit_module": {
+		"models": [
+			{
+				"modelType":"couchDbDataSource"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+					,{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "approved"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Approved"
+						}
+						,"visibility": true
+					}
+				]
+			}
+			...
+		]
+		,"widgets": [
+			{
+				"widgetType": "couchDbSelector"
+				,"sourceModelId": "documentModel"
+			}
+			...
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>The configuration object for defining a CouchDbSelector widget can contain the following
+attributes:
+<ul>
+	<li><b>widgetType</b> : Required string. Must be set to "couchDbSelector"</li>
+	<li><b>sourceModelId</b> : Required string. Must be set to the identifier for
+	a CouchDbDataSource model.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_navigation">Navigation Widget</a></h3>
+
+<p>When Nunaliit is deployed, it generally includes a navigation bar based on the navigation
+document defined for the atlas. However, it is possible to use the navigaiton widget to
+insert a navigation bar anywhere in the module.</p>
+
+
+<p>The configuration object for a navigation widget can contain the following attribute:
+<ul>
+	<li><b>widgetType</b> : Required string. Must be set to "navigation"</li>
+</ul>
+</p>
+
+<p>For positioning this widget, use "containerClass" and "containerId".</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_wait">Wait Widget</a></h3>
+
+<p>The wait widget displays a representation of the tasks waiting for completion. This is a
+way to convey to the user the reasons for delays. This is particularly useful for modules
+where a large amount of data needs to be loaded.</p>
+
+<p>Here is an example of the configuration object for this widget:
+<pre>
+	{
+		"widgetType": "wait"
+		,"showNames": true
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>widgetType</b> : Required string. This is must be set to "wait"</li>
+	
+	<li><b>showNames</b> : Optional boolean. If set, the widget displays the names of
+	the tasks waiting for completion.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
 <h3><a name="atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></h3>
 
 <p>The "polar stereographic projection selector" widget adds a graphic representation of the north
-to enable a user to select one of the polar stereographic projections used in a module. When specifying this
-widget, the graphic is displayed only if a number of conditions are met:
+to enable a user to select one of the polar stereographic projections used in a module. When specifying 
+this widget, the graphic is displayed only if a number of conditions are met:
 <ol>
 	<li>Multiple base layers must be specified in the map</li>
 	<li>Each base layer must specify a different projection</li>
@@ -3791,7 +3962,7 @@ widget, the graphic is displayed only if a number of conditions are met:
 </ol>
 </p>
 
-<p>The configuration object for this widget is examplified here:
+<p>Here is an example of the configuration object for this widget:
 <pre>
 	{
 		"widgetType": "polarStereographicProjectionSelector"
@@ -3832,7 +4003,7 @@ changes the interval reported by the model.</p>
 	"nunaliit_module":{
 		"models":[
 			{
-				"modelType":"couchDb"
+				"modelType":"couchDbDataSource"
 				,"modelId": "documentModel"
 				,"selectors": [
 					{
@@ -3884,7 +4055,7 @@ the map.</p>
 	"nunaliit_module":{
 		"models":[
 			{
-				"modelType":"couchDb"
+				"modelType":"couchDbDataSource"
 				,"modelId": "documentModel"
 				,"selectors": [
 					{
@@ -3922,6 +4093,138 @@ the map.</p>
 }
 </pre>
 </p>
+
+<p>The configuration object for defining a timeTransformToMapAndControlBridge widget can contain 
+the following attributes:
+<ul>
+	<li><b>widgetType</b> : Required string. Must be set to "timeTransformToMapAndControlBridge"</li>
+	<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the associated
+	time transform model.</li>
+</ul>
+</p>
+
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></h3>
+
+<p>The previous example shows how a timeline and a time tranform model can be used to
+control the features displayed on a legacy map (the "map" attribute of a module document).
+</p>
+
+<p>However, any model can be connected to a map via the modelToMapAndControlBridge widget.
+When this widget is used, features displayed on the map, which are not also reported by the associated
+model, are made invisible. The net effect is to leave on the map only features associated with
+documents also reported by the model.</p>
+
+<p>While the "timeTransformToMapAndControlBridge" is specialized for time transform models,
+the "modelToMapAndControlBridge" can be used with any model.</p>
+
+<p>Here is an excerpt of a module document using the "modelToMapAndControlBridge" to
+control the features displayed on a map:
+<pre>
+{
+	"nunaliit_module": {
+		"models": [
+			{
+				"modelType":"couchDbDataSource"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+					,{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "approved"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Approved"
+						}
+						,"visibility": true
+					}
+				]
+			}
+		]
+		,"widgets": [
+			{
+				"widgetType": "couchDbSelector"
+				,"sourceModelId": "documentModel"
+			}
+			,{
+				"widgetType": "modelToMapAndControlBridge"
+				,"sourceModelId": "documentModel"
+			}
+		]
+		,"map": {
+			"coordinates": {
+				"initialBounds": [-75.72,45.41,-75.67,45.43]
+				,"autoInitialBounds": false
+			}
+			,"backgrounds": [
+				{ 
+					"name": "Google Satellite"
+					,"type": "Google Maps"
+					,"options": {
+						"type": "SATELLITE"
+						, "numZoomLevels": 19 
+					}
+				}
+			]
+			,"overlays": [
+				{
+					"id": "approved"
+					,"name": {
+						"nunaliit_type":"localized"
+						,"en":"Approved Layer"
+						,"fr":"Couche Approuvée"
+					}
+					,"type": "couchdb"
+					,"options": {
+						"layerName": "approved"
+					}
+					,"featurePopupDelayMs": 0
+				}
+				,{
+					"id": "public"
+					,"name": {
+						"nunaliit_type":"localized"
+						,"en":"Public"
+						,"fr":"Couche Publique"
+					}
+					,"type": "couchdb"
+					,"options": {
+						"layerName": "public"
+					}
+					,"featurePopupDelayMs": 0
+				}
+			]
+			,"toggleClick": true
+		}
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>The configuration object for defining a modelToMapAndControlBridge widget can contain 
+the following attributes:
+<ul>
+	<li><b>widgetType</b> : Required string. Must be set to "modelToMapAndControlBridge"</li>
+	<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the source
+	model.</li>
+</ul>
+</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_splashPage">Splash Page</a></h3>
