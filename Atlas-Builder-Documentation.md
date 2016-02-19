@@ -3299,9 +3299,6 @@ updating of documents. Therefore, the models defined in a module could be referr
 	database.</li>
 
 	<li><b>Filters</b> : Filters are models that connect to other models and restrict the
-	list of reported document based on a filter algorithm.</li>
-
-	<li><b>Filters</b> : Filters are models that connect to other models and restrict the
 	list of reported document based on a filter algorithm. As filters are dependent on
 	the state of another model, their configuration usually requires a "source model", which
 	specifies the identifier of the model to provide a state (document set).</li>
