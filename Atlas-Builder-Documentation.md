@@ -105,9 +105,13 @@
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
 <li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
+<li><a href="#atlas_widget_couchDbSelector">CouchDb Selector</a></li>
+<li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
+<li><a href="#atlas_widget_wait">Wait Widget</a></li>
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
 <li><a href="#atlas_widget_timeLine">Timeline</a></li>
 <li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
+<li><a href="#atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></li>
 <li><a href="#atlas_widget_splashPage">Splash Page</a></li>
 </ul>
 </li>
