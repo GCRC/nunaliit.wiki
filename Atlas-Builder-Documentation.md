@@ -5719,7 +5719,7 @@ since 2008, and is still employed to this day, one could record "2008/-" in any 
 date is accepted. In this example, Nunaliit would interpret the date as a time interval that spans
 from January 1st, 2008 to now.</p>
 
-<p>Because of this interpretation of time, it is useless to build forms that ask for a start and end
+<p>Because of this interpretation of time, it is pointless to build forms that ask for a start and end
 date. Instead, one date entry is preferred where the time interval can be expressed more fully.</p>
 
 <!-- ------------------------------------------------------------------ -->

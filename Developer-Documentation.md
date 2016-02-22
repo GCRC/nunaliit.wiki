@@ -153,6 +153,13 @@
 <li><a href="#server_simplifyGeometry_lifecycle">Life Cycle of a Geometry</a></li>
 </ul>
 </li>
+<li><a href="#server_date">Dates</a>
+<ul>
+<li><a href="#server_date_structure">Date Structure</a></li>
+<li><a href="#server_date_lifecycle">Life Cycle of a Date Structure</a></li>
+<li><a href="#server_date_indexing">Date Indexing</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ol>
@@ -2359,4 +2366,136 @@ inline geometry.</p>
 </ul>
 </p>
 
-<p></p>
+<!-- =========================================================================================== -->
+<h3><a name="server_date">Dates</a></h3>
+
+<p>Within the Nunaliit framework, all times and dates are handled has time intervals. This is to
+better match with recording time from human sources. The syntax of dates accepted by Nunaliit and
+their conversion to time intervals is explain in the 
+<a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation">Atlas Builder Documentation</a>.
+</p>
+
+<p>It is important to note that there are two types of dates: definite time intervals and on-going
+time intervals. A defitnite time interval is one where the start and end times are known. An
+on-going time interval is one where the start time is set, but the end time is continuing with
+the passage of time. An example of an on-going date is "employed since 2008". In that case, the
+time interval would have a set start, but the end time is yet unkown.</p>
+
+<p>The Nunaliit framework provides a servlet to query documents based on time intervals. This servlet
+is used to assist the Nunaliit client to perform queries based on time intervals. Therefore, the Nunaliit
+server has some main tasks when it comes to dealing with documents containing date structures:
+<ul>
+	<li>Detect all documents with date structures and index them according to time intervals.</li>
+	<li>Accept queries based on time intervals and return all documents matching the request.</li>
+</ul>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h4><a name="server_date_structure">Date Structure</a></h4>
+
+<p>Dates can be found anywhere in a document structure. This is because it is up
+to a schema creator to decide which fields are to hold date. Therefore, a structure
+is required so as to find date structures anywhere in a document.</p>
+
+<p>A date field has the following structure:
+<pre>
+{
+	"nunaliit_type":"date"
+	,"date": "2002 / -"
+	,"min": 1009861200000
+	,"max": 1009861200000
+	,"ongoing": true
+	,"index": 23
+}
+</pre>
+<ul>
+	<li><b>nunaliit_type</b> : For a date structure, this must be set to "date".</li>
+	<li><b>date</b> : This is the string that was originally entered by the user. This is useful
+	in case the user wishes to edit and modify the original date.</li>
+	<li><b>min</b> : This is a number that represents the lower boundary time of the date
+	interval. The time is represented as the number of seconds, since January 1st, 1970.</li>
+	<li><b>max</b> : This is a number that represents the higher boundary time of the date
+	interval. The time is represented as the number of seconds, since January 1st, 1970. If
+	the attribute "ongoing" is set (true), then "max" is not required.</li>
+	<li><b>ongoing</b> : This is a boolean. If set, it means that the date is on-going. In this
+	case, the "max" parameter is superfluous.</li>
+	<li><b>index</b> : This is a number used by the Nunaliit framework to index the date
+	intervals. When a date is saved to the database, this parameter must not be present.
+	Only the Nunaliit server should be populating this attribute.</li>
+</ul>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h4><a name="server_date_lifecycle">Life Cycle of a Date Structure</a></h4>
+
+<p>A date field in a schema yields to a date structure in document. However, since indexing
+a date can be a complex task, it is left to the Nunaliit server. Here is the life cycle of
+a date stucture:
+<ol>
+	<li>When a date is entered or modified in a form, a date structure is created and set
+	at the appropriate location in the document.</li>
+	<li>When the document is saved, it is indexed on the "date-index" view. In this case,
+	since the date structure does not contain an index, the view reports this document
+	under the key <b>null</b>.</li>
+	<li>The Nunaliit server detects that work has to be completed since the "date-index"
+	view reports documents with the <b>null</b> key.</li>
+	<li>The Nunaliit server scans the time cluster tree to find the best fit for this new
+	time interval. If a new time cluster is required, one is created and the time cluster
+	tree is saved.</li>
+	<li>Once a time cluster is found, the index assigned to the cluster is installed in the
+	date structure under the attribute "index". Then, the document is saved.</li>
+</ol>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h4><a name="server_date_indexing">Date Indexing</a></h4>
+
+<p>When
+a request is sent by a client to query documents based on a time interval, the server is
+reponsible to return the identifiers of all documents where a date struture meets the
+interval.</p>
+
+<p>The server uses cluster trees to narrow the search of documents based on dates. As new documents
+containing date structures are submitted, each date structure is examined and cluster trees are
+derived from the information. There are actually two cluster trees: one to collect definite time
+intervals and one to collect on-going time interval.</p>
+
+<p>Each cluster tree is a binary tree of nodes, meaning that the top node has two children nodes,
+and that these nodes can in turn have up to two children of their own. Each cluster is associated
+with a cluster identifier, a time interval and a mid point. The mid point is selected when the cluster 
+is first created and separates the cluster into two even time intervals. Each time a new date 
+structure is examined, it is inserted at the top node of the associated tree. If the date is a 
+definite time interval, then it is inserted in the definite tree. On the other hand, if the
+date is on-going, it is inserted in the on-going tree.</p>
+
+<p>When a date structure is inserted into a node, the node grows its interval to match the given
+date structure, if necessary. Then, if the date structure fits in the lower portion of the interval,
+it is passed to the child node managing the lower half of the interval. Conversely, if the date
+structure fits in the higher portion of the interval, it is passed to the child node managing the upper
+potion of the interval. At least 32 nodes must be associated with a node before achild node is created.
+</p>
+
+<p>Once a time interval cluster has been found to satisfy a date structure, the cluster identifier,
+a number associated with the cluster, is assigned to the date structure under the "index"
+attribute. Once all date structure have been augmented with an index, the document is saved.</p>
+
+<p>A CouchDb view, named "date-index", is used to find all instances of date structures that are
+assigned a particular index. Date structures that do not have an "index" attribute are indexed
+at <b>null</b>.</p>
+
+<p>Between the time interval clusters and the CouchDb index,
+it is possible to quickly narrow down the documents that should be tested for a particular time
+interval. This is the method taken:
+<ol>
+	<li>First, the cluster trees are searched for all clusters that match the time interval seeked.
+	This includes both cluster trees.</li>
+	<li>Then, the CouchDb view "date-index" is queried for all documents that are found at the
+	indices reported by the clusters, including <b>null</b> to ensure the retrieval of
+	not-yet-indexed documents.</li>
+	<li>Each document found in the second step is searched for date structures that match
+	the queried time inetrval.</li>
+	<li>Return to the client the identifiers for the documents that match.</li>
+</ol> 
+</p>
+
+
