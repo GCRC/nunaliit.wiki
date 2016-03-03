@@ -2677,7 +2677,7 @@ function abcStringFieldHandler(opts_){
 	var doc = opts.doc;
 	var selector = opts.selector;
 	
-	var $input = $('<input>')
+	var $input = $('&lt;input&gt;')
 		.attr('type','text')
 		.appendTo($elem)
 		.change(function(e){
