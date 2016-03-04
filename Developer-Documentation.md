@@ -65,6 +65,7 @@
 <li><a href="#webapp_dispatcher_event_types_mailShowMailForm">mailShowMailForm</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapInitialized">mapInitialized</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></li>
@@ -1051,6 +1052,15 @@ those events. The dispatcher offers the following features:
 				<li>visible: Boolean set if layer is visible on at least one map</li>
 			</ul>
 		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapInitialized">mapInitialized</a></h4>
+<p>
+	This is event is sent when a map control has completed initialization.
+	This event has the following attributes:
+	<ul>
+		<li>mapControl: Instance of mapAndControl that is reporting initialization.</li>
 	</ul>
 </p>
 
