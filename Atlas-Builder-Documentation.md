@@ -4230,7 +4230,7 @@ the following attributes:
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_splashPage">Splash Page</a></h3>
 
-<p>Many sites feature a help splash page the first time a sit eis visited. Nunaliit offers
+<p>Many sites feature a help splash page the first time a site is visited. Nunaliit offers
 this function via the use of a widget. If the splash page widget is configured for a module,
 then the first time this module is visited, the splash page is shown to the user.</p>
 
