@@ -843,7 +843,7 @@ sub-directory of the atlas.</p>
 <pre>
 user.sendNotification=true
 user.sender=atlas@yourcompany.com|Atlas Server
-user.url.creation=http://atlas.yourcompany.com/tools/user_register.html
+user.url.creation=http://atlas.yourcompany.com/tools/user_creation.html
 user.url.passwordRecovery=http://atlas.yourcompany.com/tools/user_password_recovery.html
 </pre>
 </p>
