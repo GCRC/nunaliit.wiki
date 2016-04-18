@@ -76,6 +76,7 @@
 <li><a href="#webapp_dispatcher_event_types_modelGetState">modelGetState</a></li>
 <li><a href="#webapp_dispatcher_event_types_modelStateUpdated">modelStateUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></li>
+<li><a href="#webapp_dispatcher_event_types_modulePerformIntroduction">modulePerformIntroduction</a></li>
 <li><a href="#webapp_dispatcher_event_types_navigationGetCurrent">navigationGetCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_navigationReportCurrent">navigationReportCurrent</a></li>
 <li><a href="#webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></li>
@@ -1166,6 +1167,21 @@ those events. The dispatcher offers the following features:
 		<li>moduleId: (Output) String. The identifier for the currently displayed module.
 		</li>
 		<li>doc: (Output) Object. Document that contains the information about the module.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_modulePerformIntroduction">modulePerformIntroduction</a></h4>
+<p>
+	This is a synchronous call. It is called by the module component to request an introduction
+	when one is not specified by the module.
+	This event has the following attributes:
+	<ul>
+		<li>module: (Input) Object. Module that is currently being displayed.
+		</li>
+		<li>elem: (Input) HTML element. Element where introduction should be displayed.
+		</li>
+		<li>performed: (Output) boolean. Should be set to true if the introduction is handled.
 		</li>
 	</ul>
 </p>
