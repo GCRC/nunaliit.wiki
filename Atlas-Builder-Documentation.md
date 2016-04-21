@@ -1,167 +1,227 @@
 <h2>Table of Contents</h2>
 <ol>
-<li><a href="#sdk">SDK Structure</a>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#overview">Nunaliit Overview</a></li>
+<li><a href="#obtaining">Obtaining and Installing Nunaliit</a></li>
+<li><a href="#using">Using Nunaliit</a>
 <ul>
-<li><a href="#sdk_webapp">Web Application</a></li>
+<li><a href="#atlas_creation">Creating an Atlas</a></li>
+<li><a href="#atlas_update">Updating and Running an Atlas</a></li>
 </ul>
 </li>
-<li><a href="#building">Building Nunaliit</a></li>
-<li><a href="#project">Nunaliit Project</a></li>
-<li><a href="#project_modules">Sub-Modules</a></li>
-<li><a href="#webapp">Client Application</a>
+<li><a href="#daemon">Running the Atlas as a Daemon</a>
 <ul>
-<li><a href="#webapp_debugging">Debugging Client Application</a></li>
-<li><a href="#webapp_dispatcher">Dispatcher</a>
-<ul>
-<li><a href="#webapp_dispatcher_debuggin">Dispatcher Debugging</a></li>
+<li><a href="#daemon_auto_start">Automatically starting Atlas Daemon</a></li>
+<li><a href="#daemon_configure">Configuring Daemon</a></li>
 </ul>
 </li>
-<li><a href="#webapp_event_types">Event Types</a>
+<li><a href="#directory_structure">Atlas Directory Structure</a></li>
+<li><a href="#commands">Nunaliit Commands</a>
 <ul>
-<li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
-<li><a href="#webapp_dispatcher_event_types_authCurrentUserDoc">authCurrentUserDoc</a></li>
-<li><a href="#webapp_dispatcher_event_types_authIsLoggedIn">authIsLoggedIn</a></li>
-<li><a href="#webapp_dispatcher_event_types_authLoggedIn">authLoggedIn</a></li>
-<li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
-<li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_canvasDisplay">canvasDisplay</a></li>
-<li><a href="#webapp_dispatcher_event_types_canvasIsTypeAvailable">canvasIsTypeAvailable</a></li>
-<li><a href="#webapp_dispatcher_event_types_displayIsTypeAvailable">displayIsTypeAvailable</a></li>
-<li><a href="#webapp_dispatcher_event_types_displayRender">displayRender</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentContent">documentContent</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentContentCreated">documentContentCreated</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentContentUpdated">documentContentUpdated</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentCreated">documentCreated</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentDeleted">documentDeleted</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentListQuery">documentListQuery</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentListResults">documentListResults</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentSourceFromDocument">documentSourceFromDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></li>
-<li><a href="#webapp_dispatcher_event_types_documentVersion">documentVersion</a></li>
-<li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
-<li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
-<li><a href="#webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></li>
-<li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
-<li><a href="#webapp_dispatcher_event_types_editGetState">editGetState</a></li>
-<li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
-<li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_editTriggerSave">editTriggerSave</a></li>
-<li><a href="#webapp_dispatcher_event_types_find">find</a></li>
-<li><a href="#webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></li>
-<li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
-<li><a href="#webapp_dispatcher_event_types_focusOn">focusOn</a></li>
-<li><a href="#webapp_dispatcher_event_types_focusOnSupplement">focusOnSupplement</a></li>
-<li><a href="#webapp_dispatcher_event_types_hashChanged">hashChanged</a></li>
-<li><a href="#webapp_dispatcher_event_types_historyBack">historyBack</a></li>
-<li><a href="#webapp_dispatcher_event_types_historyForward">historyForward</a></li>
-<li><a href="#webapp_dispatcher_event_types_historyGetState">historyGetState</a></li>
-<li><a href="#webapp_dispatcher_event_types_historyHashModified">historyHashModified</a></li>
-<li><a href="#webapp_dispatcher_event_types_historyReportState">historyReportState</a></li>
-<li><a href="#webapp_dispatcher_event_types_languageSelect">languageSelect</a></li>
-<li><a href="#webapp_dispatcher_event_types_loadedModuleContent">loadedModuleContent</a></li>
-<li><a href="#webapp_dispatcher_event_types_login">login</a></li>
-<li><a href="#webapp_dispatcher_event_types_loginShowForm">loginShowForm</a></li>
-<li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
-<li><a href="#webapp_dispatcher_event_types_mailShowMailForm">mailShowMailForm</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapInitialized">mapInitialized</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapResetExtent">mapResetExtent</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapSetExtent">mapSetExtent</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapSetInitialExtent">mapSetInitialExtent</a></li>
-<li><a href="#webapp_dispatcher_event_types_mapSwitchToEditMode">mapSwitchToEditMode</a></li>
-<li><a href="#webapp_dispatcher_event_types_modelCreate">modelCreate</a></li>
-<li><a href="#webapp_dispatcher_event_types_modelGetInfo">modelGetInfo</a></li>
-<li><a href="#webapp_dispatcher_event_types_modelGetState">modelGetState</a></li>
-<li><a href="#webapp_dispatcher_event_types_modelStateUpdated">modelStateUpdated</a></li>
-<li><a href="#webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></li>
-<li><a href="#webapp_dispatcher_event_types_modulePerformIntroduction">modulePerformIntroduction</a></li>
-<li><a href="#webapp_dispatcher_event_types_navigationGetCurrent">navigationGetCurrent</a></li>
-<li><a href="#webapp_dispatcher_event_types_navigationReportCurrent">navigationReportCurrent</a></li>
-<li><a href="#webapp_dispatcher_event_types_playHoverSoundOff">playHoverSoundOff</a></li>
-<li><a href="#webapp_dispatcher_event_types_playHoverSoundOn">playHoverSoundOn</a></li>
-<li><a href="#webapp_dispatcher_event_types_playSoundOff">playSoundOff</a></li>
-<li><a href="#webapp_dispatcher_event_types_playSoundOn">playSoundOn</a></li>
-<li><a href="#webapp_dispatcher_event_types_preDocCreation">preDocCreation</a></li>
-<li><a href="#webapp_dispatcher_event_types_replaceHash">replaceHash</a></li>
-<li><a href="#webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></li>
-<li><a href="#webapp_dispatcher_event_types_reportModuleDocument">reportModuleDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
-<li><a href="#webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></li>
-<li><a href="#webapp_dispatcher_event_types_searchResults">searchResults</a></li>
-<li><a href="#webapp_dispatcher_event_types_selected">selected</a></li>
-<li><a href="#webapp_dispatcher_event_types_selectedSupplement">selectedSupplement</a></li>
-<li><a href="#webapp_dispatcher_event_types_setHash">setHash</a></li>
-<li><a href="#webapp_dispatcher_event_types_setMapLayerVisibility">setMapLayerVisibility</a></li>
-<li><a href="#webapp_dispatcher_event_types_showCustom">showCustom</a></li>
-<li><a href="#webapp_dispatcher_event_types_showPreprocessElement">showPreprocessElement</a></li>
-<li><a href="#webapp_dispatcher_event_types_simplifiedGeometryReport">simplifiedGeometryReport</a></li>
-<li><a href="#webapp_dispatcher_event_types_simplifiedGeometryRequest">simplifiedGeometryRequest</a></li>
-<li><a href="#webapp_dispatcher_event_types_splashShowSplashPage">splashShowSplashPage</a></li>
-<li><a href="#webapp_dispatcher_event_types_splashWidgetSetPages">splashWidgetSetPages</a></li>
-<li><a href="#webapp_dispatcher_event_types_start">start</a></li>
-<li><a href="#webapp_dispatcher_event_types_unselected">unselected</a></li>
-<li><a href="#webapp_dispatcher_event_types_userDocument">userDocument</a></li>
-<li><a href="#webapp_dispatcher_event_types_userFocusOff">userFocusOff</a></li>
-<li><a href="#webapp_dispatcher_event_types_userFocusOn">userFocusOn</a></li>
-<li><a href="#webapp_dispatcher_event_types_userInfo">userInfo</a></li>
-<li><a href="#webapp_dispatcher_event_types_userIntentChanged">userIntentChanged</a></li>
-<li><a href="#webapp_dispatcher_event_types_userIntentGetCurrent">userIntentGetCurrent</a></li>
-<li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
-<li><a href="#webapp_dispatcher_event_types_userSelectCancelled">userSelectCancelled</a></li>
-<li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></li>
-<li><a href="#webapp_dispatcher_event_types_waitReport">waitReport</a></li>
-<li><a href="#webapp_dispatcher_event_types_widgetDisplay">widgetDisplay</a></li>
-<li><a href="#webapp_dispatcher_event_types_widgetIsTypeAvailable">widgetIsTypeAvailable</a></li>
-<li><a href="#webapp_dispatcher_event_types_windowResized">windowResized</a></li>
+<li><a href="#command_help">help</a></li>
+<li><a href="#command_version">version</a></li>
+<li><a href="#command_create">create</a></li>
+<li><a href="#command_config">config</a></li>
+<li><a href="#command_update">update</a></li>
+<li><a href="#command_run">run</a></li>
+<li><a href="#command_add_schema">add-schema</a></li>
+<li><a href="#command_update_schema">update-schema</a></li>
+<li><a href="#command_dump">dump</a></li>
+<li><a href="#command_restore">restore</a></li>
+<li><a href="#command_upgrade">upgrade</a></li>
+<li><a href="#command_options">&lt;global-options&gt;</a></li>
 </ul>
 </li>
-<li><a href="#webapp_customCanvas">Custom Canvas</a>
+<li><a href="#configuration">Nunaliit Configuration</a>
 <ul>
-<li><a href="#webapp_customCanvas_module">Module Document</a></li>
-<li><a href="#webapp_customCanvas_events">Canvas Events</a></li>
-<li><a href="#webapp_customCanvas_nunaliitCustom">Nunaliit Custom</a></li>
+<li><a href="#configuration_logs">Logging</a></li>
+<li><a href="#configuration_multimedia">Multimedia</a></li>
+<li><a href="#configuration_locked_down">Locked-Down Atlas</a></li>
+<li><a href="#configuration_mail">Mail Service</a></li>
+<li><a href="#configuration_registration">User Registration</a></li>
+<li><a href="#configuration_notification">Notifications</a></li>
 </ul>
 </li>
-<li><a href="#webapp_customWidget">Custom Widget</a>
+<li><a href="#upload_process">Upload Process</a></li>
+<li><a href="#disk_format">On-Disk Document Format</a>
 <ul>
-<li><a href="#webapp_customWidget_module">Module Document</a></li>
-<li><a href="#webapp_customWidget_events">Widget Events</a></li>
-<li><a href="#webapp_customWidget_nunaliitCustom">Nunaliit Custom</a></li>
+<li><a href="#disk_format_attachments">Attachments</a></li>
 </ul>
 </li>
-<li><a href="#webapp_customDocumentList">Custom Document List</a>
+<li><a href="#upgrading">Upgrading Nunaliit</a>
 <ul>
-<li><a href="#webapp_customDocumentList_htmlClasses">HTML Classes</a></li>
-<li><a href="#webapp_customDocumentList_nunaliitCustom">Nunaliit Custom</a></li>
+<li><a href="#upgrading_install">Install new version of Nunaliit</a></li>
+<li><a href="#upgrading_stop">Stop the Atlas</a></li>
+<li><a href="#upgrading_reconfigure">Re-Configuring the Atlas</a></li>
+<li><a href="#upgrading_update">Update Atlas</a></li>
+<li><a href="#upgrading_restart">Re-Starting Atlas</a></li>
+<li><a href="#upgrading_revert">Reverting to an older version of Nunaliit</a></li>
+</ul>
+</li>
+<li><a href="#atlas_content">Atlas Content</a>
+<ul>
+<li><a href="#atlas_content_design_documents">Design Documents</a></li>
+<li><a href="#atlas_content_urls">URLs</a></li>
+<li><a href="#atlas_content_init">Initialization</a></li>
+<li><a href="#atlas_content_module">Module Document</a></li>
+<li><a href="#atlas_content_map_styles">Map Styles</a></li>
+<li><a href="#atlas_content_schema_document">Schema Document</a></li>
+<li><a href="#atlas_content_schema_arrays">Arrays in Schema Templates</a></li>
+<li><a href="#atlas_content_schema_definition">Schema Definition</a></li>
+<li><a href="#atlas_content_schema_custom_type">Schema Custom Type</a>
+<ul>
+<li><a href="#atlas_content_schema_custom_type_name">Naming Convention</a></li>
+<li><a href="#atlas_content_schema_custom_type_definition">Definition File</a></li>
+<li><a href="#atlas_content_schema_custom_type_display">Display of Custom Type</a></li>
+<li><a href="#atlas_content_schema_custom_type_form">Custom Type in Schema Forms</a></li>
+</ul>
+</li>
+<li><a href="#atlas_content_showService">Show Service</a>
+<ul>
+<li><a href="#atlas_content_showService_invoking">Invoking the Show Service</a></li>
+<li><a href="#atlas_content_showService_context">Context Document</a></li>
+<li><a href="#atlas_content_showService_classes">Classes</a></li>
+</ul>
+</li>
+<li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
+<li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
+<li><a href="#atlas_content_user_document">User Document</a></li>
+<li><a href="#atlas_content_user_roles">User Roles</a></li>
+</ul>
+</li>
+<li><a href="#atlas_model">Module Models</a>
+<ul>
+<li><a href="#atlas_model_couchDbDataSource">CouchDB Data Source</a></li>
+<li><a href="#atlas_model_timeFilter">Time Filter</a></li>
+<li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
+<li><a href="#atlas_model_schemaFilter">Schema Filter</a></li>
+<li><a href="#atlas_model_referenceFilter">Reference Filter</a></li>
+<li><a href="#atlas_model_filter">Filter</a></li>
+<li><a href="#atlas_model_timeTransform">Time Transform</a></li>
+<li><a href="#atlas_model_union">Union Model</a></li>
+</ul>
+</li>
+<li><a href="#atlas_widget">Module Widgets</a>
+<ul>
+<li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
+<li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
+<li><a href="#atlas_widget_couchDbSelector">CouchDb Selector</a></li>
+<li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
+<li><a href="#atlas_widget_wait">Wait Widget</a></li>
+<li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
+<li><a href="#atlas_widget_timeLine">Timeline</a></li>
+<li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
+<li><a href="#atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></li>
+<li><a href="#atlas_widget_splashPage">Splash Page</a></li>
+</ul>
+</li>
+<li><a href="#atlas_canvas">Module Canvas</a>
+<ul>
+<li><a href="#atlas_canvas_customSvg">Custom SVG Canvas</a></li>
+<li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
+</ul>
+</li>
+<li><a href="#atlas_custom">Atlas Customization</a>
+<ul>
+<li><a href="#atlas_custom_loadScript">Loading of Script Files</a></li>
+<li><a href="#atlas_custom_service">Custom Service</a></li>
+<li><a href="#atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></li>
+<li><a href="#atlas_custom_displayFormatTiled">Tiled Display Format</a></li>
+<li><a href="#atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></li>
+<li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
+<li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
+<li><a href="#atlas_custom_mapPopup">Custom Map Popup</a></li>
+<li><a href="#atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></li>
+<li><a href="#atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></li>
+<li><a href="#atlas_custom_authWidgetLabels">Change Labels on Authentication Widget</a></li>
+<li><a href="#atlas_custom_simplifiedGeometry">Change limits on Simplified Geometry Requests</a></li>
+<li><a href="#atlas_custom_document_display">Custom Document Display</a></li>
+<li><a href="#atlas_custom_edit">Custom Editing</a></li>
+<li><a href="#atlas_custom_create">Custom Document Creation</a></li>
+<li><a href="#atlas_custom_projections">Custom Projections</a></li>
+<li><a href="#atlas_custom_language_toggler">Language Toggling Widget</a></li>
+<li><a href="#atlas_custom_add_language">Add Supported Language</a></li>
+<li><a href="#atlas_custom_user_agreement">User Agreement</a></li>
+<li><a href="#atlas_custom_user_questionnaire">User Questionnaire</a></li>
+<li><a href="#atlas_custom_email_templates">E-mail Templates</a></li>
+<li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
+<li><a href="#atlas_custom_mailForm">Custom Mail Form</a></li>
+<li><a href="#atlas_custom_googleAnalytics">Google Analytics</a></li>
+</ul>
+</li>
+<li><a href="#atlas_dates">Handling of Dates</a>
+<ul>
+<li><a href="#atlas_dates_syntax">Date Syntax</a></li>
+<li><a href="#atlas_dates_structure">Object Structure</a></li>
+<li><a href="#atlas_dates_form">Schema Form</a></li>
+<li><a href="#atlas_dates_display">Schema Display</a></li>
+<li><a href="#atlas_dates_search">Searching for Dates</a></li>
+</ul>
+</li>
+<li><a href="#atlas_l10n">Multi-Language Support</a>
+<ul>
+<li><a href="#atlas_l10n_ui">User Interface Strings</a></li>
+<li><a href="#atlas_l10n_obj_structure">Localized String Structure</a></li>
+<li><a href="#atlas_l10n_structure_in_schema">Displaying Localized String Structure in a Schema</a></li>
+<li><a href="#atlas_l10n_structure_in_form">Schema Forms with Localized String Structures</a></li>
+<li><a href="#atlas_l10n_service">Localization Service</a></li>
+<li><a href="#atlas_l10n_db_strings">Translations from Database</a></li>
+<li><a href="#atlas_l10n_file_strings">Translation Files</a></li>
+<li><a href="#atlas_l10n_fixing_english">Fixing an English string</a></li>
+<li><a href="#atlas_l10n_javascript">Localized Strings in Javascript</a></li>
+<li><a href="#atlas_l10n_javascript_args">Localized Strings with Arguments</a></li>
+</ul>
+</li>
+<li><a href="#submission_database">Submission Database</a>
+<ul>
+<li><a href="#submission_database_how_it_works">How does the Submission Database work?</a></li>
+<li><a href="#submission_database_configure">Configuring the Submission Database</a></li>
+</ul>
+</li>
+<li><a href="#atlas_tools">Atlas Tools</a>
+<ul>
+<li><a href="#atlas_tools_approval">Approval Page</a></li>
+<li><a href="#atlas_tools_modification">Modification Tool</a>
+<ul>
+<li><a href="#atlas_tools_modification_js_filtering">Javascript Filtering</a></li>
+<li><a href="#atlas_tools_modification_js_transform">Document Transformation</a></li>
+<li><a href="#atlas_tools_modification_filter_examples">Filter Examples</a>
+<ul>
+<li><a href="#atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></li>
+</ul>
+</li>
+<li><a href="#atlas_tools_modification_other_examples">Other Examples</a>
+<ul>
+<li><a href="#atlas_tools_modification_other_examples_dbStruct">Database Structure</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#document">Document Structure</a>
+<li><a href="#atlas_tools_debug">Debug Page</a>
 <ul>
-<li><a href="#document_geometry">Geometry</a></li>
+<li><a href="#atlas_tools_debug_badProxy">Bad Proxy</a></li>
+<li><a href="#atlas_tools_debug_logging">Event Logging</a></li>
 </ul>
 </li>
-<li><a href="#server">Nunaliit Server</a>
-<ul>
-<li><a href="#server_simplifyGeometry">Simplified Geometries</a>
-<ul>
-<li><a href="#server_simplifyGeometry_servlet">Simplified Geometry Servlet</a></li>
-<li><a href="#server_simplifyGeometry_robot">Simplified Geometry Robot</a></li>
-<li><a href="#server_simplifyGeometry_lifecycle">Life Cycle of a Geometry</a></li>
 </ul>
 </li>
-<li><a href="#server_date">Dates</a>
+<li><a href="#importing_data">Importing Data</a>
 <ul>
-<li><a href="#server_date_structure">Date Structure</a></li>
-<li><a href="#server_date_lifecycle">Life Cycle of a Date Structure</a></li>
-<li><a href="#server_date_indexing">Date Indexing</a></li>
+<li><a href="#importing_data_profile">Import Profile</a>
+<ul>
+<li><a href="#importing_data_profile_json">JSON Import Profile</a></li>
+<li><a href="#importing_data_profile_geojson">GeoJSON Import Profile</a></li>
 </ul>
 </li>
+<li><a href="#importing_data_geojson">GeoJSON Import</a></li>
+</ul>
+</li>
+<li><a href="#exporting_data">Exporting Data</a>
+<ul>
+<li><a href="#exporting_data_geojson">Exporting GeoJSON Format</a></li>
+<li><a href="#exporting_data_csv">Exporting CSV Format</a></li>
+<li><a href="#exporting_data_tool_select">Modification Tool</a></li>
+<li><a href="#exporting_data_tool_export">Export Tool</a></li>
 </ul>
 </li>
 </ol>
