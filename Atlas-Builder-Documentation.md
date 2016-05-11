@@ -83,7 +83,6 @@
 <li><a href="#atlas_content_showService_classes">Classes</a></li>
 </ul>
 </li>
-<li><a href="#atlas_content_wiki-markup">Wiki Markup</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
@@ -2994,7 +2993,7 @@ associated with a particular document. The document in question has the identifi
 </p>
 <!-- .................................................................. -->
 
-###Wiki markup###
+###Wiki Markup###
 Nunaliit supports the use of various wiki markups for styling text contained in HTML elements that have the n2s_wikiTransform class. Found below are examples of how to add various markups supported by Nunaliit.
 
 **Headings**
