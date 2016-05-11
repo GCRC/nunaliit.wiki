@@ -83,6 +83,7 @@
 <li><a href="#atlas_content_showService_classes">Classes</a></li>
 </ul>
 </li>
+<li><a href="#atlas_content_wiki-markup">Wiki Markup</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
@@ -2994,16 +2995,16 @@ associated with a particular document. The document in question has the identifi
 <!-- .................................................................. -->
 
 ###Wiki markup###
-Nunaliit supports the use of various wiki markups for styling text contained in HTML elements that have the n2s_wikiTransform class. Found below is examples of how to add various markups supported by Nunaliit.
+Nunaliit supports the use of various wiki markups for styling text contained in HTML elements that have the n2s_wikiTransform class. Found below are examples of how to add various markups supported by Nunaliit.
 
 **Headings**
 
-| Wiki Markup     	 | Result	|
+| Wiki Markup     	    | Result	               |
 | ------------------------- |:------------------------:|
-| ```=Heading 1=```      |   <h1>Heading 1<h1>       |
-| ```==Heading 2==``` |   <h2>Heading 2</h2>    |
-| ```===Heading 3===```      |  <h3>Heading 3</h3>        |
-| ```====Heading 4====``` |    <h4>Heading 4</h4>    |
+| ```=Heading 1=```         |   <h1>Heading 1<h1>      |
+| ```==Heading 2==```       |   <h2>Heading 2</h2>     |
+| ```===Heading 3===```     |  <h3>Heading 3</h3>      |
+| ```====Heading 4====```   |    <h4>Heading 4</h4>    |
 
 **Bold and Italicizing Text**
 
@@ -3020,8 +3021,8 @@ Wiki Markup Sample
 [[http://nunaliit.org|Nunaliit]]]
 ```
 
-Results of Wiki Markup
-<http://nunaliit.org>
+Results of Wiki Markup<br/>
+<http://nunaliit.org><br/>
 [Nunaliit](http://nunaliit.org)
 
 **Horizontal Rule**
