@@ -2992,6 +2992,78 @@ associated with a particular document. The document in question has the identifi
 </ul>
 </p>
 <!-- .................................................................. -->
+
+###Wiki markup###
+Nunaliit supports the use of various wiki markups for styling text contained in HTML elements that have the n2s_wikiTransform class. Found below is examples of how to add various markups supported by Nunaliit.
+
+**Headings**
+
+| Wiki Markup     	 | Result	|
+| ------------------------- |:------------------------:|
+| ```=Heading 1=```      |   <h1>Heading 1<h1>       |
+| ```==Heading 2==``` |   <h2>Heading 2</h2>    |
+| ```===Heading 3===```      |  <h3>Heading 3</h3>        |
+| ```====Heading 4====``` |    <h4>Heading 4</h4>    |
+
+**Bold and Italicizing Text**
+
+| Wiki Markup     	 | Result	|
+| ------------------------- |:------------------------:|
+| ```'''Bold''' text ```      |   **Bold** text         |
+| ```''Italicizied'' text   ``` |    *Italicizied* text     |
+
+**Hyperlinks**
+
+Wiki Markup Sample
+```
+[[http://nunaliit.org]]
+[[http://nunaliit.org|Nunaliit]]]
+```
+
+Results of Wiki Markup
+<http://nunaliit.org>
+[Nunaliit](http://nunaliit.org)
+
+**Horizontal Rule**
+
+Wiki Markup Sample
+```
+----
+```
+
+Results of Wiki Markup
+<hr>
+
+**Lists**
+
+Wiki Markup Sample
+```
+*item a
+*item b
+**item b-2
+``` 
+Results of Wiki Markup
+<ul>
+<li>item a</li>
+<li>item b
+<ul><li>item b-2</li></ul>
+</li>
+</ul>
+
+Wiki Markup Sample
+```
+#item a
+#item b
+##item b-2
+``` 
+Results of Wiki Markup
+<ol>
+<li>item a</li>
+<li>item b
+<ol><li>item b-2</li></ol>
+</li>
+</ol>
+<!-- .................................................................. -->
 <h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>
 
 <p>A Table of Content (TOC) can be stored in a "navigation document" and be rendered as
