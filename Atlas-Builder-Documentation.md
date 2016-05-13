@@ -121,6 +121,11 @@
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
 </ul>
 </li>
+<li><a href="#atlas_utilities">Module Utilities</a>
+<ul>
+<li><a href="#atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></li>
+</ul>
+</li>
 <li><a href="#atlas_custom">Atlas Customization</a>
 <ul>
 <li><a href="#atlas_custom_loadScript">Loading of Script Files</a></li>
@@ -4728,6 +4733,73 @@ here:
 
 	<li><b>schemaNames</b> : This is a required array of strings. It represents the schemas selected.
 	All documents associated with these schemas are loaded in the browser.</li>
+</ul>
+</p>
+
+
+<!-- ****************************************************************************** -->
+<h2><a name="atlas_utilities">Module Utilities</a></h2>
+
+<p>Utilities are logical processes, that can be added to a module document using the 
+"utilities" array. Each entry in this array is a utility definition for a particular utility, 
+which includes configuration information.</p>
+
+<p>The following example shows a portion of the module definition which includes configuration
+of utilities:
+<pre>
+	{
+		...
+		"utilities":[
+			{
+				"utilityType": "example_abc"
+				,"abcOption1": "option"
+			}
+			,{
+				"utilityType": "example_def"
+				,"defOption1": "option"
+			}
+		]
+		...
+	}
+</pre>
+</p>
+
+<p>Every utility definition includes a compulsory attribute: "utilityType". This attribute is a
+string which identifies the type of utility the module designer is interested in having included.
+There are a number of pre-defined utility types. It is also possible to have custom utility types
+implemented by an atlas. In all cases, if a utility definition includes a utility type which is not
+recognized, the definition is ignored.</p>
+
+<p>Besides the attribute specified above, a number of other attributes can or must be specified. However,
+these other attributes are dependent on the utility type and are imposed by the design of the
+utility. Refer to the documentation associated with each utility type.</p>
+
+<p>The remainder of this section deals with the utilities offered by Nunaliit and the requirements 
+for the associated configuration objects.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></h3>
+
+<p>The "assign layer on document creation" utility adds a process that adds a particular
+layer identifier to a newly created document.</p>
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "assignLayerOnDocumentCreation"
+		,"layerId": "test"
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>utilityType</b> : This is a required string attribute and must be set to
+                             "assignLayerOnDocumentCreation".</li>
+	
+	<li><b>layerId</b> : This is a required string attribute. It must be set to the
+	                     identifier of the layer that should be added to a document
+	                     upon creation.</li>
 </ul>
 </p>
 
