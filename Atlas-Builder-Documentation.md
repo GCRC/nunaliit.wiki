@@ -124,6 +124,7 @@
 <li><a href="#atlas_utilities">Module Utilities</a>
 <ul>
 <li><a href="#atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></li>
+<li><a href="#atlas_utilities_selectDocumentOnModuleIntroduction">Select Document on Module Introduction</a></li>
 </ul>
 </li>
 <li><a href="#atlas_custom">Atlas Customization</a>
@@ -4815,6 +4816,35 @@ layer identifier to a newly created document.</p>
 	<li><b>layerId</b> : This is a required string attribute. It must be set to the
 	                     identifier of the layer that should be added to a document
 	                     upon creation.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_selectDocumentOnModuleIntroduction">Select Document on Module Introduction</a></h3>
+
+<p>This utility selects one or multiple documents instead of displaying a regular module
+introduction. This happens when a module is first loaded or when a user unselects the currently
+displayed document.</p>
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "selectDocumentOnModuleIntroduction"
+		,"docId": "1234abcd"
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>utilityType</b> : This is a required string attribute and must be set to
+                             "selectDocumentOnModuleIntroduction".</li>
+	
+	<li><b>docId</b> : This is a string attribute. It must be set to the
+	                   identifier of the document that should be selected as module introduction.</li>
+	
+	<li><b>docIds</b> : This attribute is an array of strings. It must contain the
+	                   document identifiers that should be selected as module introduction.</li>
 </ul>
 </p>
 
