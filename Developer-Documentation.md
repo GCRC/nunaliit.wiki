@@ -113,6 +113,7 @@
 <li><a href="#webapp_dispatcher_event_types_userSelect">userSelect</a></li>
 <li><a href="#webapp_dispatcher_event_types_userSelectCancelled">userSelectCancelled</a></li>
 <li><a href="#webapp_dispatcher_event_types_userUnselect">userUnselect</a></li>
+<li><a href="#webapp_dispatcher_event_types_utilityCreate">utilityCreate</a></li>
 <li><a href="#webapp_dispatcher_event_types_waitReport">waitReport</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetDisplay">widgetDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_widgetIsTypeAvailable">widgetIsTypeAvailable</a></li>
@@ -1659,6 +1660,25 @@ those events. The dispatcher offers the following features:
 	'Selection' refers to an active interest in finding out details about a document.
 	In the user interface, de-selection usually happens as a result of a selected map feature
 	being clicked on again.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_utilityCreate">utilityCreate</a></h4>
+<p>
+	This is a synchronous call requesting the creation of a utility, based on a utility 
+	definition. Upon completion of this call, a handler that created the utility must
+	set the attribute "created" to note that it was performed.
+	This event has the following attributes:
+	<ul>
+		<li>utilityType: (Input) String. Type of utility to be created
+		</li>
+		<li>utilityOptions: (Input) Object. Options associated with the utility being created.
+		</li>
+		<li>config: (Input) Object. Configuration object used by Nunaliit.
+		</li>
+		<li>created: (Output) Is initially false. Should be set to true by a handler able
+		to satisfy the type and options presented.
+		</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_waitReport">waitReport</a></h4>

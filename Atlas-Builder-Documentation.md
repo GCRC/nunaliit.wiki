@@ -1524,6 +1524,12 @@ be displayed.</p>
 				,"containerId": "module_title_bar"
 			}
 		]
+		,"utilities":[
+			{
+				"utilityType": "assignLayerOnDocumentCreation"
+				,"layerId": "public"
+			}
+		]
 	}
 }
 </pre>
@@ -1573,7 +1579,7 @@ relating to a module. The keys that can be specified in a module object are:
 	a layer identifier is specified, then only documents posted on that layer are reported from
 	in search results.</li>
 
-	<li><b>widgets</b> : If specified, this array is used to provide define additional widgets
+	<li><b>widgets</b> : If specified, this array is used to provide definitinos for additional widgets
 	displayed by the module. A widget is a graphical representation which may include controls.
 	The array contains object, each of which must have the compulsory attribute "widgetType". The
 	widget type defines what widget is added to the display of the module. The order of the
@@ -1583,6 +1589,14 @@ relating to a module. The keys that can be specified in a module object are:
 	<li><b>canvas</b> : If specified, this object defines the main canvas (map, graph) of the
 	module. This option is mutually exclusive with the "map" attribute. Therefore, one must
 	specify "map" or "canvas", but not both.</li>
+
+	<li><b>utilities</b> : If specified, this array is used to provide definitions for utilities
+	to be operating while the module is displayed. A utility is a logical process
+	that modifies the stock Nunaliit operations.
+	The array contains object, each of which must have the compulsory attribute "utilityType". The
+	type defines what utility is added to the module. The order of the
+	array defines the order in which the utilities are created. All other attributes in the utility
+	definition object are dependent on the type of the requested utility.</li>
 </ul>
 </p>
 
@@ -4740,7 +4754,8 @@ here:
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_utilities">Module Utilities</a></h2>
 
-<p>Utilities are logical processes, that can be added to a module document using the 
+<p>Utilities are logical processes that modifies the stock operations provided by Nunaliit, 
+that can be added to a module document using the 
 "utilities" array. Each entry in this array is a utility definition for a particular utility, 
 which includes configuration information.</p>
 
