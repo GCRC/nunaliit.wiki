@@ -47,6 +47,7 @@
 <li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_editTriggerSave">editTriggerSave</a></li>
 <li><a href="#webapp_dispatcher_event_types_find">find</a></li>
+<li><a href="#webapp_dispatcher_event_types_findAvailabilityChanged">findAvailabilityChanged</a></li>
 <li><a href="#webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOff">focusOff</a></li>
 <li><a href="#webapp_dispatcher_event_types_focusOn">focusOn</a></li>
@@ -877,9 +878,18 @@ those events. The dispatcher offers the following features:
 	make the features associated with the document more prominent to the user.
 	This event has the following attributes:
 	<ul>
-		<li>docId: Document identifier of the document to be highlighted</li>
-		<li>doc: Document content</li>
+		<li>docId: Required String. Document identifier of the document to be highlighted</li>
+		<li>doc: Required Object. Document content</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_findAvailabilityChanged">findAvailabilityChanged</a></h4>
+<p>
+	This event is sent by a canvas when the set of documents that can be found on the
+	canvas change. As a result, the widgets that display a button "Find on Map"
+	should recompute the visibility of the button so that its state is consistent with
+	the canvas.
+	This event does not have any attribute.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_findIsAvailable">findIsAvailable</a></h4>
