@@ -83,6 +83,7 @@
 <li><a href="#atlas_content_showService_classes">Classes</a></li>
 </ul>
 </li>
+<li><a href="#atlas_content_wiki_markup">Wiki Markup</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
