@@ -3038,7 +3038,7 @@ Nunaliit supports the use of various wiki markups for styling text contained in 
 Wiki Markup Sample
 ```
 [[http://nunaliit.org]]
-[[http://nunaliit.org|Nunaliit]]]
+[[http://nunaliit.org|Nunaliit]]
 ```
 
 Results of Wiki Markup<br/>
