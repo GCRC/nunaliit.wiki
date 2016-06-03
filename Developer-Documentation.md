@@ -2029,7 +2029,7 @@ in the module introduction page, one should add the following HTML fragment to t
 introduction content:
 
 <pre>
-	&lt;div class="n2s_insertDocumentList" n2-list-type="abc_tags" n2-list-name="public"&gt;&lt;/div&gt;
+	&lt;div class="n2s_insertDocumentList" nunaliit-list-type="abc_tags" nunaliit-list-name="public"&gt;&lt;/div&gt;
 </pre>
 </p>
 
