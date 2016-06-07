@@ -1827,7 +1827,7 @@ This initialization object is defined as follows:
 <!-- .................................................................. -->
 <h3><a name="atlas_content_map_styles">Map Styles</a></h3>
 
-<p>The styling of geometries on the map is controlled by an object found within the
+<p>The styling of geometries is controlled by an object found within the map object contained in a 
 <a href="#atlas_content_module">module document</a>. There are many styles that can be defined
 for a map:<ul>
 	<li><b>base</b> : The base style is the default style of a map. While drawing a map,
