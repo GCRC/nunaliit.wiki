@@ -97,6 +97,7 @@
 <li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
 <li><a href="#atlas_model_schemaFilter">Schema Filter</a></li>
 <li><a href="#atlas_model_referenceFilter">Reference Filter</a></li>
+<li><a href="#atlas_model_layerFilter">Layer Filter</a></li>
 <li><a href="#atlas_model_filter">Filter</a></li>
 <li><a href="#atlas_model_timeTransform">Time Transform</a></li>
 <li><a href="#atlas_model_union">Union Model</a></li>
@@ -113,6 +114,7 @@
 <li><a href="#atlas_widget_timeLine">Timeline</a></li>
 <li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
 <li><a href="#atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></li>
+<li><a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a></li>
 <li><a href="#atlas_widget_splashPage">Splash Page</a></li>
 </ul>
 </li>
@@ -3656,6 +3658,36 @@ matches one of the configured document identifiers, the the document is allowed 
 All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_model_layerFilter">Layer Filter</a></h3>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows documents that are associated
+with a specified layer and filters the other ones out.</p>
+
+<p>A layer filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "layerFilter"
+	,"modelId": "DocsFilteredByLayer"
+	,"sourceModelId":"databaseDocuments"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "layerFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+</ul>
+</p>
+
+<p>The filter needs a widget to control which layer is allowed through the filter. See
+<a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a> for example.</p>
+
+<!-- .................................................................. -->
 <h3><a name="atlas_model_filter">Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4319,6 +4351,36 @@ the following attributes:
 	<li><b>widgetType</b> : Required string. Must be set to "modelToMapAndControlBridge"</li>
 	<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the source
 	model.</li>
+</ul>
+</p>
+
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_layerSelectionWidget">Layer Selection Widget</a></h3>
+
+<p>When a layer filter document model is in use (see <a href="#atlas_model_layerFilter">Layer Filter</a>),
+a widget is required to control the which layers are filtered. This widget is used to control
+the layer filter. 
+</p>
+
+<p>Thelayer selection widget can be specified, like any other widgets, by adding a widget configuration
+object in the "widgets" array of the module document, as shown here:
+<pre>
+{
+	"widgetType": "layerSelectionWidget"
+	,"sourceModelId":"filterDocsByLayer"
+    ,"containerClass": "nunaliit_module_title"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the attributes found in the layer selection configuration object:
+<ul>
+	<li><b>widgetType</b> : Required string that must be set to 'layerSelectionWidget'.</li>
+	<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+	layer filter model.</li>
+	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+	widget should be displayed.</li>
 </ul>
 </p>
 
