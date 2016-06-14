@@ -3938,7 +3938,7 @@ by the user, the process of creating a new document based on the configured sche
 		"widgetType": "createDocumentFromSchema"
 		,"schemaName": "demo_doc"
 		,"showAsLink": false
-                ,"label": "Create a Demo Doc"
+		,"label": "Create a Demo Doc"
 	}
 </pre>
 </p>
@@ -3968,7 +3968,7 @@ configuration should be used:
 		,"schemaName": "demo_doc"
 		,"containerClass": "nunaliit_module_title"
 		,"showAsLink": true
-                ,"label": "Create a Demo Doc"
+		,"label": "Create a Demo Doc"
 	}
 </pre>
 </p>
