@@ -3085,7 +3085,7 @@ Results of Wiki Markup
 
 **Insert a Nunaliit Show Service**
 
-| Wiki Markup     	                  | Result	                      |
+| Show Service   	                  | Wiki Markup	                      |
 | --------------------------------------- |:---------------------------------:|
 | Insert a full view of a document (e.g. doc id = 0987654321) | ```[[nunaliit:n2s_fullDisplay|nunaliit-document="0987654321"]]```  |
 | Insert an atlas media document (e.g. doc id =1234567890) | ```[[nunaliit:n2s_insertMediaView|nunaliit-document="1234567890" nunaliit-attachment="imagename.png"]]```|
