@@ -3032,22 +3032,10 @@ Nunaliit supports the use of various wiki markups for styling text contained in 
 
 **Bold and Italicizing Text**
 
-| Wiki Markup     	 | Result	|
-| ------------------------- |:------------------------:|
-| ```'''Bold''' text ```      |   **Bold** text         |
-| ```''Italicizied'' text   ``` |    *Italicizied* text     |
-
-**Hyperlinks**
-
-Wiki Markup Sample
-```
-[[http://nunaliit.org]]
-[[http://nunaliit.org|Nunaliit]]
-```
-
-Results of Wiki Markup<br/>
-<http://nunaliit.org><br/>
-[Nunaliit](http://nunaliit.org)
+| Wiki Markup     	        | Result	           |
+| ----------------------------- |:------------------------:|
+| ```'''Bold''' text ```        |   **Bold** text          |
+| ```''Italicizied'' text   ``` |    *Italicizied* text    |
 
 **Horizontal Rule**
 
@@ -3060,7 +3048,6 @@ Results of Wiki Markup
 <hr>
 
 **Lists**
-
 Wiki Markup Sample
 ```
 *item a
@@ -3088,6 +3075,21 @@ Results of Wiki Markup
 <ol><li>item b-2</li></ol>
 </li>
 </ol>
+
+**Hyperlinks**
+
+| Wiki Markup     	                  | Result	                      |
+| --------------------------------------- |:---------------------------------:|
+| ```[[http://nunaliit.org]] ```          |   <http://nunaliit.org>           |
+| ```[[http://nunaliit.org|Nunaliit]] ``` |    [Nunaliit](http://nunaliit.org)|
+
+**Insert a Nunaliit Show Service**
+
+| Wiki Markup     	                  | Result	                      |
+| --------------------------------------- |:---------------------------------:|
+| Insert a full view of a document (e.g. doc id = 0987654321) | ```[[nunaliit:n2s_fullDisplay|nunaliit-document="0987654321"]]```  |
+| Insert an atlas media document (e.g. doc id =1234567890) | ```[[nunaliit:n2s_insertMediaView|nunaliit-document="1234567890" nunaliit-attachment="imagename.png"]]```|
+
 <!-- .................................................................. -->
 <h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>
 
