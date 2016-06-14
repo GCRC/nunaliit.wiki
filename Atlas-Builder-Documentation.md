@@ -3938,6 +3938,7 @@ by the user, the process of creating a new document based on the configured sche
 		"widgetType": "createDocumentFromSchema"
 		,"schemaName": "demo_doc"
 		,"showAsLink": false
+                ,"label": "Create a Demo Doc"
 	}
 </pre>
 </p>
@@ -3953,6 +3954,9 @@ by the user, the process of creating a new document based on the configured sche
 	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
 	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
 	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
+
+	<li><b>label</b> : This is an optional string attribute. If provided, the label for the link will be
+        set to the provided label string. </li>
 </ul>
 </p>
 
@@ -3964,6 +3968,7 @@ configuration should be used:
 		,"schemaName": "demo_doc"
 		,"containerClass": "nunaliit_module_title"
 		,"showAsLink": true
+                ,"label": "Create a Demo Doc"
 	}
 </pre>
 </p>
