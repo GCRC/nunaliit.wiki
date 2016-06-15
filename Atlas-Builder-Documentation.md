@@ -7031,6 +7031,7 @@ defined with the following attributes:
        },
        "type": "geojson",
        "options": {
+           "idAttribute": "id"
        },
        "operations": [
            "copyAllAndFixNames(demo_test)"
