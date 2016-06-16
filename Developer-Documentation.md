@@ -1962,22 +1962,22 @@ var DemoSelectionRedirector = $n2.Class('DemoSelectionRedirector',$n2.couchEvent
 		var _this = this;
 
 		var maxLines = this.popupMaxLines;
-		var $div = $('<div>');
+		var $div = $('&lt;div&gt;');
 
 		// Count lines that will be printed
 		var numLines = docs.length;
 		var numLinesNotPrinted = 0;
-		if( numLines > maxLines ){
+		if( numLines &gt; maxLines ){
 			--maxLines;
 			numLinesNotPrinted = numLines - maxLines;
 		};
 		
 		// Print briefs
 		docs.forEach(function(doc){
-			if( maxLines > 0 ){
+			if( maxLines &gt; 0 ){
 				--maxLines;
 				
-				var $line = $('<div>')
+				var $line = $('&lt;div&gt;')
 					.addClass('n2redirect_popup_line n2redirect_popup_doc')
 					.appendTo($div);
 				_this.showService.displayBriefDescription($line,{},doc);
@@ -1985,8 +1985,8 @@ var DemoSelectionRedirector = $n2.Class('DemoSelectionRedirector',$n2.couchEvent
 		});
 		
 		// Print number of lines not printed
-		if( numLinesNotPrinted > 0 ){
-			var $line = $('<div>')
+		if( numLinesNotPrinted &gt; 0 ){
+			var $line = $('&lt;div&gt;')
 				.addClass('n2redirect_popup_line n2redirect_popup_overflow')
 				.text( _loc('More lines... ({num})',{num:numLinesNotPrinted}) )
 				.appendTo($div);
