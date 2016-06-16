@@ -16,7 +16,7 @@
 <li><a href="#webapp_dispatcher_debuggin">Dispatcher Debugging</a></li>
 </ul>
 </li>
-<li><a href="#webapp_event_types">Event Types</a>
+<li><a href="#webapp_dispatcher_event_types">Event Types</a>
 <ul>
 <li><a href="#webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></li>
 <li><a href="#webapp_dispatcher_event_types_authCurrentUserDoc">authCurrentUserDoc</a></li>
@@ -121,6 +121,7 @@
 <li><a href="#webapp_dispatcher_event_types_windowResized">windowResized</a></li>
 </ul>
 </li>
+<li><a href="#webapp_selectionRedirector">Selection Redirector</a></li>
 <li><a href="#webapp_customCanvas">Custom Canvas</a>
 <ul>
 <li><a href="#webapp_customCanvas_module">Module Document</a></li>
@@ -492,7 +493,7 @@ those events. The dispatcher offers the following features:
 </p>
 
 <!-- ------------------------------------------------------------------------------ -->
-<h3><a name="webapp_event_types">Event Types</a></h3>
+<h3><a name="webapp_dispatcher_event_types">Event Types</a></h3>
 
 <h4><a name="webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></h4>
 <p>
@@ -1745,6 +1746,257 @@ those events. The dispatcher offers the following features:
 <h4><a name="webapp_dispatcher_event_types_windowResized">windowResized</a></h4>
 <p>
 	This event is sent when the window is rezised. This event has no attribute.
+</p>
+
+<!-- =========================================================================================== -->
+<h3><a name="webapp_selectionRedirector">Selection Redirector</a></h3>
+
+<p>In some instances of Nunaliit, the atlas designer wishes to redirect a selection of a particular
+document to another. This happens when the story/narrative of an atlas does not directly coincide 
+with the elements displayed to the user.</p>
+
+<p>One example of this situation is when a map shows a number of features that are associated with
+names. If this atlas is showing off the names found on a map, the the user experience is greatly
+enhanced if, when clicking on a map feature, the associated name document is selected as opposed
+to the geometry document. Although the latter is correct, the user must then select the related
+name document to get information about the name and optionally hear an audible rendition of the
+name.</p>
+
+<p>An instance of SelectionRedirector enables an atlas designer to specify the rules associated
+with selecting a document instead of another one. The logic of this class also handles the cases
+with focus and map pop-ups.</p>
+
+<p>To enable this feature, an atlas designer must: (1) create a subclass of SelectionRedirector and
+then (2) make a new instance of it. 
+</p>
+
+<p>Here is an example of a subclass. In nunaliit_custom.js, prior to the configuration function:
+<pre>
+var DemoSelectionRedirector = $n2.Class('DemoSelectionRedirector',$n2.couchEvents.SelectionRedirector,{
+
+	siteDesign: null,
+	
+	initialize: function(opts_){
+		var opts = $n2.extend({
+			dispatchService: null
+			,eventService: null
+			,atlasDb: null
+			,siteDesign: null
+			,customService: null
+			,showService: null
+		},opts_);
+		
+		$n2.couchEvents.SelectionRedirector.prototype.initialize.call(this, opts);
+		
+		var _this = this;
+		
+		this.siteDesign = opts.siteDesign;
+		
+		if( !this.siteDesign ){
+			throw new Error('SelectionRedirector requires siteDesign');
+		};
+		
+		$n2.log('DemoSelectionRedirector',this);
+	},
+	
+	/*
+	 * This is the work horse of the class. It defines the translation of selecting
+	 * a document into another one.
+	 * 
+	 * Basically, this methods accepts a number of documents (full document contents)
+	 * and must return a number of documents that should be selected instead of the
+	 * ones given in argument. Optionally, a number of supplemental document identifiers
+	 * can be provided in the results.
+	 * 
+	 * Supplemental selection/focus are useful to colour elements in a canvas to draw attention
+	 * to it given a selection.
+	 * 
+	 * For example, if an atlas is built in such a way that a geometry is drawn on a map
+	 * representing a place, but a number of names are associated with that geometry. In that
+	 * atlas, when the geometry is clicked, the atlas designer wants the associated name
+	 * documents to be selected. Also, when a name document is selected, the associated map
+	 * geometry is highlighted. In this example, this method should:
+	 * 1. when presented with a geometry document, return a list of name documents
+	 * 2. when presented with a name document, return the name document and a list of
+	 *    supplemental document identifiers that represent the geometries
+	 */
+	translateUserSelection: function(opts_){
+		var opts = $n2.extend({
+			docs: null
+			,onSuccess: function(selectedDocs, supplementDocids){}
+			,onError: function(err){}
+		},opts_);
+
+		var docs = opts.docs;
+
+		var sourceDocsById = {};
+		docs.forEach(function(doc){
+			sourceDocsById[doc._id] = doc;
+		});
+		
+		var keys = [];
+		for(var docId in sourceDocsById){
+			keys.push(docId);
+		};
+		
+		this.siteDesign.queryView({
+			viewName: 'redirected-selection'
+			,keys: keys
+			,include_docs: true
+			,onSuccess: function(rows){
+				var targetDocumentsById = {};
+
+				rows.forEach(function(row){
+					var sourceDocId = row.key;
+					
+					// Remember that we got a redirection for this
+					// document
+					delete sourceDocsById[sourceDocId];
+					
+					var targetDocument = row.doc;
+					var targetDocumentId = targetDocument._id;
+					targetDocumentsById[targetDocumentId] = targetDocument;
+				});
+				
+				// All selections that have not been redirected should be
+				// moved to target
+				for(var sourceDocId in sourceDocsById){
+					var sourceDoc = sourceDocsById[sourceDocId];
+					targetDocumentsById[sourceDocId] = sourceDoc;
+				};
+				
+				// Compute selected documents
+				var selectedDocs = [];
+				for(var docId in targetDocumentsById){
+					var selectedDoc = targetDocumentsById[docId];
+					selectedDocs.push(selectedDoc);
+				};
+				
+				// Compute supplement doc ids from selected documents
+				var supplementDocIds = getSupplementDocIds(selectedDocs);
+				
+				// Success
+				opts.onSuccess(selectedDocs, supplementDocIds);
+			}
+			,onError: function(err){
+				// On error, continue with original selection
+				$n2.log('Error while retrieving redirected selections',err);
+				opts.onError(err);
+			}
+		});
+		
+		function getSupplementDocIds(docs){
+			var docIdMap = {};
+			docs.forEach(function(doc){
+				// For observations, add geometries as supplement
+				if( doc && doc.demo_observation ){
+					if( doc.demo_observation.geometry_refs ){
+						doc.demo_observation.geometry_refs.forEach(function(ref){
+							if( ref && ref.doc ){
+								docIdMap[ref.doc] = true;
+							};
+						});
+					};
+
+				} else if( doc && doc.demo_place ){
+					// For places, add geometries as supplement
+					if( doc.demo_place.geometry_refs ){
+						doc.demo_place.geometry_refs.forEach(function(ref){
+							if( ref && ref.doc ){
+								docIdMap[ref.doc] = true;
+							};
+						});
+					};
+				};
+			});
+			
+			var docIds = [];
+			for(var docId in docIdMap){
+				docIds.push(docId);
+			};
+			return docIds;
+		};
+	}
+});
+</pre>
+</p>
+
+<p>To install the logic, the follwing code must be inserted within the configuration function
+in nunaliit_custom.js:
+<pre>
+window.nunaliit_custom.configuration = function(config, callback){
+
+	...
+
+	// Redirect selections
+	if( config && config.directory ){
+		new DemoSelectionRedirector({
+			dispatchService: config.directory.dispatchService
+			,eventService: config.directory.eventService
+			,atlasDb: config.atlasDb
+			,atlasDesign: config.atlasDesign
+			,siteDesign: config.siteDesign
+			,customService: config.directory.customService
+			,showService: config.directory.showService
+		});
+	};
+	
+	...
+	
+	callback();
+};
+</pre>
+</p>
+
+<p>Another feature of the SelectionRedirector is to customize the map pop-ups based
+on the redirection. Since pop-ups are closely related to focus and that user focus
+is translated along with selections, this class handles the pop-ups as well.</p>
+
+<p>The method that an atlas designer must overwrite for handling pop-ups is 
+"generatePopupHtmlFromDocuments". Here is an example:
+<pre>
+var DemoSelectionRedirector = $n2.Class('DemoSelectionRedirector',$n2.couchEvents.SelectionRedirector,{
+
+	...
+	generatePopupHtmlFromDocuments: function(docs){
+		var _this = this;
+
+		var maxLines = this.popupMaxLines;
+		var $div = $('<div>');
+
+		// Count lines that will be printed
+		var numLines = docs.length;
+		var numLinesNotPrinted = 0;
+		if( numLines > maxLines ){
+			--maxLines;
+			numLinesNotPrinted = numLines - maxLines;
+		};
+		
+		// Print briefs
+		docs.forEach(function(doc){
+			if( maxLines > 0 ){
+				--maxLines;
+				
+				var $line = $('<div>')
+					.addClass('n2redirect_popup_line n2redirect_popup_doc')
+					.appendTo($div);
+				_this.showService.displayBriefDescription($line,{},doc);
+			};
+		});
+		
+		// Print number of lines not printed
+		if( numLinesNotPrinted > 0 ){
+			var $line = $('<div>')
+				.addClass('n2redirect_popup_line n2redirect_popup_overflow')
+				.text( _loc('More lines... ({num})',{num:numLinesNotPrinted}) )
+				.appendTo($div);
+		};
+		
+		var html = $div.html();
+		return html;
+	}
+});
+</pre>
 </p>
 
 <!-- =========================================================================================== -->
