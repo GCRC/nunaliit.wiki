@@ -97,6 +97,7 @@
 <li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
 <li><a href="#atlas_model_schemaFilter">Schema Filter</a></li>
 <li><a href="#atlas_model_referenceFilter">Reference Filter</a></li>
+<li><a href="#atlas_model_singleDocumentFilter">Single Document Filter</a></li>
 <li><a href="#atlas_model_layerFilter">Layer Filter</a></li>
 <li><a href="#atlas_model_filter">Filter</a></li>
 <li><a href="#atlas_model_timeTransform">Time Transform</a></li>
@@ -107,6 +108,7 @@
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
 <li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
+<li><a href="#atlas_widget_documentSelector">Document Selector</a></li>
 <li><a href="#atlas_widget_couchDbSelector">CouchDb Selector</a></li>
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
@@ -3660,6 +3662,46 @@ matches one of the configured document identifiers, the the document is allowed 
 All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_model_singleDocumentFilter">Single Document Filter</a></h3>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows through only one document,
+the one associated with the selected document identifier (selectedDocumentId). All other
+documents are filtered out.</p>
+
+<p>A single document filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "singleDocumentFilter"
+	,"modelId": "selectedDocument"
+	,"sourceModelId":"databaseDocuments"
+	,"selectedDocId": "062e30d43cbd3d8529f199880506085a"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "singleDocumentFilter"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+	<li><b>selectedDocId</b> : Optional string. This is the identifier of the document that is
+	allowed through the filter.</li>
+</ul>
+</p>
+
+<p>The filter is associated with a single document identifier, optionally established at configuration.
+Only the document with an identifier matching the selected one is allowed through the filter.
+All other observed documents are filtered out.</p>
+
+<p>This filter can be set statically by using the attribute "selectedDocId" in the configuration.
+Generally, the selected document identifier is set dynamically with the use of the 
+<a href=#atlas_widget_documentSelector">document selector widget</a>.</p>
+
+
+<!-- .................................................................. -->
 <h3><a name="atlas_model_layerFilter">Layer Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -3972,6 +4014,107 @@ configuration should be used:
 		,"showAsLink": true
 		,"label": "Create a Demo Doc"
 	}
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_documentSelector">Document Selector</a></h3>
+
+<p>The "document selector" widget adds a drop-down list to the display. The list
+contains a set of documents and the widget enables a user to select one of them.</p>
+
+<p>This widget requires two document models to operate correctly:
+<ol>
+	<li><b>list model</b> : a document model used to establish the list used in the
+	drop-down</li>
+
+	<li><b>single document filter</b> : a filter for a single document. Usually, an 
+	instance of <a href="#atlas_model_singleDocumentFilter">single document filter</a></li>
+</ol>
+</p>
+
+<p>Here is an example for the configuration object required for this widget:
+<pre>
+	{
+		"widgetType": "documentSelector"
+		,"label": "Select one..."
+		,"filterModelId": "selectedDocument"
+		,"filterParameterId": "selectedDocumentId"
+		,"listModelId": "documents"
+		,"listLabelSelectors": [
+			"demo_doc.name"
+		]
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+	"documentSelector"</li>
+
+	<li><b>label</b> : This is an optional localized string attribute. This is the label
+	used on the first drop-down option. This option is used when no document is selected.</li>
+
+	<li><b>filterModelId</b> : This is a required string attribute. This is the identifier for
+	a <a href="#atlas_model_singleDocumentFilter">single document filter</a>, or another
+	model that behaves similarly.</li>
+
+	<li><b>filterParameterId</b> : This is an optional string attribute. If provided, it specifies
+	the name of the model parameter used to set the selected document identifier. If not specified,
+	it is assumed to be 'selectedDocumentId', since this is the parameter name used by the
+	<a href="#atlas_model_singleDocumentFilter">single document filter</a>.</li>
+
+	<li><b>listModelId</b> : This is a required string attribute. This is the identifier for
+	a document model. The drop-down list is built from the documents observed from this
+	model. For each document reported by this model, an entry is added to the drop-down list.
+	The list is updated with changes observed in this model.</li>
+
+	<li><b>listLabelSelectors</b> : This is an optional array of strings. Each string represents
+	an object selector. Selectors are tested in declared order against each document used to 
+	create the list. The first valid value obtained from the selectors is used as text in the
+	list to represent the document. If selectors are ommitted, or if a valid value can not be
+	derived in this process, then the brief is used to represent the document in the list.</li>
+</ul>
+</p>
+
+<p>For the document selector widget to function properly, it should be configured with two
+related models, where the single document filter is fed by model used to generate the list.
+Here is an example using the excerpt of a module document:
+<pre>
+"nunaliit_module": {
+	"models": [
+		{
+			"_comment": "Load documents from database"
+			,"modelType":"couchDb"
+			,"modelId": "couchDb"
+			,"selectors": [
+				...
+			]
+		}
+		,{
+			"_comment": "Filter category documents"
+			,"modelType":"schemaFilter"
+			,"modelId": "categories"
+			,"sourceModelId": "couchDb"
+			,"schemaName": "demo_category"
+		}
+		,{
+			"_comment": "Select a single category"
+			,"modelType":"singleDocumentFilter"
+			,"modelId": "selectedCategory"
+			,"sourceModelId": "categories"
+		}
+	]
+	,"widgets": [
+		{
+	        "widgetType": "documentSelector"
+	        ,"label": "Categories"
+	        ,"filterModelId": "selectedCategory"
+	        ,"listModelId": "categories"
+	     }
+     ]
+}
 </pre>
 </p>
 
