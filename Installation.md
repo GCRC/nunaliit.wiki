@@ -36,10 +36,10 @@ must be installed on the system where the framework is to be used. Java JRE vers
 </ul>
 </p> 
 
-<p>Ubuntu 13.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. It may be possible to run Nunaliit on other platforms if the prerequisites are met.</p>
+<p>Ubuntu 16.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. It may be possible to run Nunaliit on other platforms if the prerequisites are met.</p>
 
 <p>
-Recommended: [[Prerequisite install on Ubuntu 14.04 LTS]]<br/>
+Recommended: [[Prerequisite install on Ubuntu 16.04 LTS]]<br/>
 </p>
 
 <!-- ****************************************************************************** -->
