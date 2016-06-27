@@ -24,7 +24,7 @@ must be installed on the system where the framework is to be used. Java JRE vers
 	<li><b>FFMpeg</b> : The command-line tools from the FFMpeg suite are used
 	to transform video and audio files uploaded to the atlas. FFMpeg with a
 	version of 0.8 or better is recommended. Also, the CODECs necessary to FFMpeg
-	to handle X.264 are required </li>
+	to handle X.264 are required.</li>
 </ul>
 </p>
 
@@ -36,7 +36,7 @@ must be installed on the system where the framework is to be used. Java JRE vers
 </ul>
 </p> 
 
-<p>Ubuntu 16.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. It may be possible to run Nunaliit on other platforms if the prerequisites are met.</p>
+<p>Ubuntu 16.04 Server is recommended to run Nunaliit, since the installation of a more recent version of CouchDB is present in the official repositories. It may be possible to run Nunaliit on other platforms if the prerequisites are met and we'd appreciate your documentation of the process if you are successful.</p>
 
 <p>
 Recommended: [[Prerequisite install on Ubuntu 16.04 LTS]]<br/>
