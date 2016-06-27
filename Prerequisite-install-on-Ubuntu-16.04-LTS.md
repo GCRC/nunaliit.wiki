@@ -11,13 +11,13 @@ sudo reboot
 </pre>
 </p>
 
-<h3><a name="jdk_ubuntu">Installing Headless Java JRE on Ubuntu 14.04</a></h3>
+<h3><a name="jdk_ubuntu">Installing Headless Java JRE on Ubuntu 16.04</a></h3>
 
 <pre>
 sudo apt-get install -y openjdk-7-jre-headless
 </pre>
 
-<h3><a name="install_couchdb">Installing Couch DB on Ubuntu 14.04</a></h3>
+<h3><a name="install_couchdb">Installing Couch DB on Ubuntu 16.04</a></h3>
 
 <pre>
 sudo apt-get install -y couchdb
@@ -35,19 +35,19 @@ sudo service couchdb restart
 <br/>
 </p>
 
-<h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 14.04</a></h3>
+<h3><a name="imagemagick_ubuntu">Installing ImageMagick on Ubuntu 16.04</a></h3>
 
 <pre>
 sudo apt-get install -y imagemagick
 </pre>
 
-<h3><a name="avcodec_ubuntu">Installing libav-tools on Ubuntu 14.04</a></h3>
+<h3><a name="avcodec_ubuntu">Installing ffmpeg and extras on Ubuntu 16.04</a></h3>
 
 <pre>
-sudo apt-get install -y libav-tools ubuntu-restricted-extras libavformat-extra-54
+sudo apt-get install -y ffmpeg libav-tools ubuntu-restricted-extras libavcodec-extra
 </pre>
 
-<h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 14.04</a></h3>
+<h3><a name="magic_ubuntu">Fixing Magic File on Ubuntu 16.04</a></h3>
 
 <p>Edit the file /etc/magic and append the following lines to it:</p>
 
