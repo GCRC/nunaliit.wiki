@@ -1159,6 +1159,62 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<p>A document model info has the following format:
+<pre>
+{
+	"modelId": "123"
+	,"modelType": "type"
+	,"parameters": {
+	}
+}
+</pre>
+The structure is explained as:
+<ul>
+	<li><b>modelId</b>: Required string. Identifier that uniquely identifies this model among
+	the other ones</li>
+	<li><b>modelType</b>: Required string. Represents the type of the model. This should match the
+	model type used during creation</li>
+	<li><b>parameters</b>: Optional map of parameter info objects accessed by parameter identifier.
+	This represent the parameters used by the document model.</li>
+</ul>
+</p>
+
+<p>
+Each parameter info has the following structure:
+<pre>
+{
+	"parameterId": "1122334455"
+	,"type": "string"
+	,"name": "range"
+	,"label": {
+		"nunaliit_type": "localized"
+		,"en": "Range"
+	}
+	,"setEvent": "1122334455_setValue"
+	,"getEvent": "1122334455_getValue"
+	,"changeEvent": "1122334455_changeValue"
+	,"value": ""
+}
+</pre>
+The structure is explained as:
+<ul>
+	<li><b>parameterId</b>: Required string. Identifier that uniquely identifies this parameters among
+	all others.</li>
+	<li><b>type</b>: Optional String. Represents the type of the parameter. At this time, this is more informative
+	than functional.</li>
+	<li><b>name</b>: Required string. Represents the function of the parameter.</li>
+	<li><b>label</b>: Optional localized string. String used to represent this parameter in a UI.</li>
+	<li><b>value</b>: The current value of the parameter. The type of this property is dependent on the
+	type of the parameter.</li>
+	<li><b>setEvent</b>: Name of the event used via the dispatcher to change the value of this parameter.
+	</li>
+	<li><b>getEvent</b>: Name of the event used via the dispatcher to retrieve the current value of 
+	this parameter.</li>
+	<li><b>changeEvent</b>: Name of the event used via the dispatcher to report a change of value in 
+	this parameter.</li>
+</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_modelGetState">modelGetState</a></h4>
 <p>
 	This is a synchronous call. It is used to obtain the current state of a model.
@@ -1169,6 +1225,20 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<p>A document model state has the following format:
+<pre>
+{
+	"added": []
+}
+</pre>
+The structure is explained as:
+<ul>
+	<li><b>added</b>: Optional array of documents. This represents all the documents
+	currently held by the model.</li>
+</ul>
+</p>
+
+
 <h4><a name="webapp_dispatcher_event_types_modelStateUpdated">modelStateUpdated</a></h4>
 <p>
 	This event is sent by a model when its state is updated. It reports the new state.
@@ -1177,6 +1247,25 @@ those events. The dispatcher offers the following features:
 		<li>modelId: String. Identifier for the model reporting the new state.
 		<li>state: Object. Current state of the model.</li>
 	</ul>
+</p>
+
+<p>A document model state has the following format:
+<pre>
+{
+	"added": []
+	,"updated": []
+	,"removed": []
+}
+</pre>
+The structure is explained as:
+<ul>
+	<li><b>added</b>: Optional array of documents. This represents all the documents
+	that were added since the last time the state was reported.</li>
+	<li><b>updated</b>: Optional array of documents. This represents all the documents
+	that were updated since the last time the state was reported.</li>
+	<li><b>removed</b>: Optional array of documents. This represents all the documents
+	that were removed since the last time the state was reported.</li>
+</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></h4>

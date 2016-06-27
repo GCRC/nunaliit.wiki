@@ -93,6 +93,7 @@
 <li><a href="#atlas_model">Module Models</a>
 <ul>
 <li><a href="#atlas_model_couchDbDataSource">CouchDB Data Source</a></li>
+<li><a href="#atlas_model_staticDocumentSource">Static Document Source</a></li>
 <li><a href="#atlas_model_timeFilter">Time Filter</a></li>
 <li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
 <li><a href="#atlas_model_schemaFilter">Schema Filter</a></li>
@@ -3514,6 +3515,39 @@ is an example of a configuration object:
 
 <p>At least one selector must be specified for CouchDB Data Source. There are currently two type
 of selectors: one selector based on layers and one based on schemas.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_model_staticDocumentSource">Static Document Source</a></h3>
+
+<p>A static document source is a model that holds a set of documents that usually
+does not change (static) and makes it available to other components observing the model.</p>
+
+<p>A Static Document Source is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "staticDocumentSource"
+	,"modelId": "myDocuments"
+	,"docs": [
+		{
+			"_id": "example1"
+			,"title": "Example 1"
+			,"description": "Just an example"
+		}
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "staticDocumentSource"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>docs</b> : Optional array of documents. Specifies the set of documents that should
+	be made available. If not specified, the initial set of documents is empty.</li>
+</ul>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_timeFilter">Time Filter</a></h3>
