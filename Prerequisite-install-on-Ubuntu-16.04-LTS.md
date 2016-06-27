@@ -62,7 +62,7 @@ sudo apt-get install -y ffmpeg libav-tools ubuntu-restricted-extras libavcodec-e
 </pre>
 
 
-<h3><a name="optional_apache">Optionally configuring Apache2 as a reverse proxy virtual host</a></h3>
+<h3><a name="optional_apache">Optionally configuring Apache2 as a reverse proxy virtual host (after installing Nunaliit and creating an atlas)</a></h3>
 <p>Install Apache2</p>
 
 <pre>
@@ -106,6 +106,11 @@ sudo ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enable
 <p>Link to sites-enabled</p>
 <pre>
 ln -s /etc/apache2/sites-available/001-example.conf /etc/apache2/sites-enabled
+</pre>
+
+<p>Create logs directory specified above</p>
+<pre>
+sudo mkdir /home/nunaliit/example/apache_logs
 </pre>
 
 <p>Restart Apache2</p>
