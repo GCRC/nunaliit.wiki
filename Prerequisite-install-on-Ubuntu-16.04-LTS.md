@@ -14,7 +14,7 @@ sudo reboot
 <h3><a name="jdk_ubuntu">Installing Headless Java JRE on Ubuntu 16.04</a></h3>
 
 <pre>
-sudo apt-get install -y openjdk-7-jre-headless
+sudo apt-get install -y openjdk-8-jre-headless
 </pre>
 
 <h3><a name="install_couchdb">Installing Couch DB on Ubuntu 16.04</a></h3>
