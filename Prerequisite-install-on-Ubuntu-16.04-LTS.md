@@ -24,14 +24,14 @@ sudo apt-get install -y couchdb
 </pre>
 
 <p>
-You must then enable the couchdb admin account and set the admin password at the end of `/etc/couchdb/local.ini`
+You must then set `bind_address = 0.0.0.0` in `/etc/couchdb/local.ini`
 <br/>
-Then set `bind_address = 0.0.0.0` in `/etc/couchdb/local.ini`
-<br/>
-Lastly, restart couchdb:
+and restart couchdb:
 <pre>
 sudo systemctl restart couchdb
 </pre>
+<br/>
+Lastly, you must then enable the couchdb admin account by accessing the couchdb web interface (called Futon) by pointing your web browser at your server URL (e.g. http://example.com:5984/_utils/ ) and click the link in the bottom right to create the admin user and set its password. Make a note of these details as you will need them when creating a Nunaliit atlas later.
 <br/>
 </p>
 
