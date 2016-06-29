@@ -30,7 +30,7 @@ Then set `bind_address = 0.0.0.0` in `/etc/couchdb/local.ini`
 <br/>
 Lastly, restart couchdb:
 <pre>
-sudo service couchdb restart
+sudo systemctl restart couchdb
 </pre>
 <br/>
 </p>
@@ -115,7 +115,7 @@ sudo mkdir /home/nunaliit/example/apache_logs
 
 <p>Restart Apache2</p>
 <pre>
-sudo service apache2 restart
+sudo systemctl restart apache2
 </pre>
 
 <h3>Optional Note:</h3>
