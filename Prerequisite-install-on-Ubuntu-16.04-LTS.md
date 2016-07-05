@@ -78,7 +78,7 @@ Create a virtual host definition file in _/etc/apache2/sites-available_ (make su
 
         ProxyPass / http://127.0.0.1:8080/
         ProxyPassReverse / http://127.0.0.1:8080/
-    <VirtualHost>
+    </VirtualHost>
 
 #### Link to sites-enabled
 
