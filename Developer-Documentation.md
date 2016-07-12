@@ -3077,22 +3077,22 @@ upload id. When the submission database is in use, the upload request is sent to
 while the document revision must travel through the submisison queue.</p>
 
 <p>The upload request document has a special structure and an example is shown here:
-<pre>
+<pre&gt;
 {
 	nunaliit_upload_request:{
-		docId: <doc-id>
-		,revision: <revision>
-		,uploadId: <uploadId>
+		docId: &lt;doc-id&gt;
+		,revision: &lt;revision&gt;
+		,uploadId: &lt;uploadId&gt;
 		,files: [
 			{
-				attachmentName: <attachment-name>
-				,originalName: <original-name>
-				,submitter: <user-identifier>
+				attachmentName: &lt;attachment-name&gt;
+				,originalName: &lt;original-name&gt;
+				,submitter: &lt;user-identifier&gt;
 				,original: {
-					mediaFile: <media-file>
+					mediaFile: &lt;media-file&gt;
 				}
 				,data: {
-					<key>: <value>
+					&lt;key&gt;: &lt;value&gt;
 				}
 			}
 		]
