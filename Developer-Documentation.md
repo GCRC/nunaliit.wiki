@@ -165,6 +165,12 @@
 <li><a href="#server_date_indexing">Date Indexing</a></li>
 </ul>
 </li>
+<li><a href="#server_upload">Uploaded Files</a>
+<ul>
+<li><a href="#server_upload_documentStructure">Document Structure</a></li>
+<li><a href="#server_upload_uploadPorcess">Upload Process</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ol>
@@ -2911,6 +2917,232 @@ interval. This is the method taken:
 	the queried time inetrval.</li>
 	<li>Return to the client the identifiers for the documents that match.</li>
 </ol> 
+</p>
+
+<!-- =========================================================================================== -->
+<h3><a name="server_upload">Uploaded Files</a></h3>
+
+<p>When a user submits a file to upload, as part of a document, there is a long process involved
+where the user's browser and the server are involved. The main reasons behind this complicated
+process are:
+<ul>
+	<li>Allow a special user to verify that uploaded files are appropriate before being posted</li>
+	<li>With certain media files, allow a process to convert the files to minimize bandwidth impact
+	and increase ease of use of the atlas</li>
+	<li>When a submission database is in use, allow revisions to be verified before files are
+	attached.</li>
+</ul>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h4><a name="server_upload_documentStructure">Document Structure</a></h4>
+
+<p>When a file is finally associated with a document, the file is an attachment to the document, in
+the CouchDb sense of attachments. In CouchDb, a small number of attributes are associated with
+an attachment which deal mainly with size and mime-type. Since Nunaliit requires more information
+to be tracked on each attachment, there is a reserved structured (nunaliit_attachments), within 
+the document, to keep track of this extra information.</p>
+
+<p>Here is example document used to explain how this information is stored:
+<pre>
+{
+   "_id": "2ec0dd35196e08fc01a92abaa105e94f",
+   "_rev": "14-5f120c41ffd7bbf5814258bcf508589b",
+   "_attachments": {
+       "Screenshot_original.png": {
+           "content_type": "image/png",
+           "revpos": 5,
+           "digest": "md5-GXI2N0YCjPY14oynQsfqfA==",
+           "length": 586266,
+           "stub": true
+       },
+       "Screenshot_thumb.png": {
+           "content_type": "image/png",
+           "revpos": 12,
+           "digest": "md5-ip13pHLF2WzoGiMCuD8yVQ==",
+           "length": 57405,
+           "stub": true
+       },
+       "Screenshot.png": {
+           "content_type": "image/png",
+           "revpos": 9,
+           "digest": "md5-PPW0bpr+1+Dg6cTMqf0kxw==",
+           "length": 288665,
+           "stub": true
+       }
+   },
+   "nunaliit_attachments": {
+       "nunaliit_type": "attachment_descriptions",
+       "files": {
+           "Screenshot_original.png": {
+               "fileClass": "image",
+               "originalName": "Screenshot.png",
+               "server": {
+                   "orientation": 1
+               },
+               "size": 586266,
+               "mimeEncoding": "charset=binary",
+               "width": 1920,
+               "attachmentName": "Screenshot_original.png",
+               "mimeType": "image/png",
+               "source": "Screenshot.png",
+               "mediaFile": "upl9072795191737304233.png",
+               "status": "attached",
+               "height": 1080
+           },
+           "Screenshot_thumb.png": {
+               "fileClass": "image",
+               "originalName": "Screenshot.png",
+               "server": {
+                   "orientation": 1
+               },
+               "size": 52665,
+               "mimeEncoding": "charset=binary",
+               "width": 350,
+               "attachmentName": "Screenshot_thumb.png",
+               "source": "Screenshot.png",
+               "mimeType": "image/png",
+               "mediaFile": "upl9072795191737304233_thumb.png",
+               "status": "attached",
+               "height": 197
+           },
+           "Screenshot.png": {
+               "fileClass": "image",
+               "submitter": "admin",
+               "server": {
+                   "orientation": 1,
+                   "thumbnail": 1
+               },
+               "thumbnail": "Screenshot_thumb.png",
+               "original": {
+                   "size": 586266,
+                   "mimeEncoding": "charset=binary",
+                   "width": 1920,
+                   "mimeType": "image/png",
+                   "mediaFile": "upl9072795191737304233.png",
+                   "height": 1080
+               },
+               "uploadId": "2ec0dd35196e08fc01a92abaa105e9fa",
+               "data": {
+               },
+               "mimeEncoding": "charset=binary",
+               "conversionPerformed": true,
+               "mimeType": "image/png",
+               "mediaFile": "conv4632558986938762120.png",
+               "originalAttachment": "Screenshot_original.png",
+               "originalName": "Screenshot.png",
+               "size": 288665,
+               "width": 1000,
+               "attachmentName": "Screenshot.png",
+               "status": "attached",
+               "height": 563
+           }
+       }
+   }
+}
+</pre>
+</p>
+
+<p>In the example above, only one file was uploaded by the user: Screenshot.png. However, three files
+ends up attached to the document once the upload process is completed:
+<ul>
+	<li>Screenshot.png: A converted version of the file which is presented to users of the
+	atlas. This conversion attempts to resize the image to popular screen sizes. This ensures
+	that very large image do not slow down that atlas experience</li>
+	<li>Screenshot_thumb.png: A converted version of the file which is used as thumbnails to represent
+	this image.</li>
+	<li>Screenshot_original.png: The actual uploaded file. This is provided in case a user wants to
+	download the image.</li>
+</ul>
+</p>
+
+<!-- ------------------------------------------------------------------ -->
+<h4><a name="server_upload_uploadPorcess">Upload Process</a></h4>
+
+<p>The process of uploading a file and attaching it to a document is as follows:
+<ol>
+	<li>Browser creates or updates a document. If the document contains a new file, then this
+	indicated in the "nunaliit_attachments" section of the document where the appropriate
+	attachment descriptor is given a unqiue number for the "uploadId" property and the
+	property "status" is set to "waiting for upload".</li>
+	<li>Browser uploads the file via the upload service, specifying the document id, the document
+	revision and the unique number associated with the upload request.</li>
+	<li>The upload service creates an upload request document, containing the document id, the
+	document revision, the unique number and the name of the file (on disk) that was uploaded.</li>
+</ol>
+</p>
+
+<p>In some cases, the upload request document appears before the document associated with the
+upload id. When the submission database is in use, the upload request is sent to the live database
+while the document revision must travel through the submisison queue.</p>
+
+<p>The upload request document has a special structure and an example is shown here:
+<pre>
+{
+	nunaliit_upload_request:{
+		docId: <doc-id>
+		,revision: <revision>
+		,uploadId: <uploadId>
+		,files: [
+			{
+				attachmentName: <attachment-name>
+				,originalName: <original-name>
+				,submitter: <user-identifier>
+				,original: {
+					mediaFile: <media-file>
+				}
+				,data: {
+					<key>: <value>
+				}
+			}
+		]
+	}
+}
+</pre>
+<ul>
+	<li><b>doc-id</b> is expected document identifier where upload request should be applied 
+	(informational)</li>
+	<li><b>revision</b> is the version of the document where upload request was generated 
+	(informational)</li>
+	<li><b>uploadId</b> is the unique identifier linking the upload request with the document 
+	where the upload should be applied</li>
+	<li><b>attachment-name</b> is a name derived from the uploaded file name to represent 
+	this attachment</li>
+	<li><b>original-name</b> is the original file name</li>
+	<li><b>user-identifier</b> is the name of the use who submitted the upload request</li>
+	<li><b>media-file</b> the actual file name stored on disk (in media directory)</li>
+	<li><b>key</b> a key provided by the submitter</li>
+	<li><b>value</b> a value provided by the submitter</li>
+</ul>
+</p>
+
+<p>Once the server detects that both the document waiting for the upload and the upload request, then
+the submission process begins. The work is performed in multiple stages and each stage is associated
+with a status that can be found in the attachment descriptor:
+<ol>
+	<li><b>waiting for upload</b>: At this stage, the server stores the information found
+	in the upload request document to the document,  deletes the upload request document and
+	changes the status to "submitted".</li>
+	<li><b>submitted</b>: At this stage, basic file information is gathered and set in the
+	attachment descriptor. This information is mainly found in the "original" property and
+	includes size, mime type and encoding type. Once complete, the status is changed to "analyzed"</li>
+	<li><b>analyzed</b>: At this stage, the various plug-ins that Nunaliit provides are allowed to
+	run against the attachment. This includes the conversion processes that creates the thumbnails
+	and versions of images that will be shown. Once all plug-ins have run and modified the document
+	appropriately, the status is changed to "waiting for approval".</li>
+	<li><b>waiting for approval</b>: At this stage, a special user (administrator or vetter) is
+	requested to approve the attachment. This work is usually performed by a special tool called
+	the "Import Tool". Using this tool, the special user can change the status of the attachment
+	to "approved" or "denied".
+	</li>
+	<li><b>approved</b>: At this stage, the server uploads the file from the media directory
+	(where it was initially uploaded) to the CouchDb server, as an attachment to the document.
+	Then, the status is changed to "attached".</li>
+	<li><b>denied</b>: With this status, no more work is performed on the attachment. This status
+	specifies that the attachment was rejected.</li>
+	<li><b>attached</b>: With this status, no more work is performed on the attachment. This status
+	specifies that the attachment was approved and is available as an attachment.</li>
+</ol>
 </p>
 
 
