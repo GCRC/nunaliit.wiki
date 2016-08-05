@@ -2104,7 +2104,7 @@ and Javascript code must be supplied to handle it.</p>
 <p>A custom canvas must have a unique type. The type is a string. Since Nunaliit is providing
 many canvas types, it is important that the designer of a custom canvas chooses a name that will
 not collide with any other. Therefore, a naming method using a specific prefix is preferred.
-For example, if your company is named "ABC" and you are developping a special graph canvas, an
+For example, if your company is named "ABC" and you are developing a special graph canvas, an
 acceptable canvas type would be "abc_graph"</p>
 
 <h4><a name="webapp_customCanvas_module">Module Document</a></h4>
@@ -2228,7 +2228,7 @@ and Javascript code must be supplied to handle them.</p>
 <p>A custom widget must have a unique type. The type is a string. Since Nunaliit is providing
 many widget types, it is important that the designer of a custom widget chooses a name that will
 not collide with any other. Therefore, a naming method using a specific prefix is preferred.
-For example, if your company is named "ABC" and you are developping a special legend widget, an
+For example, if your company is named "ABC" and you are developing a special legend widget, an
 acceptable widget type would be "abc_legend"</p>
 
 <h4><a name="webapp_customWidget_module">Module Document</a></h4>
@@ -2365,7 +2365,7 @@ relations want to be explored.</p>
 document lists from the stock implementation, it is important that the designer of a custom 
 document list chooses a name that will not collide with any other. Therefore, a naming method using a 
 specific prefix is preferred.
-For example, if your company is named "ABC" and you are developping a special document list, an
+For example, if your company is named "ABC" and you are developing a special document list, an
 acceptable list type would be "abc_tags"</p>
 
 <h4><a name="webapp_customDocumentList_htmlClasses">HTML Classes</a></h4>
