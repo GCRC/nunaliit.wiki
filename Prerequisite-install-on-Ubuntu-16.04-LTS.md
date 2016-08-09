@@ -99,6 +99,7 @@ Add mod_headers:
     sudo ln -s /etc/apache2/mods-available/headers.load /etc/apache2/mods-enabled/
 
 Add directives to your apache config file similar to the following. See the apache httpd docs for more info.
+
     <Location />
        AuthName "Example Atlas"
        AuthType Basic
