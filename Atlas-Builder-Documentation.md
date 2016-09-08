@@ -195,18 +195,19 @@
 <li><a href="#atlas_tools_approval">Approval Page</a></li>
 <li><a href="#atlas_tools_modification">Modification Tool</a>
 <ul>
+<li><a href="#atlas_tools_modification_refine_list">Refining a Document List</a></li>
 <li><a href="#atlas_tools_modification_js_filtering">Javascript Filtering</a></li>
-<li><a href="#atlas_tools_modification_js_transform">Document Transformation</a></li>
-<li><a href="#atlas_tools_modification_filter_examples">Filter Examples</a>
+<li><a href="#atlas_tools_modification_filter_examples">Javascript Filter Examples</a>
 <ul>
 <li><a href="#atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></li>
 </ul>
 </li>
-<li><a href="#atlas_tools_modification_other_examples">Other Examples</a>
+<li><a href="#atlas_tools_modification_report">Reporting</a>
 <ul>
-<li><a href="#atlas_tools_modification_other_examples_dbStruct">Database Structure</a></li>
+<li><a href="#atlas_tools_modification_report_structure">Report Document Structure</a></li>
 </ul>
 </li>
+<li><a href="#atlas_tools_modification_transform">Document Transformation</a></li>
 </ul>
 </li>
 <li><a href="#atlas_tools_debug">Debug Page</a>
@@ -6745,16 +6746,18 @@ to approve uploaded files.</p>
 <h3><a name="atlas_tools_modification">Modification Tool</a></h3>
 
 <p> The modification tool allows a user to query for a set of documents and perform
-modifications on those documents. This tool is better suited when identical changes
-must be performed over a number of documents.
+reports, modifications and export based on the list documents. A list of document can be
+created by various aspects of the database presented by Nunaliit. Then, a list can be refined
+by filtering some documents. Finally, actions can be taken such as reporting, transforming or
+exporting. 
 </p>
 
 <p>The modification tool provides four panes:
 <ul>
-<li><b>Queries Pane</b> : This is where a user creates new queries. All queries
+<li><b>Queries Pane</b> : This is where a user creates lists of documents. All queries
 performed during the session are listed here.</li>
 
-<li><b>Query View Pane</b> : When a query is selected in the "Queries Pane", the list
+<li><b>Query View Pane</b> : When a document list is selected in the top pane, the list
 of documents associated with the query is displayed in this pane. This pane can also be 
 used to refine the selected query or transform all the documents found in the query.</li>
 
@@ -6765,6 +6768,12 @@ a single document.</li>
 <li><b>Log Pane</b> : This pane keeps track of the operations performed by the modification
 tool.</li>
 </ul>
+
+<h4><a name="atlas_tools_modification_refine_list">Refining a Document List</a></h4>
+
+<p>To refine a document list, select a list from the "Queries Pane" and press the button titled
+"Refine List" in the "Query View Pane". A dialog box appear and a list of refining algorithms
+appear. Select the algorithm appropriate for the filtering and press "OK".</p>
 
 <h4><a name="atlas_tools_modification_js_filtering">Javascript Filtering</a></h4>
 
@@ -6792,39 +6801,8 @@ function(doc, config){
 </pre>
 </p>
 
-<h4><a name="atlas_tools_modification_js_transform">Document Transformation</a></h4>
 
-<p>When transforming documents from a query, a Javascript function is used to perform the
-modifications. The Javascript function is given three arguments:
-<ol>
-<li>The content of the document that is a candidate for transformation</li>
-<li>A callback function to save the document</li>
-<li>A callback function to skip this document</li>
-</ol>
-</p>
-
-<p>Two callbacks are provided to allow a function to perform asynchronous operations. When
-transformations are completed on a document, the proper callback must be invoked. If during
-the execution of the function it is discovered that the document should remain unchanged, then
-the skip callback must be invoked. Only one of the two callbacks should be called.</p>
-
-<p>If no callback is invoked, then the transformation process stalls.</p>
-
-<p>Finally, the transformation function is given a configuration object which provides
-access to all services offered by Nunaliit and the modification tool. This is useful to
-query other views or documents prior to modifying the current document.</p>
-
-<p>The following example function shows how it is possible to assign a set of documents to
-the "genericDoc" schema:
-<pre>
-function(doc,onTransformedFn,onSkippedFn,config){
-   doc.nunaliit_schema = "genericDoc";
-   onTransformedFn();
-};
-</pre>
-</p>
-
-<h4><a name="atlas_tools_modification_filter_examples">Filter Examples</a></h4>
+<h4><a name="atlas_tools_modification_filter_examples">Javascript Filter Examples</a></h4>
 
 <h5><a name="atlas_tools_modification_filter_examples_invalid_geom">Filter Invalid Geometries</a></h5>
 
@@ -6923,68 +6901,168 @@ function(doc, config){
 }
 </pre>
 
-<h4><a name="atlas_tools_modification_other_examples">Other Examples</a></h4>
+<h4><a name="atlas_tools_modification_report">Reporting</a></h4>
 
-<h5><a name="atlas_tools_modification_other_examples_dbStruct">Database Structure</a></h5>
+<p>For a given list of documents, it is possible to generate a report. The report is
+generated by a Javascript function which is called for each document in the list, and then
+once more (without a document) to finalize the report.</p>
 
-<p>The following script is a filter script that selects no document. The purpose of the script is to accumulate
-information about the database and report it. Information about the structure of each document is drawn from
-all the examined documents. The resulting information is printed in the debugging console and installed
-at window.attributesMap.</p>
+<p>To create a report, select a document list in the "Queries" pane and then press the button
+titled "Report" in the "Queries View Pane". A Javascript function must be entered.</p>
+
+<p>A report Javascript function should be written similar to the following example:
 <pre>
-function(doc){
-	var attributesMap = window.attributesMap;
-	if( !attributesMap ){
-		attributesMap = {};
-		window.attributesMap = attributesMap;
-		$n2.log('attributes',attributesMap);
-	};
+function(opts_){
+	var opts = nunaliit2.extend({
+		config: null
+		,doc: null
+		,logger: null
+	},opts_);
 	
-	var selectors = $n2.objectSelector.findSelectors(doc,function(obj){return true;});
-	for(var i=0,e=selectors.length; i&lt;e; ++i){
-		var selector = selectors[i];
-		var value = selector.getValue(doc);
+	if( opts.doc ){
+		// This portion is executed once, for each document
+	} else {
+		// This portion is executed only once, after all documents
+		// have been processed
+		var logger = opts.logger;
 		
-		if( typeof value === 'number' ){
-			insert(selector,'_number');
-		} else if( typeof value === 'string' ){
-			if( value !== '' ){
-				insert(selector,'_string');
-			} else {
-				insert(selector,'_stringEmpty');
-			};
-		} else if( null === value ){
-			insert(selector,'_null');
-		} else if( typeof value === 'object' ){
-			insert(selector,'_object');
-		} else if( typeof value === 'function' ){
-			insert(selector,'_function');
-		};
+		logger.log("Finished");
 	};
-	
-	function insert(selector, type){
-		var keys = selector.selectors;
-		
-		var info = attributesMap;
-		for(var i=0,e=keys.length; i&lt;e; ++i){
-			var key = keys[i];
-			if( !info[key] ){
-				info[key] = {};
-			};
-			
-			info = info[key];
-		};
-		
-		if( typeof info[type] === 'number' ){
-			info[type] = info[type] + 1;
-		} else {
-			info[type] = 1;
-		};
-	};
-	
-	return false;
 }
 </pre>
+</p>
+
+<h5><a name="atlas_tools_modification_report_structure">Report Document Structure</a></h5>
+
+<p>The following report function is an example where the structure of the listed document
+is presented. A variable called "selector" can be adjusted so that only a portion of the
+document is analyzed. Each document is traversed from the point of the selector and each
+attribute of the document is itemized in the report, stating the type of the attribute and
+the number of occurrences. This is a useful report to get an idea of which attributes are in
+use in a document list.</p>
+
+<pre>
+function(opts_){
+	var opts = nunaliit2.extend({
+		config: null
+		,doc: null
+		,logger: null
+	},opts_);
+	
+	var selector = 
+		$n2.objectSelector.parseSelector(''); // root
+		//$n2.objectSelector.parseSelector('demo_doc');
+		//$n2.objectSelector.parseSelector('demo_media');
+
+	var config = opts.config;
+    var attributesMap = config.attributesMap;
+    if( !attributesMap ){
+        attributesMap = {};
+        config.attributesMap = attributesMap;
+    };
+	
+	if( opts.doc ){
+		var doc = opts.doc;
+
+		selector.traverse(doc,function(value, childSelector){
+	        if( typeof value === 'number' ){
+	            insert(childSelector,'number');
+	        } else if( typeof value === 'string' ){
+	            if( value !== '' ){
+	                insert(childSelector,'string');
+	            } else {
+	                insert(childSelector,'stringEmpty');
+	            };
+	        } else if( null === value ){
+	            insert(childSelector,'null');
+	        } else if( typeof value === 'object' ){
+	            insert(childSelector,'object');
+	        } else if( typeof value === 'function' ){
+	            insert(childSelector,'function');
+	        };
+		});
+
+	} else {
+		var logger = opts.logger;
+		
+		logger.log("Finished");
+		
+		// Accumulate selectors
+		var selectorStrings = [];
+		for(var selectorString in attributesMap){
+			selectorStrings.push(selectorString);
+		};
+		selectorStrings.sort();
+		
+		// Report each selector
+		selectorStrings.forEach(function(selectorString){
+			logger.log(selectorString);
+			
+			// Accumulate the types for this selector
+			var info = attributesMap[selectorString];
+			var types = [];
+			for(var type in info){
+				types.push(type);
+			};
+			types.sort();
+			
+			// Report each type
+			types.forEach(function(type){
+				var count = info[type];
+				logger.log('- '+type+': '+count);
+			});
+		});
+	};
+
+	function insert(selector, type){
+        var selectorString = selector.getSelectorString();
+
+        var info = attributesMap[selectorString];
+        if( !info ){
+            info = {};
+            attributesMap[selectorString] = info;
+        };
+        
+        if( typeof info[type] === 'number' ){
+            info[type] = info[type] + 1;
+        } else {
+            info[type] = 1;
+        };
+    };
+}
+</pre>
+
+<h4><a name="atlas_tools_modification_transform">Document Transformation</a></h4>
+
+<p>When transforming documents from a query, a Javascript function is used to perform the
+modifications. The Javascript function is given three arguments:
+<ol>
+<li>The content of the document that is a candidate for transformation</li>
+<li>A callback function to save the document</li>
+<li>A callback function to skip this document</li>
+</ol>
+</p>
+
+<p>Two callbacks are provided to allow a function to perform asynchronous operations. When
+transformations are completed on a document, the proper callback must be invoked. If during
+the execution of the function it is discovered that the document should remain unchanged, then
+the skip callback must be invoked. Only one of the two callbacks should be called.</p>
+
+<p>If no callback is invoked, then the transformation process stalls.</p>
+
+<p>Finally, the transformation function is given a configuration object which provides
+access to all services offered by Nunaliit and the modification tool. This is useful to
+query other views or documents prior to modifying the current document.</p>
+
+<p>The following example function shows how it is possible to assign a set of documents to
+the "genericDoc" schema:
+<pre>
+function(doc,onTransformedFn,onSkippedFn,config){
+   doc.nunaliit_schema = "genericDoc";
+   onTransformedFn();
+};
+</pre>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_tools_debug">Debug Page</a></h3>
