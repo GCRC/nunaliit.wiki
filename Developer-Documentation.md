@@ -651,7 +651,8 @@ those events. The dispatcher offers the following features:
 <h4><a name="webapp_dispatcher_event_types_documentContent">documentContent</a></h4>
 <p>
 	This event is sent when a the content of a document is received. This event is sent whenever
-	the events "documentContentCreated" and "documentContentUpdated" are sent.
+	the events "documentContentCreated" and "documentContentUpdated" are sent. This event can also
+	be sent as the result of a "requestDocument" event.
 	This event has the following attributes:
 	<ul>
 		<li>docId: String. Identifier of the document.
@@ -745,7 +746,7 @@ those events. The dispatcher offers the following features:
 		the type 'layer', this is the identifier for the layer to be retrieve. As well,
 		for type 'layer', this can be a comma seperated list of layer identifiers.
 		</li>
-		<li>docIds: Array of Strings. Identifiers of the documentd that match the original
+		<li>docIds: Array of Strings. Identifiers of the documents that match the original
 		query.
 		</li>
 		<li>docs: (Optional) Array of Objects. Documents that match the original query.

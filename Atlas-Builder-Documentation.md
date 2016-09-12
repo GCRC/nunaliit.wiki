@@ -2895,16 +2895,19 @@ associated with a particular document. The document in question has the identifi
 	<li><b>n2s_insertDocumentList</b> : When the Show Service detects an element with the class
 	"n2s_insertDocumentList", it empties the element and replaces its content with a list
 	of reference links according to the requested list. The list of documents displayed is
-	based on the list type and a name. The list type is specified using the attribute "n2-list-type".
-	The list name is specified using the attribute "n2-list-name". Here is a list of types
+	based on the list type and a name. The list type is specified using the attribute "nunaliit-list-type".
+	The list name is specified using the attribute "nunaliit-list-name". Here is a list of types
 	offered by Nunaliit:
 	<ul>
-		<li><b>layer</b> : When the list type is "layer", then the attribute "n2-list-name" should
+		<li><b>layer</b> : When the list type is "layer", then the attribute "nunaliit-list-name" should
 		be set to a comma separated list of layer identifiers. All documents found on those layers
 		are displayed in the list.</li>
-		<li><b>schema</b> : When the list type is "schema", then the attribute "n2-list-name" should
+		<li><b>schema</b> : When the list type is "schema", then the attribute "nunaliit-list-name" should
 		be set to a comma separated list of schema names. All documents associated with those
 		schemas are displayed in the list.</li>
+		<li><b>model</b> : When the list type is "model", then the attribute "nunaliit-list-name" should
+		be set to the identifier of a document model. All documents reported by the identified
+		model are displayed in the list.</li>
 	</ul></li>
 
 	<li><b>n2s_insertExternalMediaLink</b> : A HTML element with this class must contain an attribute named
@@ -3810,6 +3813,7 @@ used for testing each document. The possible built-in funcitons are:
 	<li><b>none</b> : All documents are filtered out</li>
 	<li><b>withDates</b> : All documents that contain a date structure are allowed</li>
 	<li><b>withoutDates</b> : All documents that contain a date structure are filtered out</li>
+	<li><b>withoutGeometry</b> : All documents that contain a geometry structure are filtered out</li>
 </ul>
 </p>
 
