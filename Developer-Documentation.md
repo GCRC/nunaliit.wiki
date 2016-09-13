@@ -74,6 +74,7 @@
 <li><a href="#webapp_dispatcher_event_types_mapSwitchToEditMode">mapSwitchToEditMode</a></li>
 <li><a href="#webapp_dispatcher_event_types_modelCreate">modelCreate</a></li>
 <li><a href="#webapp_dispatcher_event_types_modelGetInfo">modelGetInfo</a></li>
+<li><a href="#webapp_dispatcher_event_types_modelGetList">modelGetList</a></li>
 <li><a href="#webapp_dispatcher_event_types_modelGetState">modelGetState</a></li>
 <li><a href="#webapp_dispatcher_event_types_modelStateUpdated">modelStateUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_moduleGetCurrent">moduleGetCurrent</a></li>
@@ -1220,6 +1221,16 @@ The structure is explained as:
 	<li><b>changeEvent</b>: Name of the event used via the dispatcher to report a change of value in 
 	this parameter.</li>
 </ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_modelGetList">modelGetList</a></h4>
+<p>
+	This is a synchronous call. It is used to obtain the current list of models. This call
+	is usually directed and replied by the model service.
+	This event has the following attributes:
+	<ul>
+		<li>modelIds: (Output) Array of strings. Each string represent the identifier of a model.</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_modelGetState">modelGetState</a></h4>
