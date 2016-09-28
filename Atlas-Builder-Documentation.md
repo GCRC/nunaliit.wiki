@@ -63,6 +63,7 @@
 <li><a href="#atlas_content_design_documents">Design Documents</a></li>
 <li><a href="#atlas_content_urls">URLs</a></li>
 <li><a href="#atlas_content_init">Initialization</a></li>
+<li><a href="#atlas_content_atlas_document">Atlas Documents</a></li>
 <li><a href="#atlas_content_module">Module Document</a></li>
 <li><a href="#atlas_content_map_styles">Map Styles</a></li>
 <li><a href="#atlas_content_schema_document">Schema Document</a></li>
@@ -1417,6 +1418,137 @@ jQuery().ready(function() {
 	});
 });
 </pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_atlas_document">Atlas Documents</a></h3>
+
+<p>Information in Nunaliit is saved in documents that are represented as JSON objects.
+In order for Nunaliit to not collide with other applications that may be using the
+same database, the keys used within the Nunaliit all start with a prefix "nunaliit_".</p>
+
+<p>This section describes the keys reserved by the Nunaliit framework. The following document
+is not valid but is shown as a quick reference for the keys reserved by Nunaliit:
+<pre>
+{
+	"nunaliit_attachments": {
+		"nunaliit_type": "attachments"
+		...
+	},
+	"nunaliit_created": {
+		"nunaliit_type": "actionstamp",
+		"time": <number>,
+		"name": <string>,
+		"action": "created"
+	},
+	"nunaliit_css": {
+		...
+	},
+	"nunaliit_date_clusters": {
+		...
+	},
+	"nunaliit_email_template": {
+		...
+	},
+	"nunaliit_geom": {
+		"nunaliit_type": "geometry"
+		...
+	},
+	"nunaliit_help": {
+		...
+	},
+	"nunaliit_last_updated": {
+		"nunaliit_type": "actionstamp",
+		"time": <number>,
+		"name": <string>,
+		"action": "updated"
+	},
+	"nunaliit_layer_definition": {
+		"id": <string>
+		,"name": <localized string>
+	},
+	"nunaliit_layers": [ <string>, ... ],
+	"nunaliit_manifest": {
+		...
+	},
+	"nunaliit_module": {
+		...
+	},
+	"nunaliit_navigation": {
+		...
+	},
+	"nunaliit_origin": <reference>,
+	"nunaliit_relations": [ <reference>, ... ],
+	"nunaliit_schema": <string>,
+	"nunaliit_script": {
+		...
+	},
+	"nunaliit_source": <reference>,
+	"nunaliit_type": <string>,
+	"nunaliit_user_agreement": {
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The keys reserved by the Nunaliit framework are explained in this list:
+<ul>
+	<li><b>nunaliit_attachments</b> : Reserved for internal use. This section is used
+	to keep information about each attachment.</li>
+
+	<li><b>nunaliit_created</b> : Time stamp that reports the when the document was
+	first created. In this structure, the name attribute is the identifier for the user
+	that created the document. The attribute time represents when the document was created.</li>
+
+	<li><b>nunaliit_css</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_date_clusters</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_email_template</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_geom</b> : Structure used to save information about a feature geometry.</li>
+
+	<li><b>nunaliit_help</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_last_updated</b> : Time stamp that reports the when the document was
+	last updated. In this structure, the name attribute is the identifier for the user
+	that updated the document. The attribute time represents when the document was updated.</li>
+
+	<li><b>nunaliit_layer_definition</b> : This structure is used to report a layer. This
+	associates a layer identifier with a localized name.</li>
+
+	<li><b>nunaliit_layers</b> : Array of layer identifiers. If a document is associated with
+	one or multiple layers, then this array list the identifiers associated with those layers.</li>
+
+	<li><b>nunaliit_manifest</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_module</b> : This structure is used to define a module. This is better explained
+	in its own <a href="#atlas_content_module">section</a></li>
+
+	<li><b>nunaliit_navigation</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_origin</b> : This reference is used in comments. In a comment stream, the
+	attribute "nunaliit_origin" is a reference to the document associated with the subject of the 
+	stream. The attribute "nunaliit_source" represents the document that this comment was in reply
+	to. Top level comments have "nunaliit_source" set to the subject and an empty "nunaliit_origin".</li>
+
+	<li><b>nunaliit_relations</b> : Generic array of references.</li>
+
+	<li><b>nunaliit_schema</b> : String identifier of the schema associated with this document.
+	The associated schema defines how a document is displayed and how it should be presented in an
+	edit session.</li>
+
+	<li><b>nunaliit_script</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_source</b> : Reference to a document that is related to this one. When a user
+	selects to "add a related item", then the new document contains "nunaliit_source" pointing to
+	the document that was selected when the relation was added.</li>
+
+	<li><b>nunaliit_type</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_user_agreement</b> : Reserved for internal use</li>
+</ul>
 </p>
 
 <!-- .................................................................. -->
