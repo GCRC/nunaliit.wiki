@@ -1531,7 +1531,7 @@ is not valid but is shown as a quick reference for the keys reserved by Nunaliit
 	<li><b>nunaliit_origin</b> : This reference is used in comments. In a comment stream, the
 	attribute "nunaliit_origin" is a reference to the document associated with the subject of the 
 	stream. The attribute "nunaliit_source" represents the document that this comment was in reply
-	to. Top level comments have "nunaliit_source" set to the subject and an empty "nunaliit_origin".</li>
+	to. Top level comments have "nunaliit_origin" and "nunaliit_source" set to the subject document.</li>
 
 	<li><b>nunaliit_relations</b> : Generic array of references.</li>
 
