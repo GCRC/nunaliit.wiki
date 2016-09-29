@@ -26,6 +26,7 @@
 <li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasDisplay">canvasDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasIsTypeAvailable">canvasIsTypeAvailable</a></li>
+<li><a href="#webapp_dispatcher_event_types_configurationGetCurrentSettings">configurationGetCurrentSettings</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayIsTypeAvailable">displayIsTypeAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayRender">displayRender</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentContent">documentContent</a></li>
@@ -597,6 +598,17 @@ those events. The dispatcher offers the following features:
 		</li>
 		<li>isAvailable: (Output) Is initially false. Should be set to true by a handler able
 		to satisfy the type and options presented.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_configurationGetCurrentSettings">configurationGetCurrentSettings</a></h4>
+<p>
+	This is a synchronous call to retrieve from the configuration service the current
+	configuration settings.
+	This event has the following attributes:
+	<ul>
+		<li>configuration: (Output) Configuration object.
 		</li>
 	</ul>
 </p>

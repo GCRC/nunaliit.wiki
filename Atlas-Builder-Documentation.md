@@ -5493,7 +5493,26 @@ to enter comments instead of adding related information.</p>
 <p>The comment customization is appropriate for those atlas that are designed to gather feedback on 
 locations as opposed to letting the user discover relationships between entities.</p>
 
-<p>To enable the comment customization, the custom service is employed as follows:
+<p>To enable the comment customization, the following script fragment should be added to
+the nunaliit_custom.js file:
+<pre>
+		config.directory.schemaRepository.getSchema({
+			name: 'demo_comment'
+			,onSuccess: function(schema){
+				if( config.directory.commentService ){
+					config.directory.commentService.setCommentSchema(schema);
+				};
+			}
+		});	
+		var commentProcess = new $n2.couchDisplay.CommentRelatedInfo({
+			dispatchService: config.directory.dispatchService
+		});
+		customService.setOption('displayRelatedInfoProcess',commentProcess);
+
+</pre>
+</p>
+
+<p>Prior to nunaliit2-2.2.9, this script fragment should be used:
 <pre>
 	var commentProcess = new $n2.couchDisplay.CommentRelatedInfo({
 		schema: null
