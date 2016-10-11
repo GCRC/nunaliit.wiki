@@ -93,6 +93,7 @@
 <li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
+<li><a href="#webapp_dispatcher_event_types_ribbonGetInfoDisplay">ribbonGetInfoDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchResults">searchResults</a></li>
 <li><a href="#webapp_dispatcher_event_types_selected">selected</a></li>
@@ -1476,6 +1477,18 @@ The structure is explained as:
 	This event has the following attributes:
 	<ul>
 		<li>userId: Identifier for the user for which the user database is queried.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_ribbonGetInfoDisplay">ribbonGetInfoDisplay</a></h4>
+<p>
+	This is a synchronous call. When a ribbon display is created, this event is used to retrieve
+	the instance of info display. This allows customization of how the information is displayed
+	to the user when the current tile is clicked.
+	This event has the following attributes:
+	<ul>
+		<li>name: (Input) String. Name of the information display class./li>
+		<li>infoDisplay: (Output) Object. Instance of InformaitonDisplay.</li>
 	</ul>
 </p>
 
