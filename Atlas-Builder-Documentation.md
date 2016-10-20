@@ -1869,6 +1869,13 @@ as an overlay. When defining an overlay, the overlay object is specified as foll
 </ul>
 </p>
 
+<p>A "model" overlay is associated with an options object defined as follows:
+<ul>
+	<li><b>sourceModelId</b> : String that specifies the identifier of the document model
+	used to retrieve geometries for map.</li>
+</ul>
+</p>
+
 <p>A "wfs" overlay is associated with an options object defined as follows:
 <ul>
 	<li><b>url</b> : Required. String that contains the URL to the WFS server</li>
