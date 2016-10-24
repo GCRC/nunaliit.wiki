@@ -1251,7 +1251,7 @@ The structure is explained as:
 	This is a synchronous call. It is used to obtain the current state of a model.
 	This event has the following attributes:
 	<ul>
-		<li>modelId: (Input) String. Identifier for the model.
+		<li>modelId: (Input) String. Identifier for the model.</li>
 		<li>state: (Output) Object. Current state of the model.</li>
 	</ul>
 </p>
@@ -1260,12 +1260,15 @@ The structure is explained as:
 <pre>
 {
 	"added": []
+	,"loading": <boolean>
 }
 </pre>
 The structure is explained as:
 <ul>
 	<li><b>added</b>: Optional array of documents. This represents all the documents
 	currently held by the model.</li>
+	<li><b>loading</b>: Optional boolean. Set if the model is busy loading documents from
+	a remote source.</li>
 </ul>
 </p>
 
@@ -1275,7 +1278,7 @@ The structure is explained as:
 	This event is sent by a model when its state is updated. It reports the new state.
 	This event has the following attributes:
 	<ul>
-		<li>modelId: String. Identifier for the model reporting the new state.
+		<li>modelId: String. Identifier for the model reporting the new state.</li>
 		<li>state: Object. Current state of the model.</li>
 	</ul>
 </p>
@@ -1286,6 +1289,7 @@ The structure is explained as:
 	"added": []
 	,"updated": []
 	,"removed": []
+	,"loading": <boolean>
 }
 </pre>
 The structure is explained as:
@@ -1296,6 +1300,8 @@ The structure is explained as:
 	that were updated since the last time the state was reported.</li>
 	<li><b>removed</b>: Optional array of documents. This represents all the documents
 	that were removed since the last time the state was reported.</li>
+	<li><b>loading</b>: Optional boolean. Set if the model is busy loading documents from
+	a remote source.</li>
 </ul>
 </p>
 
