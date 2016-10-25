@@ -1260,7 +1260,7 @@ The structure is explained as:
 <pre>
 {
 	"added": []
-	,"loading": <boolean>
+	,"loading": &lt;boolean&gt;
 }
 </pre>
 The structure is explained as:
@@ -1289,7 +1289,7 @@ The structure is explained as:
 	"added": []
 	,"updated": []
 	,"removed": []
-	,"loading": <boolean>
+	,"loading": &lt;boolean&gt;
 }
 </pre>
 The structure is explained as:
