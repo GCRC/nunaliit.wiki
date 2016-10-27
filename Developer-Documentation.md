@@ -91,6 +91,7 @@
 <li><a href="#webapp_dispatcher_event_types_reportModuleDisplay">reportModuleDisplay</a></li>
 <li><a href="#webapp_dispatcher_event_types_reportModuleDocument">reportModuleDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_requestDocuments">requestDocuments</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
 <li><a href="#webapp_dispatcher_event_types_ribbonGetInfoDisplay">ribbonGetInfoDisplay</a></li>
@@ -1458,6 +1459,22 @@ The structure is explained as:
 	This event has the following attributes:
 	<ul>
 		<li>docId: Identifier for the document that should be fetched from the document database.</li>
+		<li>callback: Optional function. Function that should be called when document is
+		obtained.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_requestDocuments">requestDocuments</a></h4>
+<p>
+	This event requests that the content of multiple documents be fetched from the database and
+	sent via the dispatch system using multiple "documentContent" events. Optionally, a callback
+	function can be specified that is called with an array containing all document contents.
+	This event has the following attributes:
+	<ul>
+		<li>docIds: Array of strings. Identifiers for the documents that should be fetched 
+		from the document database.</li>
+		<li>callback: Optional function. Function that should be called when documents are
+		obtained.</li>
 	</ul>
 </p>
 

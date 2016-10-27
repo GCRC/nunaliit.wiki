@@ -1630,6 +1630,15 @@ be displayed.</p>
 						,"minimumPolygonPixelSize": 20
 					}
 				}
+				,{
+					"name": "Geometries"
+					,"type": "model"
+					,"options": {
+						"sourceModelId": "geometries"
+					}
+					,"featurePopupDelayMs": 0
+					,"useHoverSound": true
+				}
 			]
 			,"styles":{
 				"base":{
@@ -1843,8 +1852,8 @@ of OpenLayers:
 as an overlay. When defining an overlay, the overlay object is specified as follows:
 <ul>
 	<li><b>name</b> : String that specifies the name of the layer</li>
-	<li><b>type</b> : String that specifies the type of overlay. Possible values are: "couchdb" 
-	and "wfs".</li>
+	<li><b>type</b> : String that specifies the type of overlay. Possible values are: "couchdb", 
+	"model" and "wfs".</li>
 	<li><b>options</b> : Object defining parameters. Based on the type of overlay.</li>
 	<li><b>featurePopupDelayMs</b> : A number that specifies the delay, in milliseconds,
 	between the time a mouse hovers over a feature and that the pop-up window is displayed.</li>
