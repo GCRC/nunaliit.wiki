@@ -25,7 +25,9 @@
 <li><a href="#webapp_dispatcher_event_types_authLoggedOut">authLoggedOut</a></li>
 <li><a href="#webapp_dispatcher_event_types_cacheRetrieveDocument">cacheRetrieveDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasDisplay">canvasDisplay</a></li>
+<li><a href="#webapp_dispatcher_event_types_canvasGetStylesInUse">canvasGetStylesInUse</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasIsTypeAvailable">canvasIsTypeAvailable</a></li>
+<li><a href="#webapp_dispatcher_event_types_canvasReportStylesInUse">canvasReportStylesInUse</a></li>
 <li><a href="#webapp_dispatcher_event_types_configurationGetCurrentSettings">configurationGetCurrentSettings</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayIsTypeAvailable">displayIsTypeAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayRender">displayRender</a></li>
@@ -588,6 +590,20 @@ those events. The dispatcher offers the following features:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_canvasGetStylesInUse">canvasGetStylesInUse</a></h4>
+<p>
+	This is a synchronous call to query a particualr canvas and retrieve the styles currently
+	in use. 
+	This event has the following attributes:
+	<ul>
+		<li>canvasName: (Input) String. The name of the canvas being queried.
+		</li>
+		<li>stylesInUse: (Output) An object representing the style inventory currently used
+		by the canvas.
+		</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_canvasIsTypeAvailable">canvasIsTypeAvailable</a></h4>
 <p>
 	This is a synchronous call to query all canvas handlers and find out if a particular canvas
@@ -600,6 +616,19 @@ those events. The dispatcher offers the following features:
 		</li>
 		<li>isAvailable: (Output) Is initially false. Should be set to true by a handler able
 		to satisfy the type and options presented.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_canvasReportStylesInUse">canvasReportStylesInUse</a></h4>
+<p>
+	This event is used to announced that a new set of styles is in use by a canvas.
+	This event has the following attributes:
+	<ul>
+		<li>canvasName: String. The name of the canvas reporting new styles.
+		</li>
+		<li>stylesInUse: An object representing the style inventory currently used
+		by the canvas.
 		</li>
 	</ul>
 </p>

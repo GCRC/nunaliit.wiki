@@ -112,6 +112,7 @@
 <li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
 <li><a href="#atlas_widget_documentSelector">Document Selector</a></li>
 <li><a href="#atlas_widget_couchDbSelector">CouchDb Selector</a></li>
+<li><a href="#atlas_widget_legend">Legend Widget</a></li>
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
 <li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
@@ -4373,6 +4374,95 @@ attributes:
 	a CouchDbDataSource model.</li>
 </ul>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_legend">Legend Widget</a></h3>
+
+<p>The legend widget is used to display a legend of the styles, each with an associated
+description, in use by a canvas. For a legend widget to work properly, three details must
+be configured appropriately:
+<ol>
+	<li>The legend widget must be defined in the module's widget definitions</li>
+	<li>The associated canvas must be named</li>
+	<li>The styles to be displayed in the legend must have a labal assigned.</li>
+</ol>
+</p>
+
+<p>Here is an example of a legend widget definition:
+<pre>
+{
+	...
+	"nunaliit_module": {
+		,"widgets": [
+			{
+				"widgetType": "legendWidget"
+		        ,"containerClass": "nunaliit_content"
+		        ,"sourceCanvasName": "The Map"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>In the previous example, the attributes "widgetType" and "containerClass" are similar
+to any other widget. What is particular about this widget is the association to a specific
+canvas via a named specified using "sourceCanvasName".</p>
+
+<p>To continue this example, the following excerpt could be used in the same module, where the
+legend widget is associated with a map canvas:
+<pre>
+{
+	...
+	"nunaliit_module": {
+		"map": {
+			"canvasName": "The Map"
+			,"styles":[
+				{
+					"condition": "true"
+					,"label" :"Observation"
+					,"normal": {
+		                "strokeColor": "#FF0093",
+		                "fillOpacity": 0.2
+					}
+				}
+				,{
+					"condition": "cluster.length > 1"
+					,"label" :"Cluster"
+					,"normal": {
+						"fillColor": "#ee9900",
+						"fontColor": "#ffffff",
+						"pointRadius": 14,
+						"fontFamily": "Courier New, monospace",
+						"fontSize": "14px",
+						"fontWeight": "bold",
+						"graphicName": "square",
+						"label": "=cluster.length",
+						"labelAlign": "cm",
+						"labelOutlineColor": "#000000",
+						"labelOutlineWidth": 3,
+						"labelXOffset": "0",
+						"labelYOffset": "0",
+						"strokeColor": "#ffffff",
+						"strokeWidth":2 
+					}
+				}
+			]
+			...
+		}
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>The second part of this example shows how the map is given a canvas name identical to
+the one specified in the legend widget definition. Also, the two styles in use are given labels
+(Observation and Cluster). Styles without a label are not shown in the legend.</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_navigation">Navigation Widget</a></h3>
