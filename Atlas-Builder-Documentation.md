@@ -5486,6 +5486,7 @@ be of any type, and is dependent on the option.</p>
 	<li>displayRelatedInfoFunction</li>
 	<li>displayRelatedInfoProcess</li>
 	<li>displaySortFunction</li>
+	<li>displaySuppressLeaveConfirmation</li>
 	<li>editorEnableAddFile</li>
 	<li>editorSuppressFormView</li>
 	<li>editorSuppressSlideView</li>
