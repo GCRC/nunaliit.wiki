@@ -121,6 +121,8 @@
 <li><a href="#atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></li>
 <li><a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a></li>
 <li><a href="#atlas_widget_splashPage">Splash Page</a></li>
+<li><a href="#atlas_widget_container">Widget Container</a></li>
+<li><a href="#atlas_widget_collapsibleWidgetContainer">Collapsible Widget Container</a></li>
 </ul>
 </li>
 <li><a href="#atlas_canvas">Module Canvas</a>
