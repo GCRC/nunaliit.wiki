@@ -4913,6 +4913,92 @@ window.nunaliit_custom.configuration = function(config, callback){
 </pre>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_container">Widget Container</a></h3>
+
+<p>A widget container is a widget that holds other widgets. Since a widget is a visual
+element, its placement can be an essential attribute that an atlas designer wishes to control.</p>
+
+<p>A widget container is itself a widget. But, it functions primarily as a holder for one or
+multiple other widgets. In general, a widget container will be defined with a number of
+widget configurations, representing each of the contained widget.</p>
+
+<p>Here is an excerpt of a module document where a widget container is in use:
+<pre>
+{
+	"nunaliit_module": {
+		,"widgets": [
+			{
+				"widgetType": "aWidgetContainerType"
+				,"containerClass": "nunaliit_module_title"
+				,"widgets": [
+					{
+						"widgetType": "legendWidget"
+						,"sourceCanvasName": "The Map"
+					}
+				]
+			}
+			...
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>From the above example, there are a number of points to note:
+<ul>
+	<li>The container widget definition emcompasses defintion(s) for other widget (internal widgets)</li>
+	<li>Internal widget definitions do not specify the "containerClass" attribute, or any other placement
+	attribute</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_collapsibleWidgetContainer">Collapsible Widget Container</a></h3>
+
+<p>This is a widget container used to add a button to a canvas. When the button is opened, a
+sheet is shown with the content of other widgets. The internal widgets are selected from the
+definition.</p>
+
+<p>As an example, here is an excerpt of a module document where a collapisble widget container
+is used to old a legend:
+<pre>
+{
+	"nunaliit_module": {
+		,"widgets": [
+			{
+		        "widgetType": "collapsibleWidgetContainer"
+		        ,"containerClass": "nunaliit_content"
+		        ,"addClasses": [ "abcdef" ]
+		        ,"initiallyOpened": false
+		        ,"widgets": [
+				    {
+				        "widgetType": "legendWidget"
+				        ,"sourceCanvasName": "The Map"
+				    }
+		        ]
+			}
+			...
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>The definition of the collapsible widget container is similar to that of other widget
+containers. Here are the attributes that differ from others:
+<ul>
+	<li><b>initiallyOpened</b> : Boolean. If set, the widget will initialze opened, as opposed to
+	closed. The default behaviour is to initialize closed.</li>
+	<li><b>addClasses</b> : Array of strings. Class names to be added to the top element of the
+	widget. This is useful to allow a designer to change the theme of a particular widget.</li>
+</ul>
+</p>
+
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_canvas">Module Canvas</a></h2>
 
