@@ -7,6 +7,7 @@
 <ul>
 <li><a href="#atlas_creation">Creating an Atlas</a></li>
 <li><a href="#atlas_update">Updating and Running an Atlas</a></li>
+<li><a href="#atlas_google_mapapi_key">Including Google Map API Key</a></li>
 </ul>
 </li>
 <li><a href="#daemon">Running the Atlas as a Daemon</a>
@@ -315,6 +316,7 @@ Do you wish to manually verify each document submission?(Y/N) [N]:
 Enter the name of the admin user for CouchDB [admin]: 
 Enter the password for the admin user [admin_password]: password
 Enter the port where the atlas is served [8080]:
+Enter a Google Map API key (empty if not using):
 </pre>
 <p>If the initial configuration must be changed, it can be accomplished by running the
 configuration command:</p>
@@ -355,6 +357,16 @@ nunaliit run
 <p>When the atlas is running, it can be viewed using a web browser. The address for
 the atlas is the local host, localhost or 127.0.0.1. However, the port on which
 the atlas is published is configured during the "config" command.</p>
+
+<h3><a name="atlas_google_mapapi_key">Including Google Map API Key</a></h3>
+
+<p>During configuration, the user is prompted for a "Google Map API Key". If the
+key is not provided, then map backgrounds based on the Google Map services will not
+be available.</p>
+
+<p>A key can be obtained directly from Google from this 
+<a href="https://developers.google.com/maps/documentation/javascript/get-api-key">page</a>.
+</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="daemon">Running the Atlas as a Daemon</a></h2>
@@ -480,6 +492,9 @@ without running the implicit "config" command.</li>
 
 <p>This command configures the atlas by asking the user a number of questions and
 setting the atlas configuration properties accordingly.</p>
+
+<p>Details about the Google Map API Key can be found in this 
+<a href="#atlas_google_mapapi_key">section</a>.</p>
 
 <h3><a name="command_update">update</a></h3>
 
@@ -7071,6 +7086,7 @@ Enter the name of the database where submissions will be uploaded [atlas1submiss
 Enter the name of the admin user for CouchDB [admin]: 
 Enter the password for the admin user [XXXXXX]: 
 Enter the port where the atlas is served [8080]: 
+Enter a Google Map API key (empty if not using) [XXXXXXX]:
 </pre>
 </p>
 
