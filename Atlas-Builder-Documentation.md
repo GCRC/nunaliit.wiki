@@ -1697,6 +1697,7 @@ be displayed.</p>
 				,"layerId": "public"
 			}
 		]
+		,"css": ".allo { border: #000 1px solid; }"
 	}
 }
 </pre>
@@ -1764,6 +1765,9 @@ relating to a module. The keys that can be specified in a module object are:
 	type defines what utility is added to the module. The order of the
 	array defines the order in which the utilities are created. All other attributes in the utility
 	definition object are dependent on the type of the requested utility.</li>
+
+	<li><b>css</b> : If specified, this string is loaded as CSS style when the module
+	is loaded. This allows a module creator to override CSS rules for a specific module.</li>
 </ul>
 </p>
 
