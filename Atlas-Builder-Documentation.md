@@ -1276,7 +1276,6 @@ header or the body of a HTML file as follows:
 <pre>
 &lt;script type="text/javascript" src="js-external/js/jquery.min.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="js-external/js/jquery-ui.min.js"&gt;&lt;/script&gt;
-&lt;script src="http://maps.google.com/maps/api/js?v=3.3&sensor=false"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="js-external/OpenLayers/OpenLayers.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="js-external/js/jquery.lightbox-0.5.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="js-external/js/jquery.cycle.pack.js"&gt;&lt;/script&gt;
