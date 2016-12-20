@@ -1669,6 +1669,7 @@ be displayed.</p>
 			}
 			,"addPointsOnly": false
 			,"toggleClick": true
+			,"enableWheelZoom": true
 			,"layerSelector":{
 				"suppress": false
 				,"initiallyOpened": false
@@ -1790,6 +1791,10 @@ following keys:
 	<li><b>toggleClick</b> : If this key is specified and that this is associated with
 	the Boolean true, then the map unselects a feature when an already selected feature
 	is clicked again. If false, clicking on an already selected feature selects it again.</li>
+
+	<li><b>enableWheelZoom</b> : If this key is specified and that this is associated with
+	the Boolean true, then the map can be zoomed in and out using the mouse wheel. This option
+	is off, by default.</li>
 
 	<li><b>backgrounds</b> : This key must be associated with an array of objects, each object
 	describing a background layer for the map. A background layer provides imaging on which
@@ -4815,6 +4820,7 @@ control the features displayed on a map:
 				}
 			]
 			,"toggleClick": true
+			,"enableWheelZoom": true
 		}
 		...
 	}
