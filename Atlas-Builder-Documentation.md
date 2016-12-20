@@ -102,6 +102,7 @@
 <li><a href="#atlas_model_referenceFilter">Reference Filter</a></li>
 <li><a href="#atlas_model_singleDocumentFilter">Single Document Filter</a></li>
 <li><a href="#atlas_model_layerFilter">Layer Filter</a></li>
+<li><a href="#atlas_model_documentFilterByCreator">Document Filter By Creator</a></li>
 <li><a href="#atlas_model_filter">Filter</a></li>
 <li><a href="#atlas_model_timeTransform">Time Transform</a></li>
 <li><a href="#atlas_model_union">Union Model</a></li>
@@ -121,6 +122,8 @@
 <li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
 <li><a href="#atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></li>
 <li><a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a></li>
+<li><a href="#atlas_widget_singleFilterSelectionWidget">Single Filter Selection Widget</a></li>
+<li><a href="#atlas_widget_multiFilterSelectionWidget">Multiple Filter Selection Widget</a></li>
 <li><a href="#atlas_widget_splashPage">Splash Page</a></li>
 <li><a href="#atlas_widget_container">Widget Container</a></li>
 <li><a href="#atlas_widget_collapsibleWidgetContainer">Collapsible Widget Container</a></li>
@@ -3939,6 +3942,34 @@ is an example of a configuration object:
 <a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a> for example.</p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_model_documentFilterByCreator">Document Filter By Creator</a></h3>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows documents that are associated
+with a specified creator and filters the other ones out.</p>
+
+<p>A document filter by creator is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "documentFilterByCreator"
+	,"modelId": "DocsFilteredByCreator"
+	,"sourceModelId":"databaseDocuments"
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+	<li><b>modelType</b> : Required string that must be set to "documentFilterByCreator"</li>
+	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+	distinguishes this model from other ones</li>
+	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+</ul>
+</p>
+
+
+<!-- .................................................................. -->
 <h3><a name="atlas_model_filter">Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4810,7 +4841,7 @@ a widget is required to control the which layers are filtered. This widget is us
 the layer filter. 
 </p>
 
-<p>Thelayer selection widget can be specified, like any other widgets, by adding a widget configuration
+<p>The layer selection widget can be specified, like any other widgets, by adding a widget configuration
 object in the "widgets" array of the module document, as shown here:
 <pre>
 {
@@ -4828,6 +4859,104 @@ object in the "widgets" array of the module document, as shown here:
 	layer filter model.</li>
 	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
 	widget should be displayed.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_singleFilterSelectionWidget">Single Filter Selection Widget</a></h3>
+
+<p>There are a number of document filters that are based on the class SelectableDocumentFilter.
+The single filter selection widget is a generic widget that allows a user to modify the filter,
+one selection at a time.</p>
+
+<p>The single filter selection widget can be specified, like any other widgets, by adding a widget 
+configuration object in the "widgets" array of the module document. Since the document filter of
+type 'documentFilterByCreator' is a subclass of SelectableDocumentFilter, the following example
+demonstrates how the single filter selection widget can be used with one of those filters:
+<pre>
+{
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"documentFilterByCreator"
+				,"modelId": "filterByCreator"
+				,"sourceModelId": "couchDb"
+			}
+			...
+		]
+		,"widgets":[
+			{
+				"widgetType": "singleFilterSelectionWidget"
+				,"sourceModelId":"filterByCreator"
+			    ,"containerClass": "nunaliit_module_title"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the attributes found in the layer selection configuration object:
+<ul>
+	<li><b>widgetType</b> : Required string that must be set to 'singleFilterSelectionWidget'.</li>
+	<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+	controlled document filter model.</li>
+	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+	widget should be displayed.</li>
+	<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
+	select all choices.</li>
+	<li><b>noChoiceLabel</b> : Optional string. Specifies the label that should be used to
+	deselect all choices.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_multiFilterSelectionWidget">Multiple Filter Selection Widget</a></h3>
+
+<p>There are a number of document filters that are based on the class SelectableDocumentFilter.
+The multiple filter selection widget is a generic widget that allows a user to modify the filter,
+allowing to control multiple selections simultaneously.</p>
+
+<p>The multiple filter selection widget can be specified, like any other widgets, by adding a widget 
+configuration object in the "widgets" array of the module document. Since the document filter of
+type 'documentFilterByCreator' is a subclass of SelectableDocumentFilter, the following example
+demonstrates how the multiple filter selection widget can be used with one of those filters:
+<pre>
+{
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"documentFilterByCreator"
+				,"modelId": "filterByCreator"
+				,"sourceModelId": "couchDb"
+			}
+			...
+		]
+		,"widgets":[
+			{
+				"widgetType": "multiFilterSelectionWidget"
+				,"sourceModelId":"filterByCreator"
+			    ,"containerClass": "nunaliit_content"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the attributes found in the layer selection configuration object:
+<ul>
+	<li><b>widgetType</b> : Required string that must be set to 'singleFilterSelectionWidget'.</li>
+	<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+	controlled document filter model.</li>
+	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+	widget should be displayed.</li>
+	<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
+	select all choices.</li>
 </ul>
 </p>
 
