@@ -3120,6 +3120,11 @@ associated with a particular document. The document in question has the identifi
 	by the user, the media is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be 
 	supplied to specify	which document contains the attachment. If "nunaliit-document" is not specified, then 
 	the document in context is used.</li>
+
+	<li><b>n2s_insertModuleName</b> : The content of this HTML element is replaced with the title of
+	a module document. The module document can be specified by providing the document identifier
+	using the attribute "nunaliit-document". If the attribute "nunaliit-document" is not specified, then
+	the document in context is used.</li>
 	
 	<li><b>n2s_insertShowSplashPageButton</b> : A HTML element with this class has its content 
 	replaced with a link that opens the splash page, when clicked. The link is displayed only if the 
