@@ -1461,9 +1461,6 @@ is not valid but is shown as a quick reference for the keys reserved by Nunaliit
 		"name": <string>,
 		"action": "created"
 	},
-	"nunaliit_css": {
-		...
-	},
 	"nunaliit_date_clusters": {
 		...
 	},
@@ -1520,8 +1517,6 @@ is not valid but is shown as a quick reference for the keys reserved by Nunaliit
 	<li><b>nunaliit_created</b> : Time stamp that reports the when the document was
 	first created. In this structure, the name attribute is the identifier for the user
 	that created the document. The attribute time represents when the document was created.</li>
-
-	<li><b>nunaliit_css</b> : Reserved for internal use</li>
 
 	<li><b>nunaliit_date_clusters</b> : Reserved for internal use</li>
 
