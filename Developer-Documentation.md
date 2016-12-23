@@ -1507,6 +1507,27 @@ The structure is explained as:
 	</ul>
 </p>
 
+<h4><a name="webapp_dispatcher_event_types_requestLayerDefinition">requestLayerDefinition</a></h4>
+<p>
+	This event requests that the content of a layer definition be fetched from the database and
+	sent via the dispatch system using a "documentContent" event.
+	This event has the following attributes:
+	<ul>
+		<li>layerId: String. Layer identifier to be fetched from the document database.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_requestLayerDefinitions">requestLayerDefinitions</a></h4>
+<p>
+	This event requests that the content of multiple layer definitions be fetched from the database and
+	sent via the dispatch system using multiple "documentContent" events.
+	This event has the following attributes:
+	<ul>
+		<li>layerIds: Array of strings. Layer identifiers for the documents that should be fetched 
+		from the document database.</li>
+	</ul>
+</p>
+
 <h4><a name="webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></h4>
 <p>
 	This event requests that the content of a user document be fetched from the user database and
