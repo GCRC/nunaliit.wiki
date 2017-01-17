@@ -211,6 +211,7 @@
 </li>
 <li><a href="#atlas_tools_modification_report">Reporting</a>
 <ul>
+<li><a href="#atlas_tools_modification_report_schemas">Report Schema Distribution</a></li>
 <li><a href="#atlas_tools_modification_report_structure">Report Document Structure</a></li>
 </ul>
 </li>
@@ -7462,6 +7463,50 @@ function(opts_){
 }
 </pre>
 </p>
+
+<h5><a name="atlas_tools_modification_report_schemas">Report Schema Distribution</a></h5>
+
+<p>The following report function is an example where a document list is analyzed for the
+schema each document is associated with. The report shows how many documents are associated
+with each schema.</p>
+
+<pre>
+function(opts_){
+	var opts = nunaliit2.extend({
+		config: null
+		,doc: null
+		,logger: null
+	},opts_);
+	
+	var schemaMap = opts.config.schemaMap;
+	if( !schemaMap ){
+		schemaMap = {};
+		opts.config.schemaMap = schemaMap;
+	};
+
+	if( opts.doc ){
+		var doc = opts.doc;
+		if( doc.nunaliit_schema ){
+			if( schemaMap[doc.nunaliit_schema] ){
+				schemaMap[doc.nunaliit_schema] = schemaMap[doc.nunaliit_schema] + 1;
+			} else {
+				schemaMap[doc.nunaliit_schema] = 1;
+			};
+		};
+	} else {
+		opts.logger.log("Schema Names:");
+		var schemaNames = [];
+		for(var schemaName in schemaMap){
+			schemaNames.push(schemaName);
+		};
+		schemaNames.sort();
+		schemaNames.forEach(function(schemaName){
+			var count = schemaMap[schemaName];
+			opts.logger.log(''+schemaName+' ('+count+')');
+		});
+	}
+}
+</pre>
 
 <h5><a name="atlas_tools_modification_report_structure">Report Document Structure</a></h5>
 
