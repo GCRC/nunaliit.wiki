@@ -2543,8 +2543,8 @@ this schema. This array of attribute definitions is the bulk of the schema defin
 <ul>
 
 <li><b>id</b> : This is a string that represents the name of the attribute under which information
-is stored in documents associated with the schema. It is compulsory for all types except "title"
-and "geometry".</li>
+is stored in documents associated with the schema. It is compulsory for all types except "title",
+"geometry" and "hover_sound".</li>
 
 <li><b>label</b> : This is a string presented to users of the atlas when referring to this attribute.</li>
 
@@ -2561,6 +2561,7 @@ and "geometry".</li>
 	<li>file</li>
 	<li>title</li>
 	<li>geometry</li>
+	<li>hover_sound</li>
 	<li>custom</li>
 </ul>
 </li>
