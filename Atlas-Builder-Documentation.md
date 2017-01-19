@@ -4469,7 +4469,7 @@ be configured appropriately:
 <ol>
 	<li>The legend widget must be defined in the module's widget definitions</li>
 	<li>The associated canvas must be named</li>
-	<li>The styles to be displayed in the legend must have a labal assigned.</li>
+	<li>The styles to be displayed in the legend must have a label assigned.</li>
 </ol>
 </p>
 
