@@ -2603,7 +2603,8 @@ represents the name of the custom type.</li>
 
 <li><b>searchFunction</b> : This is a string. This option is considered only if "type" is set to
 "reference". This is the name of the function used to bring up a dialog to set a reference in the
-"form" version of the schema.</li>
+"form" version of the schema. Nunaliit provides the following functions: getDocumentId, getLayers,
+getRelatedMedia, getRelatedImage, getRelatedAudio, getRelatedVideo and getHoverSound.</li>
 
 <li><b>maxHeight</b> : This is an integer that represents a number of pixels. This attribute is considered
 only if "textarea" is set. When this option is set, the associated text area is displayed with a maximum 
