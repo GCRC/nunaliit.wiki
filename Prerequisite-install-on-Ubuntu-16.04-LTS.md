@@ -33,10 +33,14 @@ Lastly, you must then enable the couchdb admin account by accessing the couchdb 
 
 #### Fixing Magic File on Ubuntu 16.04
 
-Edit the file _/etc/magic_ and append the following lines to it:
+Create the file _/usr/file/magic/nunaliit_ and append the following lines to it:
 
     4       string          ftyp            ISO Media
     >8      string          MSNV            \b, MPEG v4 system, version 2
+    !:mime  video/mp4
+
+    4       string          ftyp            ISO Media
+    >8      string          isom            \b, MP4 Base Media v1
     !:mime  video/mp4
 
     #MP3 with ID3 tag
