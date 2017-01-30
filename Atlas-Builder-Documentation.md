@@ -3098,8 +3098,9 @@ associated with a particular document. The document in question has the identifi
 	"n2s_insertDocumentList", it empties the element and replaces its content with a list
 	of reference links according to the requested list. The list of documents displayed is
 	based on the list type and a name. The list type is specified using the attribute "nunaliit-list-type".
-	The list name is specified using the attribute "nunaliit-list-name". Here is a list of types
-	offered by Nunaliit:
+	The list name is specified using the attribute "nunaliit-list-name". Optionally, the attribute
+	"nunaliit-list-live" can be specified to keep the list updating with changes in state. 
+	Here are the list types offered by Nunaliit:
 	<ul>
 		<li><b>layer</b> : When the list type is "layer", then the attribute "nunaliit-list-name" should
 		be set to a comma separated list of layer identifiers. All documents found on those layers
