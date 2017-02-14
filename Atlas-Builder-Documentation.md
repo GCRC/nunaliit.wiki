@@ -17,7 +17,6 @@
 </ul>
 </li>
 <li><a href="#directory_structure">Atlas Directory Structure</a></li>
-<li><a href="#commands">Nunaliit Commands</a>
 <ul>
 <li><a href="#command_help">help</a></li>
 <li><a href="#command_version">version</a></li>
@@ -1524,6 +1523,9 @@ is not valid but is shown as a quick reference for the keys reserved by Nunaliit
 	<li><b>nunaliit_geom</b> : Structure used to save information about a feature geometry.</li>
 
 	<li><b>nunaliit_help</b> : Reserved for internal use</li>
+
+	<li><b>nunaliit_hoverSound</b> : Reference to a document that contains an audio file
+	that should be played as "hover sound".</li>
 
 	<li><b>nunaliit_last_updated</b> : Time stamp that reports the when the document was
 	last updated. In this structure, the name attribute is the identifier for the user
