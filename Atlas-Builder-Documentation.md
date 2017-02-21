@@ -12,11 +12,12 @@
 </li>
 <li><a href="#daemon">Running the Atlas as a Daemon</a>
 <ul>
-<li><a href="#daemon_auto_start">Automatically starting Atlas Daemon</a></li>
-<li><a href="#daemon_configure">Configuring Daemon</a></li>
+<li><a href="#daemon_systemd">Configuring Service with systemd</a></li>
+<li><a href="#daemon_systemd">Configuring Service with SysVinit</a></li>
 </ul>
 </li>
 <li><a href="#directory_structure">Atlas Directory Structure</a></li>
+<li><a href="#commands">Nunaliit Commands</a>
 <ul>
 <li><a href="#command_help">help</a></li>
 <li><a href="#command_version">version</a></li>
@@ -372,43 +373,50 @@ be available.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="daemon">Running the Atlas as a Daemon</a></h2>
 
-<p>A script located in the "extra" sub-directory and called nunaliit.sh can be used to 
-run the atlas as a daemon. The syntax for this script is:</p>
-<pre>nunaliit.sh {start|stop|restart|check}</pre>
+<p>This section explains how to run an instance of Nunaliit atlas as a service. In this section,
+when a file name is in the form "nunaliit-XXX", it should be assumed that the XXX is the
+name of the atlas.</p>
 
-<p>The <b>start</b> command is used to initiate the Nunaliit atlas daemon. The 
-<b>stop</b> command is used to terminate the currently running daemon. The 
-<b>restart</b> command combines both stopping and starting the daemon.</p>
+<h3><a name="daemon_systemd">Configuring Service with systemd</a></h3>
 
-<p>The <b>check</b> command is used verify the configuration and whether the
-daemon is running, or not.</p>
+<p>Ubuntu, as of version 16.04, is using systemd for managing services. Therefore, for
+platforms running Ubuntu 16.04 or newer, the following procedures should be used
+to install a Nunaliit instance as a service.</p>
 
-<h3><a name="daemon_auto_start">Automatically starting Atlas Daemon</a></h3>
+<p>In the "extra" directory, a file named "nunaliit-XXX.service" is created when the commands
+"nunaliit create" or "nunaliit config" are run. First, this file should be edited and the line 
+where the user is set should be changed to the name of the user under which the service should
+run (User=).</p>
 
-<p>On an Ubuntu platforms, it is possible to make the atlas daemon start automatically
-when the server boots. This approach is based on the "nunaliit.sh" script found in
-the "extra" directory.</p>
-
+<p>Then, the following commands should be issued:
 <pre>
+cd .../extra
+sudo cp nunaliit-XXX.service /etc/systemd/system/.
+sudo systemctl enable nunaliit-XXX
+sudo systemctl start nunaliit-XXX
+</pre>
+</p>
+
+<h3><a name="daemon_systemd">Configuring Service with SysVinit</a></h3>
+
+<p>Platforms running Ubuntu with a version older than 16.04 should use the following procedures
+to install a Nunaliit instance as a service.</p>
+
+<p>In the "extra" directory, a file named "nunaliit-XXX.service" is created when the commands
+"nunaliit create" or "nunaliit config" are run. First, this file should be edited and the line 
+where the user is set should be changed to the name of the user under which the service should
+run (NUNALIIT_USER).</p>
+
+<p>Then, the following commands should be issued:
+<pre>
+cd .../extra
+sudo cp nunaliit-XXX.sh /etc/init.d/nunaliit-XXX
 cd /etc/init.d
-sudo ln -s &lt;atlas-dir&gt;/extra/nunaliit.sh nunaliit
-sudo update-rc.d nunaliit defaults 95
+sudo update-rc.d nunaliit-XXX defaults 95
+sudo /etc/init.d/nunaliit-XXX start
 </pre>
+</p>
 
-<h3><a name="daemon_configure">Configuring Daemon</a></h3>
-
-<p>The "nunaliit.sh" script is written over every time that the nunaliit <b>config</b>
-command is run. Therefore, the script should not be manually modified. Instead, a
-file can be created which, if it exists, is included by "nunaliit.sh". This file, to
-be included, must reside in the "extra" directory and named "config.sh".</p>
-
-<p>The most common use of the external configuration file is to set the user that the
-daemon is run as. This is accomplished by creating a file (&lt;atlas-dir&gt;/extra/config.sh)
-with the following content:</p>
-
-<pre>
-NUNALIIT_USER=&lt;user&gt;
-</pre>
 
 <!-- ****************************************************************************** -->
 <h2><a name="directory_structure">Atlas Directory Structure</a></h2>
