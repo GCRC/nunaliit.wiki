@@ -5787,6 +5787,7 @@ be of any type, and is dependent on the option.</p>
 	<li>searchWidgetText</li>
 	<li>simplifiedGeometriesSizeLimit</li>
 	<li>simplifiedGeometriesTimeLimit</li>
+	<li>soundPlayMultipleOnFocus</li>
 </ul>	
 </p>
 
