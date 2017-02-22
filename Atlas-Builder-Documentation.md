@@ -138,6 +138,9 @@
 <ul>
 <li><a href="#atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></li>
 <li><a href="#atlas_utilities_selectDocumentOnModuleIntroduction">Select Document on Module Introduction</a></li>
+<li><a href="#atlas_utilities_mapClusterClickToZoom">Map Cluster Click to Zoom</a></li>
+<li><a href="#atlas_utilities_mapClusterClickToMultiSelect">Map Cluster Click to Multi Selection</a></li>
+<li><a href="#atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a></li>
 </ul>
 </li>
 <li><a href="#atlas_custom">Atlas Customization</a>
@@ -5622,6 +5625,85 @@ displayed document.</p>
 </ul>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_mapClusterClickToZoom">Map Cluster Click to Zoom</a></h3>
+
+<p>This utility changes the behaviour that happens when a cluster is clicked on a map
+canvas. This utility zooms the map.</p>
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "mapClusterClickToZoom"
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>utilityType</b> : This is a required string attribute and must be set to
+                             "mapClusterClickToZoom".</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_mapClusterClickToMultiSelect">Map Cluster Click to Multi Selection</a></h3>
+
+<p>This utility changes the behaviour that happens when a cluster is clicked on a map
+canvas. When this utility is specified, then all documents associated with the cluster
+become selected.</p>
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "mapClusterClickToMultiSelect"
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>utilityType</b> : This is a required string attribute and must be set to
+                             "mapClusterClickToMultiSelect".</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a></h3>
+
+<p>This utility changes the behaviour that happens when a cluster is clicked on a map
+canvas. When this utility is specified and a map cluster is clicked, one of two possible 
+outcomes is performed: the map might be zoomed, or all the associated document might be
+selected.</p>
+
+<p>The selected behaviour is dependent on the number of documents associated with the
+cluster and the map resoultion.</p>
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "mapClusterClickHandler"
+		,"minimumCountToZoom": 6
+		,"minimumResolutionToZoom": 5
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>utilityType</b> : This is a required string attribute and must be set to
+	"mapClusterClickToMultiSelect".</li>
+
+	<li><b>minimumCountToZoom</b> : This is an optional number attribute. If a cluster
+	is associated with a number of documents equal or greater to this number, then a zoom
+	of the map is performed.</li>
+
+	<li><b>minimumResolutionToZoom</b> : This is an optional number attribute. If the
+	resolution of the map is smaller or equal to this number, then a multi-selection
+	is performed instead of a zoom.</li>
+</ul>
+</p>
+
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_custom">Atlas Customization</a></h2>
@@ -6044,6 +6126,10 @@ the cluster be displayed in the display pane.</p>
 	customService.setOption('mapClusterClickCallback',nunaliit2.mapAndControls.MultiSelectClusterClickCallback);
 </pre>
 </p>
+
+<p>It is possible to change the behaviour when a cluster is clicked by using module utilities.
+See <a href="#atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a> for more
+information.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></h3>
