@@ -5842,6 +5842,8 @@ be of any type, and is dependent on the option.</p>
 	<li>authWidgetLoginLabel</li>
 	<li>authWidgetLogoutLabel</li>
 	<li>authWidgetWelcomeLabel</li>
+	<li>couchDbCachingDisabled</li>
+	<li>couchDbCachingEnabled</li>
 	<li>disableCreateUserButton</li>
 	<li>displayBriefInRelatedInfo</li>
 	<li>displayDocumentInfoFunction</li>
@@ -6794,6 +6796,54 @@ code to the nunaliit_custom.js file:
 
 <p>Particular attention is needed on the line with the "create" command, where the
 appropriate tracking ID and host domain is needed.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_forceCouchDbCaching">Force CouchDb Caching</a></h3>
+
+<p>CouchDb caching can greatly improve the performance of the Nunaliit, especially for 
+users that behind networks with constrained speed. This performance improvement comes
+with caching the documents to the browser's database.</p>
+
+<p>Since the caching logic is still experimental, it is disabled by default. A user can opt 
+to turn this feature on in the debug tool page.</p>
+
+<p>To invert the default, or enable the caching by default, it is possible to set a custom option
+that applies to all users of an atlas. To enable CouchDB caching, by default, add the following
+lines near the end of nunaliit_custom.js:
+<pre>
+
+// This atlas allows caching of CouchDb in IndexedDB, by default
+if( !window.nunaliit_custom.options ) window.nunaliit_custom.options = {};
+window.nunaliit_custom.options.couchDbCachingEnabled = true;
+
+</pre>
+</p>
+
+<p>The resulting nunaliit_custom.js would look like this:
+<pre>
+;(function($,$n2){
+
+if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+
+...
+
+window.nunaliit_custom.configuration = function(config, callback){
+
+...
+
+	callback();
+};
+
+// This atlas allows caching of CouchDb in IndexedDB, by default
+if( !window.nunaliit_custom.options ) window.nunaliit_custom.options = {};
+window.nunaliit_custom.options.couchDbCachingEnabled = true;
+
+})(jQuery,nunaliit2);
+</pre>
+</p>
+
+<p>If CouchDb caching is causing an issue to a user, it is possible to disable it in the
+debug tool page.</p>
 
 <!-- ****************************************************************** -->
 <h2><a name="atlas_dates">Handling of Dates</a></h2>
