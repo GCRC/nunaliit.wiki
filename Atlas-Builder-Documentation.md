@@ -5666,11 +5666,11 @@ document "456" would be selected.</p>
 	<li><b>utilityType</b> : This is a required string attribute and must be set to
                              "selectDocumentOnFilterChange".
 	</li>
-	
+
 	<li><b>sourceModelId</b> : This is a required string attribute. It represents
 	                           the identifier for the observed model.
 	</li>
-	
+
 	<li><b>performSelectedEvent</b> : This attribute is an optional boolean. If set, the utility
 	                                  uses event "selected", instead of "userSelect", as a means
 	                                  to select the document.
