@@ -138,6 +138,7 @@
 <ul>
 <li><a href="#atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></li>
 <li><a href="#atlas_utilities_selectDocumentOnModuleIntroduction">Select Document on Module Introduction</a></li>
+<li><a href="#atlas_utilities_selectDocumentOnFilterChange">Select Document on Filter Change</a></li>
 <li><a href="#atlas_utilities_mapClusterClickToZoom">Map Cluster Click to Zoom</a></li>
 <li><a href="#atlas_utilities_mapClusterClickToMultiSelect">Map Cluster Click to Multi Selection</a></li>
 <li><a href="#atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a></li>
@@ -169,6 +170,7 @@
 <li><a href="#atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></li>
 <li><a href="#atlas_custom_mailForm">Custom Mail Form</a></li>
 <li><a href="#atlas_custom_googleAnalytics">Google Analytics</a></li>
+<li><a href="#atlas_custom_forceCouchDbCaching">Force CouchDb Caching</a></li>
 </ul>
 </li>
 <li><a href="#atlas_dates">Handling of Dates</a>
@@ -5624,6 +5626,57 @@ displayed document.</p>
 	
 	<li><b>docIds</b> : This attribute is an array of strings. It must contain the
 	                   document identifiers that should be selected as module introduction.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_selectDocumentOnFilterChange">Select Document on Filter Change</a></h3>
+
+<p>This utility selects a document when an appropriate change is observed in a filter
+document model. In particular, the document model must be one of the types compatible
+with SelectableDocumentFilter (for example, one of its subclasses such as "documentFilterByCreator"
+or "layerFilter2").</p>
+
+<p>This utility registers with the specified filter model and observes changes in selection.
+When the appropriate selection is observed, it sends an event to select the associated document.
+The selection can be one or multiple simultaneous choices.</p>
+
+<p>For example, if a model (identified as filterDocsByLayer) was filtering documents based
+on layers, and that among the expected layers were "public" and "approved", the 
+following configuration object for this utility could be used:
+<pre>
+    {
+	    "utilityType": "selectDocumentOnFilterChange"
+	    ,"sourceModelId": "filterDocsByLayer"
+	    ,"performSelectedEvent": false
+	    ,"selectionMap": {
+	    	"123": "public"
+	    	,"456": ["public","approved"]
+	    }
+	}
+</pre>
+</p>
+
+<p>In this example, if the layer "public" was selected, then the document "123" would be
+selected. On the other hand, if both layers "public" and "approved" were selected, then
+document "456" would be selected.</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+	<li><b>utilityType</b> : This is a required string attribute and must be set to
+                             "selectDocumentOnFilterChange".</li>
+	
+	<li><b>sourceModelId</b> : This is a required string attribute. It represents
+	                           the identifier for the observed model.</li>
+	
+	<li><b>performSelectedEvent</b> : This attribute is an optional boolean. If set, the utility
+	                                  uses event "selected", instead of "userSelect", as a means
+	                                  to select the document.</li>
+
+	<li><b>selectionMap</b> : This attribute is required. It is a map where keys are
+	         identifiers of documents to be selected. The value associated with each key
+	         can be either a string or an array of strings. The value or values represent the
+	         choices to be selected in the observed model.</li>
 </ul>
 </p>
 
