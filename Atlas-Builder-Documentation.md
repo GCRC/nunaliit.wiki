@@ -5664,19 +5664,23 @@ document "456" would be selected.</p>
 <p>The attributes of the configuration have the following meaning:
 <ul>
 	<li><b>utilityType</b> : This is a required string attribute and must be set to
-                             "selectDocumentOnFilterChange".</li>
+                             "selectDocumentOnFilterChange".
+	</li>
 	
 	<li><b>sourceModelId</b> : This is a required string attribute. It represents
-	                           the identifier for the observed model.</li>
+	                           the identifier for the observed model.
+	</li>
 	
 	<li><b>performSelectedEvent</b> : This attribute is an optional boolean. If set, the utility
 	                                  uses event "selected", instead of "userSelect", as a means
-	                                  to select the document.</li>
+	                                  to select the document.
+	</li>
 
 	<li><b>selectionMap</b> : This attribute is required. It is a map where keys are
 	         identifiers of documents to be selected. The value associated with each key
 	         can be either a string or an array of strings. The value or values represent the
-	         choices to be selected in the observed model.</li>
+	         choices to be selected in the observed model.
+	</li>
 </ul>
 </p>
 
