@@ -704,10 +704,10 @@ unless the "--test" or "--no-config" options are used.</p>
 
 <p>After the "upgrade" command is completed, a user should run the following commands:
 <ol>
-   <li><b>config</b> : A config command is required to update the references stored in the
+<li><b>config</b> : A config command is required to update the references stored in the
 atlas directory to the new Nunaliit tool. This is usually not necessary since a "config"
 command is naturally initiated at the end of the upgrade process.</li>
-   <li><b>update</b> : An update command is required to push to the atlas the new versions 
+<li><b>update</b> : An update command is required to push to the atlas the new versions 
 of the files found in the atlas directory.</li>
 </ol>
 </p>
@@ -1507,61 +1507,61 @@ is not valid but is shown as a quick reference for the keys reserved by Nunaliit
 
 <p>The keys reserved by the Nunaliit framework are explained in this list:
 <ul>
-	<li><b>nunaliit_attachments</b> : Reserved for internal use. This section is used
-	to keep information about each attachment.</li>
+<li><b>nunaliit_attachments</b> : Reserved for internal use. This section is used
+to keep information about each attachment.</li>
 
-	<li><b>nunaliit_created</b> : Time stamp that reports the when the document was
-	first created. In this structure, the name attribute is the identifier for the user
-	that created the document. The attribute time represents when the document was created.</li>
+<li><b>nunaliit_created</b> : Time stamp that reports the when the document was
+first created. In this structure, the name attribute is the identifier for the user
+that created the document. The attribute time represents when the document was created.</li>
 
-	<li><b>nunaliit_date_clusters</b> : Reserved for internal use</li>
+<li><b>nunaliit_date_clusters</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_email_template</b> : Reserved for internal use</li>
+<li><b>nunaliit_email_template</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_geom</b> : Structure used to save information about a feature geometry.</li>
+<li><b>nunaliit_geom</b> : Structure used to save information about a feature geometry.</li>
 
-	<li><b>nunaliit_help</b> : Reserved for internal use</li>
+<li><b>nunaliit_help</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_hoverSound</b> : Reference to a document that contains an audio file
-	that should be played as "hover sound".</li>
+<li><b>nunaliit_hoverSound</b> : Reference to a document that contains an audio file
+that should be played as "hover sound".</li>
 
-	<li><b>nunaliit_last_updated</b> : Time stamp that reports the when the document was
-	last updated. In this structure, the name attribute is the identifier for the user
-	that updated the document. The attribute time represents when the document was updated.</li>
+<li><b>nunaliit_last_updated</b> : Time stamp that reports the when the document was
+last updated. In this structure, the name attribute is the identifier for the user
+that updated the document. The attribute time represents when the document was updated.</li>
 
-	<li><b>nunaliit_layer_definition</b> : This structure is used to report a layer. This
-	associates a layer identifier with a localized name.</li>
+<li><b>nunaliit_layer_definition</b> : This structure is used to report a layer. This
+associates a layer identifier with a localized name.</li>
 
-	<li><b>nunaliit_layers</b> : Array of layer identifiers. If a document is associated with
-	one or multiple layers, then this array list the identifiers associated with those layers.</li>
+<li><b>nunaliit_layers</b> : Array of layer identifiers. If a document is associated with
+one or multiple layers, then this array list the identifiers associated with those layers.</li>
 
-	<li><b>nunaliit_manifest</b> : Reserved for internal use</li>
+<li><b>nunaliit_manifest</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_module</b> : This structure is used to define a module. This is better explained
-	in its own <a href="#atlas_content_module">section</a></li>
+<li><b>nunaliit_module</b> : This structure is used to define a module. This is better explained
+in its own <a href="#atlas_content_module">section</a></li>
 
-	<li><b>nunaliit_navigation</b> : Reserved for internal use</li>
+<li><b>nunaliit_navigation</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_origin</b> : This reference is used in comments. In a comment stream, the
-	attribute "nunaliit_origin" is a reference to the document associated with the subject of the 
-	stream. The attribute "nunaliit_source" represents the document that this comment was in reply
-	to. Top level comments have "nunaliit_origin" and "nunaliit_source" set to the subject document.</li>
+<li><b>nunaliit_origin</b> : This reference is used in comments. In a comment stream, the
+attribute "nunaliit_origin" is a reference to the document associated with the subject of the 
+stream. The attribute "nunaliit_source" represents the document that this comment was in reply
+to. Top level comments have "nunaliit_origin" and "nunaliit_source" set to the subject document.</li>
 
-	<li><b>nunaliit_relations</b> : Generic array of references.</li>
+<li><b>nunaliit_relations</b> : Generic array of references.</li>
 
-	<li><b>nunaliit_schema</b> : String identifier of the schema associated with this document.
-	The associated schema defines how a document is displayed and how it should be presented in an
-	edit session.</li>
+<li><b>nunaliit_schema</b> : String identifier of the schema associated with this document.
+The associated schema defines how a document is displayed and how it should be presented in an
+edit session.</li>
 
-	<li><b>nunaliit_script</b> : Reserved for internal use</li>
+<li><b>nunaliit_script</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_source</b> : Reference to a document that is related to this one. When a user
-	selects to "add a related item", then the new document contains "nunaliit_source" pointing to
-	the document that was selected when the relation was added.</li>
+<li><b>nunaliit_source</b> : Reference to a document that is related to this one. When a user
+selects to "add a related item", then the new document contains "nunaliit_source" pointing to
+the document that was selected when the relation was added.</li>
 
-	<li><b>nunaliit_type</b> : Reserved for internal use</li>
+<li><b>nunaliit_type</b> : Reserved for internal use</li>
 
-	<li><b>nunaliit_user_agreement</b> : Reserved for internal use</li>
+<li><b>nunaliit_user_agreement</b> : Reserved for internal use</li>
 </ul>
 </p>
 
@@ -1704,67 +1704,67 @@ be displayed.</p>
 key is associated with an object (module object) that contains all the pertinent information
 relating to a module. The keys that can be specified in a module object are:
 <ul>
-	<li><b>title</b> : String used to populate the title elements of the displayed module.</li>
+<li><b>title</b> : String used to populate the title elements of the displayed module.</li>
 
-	<li><b>introduction</b> : Object that specifies the introductory text displayed when
-	a module is first loaded. This object must contain a "type" key which can be: "html",
-	"text" or "attachment". If the specified type is "html" or "text", then another key named
-	"content" must be specified. In the case of "html", the "content" key must be associated with
-	a String that contains the HTML markup to be displayed. In the case of "text", the "content" key
-	must be associated with a String that contains plain text to be displayed. If the "type" specified
-	is "attachment", then a key named "attachmentName" must be specified. The "attachmentName" refers
-	to the attachment, associated with the document, that contains the text to be displayed.
-	The type "attachment" is meaningful only when a module document is stored in the database.
-	The values associated with "content", "text" or "attachmentName" can be localized string
-	structures.</li>
+<li><b>introduction</b> : Object that specifies the introductory text displayed when
+a module is first loaded. This object must contain a "type" key which can be: "html",
+"text" or "attachment". If the specified type is "html" or "text", then another key named
+"content" must be specified. In the case of "html", the "content" key must be associated with
+a String that contains the HTML markup to be displayed. In the case of "text", the "content" key
+must be associated with a String that contains plain text to be displayed. If the "type" specified
+is "attachment", then a key named "attachmentName" must be specified. The "attachmentName" refers
+to the attachment, associated with the document, that contains the text to be displayed.
+The type "attachment" is meaningful only when a module document is stored in the database.
+The values associated with "content", "text" or "attachmentName" can be localized string
+structures.</li>
 
-	<li><b>display</b> : If specified, this object is used to provide configuration information
-	to the display process. The possible options are:
-		<ul>
-			<li><i>type</i> : specifies the type of display process. There are two possible
-			values: <b>classic</b> and <b>tiled</b>.</li>
-			<li><i>defaultSchemaName</i> : specifies the name of the schema used if the diplsay 
-			process attempts to show a document that is not associated with any schema.</li>
-		</ul>
-	</li>
+<li><b>display</b> : If specified, this object is used to provide configuration information
+to the display process. The possible options are:
+<ul>
+<li><i>type</i> : specifies the type of display process. There are two possible
+values: <b>classic</b> and <b>tiled</b>.</li>
+<li><i>defaultSchemaName</i> : specifies the name of the schema used if the diplsay 
+process attempts to show a document that is not associated with any schema.</li>
+</ul>
+</li>
 
-	<li><b>edit</b> : If specified, this object is used to provide configuration information
-	to the document editor. The key "defaultSchemaName" can be defined, which specifies
-	the name of the schema used if the editor attempts to show a document that is not
-	associated with any schema. The key "newDocumentSchemaNames", if provided, controls the
-	set of schemas available to create new documents. If the string "ALL_SCHEMAS" is used,
-	then all schemas will be offered when a new document is created. Otherwise, the key
-	"newDocumentSchemaNames" should be associated with an array of strings, each string
-	specifying the name of a schema to be included at the creation process.</li>
+<li><b>edit</b> : If specified, this object is used to provide configuration information
+to the document editor. The key "defaultSchemaName" can be defined, which specifies
+the name of the schema used if the editor attempts to show a document that is not
+associated with any schema. The key "newDocumentSchemaNames", if provided, controls the
+set of schemas available to create new documents. If the string "ALL_SCHEMAS" is used,
+then all schemas will be offered when a new document is created. Otherwise, the key
+"newDocumentSchemaNames" should be associated with an array of strings, each string
+specifying the name of a schema to be included at the creation process.</li>
 
-	<li><b>search</b> : If specified, this object is used to provide configuration information
-	to the search service. The attribute "disabled" (boolean) can be defined, which specifies
-	if the search bar will be included in the display of the module. The attribute "constraint",
-	if specified, is a string which identifies the constraint imposed on the search results. If
-	a layer identifier is specified, then only documents posted on that layer are reported from
-	in search results.</li>
+<li><b>search</b> : If specified, this object is used to provide configuration information
+to the search service. The attribute "disabled" (boolean) can be defined, which specifies
+if the search bar will be included in the display of the module. The attribute "constraint",
+if specified, is a string which identifies the constraint imposed on the search results. If
+a layer identifier is specified, then only documents posted on that layer are reported from
+in search results.</li>
 
-	<li><b>widgets</b> : If specified, this array is used to provide definitinos for additional widgets
-	displayed by the module. A widget is a graphical representation which may include controls.
-	The array contains object, each of which must have the compulsory attribute "widgetType". The
-	widget type defines what widget is added to the display of the module. The order of the
-	array defines the order in which the widgets are created. All other attributes in the widget
-	definition object are dependent on the type of the requested widget.</li>
+<li><b>widgets</b> : If specified, this array is used to provide definitinos for additional widgets
+displayed by the module. A widget is a graphical representation which may include controls.
+The array contains object, each of which must have the compulsory attribute "widgetType". The
+widget type defines what widget is added to the display of the module. The order of the
+array defines the order in which the widgets are created. All other attributes in the widget
+definition object are dependent on the type of the requested widget.</li>
 
-	<li><b>canvas</b> : If specified, this object defines the main canvas (map, graph) of the
-	module. This option is mutually exclusive with the "map" attribute. Therefore, one must
-	specify "map" or "canvas", but not both.</li>
+<li><b>canvas</b> : If specified, this object defines the main canvas (map, graph) of the
+module. This option is mutually exclusive with the "map" attribute. Therefore, one must
+specify "map" or "canvas", but not both.</li>
 
-	<li><b>utilities</b> : If specified, this array is used to provide definitions for utilities
-	to be operating while the module is displayed. A utility is a logical process
-	that modifies the stock Nunaliit operations.
-	The array contains object, each of which must have the compulsory attribute "utilityType". The
-	type defines what utility is added to the module. The order of the
-	array defines the order in which the utilities are created. All other attributes in the utility
-	definition object are dependent on the type of the requested utility.</li>
+<li><b>utilities</b> : If specified, this array is used to provide definitions for utilities
+to be operating while the module is displayed. A utility is a logical process
+that modifies the stock Nunaliit operations.
+The array contains object, each of which must have the compulsory attribute "utilityType". The
+type defines what utility is added to the module. The order of the
+array defines the order in which the utilities are created. All other attributes in the utility
+definition object are dependent on the type of the requested utility.</li>
 
-	<li><b>css</b> : If specified, this string is loaded as CSS style when the module
-	is loaded. This allows a module creator to override CSS rules for a specific module.</li>
+<li><b>css</b> : If specified, this string is loaded as CSS style when the module
+is loaded. This allows a module creator to override CSS rules for a specific module.</li>
 </ul>
 </p>
 
@@ -1772,41 +1772,41 @@ relating to a module. The keys that can be specified in a module object are:
 that describes a map that can be displayed. The map description object is defined with the
 following keys:
 <ul>
-	<li><b>coordinates</b> : Object that describes the coordinate system used by the map.
-	A key named "initialBounds" must be specified, which is an array that describes the
-	bounding box where the map should be initially opened. If the key "autoInitialBounds"
-	contains <b>true</b>, then the map attempts to open over a region that encompasses all
-	geometries. Optionally, a map projection can be specified with the key "srsName".</li>
+<li><b>coordinates</b> : Object that describes the coordinate system used by the map.
+A key named "initialBounds" must be specified, which is an array that describes the
+bounding box where the map should be initially opened. If the key "autoInitialBounds"
+contains <b>true</b>, then the map attempts to open over a region that encompasses all
+geometries. Optionally, a map projection can be specified with the key "srsName".</li>
 
-	<li><b>addPointsOnly</b> : If this key is specified and that this is associated with
-	the Boolean true, then while editing, the map accepts only new geometries that are points.
-	Otherwise, the map offers point, lines and polygons for newly created geometries.</li>
+<li><b>addPointsOnly</b> : If this key is specified and that this is associated with
+the Boolean true, then while editing, the map accepts only new geometries that are points.
+Otherwise, the map offers point, lines and polygons for newly created geometries.</li>
 
-	<li><b>toggleClick</b> : If this key is specified and that this is associated with
-	the Boolean true, then the map unselects a feature when an already selected feature
-	is clicked again. If false, clicking on an already selected feature selects it again.</li>
+<li><b>toggleClick</b> : If this key is specified and that this is associated with
+the Boolean true, then the map unselects a feature when an already selected feature
+is clicked again. If false, clicking on an already selected feature selects it again.</li>
 
-	<li><b>enableWheelZoom</b> : If this key is specified and that this is associated with
-	the Boolean true, then the map can be zoomed in and out using the mouse wheel. This option
-	is off, by default.</li>
+<li><b>enableWheelZoom</b> : If this key is specified and that this is associated with
+the Boolean true, then the map can be zoomed in and out using the mouse wheel. This option
+is off, by default.</li>
 
-	<li><b>backgrounds</b> : This key must be associated with an array of objects, each object
-	describing a background layer for the map. A background layer provides imaging on which
-	the map displays features. Multiple background layers can be specified, but only one is
-	shown at an given time.</li>
+<li><b>backgrounds</b> : This key must be associated with an array of objects, each object
+describing a background layer for the map. A background layer provides imaging on which
+the map displays features. Multiple background layers can be specified, but only one is
+shown at an given time.</li>
 
-	<li><b>overlays</b> : This key must be associated with an array of objects, each object
-	describing a foreround layer for the map. Overlays generally draw features on a map.
-	Multiple overlays can be specified and shown simultaneously.</li>
+<li><b>overlays</b> : This key must be associated with an array of objects, each object
+describing a foreround layer for the map. Overlays generally draw features on a map.
+Multiple overlays can be specified and shown simultaneously.</li>
 
-	<li><b>styles</b> : This key must be associated with an object that describes the styling
-	of the geometries on the map. This object is complex in itself and is covered in its 
-	own <a href="#atlas_content_map_styles">section</a>.</li>
+<li><b>styles</b> : This key must be associated with an object that describes the styling
+of the geometries on the map. This object is complex in itself and is covered in its 
+own <a href="#atlas_content_map_styles">section</a>.</li>
 
-	<li><b>layerSelector</b> : Object that specifies options relating to the layer selector.
-	If the option "suppress" is set, then the layer selector will not be drawn on the map.
-	If the option "initiallyOpened" is set, then the layer selector will initially be maximized
-	when the map is first drawn.</li>
+<li><b>layerSelector</b> : Object that specifies options relating to the layer selector.
+If the option "suppress" is set, then the layer selector will not be drawn on the map.
+If the option "initiallyOpened" is set, then the layer selector will initially be maximized
+when the map is first drawn.</li>
 </ul>
 </p>
 
@@ -1817,43 +1817,43 @@ depending on the type of background. The possible background types are: "Bing", 
 
 <p>A "Bing" background layer must specify the following options:
 <ul>
-	<li><b>key</b> : Bing Maps API key for your application. One can get a new 
-	key at <a href="http://bingmapsportal.com/">http://bingmapsportal.com/</a></li>
+<li><b>key</b> : Bing Maps API key for your application. One can get a new 
+key at <a href="http://bingmapsportal.com/">http://bingmapsportal.com/</a></li>
 
-	<li><b>type</b> : Bing layer identifier.</li>
+<li><b>type</b> : Bing layer identifier.</li>
 </ul>
 </p>
 
 <p>A "Google Maps" background layer must specify the following options:
 <ul>
-	<li><b>type</b> : This is a required string which specifies the Google map 
-	-layer identifier. Possible values are (but not resricted to): "SATELLITE", 
-	"HYBRID" and "TERRAIN".</li>
+<li><b>type</b> : This is a required string which specifies the Google map 
+-layer identifier. Possible values are (but not resricted to): "SATELLITE", 
+"HYBRID" and "TERRAIN".</li>
 
-	<li><b>numZoomLevels</b> : Specifies how many zoom levels are available to the
-	imagery.</li>
+<li><b>numZoomLevels</b> : Specifies how many zoom levels are available to the
+imagery.</li>
 </ul>
 </p>
 
 <p>A "wms" background layer refers to a layer that is served from a WMS server. The
 object associated with a WMS layer can specify the following options:
 <ul>
-	<li><b>url</b> : Required. The URL of the WMS server</li>
+<li><b>url</b> : Required. The URL of the WMS server</li>
 
-	<li><b>layers</b> : Required. A string containing a list of comma-separated layer names, to
-	be assembled by the WMS server.</li>
+<li><b>layers</b> : Required. A string containing a list of comma-separated layer names, to
+be assembled by the WMS server.</li>
 
-	<li><b>styles</b> : Required. A string containing a list of comma-separated style names, to
-	apply style to each named layer.</li>
+<li><b>styles</b> : Required. A string containing a list of comma-separated style names, to
+apply style to each named layer.</li>
 
-	<li><b>srsName</b> : Optional. Sets the projection associated with the layer.</li>
+<li><b>srsName</b> : Optional. Sets the projection associated with the layer.</li>
 </ul>
 </p>
 
 <p>A "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
 object associated with a OSM layer does not require any other option. However, the following options can be specified:
 <ul>
-	<li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer</li>
+<li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer</li>
 </ul>
 </p>
 
@@ -1861,7 +1861,7 @@ object associated with a OSM layer does not require any other option. However, t
 to be served, the page that hosts the map must include the Javascript library explicitely. If the library is omitted, then the background layer definition is skipped. The
 object associated with a Stamen layer must specify the following options:
 <ul>
-	<li><b>layerName</b> : A string specifying which map design is to be used.</li>
+<li><b>layerName</b> : A string specifying which map design is to be used.</li>
 </ul>
 The Javascript library to support Stamen background layers can be added by inserting the following line in the
 host page (index.html). Ensure that the following Javascript inclusion statement appears after the inclusion
@@ -1874,56 +1874,56 @@ of OpenLayers:
 <p>When defining map overlays, any layer definition acceptable for background can be included
 as an overlay. When defining an overlay, the overlay object is specified as follows:
 <ul>
-	<li><b>name</b> : String that specifies the name of the layer</li>
-	<li><b>type</b> : String that specifies the type of overlay. Possible values are: "couchdb", 
-	"model" and "wfs".</li>
-	<li><b>options</b> : Object defining parameters. Based on the type of overlay.</li>
-	<li><b>featurePopupDelayMs</b> : A number that specifies the delay, in milliseconds,
-	between the time a mouse hovers over a feature and that the pop-up window is displayed.</li>
-	<li><b>clustering</b> : An object. If specified, a clustering algorithm is used to group
-	geometries that are close on the map. This object contains attributes to configure the
-	clustering algorithm: "distance", an integer representing the maximum distance, in pixels,
-	for two	geometries to be considered as a cluster; "threshold", an integer that represents
-	the minimum number of geometries in a cluster; "disableDynamicClustering", a boolean that
-	controls how small lines and polygons are clustered; "clusterPointsOnly", a boolean
-	that, if set, disable the clustering algorithm for lines and polygons.</li>
-	<li><b>visibility</b> : Optional Boolean. Determines if the layer is initially visible (true),
-	or not (false).</li>
-	<li><b>minimumLinePixelSize</b> : Optional Number. Determines the smallest size for a line.
-	Lines smaller than this specified size are converted to a point.</li>
-	<li><b>minimumPolygonPixelSize</b> : Optional Number. Determines the smallest size for a
-	polygon. Polygons smaller than this specified size are converted to a point.</li>
+<li><b>name</b> : String that specifies the name of the layer</li>
+<li><b>type</b> : String that specifies the type of overlay. Possible values are: "couchdb", 
+"model" and "wfs".</li>
+<li><b>options</b> : Object defining parameters. Based on the type of overlay.</li>
+<li><b>featurePopupDelayMs</b> : A number that specifies the delay, in milliseconds,
+between the time a mouse hovers over a feature and that the pop-up window is displayed.</li>
+<li><b>clustering</b> : An object. If specified, a clustering algorithm is used to group
+geometries that are close on the map. This object contains attributes to configure the
+clustering algorithm: "distance", an integer representing the maximum distance, in pixels,
+for two	geometries to be considered as a cluster; "threshold", an integer that represents
+the minimum number of geometries in a cluster; "disableDynamicClustering", a boolean that
+controls how small lines and polygons are clustered; "clusterPointsOnly", a boolean
+that, if set, disable the clustering algorithm for lines and polygons.</li>
+<li><b>visibility</b> : Optional Boolean. Determines if the layer is initially visible (true),
+or not (false).</li>
+<li><b>minimumLinePixelSize</b> : Optional Number. Determines the smallest size for a line.
+Lines smaller than this specified size are converted to a point.</li>
+<li><b>minimumPolygonPixelSize</b> : Optional Number. Determines the smallest size for a
+polygon. Polygons smaller than this specified size are converted to a point.</li>
 </ul>
 </p>
 
 <p>A "couchdb" overlay is associated with an options object defined as follows:
 <ul>
-	<li><b>layerName</b> : String that specifies the layer identifier.</li>
+<li><b>layerName</b> : String that specifies the layer identifier.</li>
 </ul>
 </p>
 
 <p>A "model" overlay is associated with an options object defined as follows:
 <ul>
-	<li><b>sourceModelId</b> : String that specifies the identifier of the document model
-	used to retrieve geometries for map.</li>
+<li><b>sourceModelId</b> : String that specifies the identifier of the document model
+used to retrieve geometries for map.</li>
 </ul>
 </p>
 
 <p>A "wfs" overlay is associated with an options object defined as follows:
 <ul>
-	<li><b>url</b> : Required. String that contains the URL to the WFS server</li>
-	<li><b>featureType</b> : String that specifies the feature type requested from the
-	WFS server.</li>
-	<li><b>featureNS</b> : String that specifies the full name space associated with the
-	feature type.</li>
-	<li><b>featurePrefix</b> : String that specifies the prefix relating to the name space.</li>
-	<li><b>version</b> : Optional. Version of WFS protocol used to access WFS server.</li>
-	<li><b>geometryName</b> : Optional String. Attribute name of the geometry used to
-	display feature. If not specified, defaults to 'the_geom'.</li>
-	<li><b>sourceSrsName</b> : Optional String. Specifies the projection name of the geometries
-	served by the WFS server. Defaults to 'EPSG:4326'</li>
-	<li><b>filter</b> : Optional Object. Specifies a filter to select the features returned
-	by the WFS server.</li>
+<li><b>url</b> : Required. String that contains the URL to the WFS server</li>
+<li><b>featureType</b> : String that specifies the feature type requested from the
+WFS server.</li>
+<li><b>featureNS</b> : String that specifies the full name space associated with the
+feature type.</li>
+<li><b>featurePrefix</b> : String that specifies the prefix relating to the name space.</li>
+<li><b>version</b> : Optional. Version of WFS protocol used to access WFS server.</li>
+<li><b>geometryName</b> : Optional String. Attribute name of the geometry used to
+display feature. If not specified, defaults to 'the_geom'.</li>
+<li><b>sourceSrsName</b> : Optional String. Specifies the projection name of the geometries
+served by the WFS server. Defaults to 'EPSG:4326'</li>
+<li><b>filter</b> : Optional Object. Specifies a filter to select the features returned
+by the WFS server.</li>
 </ul>
 </p>
 
@@ -1961,44 +1961,44 @@ function main_init(config) {
 <p>The instance of ModuleDisplay is initialized using an object that provided all necessary parameters.
 This initialization object is defined as follows:
 <ul>
-	<li><b>moduleName</b> : This is the identifier for the document, saved in the database, that
-	contains the module object to be rendered. This option is mutually exclusive with "moduleDoc".</li>
+<li><b>moduleName</b> : This is the identifier for the document, saved in the database, that
+contains the module object to be rendered. This option is mutually exclusive with "moduleDoc".</li>
 
-	<li><b>moduleDoc</b> : This is the module document to be rendered. This option is mutually 
-	exclusive with "moduleName".</li>
+<li><b>moduleDoc</b> : This is the module document to be rendered. This option is mutually 
+exclusive with "moduleName".</li>
 
-	<li><b>config</b> : Configuration object generated by the configuration process.</li>
+<li><b>config</b> : Configuration object generated by the configuration process.</li>
 
-	<li><b>titleName</b> : HTML identifier of the element where the title of the module
-	is rendered.</li>
+<li><b>titleName</b> : HTML identifier of the element where the title of the module
+is rendered.</li>
 
-	<li><b>mapName</b> : HTML identifier of the element where the map of the module
-	is rendered.</li>
+<li><b>mapName</b> : HTML identifier of the element where the map of the module
+is rendered.</li>
 
-	<li><b>sidePanelName</b> : HTML identifier of the element where the textual information of
-	the module is rendered.</li>
+<li><b>sidePanelName</b> : HTML identifier of the element where the textual information of
+the module is rendered.</li>
 
-	<li><b>searchPanelName</b> : HTML identifier of the element where the database search input
-	is rendered.</li>
+<li><b>searchPanelName</b> : HTML identifier of the element where the database search input
+is rendered.</li>
 
-	<li><b>navigationName</b> : (Optional) HTML identifier of the element where the Table
-	of Content (TOC) is rendered. The TOC is derived from the information found in the 
-	navigation document.</li>
+<li><b>navigationName</b> : (Optional) HTML identifier of the element where the Table
+of Content (TOC) is rendered. The TOC is derived from the information found in the 
+navigation document.</li>
 
-	<li><b>navigationDoc</b> : (Optional) Identifier of the document that contains the Table
-	of Content for the atlas.</li>
+<li><b>navigationDoc</b> : (Optional) Identifier of the document that contains the Table
+of Content for the atlas.</li>
 
-	<li><b>languageSwitcherName</b> : (Optional) HTML identifier of the element where the button
-	to change language is installed. This option makes sense for instances of Nunaliit atlas where
-	multiple languages are employed.</li>
+<li><b>languageSwitcherName</b> : (Optional) HTML identifier of the element where the button
+to change language is installed. This option makes sense for instances of Nunaliit atlas where
+multiple languages are employed.</li>
 
-	<li><b>helpButtonName</b> : (Optional) HTML identifier of the element where the help button
-	is installed.</li>
+<li><b>helpButtonName</b> : (Optional) HTML identifier of the element where the help button
+is installed.</li>
 
-	<li><b>onSuccess</b> : Function called when the rendering initialization is completed.</li>
+<li><b>onSuccess</b> : Function called when the rendering initialization is completed.</li>
 
-	<li><b>onError</b> : Function called when an error is encountered in the rendering
-	initialization.</li>
+<li><b>onError</b> : Function called when an error is encountered in the rendering
+initialization.</li>
 </ul>
 </p>
 
@@ -2008,54 +2008,56 @@ This initialization object is defined as follows:
 <p>The styling of geometries is controlled by an object found within the map object contained in a 
 <a href="#atlas_content_module">module document</a>. There are many styles that can be defined
 for a map:<ul>
-	<li><b>base</b> : The base style is the default style of a map. While drawing a map,
-	if a geometry is not matched by any particular style, then the map base style is applied.
-	Since all other styles found in a map are derived from the base style, it is important that
-	it is fully defined.</li>
+<li><b>base</b> : The base style is the default style of a map. While drawing a map,
+if a geometry is not matched by any particular style, then the map base style is applied.
+Since all other styles found in a map are derived from the base style, it is important that
+it is fully defined.</li>
 
-	<li><b>geometry type styles</b> : It is possible to apply a style different than the base
-	style given the type of a geometry: "point", "line" or "polygon". Geometry type styles can be 
-	defined at the same level as the base style, or within layer, schema or intent styles. A geometry 
-	type style does not need to be fully defined, since the definition of a geometry type style simply 
-	indicates the changes from the map base style.</li>
+<li><b>geometry type styles</b> : It is possible to apply a style different than the base
+style given the type of a geometry: "point", "line" or "polygon". Geometry type styles can be 
+defined at the same level as the base style, or within layer, schema or intent styles. A geometry 
+type style does not need to be fully defined, since the definition of a geometry type style simply 
+indicates the changes from the map base style.</li>
 
-	<li><b>layer styles</b> : It is possible to apply a style different than the base style given
-	the layer that a geometry belongs to. A layer style does not need to be fully defined, since
-	the definition of a layer style simply indicates the changes from the map base style.</li>
+<li><b>layer styles</b> : It is possible to apply a style different than the base style given
+the layer that a geometry belongs to. A layer style does not need to be fully defined, since
+the definition of a layer style simply indicates the changes from the map base style.</li>
 
-	<li><b>schema styles</b> : It is possible to apply a style different than the base style given
-	the schema of the document that contains a geometry. A schema style does not need to be 
-	fully defined, since the definition of a schema style simply indicates the changes from the
-	map base style.</li>
+<li><b>schema styles</b> : It is possible to apply a style different than the base style given
+the schema of the document that contains a geometry. A schema style does not need to be 
+fully defined, since the definition of a schema style simply indicates the changes from the
+map base style.</li>
 
-	<li><b>intent styles</b> : In some circumstances, it is possible to apply an "intent" to a
-	feature. When this happens, if a style is associated with the intent, then it is used to
-	define the appearance of the feature. An intent style does not need to be 
-	fully defined, since the definition of the intent style simply indicates the changes from the
-	map base style.</li>
+<li><b>intent styles</b> : In some circumstances, it is possible to apply an "intent" to a
+feature. When this happens, if a style is associated with the intent, then it is used to
+define the appearance of the feature. An intent style does not need to be 
+fully defined, since the definition of the intent style simply indicates the changes from the
+map base style.</li>
 </ul></p>
 
 <p>In the event that multiple styles can be selected for a given geometry, the precedence of selection
-is: <ol>
-	<li>intent style</li>
-	<li>schema style</li>
-	<li>layer style</li>
-	<li>geometry type style</li>
-	<li>base style</li>
+is: 
+<ol>
+<li>intent style</li>
+<li>schema style</li>
+<li>layer style</li>
+<li>geometry type style</li>
+<li>base style</li>
 </ol></p>
 
 <p>Each style can be defined with four states. The four states refers to
-the states that geometries migrate through during user interactions:<ul>
-	<li><b>normal</b>: This is the default state of a geometry.</li>
+the states that geometries migrate through during user interactions:
+<ul>
+<li><b>normal</b>: This is the default state of a geometry.</li>
 
-	<li><b>hovered</b>: This is the state of a geometry when the user's mouse is on top of 
-	(hovering over)	the geometry.</li>
+<li><b>hovered</b>: This is the state of a geometry when the user's mouse is on top of 
+(hovering over)	the geometry.</li>
 
-	<li><b>clicked</b>: This is the state of a geometry when it has previously been selected
-	by a user. This generally happens when a user clicks on the geometry.</li>
+<li><b>clicked</b>: This is the state of a geometry when it has previously been selected
+by a user. This generally happens when a user clicks on the geometry.</li>
 
-	<li><b>hoveredClicked</b>: This is the state of a geometry when a geometry is both
-	selected and hovered over.</li>
+<li><b>hoveredClicked</b>: This is the state of a geometry when a geometry is both
+selected and hovered over.</li>
 </ul></p>
 
 <p>When a style is built from its definition, the "normal" component is taken as the base and all
@@ -2144,11 +2146,11 @@ fill colour is red (#ff0000).</p>
 <p>Currently, there are two intents defined by the Nunaliit framework: 'cluster' and 'find'. The use
 for those intent styles are as follows:
 <ul>
-	<li><b>cluster</b>: This is the style used when a number of geometries are combined as one on
-	the map. This usually happens given the proximity of the geometries.</li>
+<li><b>cluster</b>: This is the style used when a number of geometries are combined as one on
+the map. This usually happens given the proximity of the geometries.</li>
 
-	<li><b>find</b>: This is the style used when a geometry is currently highlighted as a result
-	of the 'Find on Map' button.</li>
+<li><b>find</b>: This is the style used when a geometry is currently highlighted as a result
+of the 'Find on Map' button.</li>
 </ul> 
 </p>
 <p>
@@ -2256,50 +2258,50 @@ can be tailored at run-time to suit the atlas' needs.</p>
 
 <p>An explication of each entry of the schema document is offered here:
 <ul>
-	<li><b>nunaliit_type</b> : For a schema document, this key must be associated with a fixed string:
-	"schema". Otherwise, the document is not recognized as a schema.</li>
+<li><b>nunaliit_type</b> : For a schema document, this key must be associated with a fixed string:
+"schema". Otherwise, the document is not recognized as a schema.</li>
 
-	<li><b>nunaliit_schema</b> : Optional. This informs the framework that the schema document
-	should be viewed using the schema named "schema".</li>
+<li><b>nunaliit_schema</b> : Optional. This informs the framework that the schema document
+should be viewed using the schema named "schema".</li>
 
-	<li><b>name</b> : Required string. This string field contains the name that the schema is
-	known as.</li>
+<li><b>name</b> : Required string. This string field contains the name that the schema is
+known as.</li>
 
-	<li><b>label</b> : Optional string. This string field contains the label that should be presented
-	to a user when a schema is to be selected.</li>
+<li><b>label</b> : Optional string. This string field contains the label that should be presented
+to a user when a schema is to be selected.</li>
 
-	<li><b>isRootSchema</b> : Required boolean. A schema that can be used to display a document should
-	have this field set (true). Extensions, which are schemas used to display a fragment of a document,
-	should have this field reset (false). In general, this field should be set (true).</li>
+<li><b>isRootSchema</b> : Required boolean. A schema that can be used to display a document should
+have this field set (true). Extensions, which are schemas used to display a fragment of a document,
+should have this field reset (false). In general, this field should be set (true).</li>
 
-	<li><b>create</b> : Required object. This object field is the template for a new document when
-	a new document based on the schema is requested.</li>
+<li><b>create</b> : Required object. This object field is the template for a new document when
+a new document based on the schema is requested.</li>
 
-	<li><b>brief</b> : Required string. This string field contains a Handlebars template of a HTML
-	fragment to be used when displaying a document associated with this schema in "brief" mode.</li>
+<li><b>brief</b> : Required string. This string field contains a Handlebars template of a HTML
+fragment to be used when displaying a document associated with this schema in "brief" mode.</li>
 
-	<li><b>display</b> : Required string. This string field contains a Handlebars template of a HTML
-	fragment to be used when displaying a document associated with this schema in "display" mode.</li>
+<li><b>display</b> : Required string. This string field contains a Handlebars template of a HTML
+fragment to be used when displaying a document associated with this schema in "display" mode.</li>
 
-	<li><b>form</b> : Required string. This string field contains a Handlebars template of a HTML
-	fragment to be used when editing a document associated with this schema.</li>
+<li><b>form</b> : Required string. This string field contains a Handlebars template of a HTML
+fragment to be used when editing a document associated with this schema.</li>
 
-	<li><b>export</b> : Optional array. This array is used while exporting documents from the database.
-	This export array specifies which fields from a document (associated with the schema) are sent
-	during an export process. The array contains objects. Each object contains a string field called
-	"label" that represents the name of the field being exported. Each object also contains
-	a string field called "select", which is selector to pick the field from the object to be exported.
-	This selector is using a dotted notation, where inner fields are accessed by naming the parent field,
-	followed by a period and completed using the inner field's name.</li>
+<li><b>export</b> : Optional array. This array is used while exporting documents from the database.
+This export array specifies which fields from a document (associated with the schema) are sent
+during an export process. The array contains objects. Each object contains a string field called
+"label" that represents the name of the field being exported. Each object also contains
+a string field called "select", which is selector to pick the field from the object to be exported.
+This selector is using a dotted notation, where inner fields are accessed by naming the parent field,
+followed by a period and completed using the inner field's name.</li>
 
-	<li><b>relatedSchema</b> : Optional array. This array contains strings, which are names of other
-	schemas. During the operation of the atlas, when a user is adding information relating to
-	a document, this array is used to figure which schemas can be used to relate this new information.</li>
+<li><b>relatedSchema</b> : Optional array. This array contains strings, which are names of other
+schemas. During the operation of the atlas, when a user is adding information relating to
+a document, this array is used to figure which schemas can be used to relate this new information.</li>
 
-	<li><b>definiton</b> : Optional object. This structure contains the definition for the schema. A
-	schema definition is an alternate view of the schema where all information needed to produce the
-	other schema attributes can be found. See <a href="#atlas_content_schema_definition">Schema Definition</a>
-	for more information.</li>
+<li><b>definiton</b> : Optional object. This structure contains the definition for the schema. A
+schema definition is an alternate view of the schema where all information needed to produce the
+other schema attributes can be found. See <a href="#atlas_content_schema_definition">Schema Definition</a>
+for more information.</li>
 </ul>
 </p>
 
@@ -2367,51 +2369,51 @@ a HTML fragment to represent the object. All functions offered by Handlebars are
 Furthermore, in the context of the Nunaliit framework, some accessors and built-in functions are added
 to help with the processing of documents and generation of forms:
 <ul>
-	<li><b>:parent</b> : Accesses the parent object structure. Example <i>{{#:parent}}{{name}}{{/:parent}}</i>
-	displays the name attribute from the parent's object structure.</li>
+<li><b>:parent</b> : Accesses the parent object structure. Example <i>{{#:parent}}{{name}}{{/:parent}}</i>
+displays the name attribute from the parent's object structure.</li>
 
-	<li><b>:iterate</b> : For an object structure, returns an array of objects. Each object contains
-	two keys: "key" and "value". This is a way to iterate over all key-value pairs defined in an object.</li>
+<li><b>:iterate</b> : For an object structure, returns an array of objects. Each object contains
+two keys: "key" and "value". This is a way to iterate over all key-value pairs defined in an object.</li>
 
-	<li><b>:empty</b> : Returns true for an object that contains no key.</li>
+<li><b>:empty</b> : Returns true for an object that contains no key.</li>
 
-	<li><b>:input</b> : This is a function that prints all classes needed for the proper function of
-	the editor. The classes reported by this function associate HTML input tags (&lt;input&gt; and
-	&lt;textarea&gt;) to the proper field within an object. The syntax for a the ":input" function
-	is: <i>{{#:input}}field-name,field-type{{/:input}}</i>, where <i>field-name</i> is the name of
-	the field being editted; and, <i>field-type</i> is the type of the field. The field-type can be
-	ommitted. Possible values for <i>field-type</i> are: reference, date and numeric. For a reference field,
-	a string is presumed to be a document identifier. For a date field, a numeric value is assumed to
-	be a date that respects the Javascript Date convention. For a numeric field, only numbers are
-	accepted.</li>
+<li><b>:input</b> : This is a function that prints all classes needed for the proper function of
+the editor. The classes reported by this function associate HTML input tags (&lt;input&gt; and
+&lt;textarea&gt;) to the proper field within an object. The syntax for a the ":input" function
+is: <i>{{#:input}}field-name,field-type{{/:input}}</i>, where <i>field-name</i> is the name of
+the field being editted; and, <i>field-type</i> is the type of the field. The field-type can be
+ommitted. Possible values for <i>field-type</i> are: reference, date and numeric. For a reference field,
+a string is presumed to be a document identifier. For a date field, a numeric value is assumed to
+be a date that respects the Javascript Date convention. For a numeric field, only numbers are
+accepted.</li>
 
-	<li><b>:field</b> : This is a function that prints HTML containing editor inputs for a given document
-	attribute. This function is preferred over <b>:input</b>. The syntax for the ":field" function is:
-	<i>{{#:field}}field-name[,field-option]...{{/:field}}</i>, where <i>field-name</i> is the name of
-	the field being edited; and, <i>field-option</i> is one or multiple of the possible options 
-	(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized</b>,
-	<b>placeholder</b>).
-	For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
-	</li>
+<li><b>:field</b> : This is a function that prints HTML containing editor inputs for a given document
+attribute. This function is preferred over <b>:input</b>. The syntax for the ":field" function is:
+<i>{{#:field}}field-name[,field-option]...{{/:field}}</i>, where <i>field-name</i> is the name of
+the field being edited; and, <i>field-option</i> is one or multiple of the possible options 
+(<b>textarea</b>,<b>checkbox</b>,<b>reference</b>,<b>date</b>,<b>numeric</b>,<b>layers</b>,<b>localized</b>,
+<b>placeholder</b>).
+For example: <i>{{#desc}}Description: {{#:field}}.,textarea{{/:field}}{{/desc}}</i>
+</li>
 
-	<li><b>:localize</b> : This is a function that prints HTML to report a localized string from a document.
-	In Nunaliit, if a string found in a document must contain versions for multiple language, then a special
-	structure can be used to report the various languages. The ":localize" function is used to display
-	the most appropriate language available, and if not generate the appropriate markup to show that a fallback
-	language was used. The syntax for the ":localize" function is:
-	<i>{{#:localize}}name[,option]...{{/:localize}}</i>, where <i>name</i> is the name of
-	the attribute being displayed; and, <i>option</i> is one or multiple of the possible options 
-	(<b>html</b>).
-	For example: <i>{{#desc}}Description: {{#:localize}}.{{/:localize}}{{/desc}}</i>
-	</li>
+<li><b>:localize</b> : This is a function that prints HTML to report a localized string from a document.
+In Nunaliit, if a string found in a document must contain versions for multiple language, then a special
+structure can be used to report the various languages. The ":localize" function is used to display
+the most appropriate language available, and if not generate the appropriate markup to show that a fallback
+language was used. The syntax for the ":localize" function is:
+<i>{{#:localize}}name[,option]...{{/:localize}}</i>, where <i>name</i> is the name of
+the attribute being displayed; and, <i>option</i> is one or multiple of the possible options 
+(<b>html</b>).
+For example: <i>{{#desc}}Description: {{#:localize}}.{{/:localize}}{{/desc}}</i>
+</li>
 
-	<li><b>:array</b> : This is a function that prints HTML containing editor inputs for an array
-	found in a document. The syntax for the ":array" function is:
-	<i>{{#:array selector}}template{{/:array}}</i>, where <i>selector</i> is the name of
-	the field which is an array; and, <i>template</i> is a Handlebars template used to edit each
-	element of the array.
-	For example: <i>Layers: {{#:array nunaliit_layers}}&lt;div&gt;{{#:field}}.{{/:field}}&lt;/div&gt;{{/:array}}</i>
-	</li>
+<li><b>:array</b> : This is a function that prints HTML containing editor inputs for an array
+found in a document. The syntax for the ":array" function is:
+<i>{{#:array selector}}template{{/:array}}</i>, where <i>selector</i> is the name of
+the field which is an array; and, <i>template</i> is a Handlebars template used to edit each
+element of the array.
+For example: <i>Layers: {{#:array nunaliit_layers}}&lt;div&gt;{{#:field}}.{{/:field}}&lt;/div&gt;{{/:array}}</i>
+</li>
 </ul>
 </p>
 
@@ -2551,21 +2553,21 @@ is stored in documents associated with the schema. It is compulsory for all type
 
 <li><b>type</b> : This is a compulsory string that represents the type of the attribute. Possible values are:
 <ul>
-	<li>string</li>
-	<li>localized</li>
-	<li>date</li>
-	<li>reference</li>
-	<li>array</li>
-	<li>selection</li>
-	<li>checkbox</li>
-	<li>checkbox_group</li>
-	<li>file</li>
-	<li>title</li>
-	<li>geometry</li>
-	<li>hover_sound</li>
-	<li>createdBy</li>
-	<li>createdTime</li>
-	<li>custom</li>
+<li>string</li>
+<li>localized</li>
+<li>date</li>
+<li>reference</li>
+<li>array</li>
+<li>selection</li>
+<li>checkbox</li>
+<li>checkbox_group</li>
+<li>file</li>
+<li>title</li>
+<li>geometry</li>
+<li>hover_sound</li>
+<li>createdBy</li>
+<li>createdTime</li>
+<li>custom</li>
 </ul>
 </li>
 
@@ -2590,10 +2592,10 @@ when the field is displayed, the URLs are converted to links.</li>
 <li><b>elementType</b> : This is a string. "elementType" must be specified if "type" is set to "array".
 "elementType" represents the type of the items in the array. It can take one of the following values:
 <ul>
-	<li>string</li>
-	<li>localized</li>
-	<li>date</li>
-	<li>reference</li>
+<li>string</li>
+<li>localized</li>
+<li>date</li>
+<li>reference</li>
 </ul>
 </li>
 
@@ -2635,33 +2637,33 @@ is set to "checkbox_group". Each entry in the array represents a checkbox in the
 
 <p>Each object in the "options" array have the following structure:
 <ul>
-	<li><b>label</b> : This is a string. It must be specified. This is the text presented to
-	the user for this selection option.</li>
+<li><b>label</b> : This is a string. It must be specified. This is the text presented to
+the user for this selection option.</li>
 
-	<li><b>value</b> : This is a string. It must be specified. This is the text used as value in
-	the document when this selection option is chosen.</li>
+<li><b>value</b> : This is a string. It must be specified. This is the text used as value in
+the document when this selection option is chosen.</li>
 
-	<li><b>isDefault</b> : This is a boolean. If not specified, it is assumed to be false. This
-	attribute should be set on a single selection option. This is the selection option that is
-	first shown to the user when no value is set.</li>
+<li><b>isDefault</b> : This is a boolean. If not specified, it is assumed to be false. This
+attribute should be set on a single selection option. This is the selection option that is
+first shown to the user when no value is set.</li>
 </ul>
 </p>
 
 <p>Each object in the "checkboxes" array have the following structure:
 <ul>
-	<li><b>id</b> : This is a string. It must be specified. This is the name of the attribute,
-	in the document, where the state of the checkbox is stored.</li>
+<li><b>id</b> : This is a string. It must be specified. This is the name of the attribute,
+in the document, where the state of the checkbox is stored.</li>
 
-	<li><b>label</b> : This is a string. It must be specified. This is the text presented to the
-	user to inform about this checkbox.</li>
+<li><b>label</b> : This is a string. It must be specified. This is the text presented to the
+user to inform about this checkbox.</li>
 </ul>
 </p>
 
 <p>The following is a complete example of creating a new schema using this approach:
 <ol>
-	<li>nunaliit add-schema --group demo --id place</li>
-	<li>Edit the file .../docs/schema.demo_place/definition.json and modify the content:
-		<pre>
+<li>nunaliit add-schema --group demo --id place</li>
+<li>Edit the file .../docs/schema.demo_place/definition.json and modify the content:
+<pre>
 {
 	"group": "demo"
 	,"id": "place"
@@ -2733,10 +2735,10 @@ is set to "checkbox_group". Each entry in the array represents a checkbox in the
 		}
 	]
 }
-		</pre>
-	</li>
-	<li>nunaliit update-schema --name demo_place</li>
-	<li>nunaliit update</li>
+</pre>
+</li>
+<li>nunaliit update-schema --name demo_place</li>
+<li>nunaliit update</li>
 </ol>
 </p>
 
@@ -2901,10 +2903,10 @@ This is generally also a portion of HTML that actively interacts with an editor.
 
 <p>When subclassing nunaliit2.customType.CustomType, three methods must be provided:
 <ul>
-	<li><b>getTypeName</b>: This method returns the name of the custm type</li>
-	<li><b>show</b>: This method displays the data to the user</li>
-	<li><b>fieldHandler</b>: This method creates a portion of HTML that interacts with the editor
-	to change the state of the data.</li>
+<li><b>getTypeName</b>: This method returns the name of the custm type</li>
+<li><b>show</b>: This method displays the data to the user</li>
+<li><b>fieldHandler</b>: This method creates a portion of HTML that interacts with the editor
+to change the state of the data.</li>
 </ul>
 </p>
 
@@ -2912,14 +2914,14 @@ This is generally also a portion of HTML that actively interacts with an editor.
 which is an object containing all the attributes necessary to perform the display. Here is a list
 of attributes:
 <ul>
-	<li><b>elem</b>: jQuery element. This is where the description of the data should be inserted</li>
-	<li><b>doc</b>: Object. This is the complete document containing the custom type to be displayed.</li>
-	<li><b>selector</b>: Optional instance of nunaliit2.objectSelector.ObjectSelector. This is a 
-	selector representing where in the document the custom data should be retrieved. If selector is
-	not provided, then assume that the document is the actual value.</li>
-	<li><b>showService</b>: Instance of ShowService. This is useful for delegating display tasks to this
-	service.</li>
-	<li><b>m</b>: Event. Event that triggerred the custom display. Should not be used directly.</li>
+<li><b>elem</b>: jQuery element. This is where the description of the data should be inserted</li>
+<li><b>doc</b>: Object. This is the complete document containing the custom type to be displayed.</li>
+<li><b>selector</b>: Optional instance of nunaliit2.objectSelector.ObjectSelector. This is a 
+selector representing where in the document the custom data should be retrieved. If selector is
+not provided, then assume that the document is the actual value.</li>
+<li><b>showService</b>: Instance of ShowService. This is useful for delegating display tasks to this
+service.</li>
+<li><b>m</b>: Event. Event that triggerred the custom display. Should not be used directly.</li>
 </ul>
 </p>
 
@@ -2931,13 +2933,13 @@ must be called to report the change. The "fieldHandler" method receives one para
 which is an object containing all the attributes necessary to perform the handling. Here is a list
 of attributes:
 <ul>
-	<li><b>elem</b>: jQuery element. This is where the description of the data should be inserted</li>
-	<li><b>doc</b>: Object. This is the complete document containing the custom type to be displayed.</li>
-	<li><b>selector</b>: Optional instance of nunaliit2.objectSelector.ObjectSelector. This is a 
-	selector representing where in the document the custom data should be retrieved. If selector is
-	not provided, then assume that the document is the actual value.</li>
-	<li><b>callbackFn</b>: Function. This must be called everytime the value of the custom type
-	variable is changed. This enables the editor to refresh all the perspective showing this variable.</li>
+<li><b>elem</b>: jQuery element. This is where the description of the data should be inserted</li>
+<li><b>doc</b>: Object. This is the complete document containing the custom type to be displayed.</li>
+<li><b>selector</b>: Optional instance of nunaliit2.objectSelector.ObjectSelector. This is a 
+selector representing where in the document the custom data should be retrieved. If selector is
+not provided, then assume that the document is the actual value.</li>
+<li><b>callbackFn</b>: Function. This must be called everytime the value of the custom type
+variable is changed. This enables the editor to refresh all the perspective showing this variable.</li>
 </ul>
 </p>
 
@@ -3033,205 +3035,205 @@ associated with a particular document. The document in question has the identifi
 
 <p>The following list describes the classes understood by the Show Service:
 <ul>
-	<li><b>n2s_briefDisplay</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a document. When the
-	Show Service detects the class "n2s_briefDisplay", it replaces the content of the element with
-	a brief description of the referenced document.</li>
+<li><b>n2s_briefDisplay</b> : A HTML element with this class must contain only one child, which is
+a text node. The content of the text node should be the identifier for a document. When the
+Show Service detects the class "n2s_briefDisplay", it replaces the content of the element with
+a brief description of the referenced document.</li>
 
-	<li><b>n2s_clickAddLayerFromDefinition</b> : When the Show Service detects an element with the class
-	"n2s_clickAddLayerFromDefinition", it verifies if the document in context is associated with a layer
-	definition. If so, it installs a "click" event handler on the element. When the element is clicked,
-	the map is added with a new layer based on the layer definition found in the context document.
-	If the document is not associated with any layer definition, then the element with the class
-	"n2s_clickAddLayerFromDefinition" is removed.</li>
+<li><b>n2s_clickAddLayerFromDefinition</b> : When the Show Service detects an element with the class
+"n2s_clickAddLayerFromDefinition", it verifies if the document in context is associated with a layer
+definition. If so, it installs a "click" event handler on the element. When the element is clicked,
+the map is added with a new layer based on the layer definition found in the context document.
+If the document is not associated with any layer definition, then the element with the class
+"n2s_clickAddLayerFromDefinition" is removed.</li>
 	
-	<li><b>n2s_clickDelete</b> : When the Show Service detects an element with the class
-	"n2s_clickDelete", it installs a "click" event handler on the element. When the element is clicked,
-	the process to delete the context document is initiated.</li>
+<li><b>n2s_clickDelete</b> : When the Show Service detects an element with the class
+"n2s_clickDelete", it installs a "click" event handler on the element. When the element is clicked,
+the process to delete the context document is initiated.</li>
 	
-	<li><b>n2s_clickEdit</b> : When the Show Service detects an element with the class
-	"n2s_clickEdit", it installs a "click" event handler on the element. When the element is clicked,
-	an edit session associated with the context document is initiated.</li>
+<li><b>n2s_clickEdit</b> : When the Show Service detects an element with the class
+"n2s_clickEdit", it installs a "click" event handler on the element. When the element is clicked,
+an edit session associated with the context document is initiated.</li>
 	
-	<li><b>n2s_clickFindGeometryOnMap</b> : When the Show Service detects an element with the class
-	"n2s_clickFindGeometryOnMap", it verifies if the document in context is associated with a geometry.
-	If so, it installs a "click" event handler on the element. When the element is clicked, the map
-	is centred on the geometry. If the document is not associated with any geometry, then the element
-	with the class "n2s_clickFindGeometryOnMap" is removed.</li>
+<li><b>n2s_clickFindGeometryOnMap</b> : When the Show Service detects an element with the class
+"n2s_clickFindGeometryOnMap", it verifies if the document in context is associated with a geometry.
+If so, it installs a "click" event handler on the element. When the element is clicked, the map
+is centred on the geometry. If the document is not associated with any geometry, then the element
+with the class "n2s_clickFindGeometryOnMap" is removed.</li>
 	
-	<li><b>n2s_clickLogin</b> : When the Show Service detects an element with the class
-	"n2s_clickLogin", it installs a click listener on the associated element. When the element
-	is clicked, the login form is shown.</li>
+<li><b>n2s_clickLogin</b> : When the Show Service detects an element with the class
+"n2s_clickLogin", it installs a click listener on the associated element. When the element
+is clicked, the login form is shown.</li>
 	
-	<li><b>n2s_clickMapEdit</b> : When the Show Service detects an element with the class
-	"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
-	is clicked, if a map is shown, it is changed into edit mode.</li>
+<li><b>n2s_clickMapEdit</b> : When the Show Service detects an element with the class
+"n2s_clickMapEdit", it installs a click listener on the associated element. When the element
+is clicked, if a map is shown, it is changed into edit mode.</li>
 	
-	<li><b>n2s_convertTextUrlToLink</b> : When the Show Service detects an element with the class
-	"n2s_convertTextUrlToLink", it searches all text nodes within this element for possible
-	URLs. For each found URLs, it replaces the text with an anchor element (&lt;a&gt;) with
-	a "href" attribute pointing to the URL.</li>
+<li><b>n2s_convertTextUrlToLink</b> : When the Show Service detects an element with the class
+"n2s_convertTextUrlToLink", it searches all text nodes within this element for possible
+URLs. For each found URLs, it replaces the text with an anchor element (&lt;a&gt;) with
+a "href" attribute pointing to the URL.</li>
 
-	<li><b>n2s_custom</b> : When the Show Service detects an element with the class
-	"n2s_custom", it dispatches a 'showCustom' message to find a handler to populate the
-	content of this element. When the class 'n2s_custom' is used, a number of attributes are
-	expected on the element. The attribute "nunaliit-custom" should be set to a name representing
-	the type of information that should be displayed. The optional attribute "nunaliit-document" can
-	be used to specify the context document. In the case of a schema,
-	this attribute is not necessary since the document in context is expected to be displayed.
-	Finally, the attribute "nunaliit-selector" should be used if a portion of the document to
-	be displayed must be specified. The syntax of the selector should follow that produced by
-	nunaliit2.objectSelector.</li>
+<li><b>n2s_custom</b> : When the Show Service detects an element with the class
+"n2s_custom", it dispatches a 'showCustom' message to find a handler to populate the
+content of this element. When the class 'n2s_custom' is used, a number of attributes are
+expected on the element. The attribute "nunaliit-custom" should be set to a name representing
+the type of information that should be displayed. The optional attribute "nunaliit-document" can
+be used to specify the context document. In the case of a schema,
+this attribute is not necessary since the document in context is expected to be displayed.
+Finally, the attribute "nunaliit-selector" should be used if a portion of the document to
+be displayed must be specified. The syntax of the selector should follow that produced by
+nunaliit2.objectSelector.</li>
 
-	<li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
-	instead.</li>
+<li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
+instead.</li>
 	
-	<li><b>n2s_fullDisplay</b> : A HTML element with this class must contain an attribute named
-	"nunaliit-document" which contains the identifier of a document. When the
-	Show Service detects the class "n2s_fullDisplay", it replaces the content of the element with
-	a full description of the referenced document.</li>
+<li><b>n2s_fullDisplay</b> : A HTML element with this class must contain an attribute named
+"nunaliit-document" which contains the identifier of a document. When the
+Show Service detects the class "n2s_fullDisplay", it replaces the content of the element with
+a full description of the referenced document.</li>
 
-	<li><b>n2s_handleHover</b> : When the Show Service detects an element with the class
-	"n2s_handleHover", it installs a "hover" event handler on the element. When the element is moused
-	over, an event is sent to the dispatcher informing that the context document is hovered. This generally
-	results in behaviour specific to an atlas, such as playing "hover sound" or changing the colours
-	of associated geometries on the map.</li>
+<li><b>n2s_handleHover</b> : When the Show Service detects an element with the class
+"n2s_handleHover", it installs a "hover" event handler on the element. When the element is moused
+over, an event is sent to the dispatcher informing that the context document is hovered. This generally
+results in behaviour specific to an atlas, such as playing "hover sound" or changing the colours
+of associated geometries on the map.</li>
 
-	<li><b>n2s_insertDocumentList</b> : When the Show Service detects an element with the class
-	"n2s_insertDocumentList", it empties the element and replaces its content with a list
-	of reference links according to the requested list. The list of documents displayed is
-	based on the list type and a name. The list type is specified using the attribute "nunaliit-list-type".
-	The list name is specified using the attribute "nunaliit-list-name". Optionally, the attribute
-	"nunaliit-list-live" can be specified to keep the list updating with changes in state. 
-	Here are the list types offered by Nunaliit:
-	<ul>
-		<li><b>layer</b> : When the list type is "layer", then the attribute "nunaliit-list-name" should
-		be set to a comma separated list of layer identifiers. All documents found on those layers
-		are displayed in the list.</li>
-		<li><b>schema</b> : When the list type is "schema", then the attribute "nunaliit-list-name" should
-		be set to a comma separated list of schema names. All documents associated with those
-		schemas are displayed in the list.</li>
-		<li><b>model</b> : When the list type is "model", then the attribute "nunaliit-list-name" should
-		be set to the identifier of a document model. All documents reported by the identified
-		model are displayed in the list.</li>
-	</ul></li>
+<li><b>n2s_insertDocumentList</b> : When the Show Service detects an element with the class
+"n2s_insertDocumentList", it empties the element and replaces its content with a list
+of reference links according to the requested list. The list of documents displayed is
+based on the list type and a name. The list type is specified using the attribute "nunaliit-list-type".
+The list name is specified using the attribute "nunaliit-list-name". Optionally, the attribute
+"nunaliit-list-live" can be specified to keep the list updating with changes in state. 
+Here are the list types offered by Nunaliit:
+<ul>
+<li><b>layer</b> : When the list type is "layer", then the attribute "nunaliit-list-name" should
+be set to a comma separated list of layer identifiers. All documents found on those layers
+are displayed in the list.</li>
+<li><b>schema</b> : When the list type is "schema", then the attribute "nunaliit-list-name" should
+be set to a comma separated list of schema names. All documents associated with those
+schemas are displayed in the list.</li>
+<li><b>model</b> : When the list type is "model", then the attribute "nunaliit-list-name" should
+be set to the identifier of a document model. All documents reported by the identified
+model are displayed in the list.</li>
+</ul></li>
 
-	<li><b>n2s_insertExternalMediaLink</b> : A HTML element with this class must contain an attribute named
-	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
-	with the context document. If an attachment with the given name is detected, then the element is populated 
-	with a link (&lt;a&gt; element) to reach the media file directly. This is useful for user that intend to 
-	download the media file. If the file originally uploaded to the database is available, then the original 
-	file is offered by the link. When the link element is clicked, the user is warned that the atlas is about to 
-	be exited, before following the link. This class is generally used with &lt;div&gt; tags.</li>
+<li><b>n2s_insertExternalMediaLink</b> : A HTML element with this class must contain an attribute named
+"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment associated
+with the context document. If an attachment with the given name is detected, then the element is populated 
+with a link (&lt;a&gt; element) to reach the media file directly. This is useful for user that intend to 
+download the media file. If the file originally uploaded to the database is available, then the original 
+file is offered by the link. When the link element is clicked, the user is warned that the atlas is about to 
+be exited, before following the link. This class is generally used with &lt;div&gt; tags.</li>
 
-	<li><b>n2s_insertFirstThumbnail</b> : When the Show Service detects the class "n2s_insertFirstThumbnail", 
-	it replaces the content of the element with an &lt;img&gt; tag that points to the first thumbnail
-	found within a document. If no thumbnail is available, then the element is emptied. 
-	Optionally, the attribute "nunaliit-document" can be supplied to specify which document contains the 
-	thumbnail. If "nunaliit-document" is not specified, then the document in context is used.</li>
+<li><b>n2s_insertFirstThumbnail</b> : When the Show Service detects the class "n2s_insertFirstThumbnail", 
+it replaces the content of the element with an &lt;img&gt; tag that points to the first thumbnail
+found within a document. If no thumbnail is available, then the element is emptied. 
+Optionally, the attribute "nunaliit-document" can be supplied to specify which document contains the 
+thumbnail. If "nunaliit-document" is not specified, then the document in context is used.</li>
 
-	<li><b>n2s_insertHoverSoundIcon</b> : When the Show Service detects an element with the class
-	"n2s_insertHoverSoundIcon", it verifies if the context document is associated with a hover sound. If so,
-	it appends the element with an icon looking like a speaker.
-	If the speaker icon is clicked, the hover sound is played. This is useful for environments with a touch
-	interface, where mouse hover is not generally dispatched to the atlas client.</li>
+<li><b>n2s_insertHoverSoundIcon</b> : When the Show Service detects an element with the class
+"n2s_insertHoverSoundIcon", it verifies if the context document is associated with a hover sound. If so,
+it appends the element with an icon looking like a speaker.
+If the speaker icon is clicked, the hover sound is played. This is useful for environments with a touch
+interface, where mouse hover is not generally dispatched to the atlas client.</li>
 
-	<li><b>n2s_insertLayerName</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a layer. When the
-	Show Service detects the class "n2s_insertLayerName", it replaces the content of the element with
-	the name associated with the layer.</li>
+<li><b>n2s_insertLayerName</b> : A HTML element with this class must contain only one child, which is
+a text node. The content of the text node should be the identifier for a layer. When the
+Show Service detects the class "n2s_insertLayerName", it replaces the content of the element with
+the name associated with the layer.</li>
 
-	<li><b>n2s_insertMailFormButton</b> : A HTML element with this class has its content replaced with
-	a link that opens a web mail form, when selected. The link is displayed only if the mail service
-	is configured to send web mail. The attribute 'nunaliit-label' can be added to the element to 
-	specify the text displayed by the link.</li>
+<li><b>n2s_insertMailFormButton</b> : A HTML element with this class has its content replaced with
+a link that opens a web mail form, when selected. The link is displayed only if the mail service
+is configured to send web mail. The attribute 'nunaliit-label' can be added to the element to 
+specify the text displayed by the link.</li>
 
-	<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
-	"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment 
-	associated with the document in context. When the Show Service detects the class "n2s_insertMediaView", 
-	it replaces the content of the element with an icon that represents the attachment. If a thumbnail is 
-	available, the thumbnail is used instead of the icon. Furthermore, when the icon or thumbnail is clicked 
-	by the user, the media is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be 
-	supplied to specify	which document contains the attachment. If "nunaliit-document" is not specified, then 
-	the document in context is used.</li>
+<li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
+"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment 
+associated with the document in context. When the Show Service detects the class "n2s_insertMediaView", 
+it replaces the content of the element with an icon that represents the attachment. If a thumbnail is 
+available, the thumbnail is used instead of the icon. Furthermore, when the icon or thumbnail is clicked 
+by the user, the media is displayed using a dialog. Optionally, the attribute "nunaliit-document" can be 
+supplied to specify which document contains the attachment. If "nunaliit-document" is not specified, then 
+the document in context is used.</li>
 
-	<li><b>n2s_insertModuleName</b> : The content of this HTML element is replaced with the title of
-	a module document. The module document can be specified by providing the document identifier
-	using the attribute "nunaliit-document". If the attribute "nunaliit-document" is not specified, then
-	the document in context is used.</li>
+<li><b>n2s_insertModuleName</b> : The content of this HTML element is replaced with the title of
+a module document. The module document can be specified by providing the document identifier
+using the attribute "nunaliit-document". If the attribute "nunaliit-document" is not specified, then
+the document in context is used.</li>
 	
-	<li><b>n2s_insertShowSplashPageButton</b> : A HTML element with this class has its content 
-	replaced with a link that opens the splash page, when clicked. The link is displayed only if the 
-	splash page widget is present. The attribute 'nunaliit-label' can be added to the element to 
-	specify the text displayed by the link.</li>
+<li><b>n2s_insertShowSplashPageButton</b> : A HTML element with this class has its content 
+replaced with a link that opens the splash page, when clicked. The link is displayed only if the 
+splash page widget is present. The attribute 'nunaliit-label' can be added to the element to 
+specify the text displayed by the link.</li>
 
-	<li><b>n2s_insertTime</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be a number that represents time, according to the
-	Javascript Date convention. When the Show Service detects the class "n2s_insertTime", it replaces
-	the content of the element with textual representation of the time based on the user's locale.</li>
+<li><b>n2s_insertTime</b> : A HTML element with this class must contain only one child, which is
+a text node. The content of the text node should be a number that represents time, according to the
+Javascript Date convention. When the Show Service detects the class "n2s_insertTime", it replaces
+the content of the element with textual representation of the time based on the user's locale.</li>
 
-	<li><b>n2s_insertUserName</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a database user. When the
-	Show Service detects the class "n2s_insertUserName", it replaces the content of the element with
-	the display name associated with the user.</li>
+<li><b>n2s_insertUserName</b> : A HTML element with this class must contain only one child, which is
+a text node. The content of the text node should be the identifier for a database user. When the
+Show Service detects the class "n2s_insertUserName", it replaces the content of the element with
+the display name associated with the user.</li>
 
-	<li><b>n2s_insertWidget</b> : A HTML element with this class has its content replaced with a widget.
-	The type of widget is specified by the attribute "nunaliit-widget". The configuration for the
-	widget is specified as a JSON object within the HTML element.</li>
+<li><b>n2s_insertWidget</b> : A HTML element with this class has its content replaced with a widget.
+The type of widget is specified by the attribute "nunaliit-widget". The configuration for the
+widget is specified as a JSON object within the HTML element.</li>
 	
-	<li><b>n2s_installMaxHeight</b> : When the Show Service detects an element with the class
-	"n2s_installMaxHeight", it installs a widget within the element to truncate the content
-	to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
-	which should be set to a number that represents the maximum height in pixels. This widget
-	adds a link to expand and shrink the element.</li>
+<li><b>n2s_installMaxHeight</b> : When the Show Service detects an element with the class
+"n2s_installMaxHeight", it installs a widget within the element to truncate the content
+to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
+which should be set to a number that represents the maximum height in pixels. This widget
+adds a link to expand and shrink the element.</li>
 
-	<li><b>n2s_installTiledImageClick</b> : This tranformation is specialized for documents that contain
-	tiled map resources as attachments. The HTML element with the class "n2s_installTiledImageClick"
-	should also have an attribute "nunaliit-attachment", which should be set to the directory name at the
-	root of all tiles. These tiles must all be uploaded as attachments to the context document. Finally,
-	the context document should also have an attachment called "tilemapresource.xml', which is a file
-	that conforms to the TMS (Tile Map Service). The show service installs a click handler on the element.
-	When the click handler is invoked, a display is rendered to show the tiled map.</li>
+<li><b>n2s_installTiledImageClick</b> : This tranformation is specialized for documents that contain
+tiled map resources as attachments. The HTML element with the class "n2s_installTiledImageClick"
+should also have an attribute "nunaliit-attachment", which should be set to the directory name at the
+root of all tiles. These tiles must all be uploaded as attachments to the context document. Finally,
+the context document should also have an attachment called "tilemapresource.xml', which is a file
+that conforms to the TMS (Tile Map Service). The show service installs a click handler on the element.
+When the click handler is invoked, a display is rendered to show the tiled map.</li>
 
-	<li><b>n2s_localize</b> : HTML elements that have the class n2_localize have the text child element
-	replaced by text found to translate the initial text to the language in which the page is displayed.
-	Nunaliit offers tools to define string replacements from the native English strings, to
-	any other language. If the atlas page is displayed in a language other than English, that the language
-	is supported by a translation page and that the string found as child of the element is associated with
-	a translated replacement, then that replacement is used to populate the text of the element with the
-	"n2_localize" class.</li>
+<li><b>n2s_localize</b> : HTML elements that have the class n2_localize have the text child element
+replaced by text found to translate the initial text to the language in which the page is displayed.
+Nunaliit offers tools to define string replacements from the native English strings, to
+any other language. If the atlas page is displayed in a language other than English, that the language
+is supported by a translation page and that the string found as child of the element is associated with
+a translated replacement, then that replacement is used to populate the text of the element with the
+"n2_localize" class.</li>
 
-	<li><b>n2s_preserveSpaces</b> : HTML elements that have the class n2s_preserveSpaces are modified
-	so that newline characters are respected. n2s_preserveSpaces is generally used in schema fields that are
-	accepted using a &lt;textarea&gt; tag in the "form" of the schema. This way, newline characters
-	inserted by users during document editing are displayed in other perspectives.</li>
+<li><b>n2s_preserveSpaces</b> : HTML elements that have the class n2s_preserveSpaces are modified
+so that newline characters are respected. n2s_preserveSpaces is generally used in schema fields that are
+accepted using a &lt;textarea&gt; tag in the "form" of the schema. This way, newline characters
+inserted by users during document editing are displayed in other perspectives.</li>
 
-	<li><b>n2s_referenceLink</b> : A HTML element with this class must contain only one child, which is
-	a text node. The content of the text node should be the identifier for a database document.  When the
-	Nunaliit framework detects the class "n2s_referenceLink", it replaces the content of the element with
-	a brief description of the referenced document. Furthermore, the content is clickable and when clicked,
-	a selection to this document is dispatched to the framework. In general, this results in the new
-	document becoming the focus of the atlas.</li>
+<li><b>n2s_referenceLink</b> : A HTML element with this class must contain only one child, which is
+a text node. The content of the text node should be the identifier for a database document.  When the
+Nunaliit framework detects the class "n2s_referenceLink", it replaces the content of the element with
+a brief description of the referenced document. Furthermore, the content is clickable and when clicked,
+a selection to this document is dispatched to the framework. In general, this results in the new
+document becoming the focus of the atlas.</li>
 
-	<li><b>n2s_select</b> : A HTML element containing this class must also have an attribute named "n2-choice".
-	When the show service detects this situation, it finds all children of the original element with a class
-	"n2s_choice". All the children are removed except for a child that has a matching "n2-choice" attribute.
-	Finally, the show service removes the child associated with the class "n2s_choiceDefault", unless no
-	matching choice was found. This is useful for creating a portion of HTML where only one of multiple
-	possible children is desired.</li>
+<li><b>n2s_select</b> : A HTML element containing this class must also have an attribute named "n2-choice".
+When the show service detects this situation, it finds all children of the original element with a class
+"n2s_choice". All the children are removed except for a child that has a matching "n2-choice" attribute.
+Finally, the show service removes the child associated with the class "n2s_choiceDefault", unless no
+matching choice was found. This is useful for creating a portion of HTML where only one of multiple
+possible children is desired.</li>
 
-	<li><b>n2s_userEvents</b> : A HTML element containing this class is linked to the context document.
-	From this point on, when a user mouses over the element, the "userFocusOn" event is dispatched within
-	Nunaliit. Similarly, when a user clicks on the element, the "userSelect" event is dispatched. Finally,
-	when the user intention changes within Nunaliit, the classes "nunaliit_hovered", "nunaliit_selected"
-	and "nunaliit_found" are added, or removed, from the HTML element, following the user's intention.
-	Optional attributes "nunaliit-disable-click" and "nunaliit-disable-hover" can be set to "true" to prevent
-	the appropriate events from being dispatched.</li>
+<li><b>n2s_userEvents</b> : A HTML element containing this class is linked to the context document.
+From this point on, when a user mouses over the element, the "userFocusOn" event is dispatched within
+Nunaliit. Similarly, when a user clicks on the element, the "userSelect" event is dispatched. Finally,
+when the user intention changes within Nunaliit, the classes "nunaliit_hovered", "nunaliit_selected"
+and "nunaliit_found" are added, or removed, from the HTML element, following the user's intention.
+Optional attributes "nunaliit-disable-click" and "nunaliit-disable-hover" can be set to "true" to prevent
+the appropriate events from being dispatched.</li>
 
-	<li><b>n2s_wikiTransform</b> : A HTML element containing this class is expected to contain text
-	with Wiki markup. When the Show Service detects this element, the text is converted to HTML using
-	the wiki markup processor. The content of the original element is replaced with the HTML
-	markup.</li>
+<li><b>n2s_wikiTransform</b> : A HTML element containing this class is expected to contain text
+with Wiki markup. When the Show Service detects this element, the text is converted to HTML using
+the wiki markup processor. The content of the original element is replaced with the HTML
+markup.</li>
 </ul>
 </p>
 <!-- .................................................................. -->
@@ -3364,35 +3366,33 @@ navigation documents</a>.</p>
 associated with an object structure, the navigation structure. The navigation structure
 contains three attributes:
 <ul>
-	<li><b>nunaliit_type</b>: (Compulsory String) Must be set with a string that contains "navigation".</li>
-	<li><b>title</b>: (Compulsory String or Localized String) The title attribute can either be a string 
-	that contains the title of the entire atlas, or a localized string structure.</li>
-	<li><b>items</b>: (Compulsory Array) An array of objects, where each object represents a navigation item.</li>
+<li><b>nunaliit_type</b>: (Compulsory String) Must be set with a string that contains "navigation".</li>
+<li><b>title</b>: (Compulsory String or Localized String) The title attribute can either be a string 
+that contains the title of the entire atlas, or a localized string structure.</li>
+<li><b>items</b>: (Compulsory Array) An array of objects, where each object represents a navigation item.</li>
 </ul> 
 </p>
 
 <p>Each navigation item is a JSON object that contains some of these attributes:
 <ul>
-	<li><b>title</b>: (Compulsory String or Localized String) The title attribute can either be a string that contains the title
-	of the module (item), or a localized string structure.</li>
-	<li><b>href</b>: (Optional String) Full URL associated with the item. Either "href" or "module" must
-	be specified, but not both. When this item is selected, the full URL is used to jump to the new
-	"page".</li>
-	<li><b>module</b>: (Optional String) Module identifier associated with the item. Either "href" or "module" must
-	be specified, but not both. When this item is selected, a new URL is computed and used to find the
-	new "page". The new URL is computed by taking the current URL and replacing the "module" parameter to
-	the value of the module identifier.</li>
-	<li><b>items</b>: (Optional Array) An array of navigation items. These items are sub-items
-	to the one being defined.</li>
+<li><b>title</b>: (Compulsory String or Localized String) The title attribute can either be a string that contains the title of the module (item), or a localized string structure.</li>
+<li><b>href</b>: (Optional String) Full URL associated with the item. Either "href" or "module" must
+be specified, but not both. When this item is selected, the full URL is used to jump to the new "page".</li>
+<li><b>module</b>: (Optional String) Module identifier associated with the item. Either "href" or "module" must
+be specified, but not both. When this item is selected, a new URL is computed and used to find the
+new "page". The new URL is computed by taking the current URL and replacing the "module" parameter to
+the value of the module identifier.</li>
+<li><b>items</b>: (Optional Array) An array of navigation items. These items are sub-items
+to the one being defined.</li>
 </ul> 
 </p>
 
 <p>The navigation document used by an atlas can be specified in two manners:
-	<ol>
-		<li>By specifying the navigation document identifier in the URL by using the parameter "navigation".</li>
-		<li>By specifying the navigation document identifier in the custom service using the option 
-		"defaultNavigationIdentifier".</li>
-	</ol>
+<ol>
+<li>By specifying the navigation document identifier in the URL by using the parameter "navigation".</li>
+<li>By specifying the navigation document identifier in the custom service using the option 
+"defaultNavigationIdentifier".</li>
+</ol>
 </p>
 
 <!-- .................................................................. -->
@@ -3511,43 +3511,43 @@ added to user documents. The following JSON structure is an example for a user d
 </p>
 
 <p>Some of the attributes found in the user document are specific to the Nunaliit framework:
-	<ul>
-		<li><b>display</b> : This attribute is a string that contains the name of the user. 
-		This is the string that should be displayed when a user is reported in Nunaliit.</li>
+<ul>
+<li><b>display</b> : This attribute is a string that contains the name of the user. 
+This is the string that should be displayed when a user is reported in Nunaliit.</li>
+	
+<li><b>nunaliit_emails</b> and <b>nunaliit_validated_emails</b> : These attributes are an 
+arrays of strings. Each string in the arrays represent an e-mail address associated with 
+the user. These addresses can be used by the Nunaliit platform to inform the user via e-mail. 
+The addresses stored in the array named "nunaliit_emails" are addresses provided by the user. 
+The addresses found in the "nunaliit_validated_emails" are the ones that have been verified 
+by the framework. This list can not be edited by the user.</li>
 		
-		<li><b>nunaliit_emails</b> and <b>nunaliit_validated_emails</b> : These attributes are an 
-		arrays of strings. Each string in the arrays represent an e-mail address associated with 
-		the user. These addresses can be used by the Nunaliit platform to inform the user via e-mail. 
-		The addresses stored in the array named "nunaliit_emails" are addresses provided by the user. 
-		The addresses found in the "nunaliit_validated_emails" are the ones that have been verified 
-		by the framework. This list can not be edited by the user.</li>
+<li><b>nunaliit_options</b> : This attribute is covered later in this section.</li>
 		
-		<li><b>nunaliit_options</b> : This attribute is covered later in this section.</li>
+<li><b>nunaliit_accepted_user_agreements</b> : This attribute is used to keep track of
+which atlases a user has accepted a user agreement. It also keeps track of the content of
+the user agreement that the user actually agreed to.</li>
 		
-		<li><b>nunaliit_accepted_user_agreements</b> : This attribute is used to keep track of
-		which atlases a user has accepted a user agreement. It also keeps track of the content of
-		the user agreement that the user actually agreed to.</li>
+<li><b>nunaliit_answers</b> : This attribute keeps trask, on a per-atlas basis, of the answers
+given during the user questionnaire. The user questionnaire is an optional feature where users
+are asked questions the first time they authenticate with the atlas.</li>
 		
-		<li><b>nunaliit_answers</b> : This attribute keeps trask, on a per-atlas basis, of the answers
-		given during the user questionnaire. The user questionnaire is an optional feature where users
-		are asked questions the first time they authenticate with the atlas.</li>
-		
-		<li><b>nunaliit_atlases</b> : This attribute keeps track of which atlas instance a user has
-		authenticated with.</li>
-	</ul> 
+<li><b>nunaliit_atlases</b> : This attribute keeps track of which atlas instance a user has
+authenticated with.</li>
+</ul> 
 </p>
 
 <p>The <b>nunaliit_options</b> attribute is a JSON object that contains various fields:
 <ul>
-	<li><b>vetterNotificationDaily</b>: If this option is set (true) and that the user
-	is a vetter (see "vetter" role), then this user is sent a daily e-mail that lists
-	the outstanding files waiting for approval. If this option is not specified, Nunaliit
-	assumes that it is not set (false).</li>
+<li><b>vetterNotificationDaily</b>: If this option is set (true) and that the user
+is a vetter (see "vetter" role), then this user is sent a daily e-mail that lists
+the outstanding files waiting for approval. If this option is not specified, Nunaliit
+assumes that it is not set (false).</li>
 
-	<li><b>vetterNotificationInstant</b>: If this option is set (true) and that the user
-	is a vetter (see "vetter" role), then this user is sent a e-mail each time a new file
-	is uploaded, notifying the user that an approval action is required. If this option
-	is not specified, Nunaliit assumes that it is set (true).</li>
+<li><b>vetterNotificationInstant</b>: If this option is set (true) and that the user
+is a vetter (see "vetter" role), then this user is sent a e-mail each time a new file
+is uploaded, notifying the user that an approval action is required. If this option
+is not specified, Nunaliit assumes that it is set (true).</li>
 </ul>
 </p>
 
@@ -3562,36 +3562,36 @@ database, the CouchDb _users database.</p>
 each string contains a role assigned to that user. The roles used by Nunaliit to
 control access are:
 <ul>
-	<li><b>_admin</b>: This is a role defined by CouchDb. This role allows a
-	user to create new databases and delete them. It also allows a user to make
-	any modification to any database.</li>
+<li><b>_admin</b>: This is a role defined by CouchDb. This role allows a
+user to create new databases and delete them. It also allows a user to make
+any modification to any database.</li>
 
-	<li><b>administrator</b>: This role allows a user to modify the roles
-	associated to other users. This role should be given to any user that
-	manages a set of atlas on a server.</li>
+<li><b>administrator</b>: This role allows a user to modify the roles
+associated to other users. This role should be given to any user that
+manages a set of atlas on a server.</li>
 
-	<li><b>&lt;atlas&gt;_administrator</b>: This role is an "atlas role" given to
-	a user that is ultimately responsible for the atlas: the Atlas Administrator.
-	An Atlas Administrator is allowed to create, modify and delete and documents
-	located on the associated atlas. The Atlas Administrator is also allowed to view
-	all user documents and, add or remove "atlas roles" to other users. An atlas role 
-	is depicted by a name that begins with the atlas name, followed by an underscore
-	and the specific role.</li>
+<li><b>&lt;atlas&gt;_administrator</b>: This role is an "atlas role" given to
+a user that is ultimately responsible for the atlas: the Atlas Administrator.
+An Atlas Administrator is allowed to create, modify and delete and documents
+located on the associated atlas. The Atlas Administrator is also allowed to view
+all user documents and, add or remove "atlas roles" to other users. An atlas role 
+is depicted by a name that begins with the atlas name, followed by an underscore
+and the specific role.</li>
 
-	<li><b>&lt;atlas&gt;_vetter</b>: This role is associated to an atlas and defines
-	users that are "Atlas Vetter". An Atlas Vetter is allowed to approve or deny files
-	that were uploaded to the atlas. Until a file is approved, it is not accessible
-	for viewing by other users.</li>
+<li><b>&lt;atlas&gt;_vetter</b>: This role is associated to an atlas and defines
+users that are "Atlas Vetter". An Atlas Vetter is allowed to approve or deny files
+that were uploaded to the atlas. Until a file is approved, it is not accessible
+for viewing by other users.</li>
 
-	<li><b>&lt;atlas&gt;_layer_&lt;name&gt;</b>: This atlas role should be given
-	to a user that manages a layer. Documents are associated to a layer via the
-	"nunaliit_layers" attribute. A document associated with a layer can not be modified or
-	deleted unless the user manages this layer. The only exception is the "public"
-	layer, which does not require a manager.</li>
+<li><b>&lt;atlas&gt;_layer_&lt;name&gt;</b>: This atlas role should be given
+to a user that manages a layer. Documents are associated to a layer via the
+"nunaliit_layers" attribute. A document associated with a layer can not be modified or
+deleted unless the user manages this layer. The only exception is the "public"
+layer, which does not require a manager.</li>
 
-	<li><b>&lt;atlas&gt;_user</b>: This atlas role should be given to "Atlas Users" and
-	is useful only for a "locked-down" atlas. A locked-down atlas restricts the creation
-	of new documents to Atlas Users.</li>
+<li><b>&lt;atlas&gt;_user</b>: This atlas role should be given to "Atlas Users" and
+is useful only for a "locked-down" atlas. A locked-down atlas restricts the creation
+of new documents to Atlas Users.</li>
 </ul>
 </p>
 
@@ -3612,21 +3612,20 @@ updating of documents. Therefore, the models defined in a module could be referr
 
 <p>Document models come in four general categories:
 <ul>
-	<li><b>Data Sources</b> : Data sources are models that obtain documents from external
-	entities. For example, a couchDbDataSource fetches documents from a back end CouchDb
-	database.</li>
+<li><b>Data Sources</b> : Data sources are models that obtain documents from external
+entities. For example, a couchDbDataSource fetches documents from a back end CouchDb database.</li>
 
-	<li><b>Filters</b> : Filters are models that connect to other models and restrict the
-	list of reported document based on a filter algorithm. As filters are dependent on
-	the state of another model, their configuration usually requires a "source model", which
-	specifies the identifier of the model to provide a state (document set).</li>
+<li><b>Filters</b> : Filters are models that connect to other models and restrict the
+list of reported document based on a filter algorithm. As filters are dependent on
+the state of another model, their configuration usually requires a "source model", which
+specifies the identifier of the model to provide a state (document set).</li>
 
-	<li><b>Transforms</b> : Transforms are models that connect to other models and makes 
-	modifications to the observed documents. These modifications are then visible to
-	obervers of the tranforms.</li>
+<li><b>Transforms</b> : Transforms are models that connect to other models and makes 
+modifications to the observed documents. These modifications are then visible to
+obervers of the tranforms.</li>
 
-	<li><b>Utilities</b> : Some models do not fall in the other categories and perform specialized
-	operations. These models can be referred to as utlity models.</li>
+<li><b>Utilities</b> : Some models do not fall in the other categories and perform specialized
+operations. These models can be referred to as utlity models.</li>
 </ul>
 </p>
 
@@ -3683,9 +3682,9 @@ an array called "models". Here is an excerpt of a module document specifying mod
 <p>Within the "models" array, a number of configuration objects are inserted, one for each
 model defined within the module. Each object defining a model must include the following attributes:
 <ul>
-	<li><b>modelType</b> : Required string. Type of model being defined.</li>
-	<li><b>modelId</b> : Required string. Identifier used to distinguish this model from all
-	others defined in the same module.</li>
+<li><b>modelType</b> : Required string. Type of model being defined.</li>
+<li><b>modelId</b> : Required string. Identifier used to distinguish this model from all
+others defined in the same module.</li>
 </ul>
 </p>
 
@@ -3790,11 +3789,11 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "timeFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
-	<li><b>range</b> : Optional string. Defines the range that the time filter operates over.</li>
+<li><b>modelType</b> : Required string that must be set to "timeFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>range</b> : Optional string. Defines the range that the time filter operates over.</li>
 </ul>
 </p>
 
@@ -3826,10 +3825,10 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "noTimeFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>modelType</b> : Required string that must be set to "noTimeFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
 </ul>
 </p>
 
@@ -3857,14 +3856,14 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
-	<li><b>schemaName</b> : Optional string. This is the name of a schema. Documents associated with 
-	this schema are allowed through the filter.</li>
-	<li><b>schemaNames</b> : Optional array of strings. Each string in the array is a schema name.
-	Documents associated with these schemas are allowed through the filter.</li>
+<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>schemaName</b> : Optional string. This is the name of a schema. Documents associated with 
+this schema are allowed through the filter.</li>
+<li><b>schemaNames</b> : Optional array of strings. Each string in the array is a schema name.
+Documents associated with these schemas are allowed through the filter.</li>
 </ul>
 </p>
 
@@ -3895,13 +3894,13 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
-	<li><b>reference</b> : Optional string. This is the identifier for a document.</li>
-	<li><b>references</b> : Optional array of strings. Each string in the array is a document
-	identifier.</li>
+<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>reference</b> : Optional string. This is the identifier for a document.</li>
+<li><b>references</b> : Optional array of strings. Each string in the array is a document
+identifier.</li>
 </ul>
 </p>
 
@@ -3932,12 +3931,12 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "singleDocumentFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
-	<li><b>selectedDocId</b> : Optional string. This is the identifier of the document that is
-	allowed through the filter.</li>
+<li><b>modelType</b> : Required string that must be set to "singleDocumentFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>selectedDocId</b> : Optional string. This is the identifier of the document that is
+allowed through the filter.</li>
 </ul>
 </p>
 
@@ -3970,10 +3969,10 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "layerFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>modelType</b> : Required string that must be set to "layerFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
 </ul>
 </p>
 
@@ -4000,10 +3999,10 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "documentFilterByCreator"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>modelType</b> : Required string that must be set to "documentFilterByCreator"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
 </ul>
 </p>
 
@@ -4030,12 +4029,12 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
-	<li><b>condition</b> : Optional string. This string is parsed and a condition is generated from it. </li>
-	<li><b>useBuiltInFunction</b> : Optional string. Name of a built-in function.</li>
+<li><b>modelType</b> : Required string that must be set to "schemaFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>condition</b> : Optional string. This string is parsed and a condition is generated from it. </li>
+<li><b>useBuiltInFunction</b> : Optional string. Name of a built-in function.</li>
 </ul>
 </p>
 
@@ -4048,11 +4047,11 @@ it is filtered out.</p>
 <p>If the filter is configured with "useBuiltInFunction", then the specified built-in function is
 used for testing each document. The possible built-in funcitons are:
 <ul>
-	<li><b>all</b> : All documents are allowed</li>
-	<li><b>none</b> : All documents are filtered out</li>
-	<li><b>withDates</b> : All documents that contain a date structure are allowed</li>
-	<li><b>withoutDates</b> : All documents that contain a date structure are filtered out</li>
-	<li><b>withoutGeometry</b> : All documents that contain a geometry structure are filtered out</li>
+<li><b>all</b> : All documents are allowed</li>
+<li><b>none</b> : All documents are filtered out</li>
+<li><b>withDates</b> : All documents that contain a date structure are allowed</li>
+<li><b>withoutDates</b> : All documents that contain a date structure are filtered out</li>
+<li><b>withoutGeometry</b> : All documents that contain a geometry structure are filtered out</li>
 </ul>
 </p>
 
@@ -4082,11 +4081,11 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "timeTransform"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelId</b> : Required string. Identifier of the model that the transform observes</li>
-	<li><b>range</b> : Optional string. Defines the range that the time transform operates over.</li>
+<li><b>modelType</b> : Required string that must be set to "timeTransform"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the transform observes</li>
+<li><b>range</b> : Optional string. Defines the range that the time transform operates over.</li>
 </ul>
 </p>
 
@@ -4113,13 +4112,13 @@ The work performed by the time transform is stored in a special attribute on the
 
 <p>The information found in the _n2TimeTransform object is explained here:
 <ul>
-	<li><b>intersects</b> : Boolean. Set to true if any of the date structures intersects with the
-	model's time interval. Otherwise, false.</li>
-	<li><b>intervalSize</b> : Number. The size of the interval reported by the date structures found
-	in the document.</li>
-	<li><b>intersectionSize</b> : Number. The size of the inersection between the time interval reported
-	by the document and the one examined by the time transform.</li>
-	<li><b>filterIntervalSize</b> : Number. The size of the interval examined by the transform model.</li>
+<li><b>intersects</b> : Boolean. Set to true if any of the date structures intersects with the
+model's time interval. Otherwise, false.</li>
+<li><b>intervalSize</b> : Number. The size of the interval reported by the date structures found
+in the document.</li>
+<li><b>intersectionSize</b> : Number. The size of the inersection between the time interval reported
+by the document and the one examined by the time transform.</li>
+<li><b>filterIntervalSize</b> : Number. The size of the interval examined by the transform model.</li>
 </ul>
 </p>
 
@@ -4145,11 +4144,11 @@ is an example of a configuration object:
 
 <p>Here is an explanation of the configuration attributes:
 <ul>
-	<li><b>modelType</b> : Required string that must be set to "union"</li>
-	<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
-	distinguishes this model from other ones</li>
-	<li><b>sourceModelIds</b> : Required array of strings. Identifiers of the models that the 
-	union model observes</li>
+<li><b>modelType</b> : Required string that must be set to "union"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelIds</b> : Required array of strings. Identifiers of the models that the 
+union model observes</li>
 </ul>
 </p>
 
@@ -4229,11 +4228,11 @@ by the user, the process of creating a new document is initiated.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>widgetType</b> : This is a required attribute and must be set to the string "createDocument"</li>
-	
-	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
-	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
-	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
+<li><b>widgetType</b> : This is a required attribute and must be set to the string "createDocument"</li>
+
+<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
+create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
+is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
 </ul>
 </p>
 
@@ -4256,42 +4255,42 @@ by the user, the process of creating a new document based on the configured sche
 
 <p>Here is an example for the configuration object required for this widget:
 <pre>
-	{
-		"widgetType": "createDocumentFromSchema"
-		,"schemaName": "demo_doc"
-		,"showAsLink": false
-		,"label": "Create a Demo Doc"
-	}
+{
+	"widgetType": "createDocumentFromSchema"
+	,"schemaName": "demo_doc"
+	,"showAsLink": false
+	,"label": "Create a Demo Doc"
+}
 </pre>
 </p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>widgetType</b> : This is a required attribute and must be set to the string 
-	"createDocumentFromSchema"</li>
+<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+"createDocumentFromSchema"</li>
 
-	<li><b>schemaName</b> : This is an required string attribute. This is the name of the schema
-	that should be used to create a new document.</li>
+<li><b>schemaName</b> : This is an required string attribute. This is the name of the schema
+that should be used to create a new document.</li>
 	
-	<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
-	create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
-	is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
+<li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
+create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
+is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
 
-	<li><b>label</b> : This is an optional string attribute. If provided, the label for the link will be
-        set to the provided label string. </li>
+<li><b>label</b> : This is an optional string attribute. If provided, the label for the link will be
+set to the provided label string. </li>
 </ul>
 </p>
 
 <p>If you wish to have this widget displayed in the module title bar, then the following
 configuration should be used:
 <pre>
-	{
-		"widgetType": "createDocumentFromSchema"
-		,"schemaName": "demo_doc"
-		,"containerClass": "nunaliit_module_title"
-		,"showAsLink": true
-		,"label": "Create a Demo Doc"
-	}
+{
+	"widgetType": "createDocumentFromSchema"
+	,"schemaName": "demo_doc"
+	,"containerClass": "nunaliit_module_title"
+	,"showAsLink": true
+	,"label": "Create a Demo Doc"
+}
 </pre>
 </p>
 
@@ -4303,11 +4302,11 @@ contains a set of documents and the widget enables a user to select one of them.
 
 <p>This widget requires two document models to operate correctly:
 <ol>
-	<li><b>list model</b> : a document model used to establish the list used in the
-	drop-down</li>
+<li><b>list model</b> : a document model used to establish the list used in the
+drop-down</li>
 
-	<li><b>single document filter</b> : a filter for a single document. Usually, an 
-	instance of <a href="#atlas_model_singleDocumentFilter">single document filter</a></li>
+<li><b>single document filter</b> : a filter for a single document. Usually, an 
+instance of <a href="#atlas_model_singleDocumentFilter">single document filter</a></li>
 </ol>
 </p>
 
@@ -4328,31 +4327,30 @@ contains a set of documents and the widget enables a user to select one of them.
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>widgetType</b> : This is a required attribute and must be set to the string 
-	"documentSelector"</li>
+<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+"documentSelector"</li>
 
-	<li><b>label</b> : This is an optional localized string attribute. This is the label
-	used on the first drop-down option. This option is used when no document is selected.</li>
+<li><b>label</b> : This is an optional localized string attribute. This is the label
+used on the first drop-down option. This option is used when no document is selected.</li>
 
-	<li><b>filterModelId</b> : This is a required string attribute. This is the identifier for
-	a <a href="#atlas_model_singleDocumentFilter">single document filter</a>, or another
-	model that behaves similarly.</li>
+<li><b>filterModelId</b> : This is a required string attribute. This is the identifier for
+a <a href="#atlas_model_singleDocumentFilter">single document filter</a>, or another
+model that behaves similarly.</li>
 
-	<li><b>filterParameterId</b> : This is an optional string attribute. If provided, it specifies
-	the name of the model parameter used to set the selected document identifier. If not specified,
-	it is assumed to be 'selectedDocumentId', since this is the parameter name used by the
-	<a href="#atlas_model_singleDocumentFilter">single document filter</a>.</li>
+<li><b>filterParameterId</b> : This is an optional string attribute. If provided, it specifies
+the name of the model parameter used to set the selected document identifier. If not specified,
+it is assumed to be 'selectedDocumentId', since this is the parameter name used by the
+<a href="#atlas_model_singleDocumentFilter">single document filter</a>.</li>
+<li><b>listModelId</b> : This is a required string attribute. This is the identifier for
+a document model. The drop-down list is built from the documents observed from this
+model. For each document reported by this model, an entry is added to the drop-down list.
+The list is updated with changes observed in this model.</li>
 
-	<li><b>listModelId</b> : This is a required string attribute. This is the identifier for
-	a document model. The drop-down list is built from the documents observed from this
-	model. For each document reported by this model, an entry is added to the drop-down list.
-	The list is updated with changes observed in this model.</li>
-
-	<li><b>listLabelSelectors</b> : This is an optional array of strings. Each string represents
-	an object selector. Selectors are tested in declared order against each document used to 
-	create the list. The first valid value obtained from the selectors is used as text in the
-	list to represent the document. If selectors are ommitted, or if a valid value can not be
-	derived in this process, then the brief is used to represent the document in the list.</li>
+<li><b>listLabelSelectors</b> : This is an optional array of strings. Each string represents
+an object selector. Selectors are tested in declared order against each document used to 
+create the list. The first valid value obtained from the selectors is used as text in the
+list to represent the document. If selectors are ommitted, or if a valid value can not be
+derived in this process, then the brief is used to represent the document in the list.</li>
 </ul>
 </p>
 
@@ -4459,9 +4457,9 @@ widget are in use:
 <p>The configuration object for defining a CouchDbSelector widget can contain the following
 attributes:
 <ul>
-	<li><b>widgetType</b> : Required string. Must be set to "couchDbSelector"</li>
-	<li><b>sourceModelId</b> : Required string. Must be set to the identifier for
-	a CouchDbDataSource model.</li>
+<li><b>widgetType</b> : Required string. Must be set to "couchDbSelector"</li>
+<li><b>sourceModelId</b> : Required string. Must be set to the identifier for
+a CouchDbDataSource model.</li>
 </ul>
 </p>
 
@@ -4472,9 +4470,9 @@ attributes:
 description, in use by a canvas. For a legend widget to work properly, three details must
 be configured appropriately:
 <ol>
-	<li>The legend widget must be defined in the module's widget definitions</li>
-	<li>The associated canvas must be named</li>
-	<li>The styles to be displayed in the legend must have a label assigned.</li>
+<li>The legend widget must be defined in the module's widget definitions</li>
+<li>The associated canvas must be named</li>
+<li>The styles to be displayed in the legend must have a label assigned.</li>
 </ol>
 </p>
 
@@ -4564,7 +4562,7 @@ insert a navigation bar anywhere in the module.</p>
 
 <p>The configuration object for a navigation widget can contain the following attribute:
 <ul>
-	<li><b>widgetType</b> : Required string. Must be set to "navigation"</li>
+<li><b>widgetType</b> : Required string. Must be set to "navigation"</li>
 </ul>
 </p>
 
@@ -4588,10 +4586,10 @@ where a large amount of data needs to be loaded.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>widgetType</b> : Required string. This is must be set to "wait"</li>
-	
-	<li><b>showNames</b> : Optional boolean. If set, the widget displays the names of
-	the tasks waiting for completion.</li>
+<li><b>widgetType</b> : Required string. This is must be set to "wait"</li>
+
+<li><b>showNames</b> : Optional boolean. If set, the widget displays the names of
+the tasks waiting for completion.</li>
 </ul>
 </p>
 
@@ -4602,9 +4600,9 @@ where a large amount of data needs to be loaded.</p>
 to enable a user to select one of the polar stereographic projections used in a module. When specifying 
 this widget, the graphic is displayed only if a number of conditions are met:
 <ol>
-	<li>Multiple base layers must be specified in the map</li>
-	<li>Each base layer must specify a different projection</li>
-	<li>Each base layer must specify a polar stereographic projection</li>
+<li>Multiple base layers must be specified in the map</li>
+<li>Each base layer must specify a different projection</li>
+<li>Each base layer must specify a polar stereographic projection</li>
 </ol>
 </p>
 
@@ -4620,14 +4618,14 @@ this widget, the graphic is displayed only if a number of conditions are met:
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>widgetType</b> : This is a required attribute and must be set to the string 
-	"polarStereographicProjectionSelector"</li>
+<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+"polarStereographicProjectionSelector"</li>
 	
-	<li><b>imageLocation</b> : This is an optional string attribute. If set, it specifies the relative
-	path to the image used to represent the arctic.</li>
+<li><b>imageLocation</b> : This is an optional string attribute. If set, it specifies the relative
+path to the image used to represent the arctic.</li>
 	
-	<li><b>imageRotation</b> : This is an optional numbaer attribute. If set, it specifies the angle,
-	in degrees, to the prime meridian in the image.</li>
+<li><b>imageRotation</b> : This is an optional numbaer attribute. If set, it specifies the angle,
+in degrees, to the prime meridian in the image.</li>
 </ul>
 </p>
 
@@ -4743,9 +4741,9 @@ the map.</p>
 <p>The configuration object for defining a timeTransformToMapAndControlBridge widget can contain 
 the following attributes:
 <ul>
-	<li><b>widgetType</b> : Required string. Must be set to "timeTransformToMapAndControlBridge"</li>
-	<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the associated
-	time transform model.</li>
+<li><b>widgetType</b> : Required string. Must be set to "timeTransformToMapAndControlBridge"</li>
+<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the associated
+time transform model.</li>
 </ul>
 </p>
 
@@ -4866,9 +4864,8 @@ control the features displayed on a map:
 <p>The configuration object for defining a modelToMapAndControlBridge widget can contain 
 the following attributes:
 <ul>
-	<li><b>widgetType</b> : Required string. Must be set to "modelToMapAndControlBridge"</li>
-	<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the source
-	model.</li>
+<li><b>widgetType</b> : Required string. Must be set to "modelToMapAndControlBridge"</li>
+<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the source model.</li>
 </ul>
 </p>
 
@@ -4894,11 +4891,11 @@ object in the "widgets" array of the module document, as shown here:
 
 <p>Here is an explanation of the attributes found in the layer selection configuration object:
 <ul>
-	<li><b>widgetType</b> : Required string that must be set to 'layerSelectionWidget'.</li>
-	<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
-	layer filter model.</li>
-	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
-	widget should be displayed.</li>
+<li><b>widgetType</b> : Required string that must be set to 'layerSelectionWidget'.</li>
+<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+layer filter model.</li>
+<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+widget should be displayed.</li>
 </ul>
 </p>
 
@@ -4940,15 +4937,15 @@ demonstrates how the single filter selection widget can be used with one of thos
 
 <p>Here is an explanation of the attributes found in the layer selection configuration object:
 <ul>
-	<li><b>widgetType</b> : Required string that must be set to 'singleFilterSelectionWidget'.</li>
-	<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
-	controlled document filter model.</li>
-	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
-	widget should be displayed.</li>
-	<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
-	select all choices.</li>
-	<li><b>noChoiceLabel</b> : Optional string. Specifies the label that should be used to
-	deselect all choices.</li>
+<li><b>widgetType</b> : Required string that must be set to 'singleFilterSelectionWidget'.</li>
+<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+controlled document filter model.</li>
+<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+widget should be displayed.</li>
+<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
+select all choices.</li>
+<li><b>noChoiceLabel</b> : Optional string. Specifies the label that should be used to
+deselect all choices.</li>
 </ul>
 </p>
 
@@ -4990,13 +4987,13 @@ demonstrates how the multiple filter selection widget can be used with one of th
 
 <p>Here is an explanation of the attributes found in the layer selection configuration object:
 <ul>
-	<li><b>widgetType</b> : Required string that must be set to 'singleFilterSelectionWidget'.</li>
-	<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
-	controlled document filter model.</li>
-	<li><b>containerClass</b> : Optional string. Specified the class of the element where the
-	widget should be displayed.</li>
-	<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
-	select all choices.</li>
+<li><b>widgetType</b> : Required string that must be set to 'singleFilterSelectionWidget'.</li>
+<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+controlled document filter model.</li>
+<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+widget should be displayed.</li>
+<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
+select all choices.</li>
 </ul>
 </p>
 
@@ -5037,26 +5034,26 @@ object in the "widgets" array of the module document, as shown here:
 
 <p>Here is an explanation of the attributes found in the splash page configurtion object:
 <ul>
-	<li>widgetType : Required string that must be set to 'splashPage'.</li>
-	<li>title : Optional string that specifies the title of the splash dialog. If not
-	set, defaults to "Welcome". This can be a localized string or a regular string.</li>
-	<li>dialogWidth : Optional number. It specifies the width of the dialog.</li>
-	<li>version : Optional number. This is the version of the splash page. If the splash page 
-	is later changed, this version can be increased. Users that have not yet seen this version 
-	of the splash page will be shown the page, again, at the next visit.</li>
-	<li>cookieName : Optional string. This is the name of the cookie, installed in the
-	user's browser, to keep track of whether the splash page has been seen, or not.</li>
-	<li>pages : Optional array of strings or array of localized strings. This array contains the
-	content of the pages displayed to in the splash screen.</li>
+<li>widgetType : Required string that must be set to 'splashPage'.</li>
+<li>title : Optional string that specifies the title of the splash dialog. If not
+set, defaults to "Welcome". This can be a localized string or a regular string.</li>
+<li>dialogWidth : Optional number. It specifies the width of the dialog.</li>
+<li>version : Optional number. This is the version of the splash page. If the splash page 
+is later changed, this version can be increased. Users that have not yet seen this version 
+of the splash page will be shown the page, again, at the next visit.</li>
+<li>cookieName : Optional string. This is the name of the cookie, installed in the
+user's browser, to keep track of whether the splash page has been seen, or not.</li>
+<li>pages : Optional array of strings or array of localized strings. This array contains the
+content of the pages displayed to in the splash screen.</li>
 </ul>
 </p>
 
 <p>The pages for the splash screen can be defined in the module document. However, this might
 not be the best approach:
 <ul>
-	<li>It means that the pages must be copied in all modules</li>
-	<li>It means that the content of the pages is fixed and can not be derived from
-	information found the in the database.</li>
+<li>It means that the pages must be copied in all modules</li>
+<li>It means that the content of the pages is fixed and can not be derived from
+information found the in the database.</li>
 </ul>
 </p>
 
@@ -5138,9 +5135,9 @@ widget configurations, representing each of the contained widget.</p>
 
 <p>From the above example, there are a number of points to note:
 <ul>
-	<li>The container widget definition emcompasses defintion(s) for other widget (internal widgets)</li>
-	<li>Internal widget definitions do not specify the "containerClass" attribute, or any other placement
-	attribute</li>
+<li>The container widget definition emcompasses defintion(s) for other widget (internal widgets)</li>
+<li>Internal widget definitions do not specify the "containerClass" attribute, or any other placement
+attribute</li>
 </ul>
 </p>
 
@@ -5181,10 +5178,10 @@ is used to old a legend:
 <p>The definition of the collapsible widget container is similar to that of other widget
 containers. Here are the attributes that differ from others:
 <ul>
-	<li><b>initiallyOpened</b> : Boolean. If set, the widget will initialze opened, as opposed to
-	closed. The default behaviour is to initialize closed.</li>
-	<li><b>addClasses</b> : Array of strings. Class names to be added to the top element of the
-	widget. This is useful to allow a designer to change the theme of a particular widget.</li>
+<li><b>initiallyOpened</b> : Boolean. If set, the widget will initialze opened, as opposed to
+closed. The default behaviour is to initialize closed.</li>
+<li><b>addClasses</b> : Array of strings. Class names to be added to the top element of the
+widget. This is useful to allow a designer to change the theme of a particular widget.</li>
 </ul>
 </p>
 
@@ -5279,24 +5276,24 @@ demonstrated below:
 <p>The attributes that should be specified in a customSvg canvas structure are defined
 here:
 <ul>
-	<li><b>canvasType</b> : This is a required string and must be set to "customSvg"</li>
+<li><b>canvasType</b> : This is a required string and must be set to "customSvg"</li>
 
-	<li><b>svgAttachment</b> : This is a required string. It represents the attachment name
-	for the SVG file. The SVG file must be an attachment to the module document.</li>
+<li><b>svgAttachment</b> : This is a required string. It represents the attachment name
+for the SVG file. The SVG file must be an attachment to the module document.</li>
 
-	<li><b>cssAttachment</b> : This is an optional attribute. If specified, it must be a string. 
-	It represents the attachment name for a CSS file. The content of the CSS file is loaded and
-	included within the SVG file.</li>
+<li><b>cssAttachment</b> : This is an optional attribute. If specified, it must be a string. 
+It represents the attachment name for a CSS file. The content of the CSS file is loaded and
+included within the SVG file.</li>
 
-	<li><b>elemIdToDocId</b> : This is an optional attribute. If specified, it must be an object
-	which is a dictionary of strings. This dictionary is used to match portions of the SVG image
-	with documents found in the atlas. The keys represent identifiers of SVG elements found in
-	the file. The values represent identifiers for documents that are associated with the portions
-	of the SVG image.</li>
+<li><b>elemIdToDocId</b> : This is an optional attribute. If specified, it must be an object
+which is a dictionary of strings. This dictionary is used to match portions of the SVG image
+with documents found in the atlas. The keys represent identifiers of SVG elements found in
+the file. The values represent identifiers for documents that are associated with the portions
+of the SVG image.</li>
 
-	<li><b>unselectIds</b> : This is an optional attribute. If specified, it must be an array
-	of strings. Each string in the array represents a SVG element identifier that should
-	be associated with performing a de-selection.</li>
+<li><b>unselectIds</b> : This is an optional attribute. If specified, it must be an array
+of strings. Each string in the array represents a SVG element identifier that should
+be associated with performing a de-selection.</li>
 </ul>
 </p>
 
@@ -5440,16 +5437,16 @@ modified to represent the interactions. To achieve this, the Nunaliit framework 
 classes specified on the SVG elements to represent the state of the associated document. The
 following classes are added or removed:
 <ul>
-	<li><b>n2canvas_hovered</b> : This class is added to a SVG element when the associated
-	document is in focus. When the document goes out of focus, this class is removed.</li>
+<li><b>n2canvas_hovered</b> : This class is added to a SVG element when the associated
+document is in focus. When the document goes out of focus, this class is removed.</li>
 
-	<li><b>n2canvas_selected</b> : This class is added to a SVG element when the associated
-	document is selected. When the document becomes unselected, this class is removed.</li>
+<li><b>n2canvas_selected</b> : This class is added to a SVG element when the associated
+document is selected. When the document becomes unselected, this class is removed.</li>
 
-	<li><b>n2canvas_selectedHovered</b> : This class is added to a SVG element when the associated
-	document is both selected and in focus. When either conditions becomes false, this class is 
-	removed. When this class is present, both classes "n2canvas_hovered" and "n2canvas_selected"
-	are also present.</li>
+<li><b>n2canvas_selectedHovered</b> : This class is added to a SVG element when the associated
+document is both selected and in focus. When either conditions becomes false, this class is 
+removed. When this class is present, both classes "n2canvas_hovered" and "n2canvas_selected"
+are also present.</li>
 </ul>
 </p>
 
@@ -5511,10 +5508,10 @@ demonstrated below:
 <p>The attributes that should be specified in a referenceBrowser canvas structure are defined
 here:
 <ul>
-	<li><b>canvasType</b> : This is a required string and must be set to "referenceBrowser"</li>
+<li><b>canvasType</b> : This is a required string and must be set to "referenceBrowser"</li>
 
-	<li><b>schemaNames</b> : This is a required array of strings. It represents the schemas selected.
-	All documents associated with these schemas are loaded in the browser.</li>
+<li><b>schemaNames</b> : This is a required array of strings. It represents the schemas selected.
+All documents associated with these schemas are loaded in the browser.</li>
 </ul>
 </p>
 
@@ -5577,12 +5574,9 @@ layer identifier to a newly created document.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>utilityType</b> : This is a required string attribute and must be set to
-                             "assignLayerOnDocumentCreation".</li>
-	
-	<li><b>layerId</b> : This is a required string attribute. It must be set to the
-	                     identifier of the layer that should be added to a document
-	                     upon creation.</li>
+<li><b>utilityType</b> : This is a required string attribute and must be set to "assignLayerOnDocumentCreation".</li>
+
+<li><b>layerId</b> : This is a required string attribute. It must be set to the identifier of the layer that should be added to a document upon creation.</li>
 </ul>
 </p>
 
@@ -5604,14 +5598,11 @@ displayed document.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>utilityType</b> : This is a required string attribute and must be set to
-                             "selectDocumentOnModuleIntroduction".</li>
-	
-	<li><b>docId</b> : This is a string attribute. It must be set to the
-	                   identifier of the document that should be selected as module introduction.</li>
-	
-	<li><b>docIds</b> : This attribute is an array of strings. It must contain the
-	                   document identifiers that should be selected as module introduction.</li>
+<li><b>utilityType</b> : This is a required string attribute and must be set to "selectDocumentOnModuleIntroduction".</li>
+
+<li><b>docId</b> : This is a string attribute. It must be set to the identifier of the document that should be selected as module introduction.</li>
+
+<li><b>docIds</b> : This attribute is an array of strings. It must contain the document identifiers that should be selected as module introduction.</li>
 </ul>
 </p>
 
@@ -5649,24 +5640,13 @@ document "456" would be selected.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>utilityType</b> : This is a required string attribute and must be set to
-                             "selectDocumentOnFilterChange".
-	</li>
+<li><b>utilityType</b> : This is a required string attribute and must be set to "selectDocumentOnFilterChange".</li>
 
-	<li><b>sourceModelId</b> : This is a required string attribute. It represents
-	                           the identifier for the observed model.
-	</li>
+<li><b>sourceModelId</b> : This is a required string attribute. It represents the identifier for the observed model.</li>
 
-	<li><b>performSelectedEvent</b> : This attribute is an optional boolean. If set, the utility
-	                                  uses event "selected", instead of "userSelect", as a means
-	                                  to select the document.
-	</li>
+<li><b>performSelectedEvent</b> : This attribute is an optional boolean. If set, the utility uses event "selected", instead of "userSelect", as a means to select the document.</li>
 
-	<li><b>selectionMap</b> : This attribute is required. It is a map where keys are
-	         identifiers of documents to be selected. The value associated with each key
-	         can be either a string or an array of strings. The value or values represent the
-	         choices to be selected in the observed model.
-	</li>
+<li><b>selectionMap</b> : This attribute is required. It is a map where keys are identifiers of documents to be selected. The value associated with each key can be either a string or an array of strings. The value or values represent the choices to be selected in the observed model.</li>
 </ul>
 </p>
 
@@ -5686,8 +5666,7 @@ canvas. This utility zooms the map.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>utilityType</b> : This is a required string attribute and must be set to
-                             "mapClusterClickToZoom".</li>
+<li><b>utilityType</b> : This is a required string attribute and must be set to "mapClusterClickToZoom".</li>
 </ul>
 </p>
 
@@ -5708,8 +5687,7 @@ become selected.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>utilityType</b> : This is a required string attribute and must be set to
-                             "mapClusterClickToMultiSelect".</li>
+<li><b>utilityType</b> : This is a required string attribute and must be set to "mapClusterClickToMultiSelect"</li>
 </ul>
 </p>
 
