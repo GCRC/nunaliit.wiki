@@ -1200,50 +1200,50 @@ to one another.</p>
 
 <p>Here are the paths served by Nunaliit:
 <ul>
-	<li><b>/</b> : The root directory is redirected to the attachments of the
-	"_design/site" design document. The attachments to this document are loaded from
-	the "htdocs" sub-directory of the atlas directory. All sub-directories from
-	the "htdocs" sub-directory are served by following a relative path from the root,
-	unless it is a path that is redirected elsewhere.</li>
+<li><b>/</b> : The root directory is redirected to the attachments of the
+"_design/site" design document. The attachments to this document are loaded from
+the "htdocs" sub-directory of the atlas directory. All sub-directories from
+the "htdocs" sub-directory are served by following a relative path from the root,
+unless it is a path that is redirected elsewhere.</li>
 
-	<li><b>/media</b> : This path is re-directed to the sub-directory "media" found
-	in the atlas directory. This directory is used by the framework to store files
-	uploaded by user, via the atlas interface.</li>
+<li><b>/media</b> : This path is re-directed to the sub-directory "media" found
+in the atlas directory. This directory is used by the framework to store files
+uploaded by user, via the atlas interface.</li>
 
-	<li><b>/server</b> : This path is re-directed to the root of the CouchDb server.
-	This path is useful to access CouchDb server information, access the user database
-	or perform replication.</li>
+<li><b>/server</b> : This path is re-directed to the root of the CouchDb server.
+This path is useful to access CouchDb server information, access the user database
+or perform replication.</li>
 
-	<li><b>/db</b> : This path is re-directed to the top most directory of the
-	CouchDb database that serves the atlas, regardless of the database name. This
-	path is used by the framework to access all documents, views or other sevices
-	from the database. A document is located at /db/&lt;document-id&gt;</li>
+<li><b>/db</b> : This path is re-directed to the top most directory of the
+CouchDb database that serves the atlas, regardless of the database name. This
+path is used by the framework to access all documents, views or other sevices
+from the database. A document is located at /db/&lt;document-id&gt;</li>
 
-	<li><b>/submitDb</b> : This path is re-directed to the location of the submission
-	database, if one is associated with the atlas.</li>
+<li><b>/submitDb</b> : This path is re-directed to the location of the submission
+database, if one is associated with the atlas.</li>
 
-	<li><b>/servlet</b> : This path is re-directed to the various Java servlets that
-	form the "robot" component of the framework. Among those paths are: 
-	<b>/servlet/configuration</b>, <b>/servlet/upload</b>, <b>/servlet/progress</b>, 
-	<b>/servlet/user</b> and <b>/servlet/export</b>.</li>
+<li><b>/servlet</b> : This path is re-directed to the various Java servlets that
+form the "robot" component of the framework. Among those paths are: 
+<b>/servlet/configuration</b>, <b>/servlet/upload</b>, <b>/servlet/progress</b>, 
+<b>/servlet/user</b> and <b>/servlet/export</b>.</li>
 
-	<li><b>/config</b> : This path is not actually re-directed, but reserved to
-	hold a configuration script to specify the location of all resources.</li>
+<li><b>/config</b> : This path is not actually re-directed, but reserved to
+hold a configuration script to specify the location of all resources.</li>
 
-	<li><b>/nunaliit2</b> : This path is re-directed to the path /db/_design/atlas/nunaliit2.
-	It contains all the Javascript libraries written specifically for the atlas framework.</li>
+<li><b>/nunaliit2</b> : This path is re-directed to the path /db/_design/atlas/nunaliit2.
+It contains all the Javascript libraries written specifically for the atlas framework.</li>
 
-	<li><b>/js-external</b> : This path is re-directed to the path 
-	/db/_design/atlas/js-external. This path contains all the Javascript libraries obtained from
-	projects other than Nunaliit, but required for the proper functioning of the framework.</li>
+<li><b>/js-external</b> : This path is re-directed to the path 
+/db/_design/atlas/js-external. This path contains all the Javascript libraries obtained from
+projects other than Nunaliit, but required for the proper functioning of the framework.</li>
 
-	<li><b>/lib</b> : This path is re-directed to /db/_design/atlas/lib and contains special 
-	scripts that are shared between the web resources and internal workings of views and lists.
-	These scripts contain some information specific to an atlas.</li>
+<li><b>/lib</b> : This path is re-directed to /db/_design/atlas/lib and contains special 
+scripts that are shared between the web resources and internal workings of views and lists.
+These scripts contain some information specific to an atlas.</li>
 
-	<li><b>/tools</b> : This path is re-directed to /db/_design/atlas/tools and contains 
-	web pages and web tools used to managed an atlas. These tools are common to all instances
-	of atlas and are provided by the framework.</li>
+<li><b>/tools</b> : This path is re-directed to /db/_design/atlas/tools and contains 
+web pages and web tools used to managed an atlas. These tools are common to all instances
+of atlas and are provided by the framework.</li>
 </ul>
 </p>
 
@@ -1254,9 +1254,9 @@ to one another.</p>
 in the "htdocs" sub-directory of the atlas directory. In particular, HTML documents that
 are expected to perform interactions with the framework should:
 <ul>
-	<li>include all CSS required by the framework</li>
-	<li>include all Javascript librairies required by the framework</li>
-	<li>include a Javascript section to initiate the configuration</li>
+<li>include all CSS required by the framework</li>
+<li>include all Javascript librairies required by the framework</li>
+<li>include a Javascript section to initiate the configuration</li>
 </ul>
 </p>
 
@@ -1292,10 +1292,10 @@ header or the body of a HTML file as follows:
 
 <p>The initialization of Nunaliit is performed in multiple steps:
 <ol>
-	<li>The initialization should be started by the application once the document is loaded</li>
-	<li>The atlas framework creates components that are configured in a default manner</li>
-	<li>Custom configuration code is called</li>
-	<li>Control is returned to the application via a callback</li>
+<li>The initialization should be started by the application once the document is loaded</li>
+<li>The atlas framework creates components that are configured in a default manner</li>
+<li>Custom configuration code is called</li>
+<li>Control is returned to the application via a callback</li>
 </ol>
 </p>
 
@@ -1316,15 +1316,15 @@ jQuery().ready(function() {
 <p>The nunaliitConfigure() takes an object as argument to pass options to the configuration
 process. There are two options that can be specified:
 <ul>
-	<li><b>configuredFunction</b> : This is a function (callback) that is executed when
-	the configuration process has completed. This function has one argument, which is an
-	object that contains all configuration information.</li>
+<li><b>configuredFunction</b> : This is a function (callback) that is executed when
+the configuration process has completed. This function has one argument, which is an
+object that contains all configuration information.</li>
 
-	<li><b>rootPath</b> : This is a string that specifies the relative path to the root
-	of the application. If not specified, the rootPath is assumed to be './'. This relative
-	path should always end with a slash character. For all HTML documents in the root
-	directory, the default value is correct. For all HTML documents in direct sub-directories,
-	this value should be '../'.</li>
+<li><b>rootPath</b> : This is a string that specifies the relative path to the root
+of the application. If not specified, the rootPath is assumed to be './'. This relative
+path should always end with a slash character. For all HTML documents in the root
+directory, the default value is correct. For all HTML documents in direct sub-directories,
+this value should be '../'.</li>
 </ul>
 </p>
 
@@ -1337,85 +1337,85 @@ this callback is specified in the "nunaliitConfigure()" function. The main funct
 an object, which contains all configuration information. The structure of this object
 is:
 <ul>
-	<li><b>atlasDb</b> : Javascript object configured to access the CouchDb database 
-	associated with the atlas.</li>
+<li><b>atlasDb</b> : Javascript object configured to access the CouchDb database 
+associated with the atlas.</li>
 
-	<li><b>atlasDesign</b> : Javascript object configured to access the design document
-	"_design/atlas"	in the CouchDb database.</li>
+<li><b>atlasDesign</b> : Javascript object configured to access the design document
+"_design/atlas"	in the CouchDb database.</li>
 
-	<li><b>siteDesign</b> : Javascript object configured to access the design document
-	"_design/site"	in the CouchDb database.</li>
+<li><b>siteDesign</b> : Javascript object configured to access the design document
+"_design/site"	in the CouchDb database.</li>
 
-	<li><b>mediaRelativePath</b> : String that depicts the relative path, from the current
-	application, to the directory where media files are uploaded.</li>
+<li><b>mediaRelativePath</b> : String that depicts the relative path, from the current
+application, to the directory where media files are uploaded.</li>
 
-	<li><b>documentSource</b> : Database abstraction for accessing document.</li>
+<li><b>documentSource</b> : Database abstraction for accessing document.</li>
 
-	<li><b>directory.authService</b> : Javascript object that provides authentication services.</li>
+<li><b>directory.authService</b> : Javascript object that provides authentication services.</li>
 
-	<li><b>directory.customService</b> : Javascript object that provides custom services. It accepts
-	and distributes named options.</li>
+<li><b>directory.customService</b> : Javascript object that provides custom services. It accepts
+and distributes named options.</li>
 
-	<li><b>directory.dispatchService</b> : Javascript object that communicates events throughout
-	the Nunaliit framework.</li>
+<li><b>directory.dispatchService</b> : Javascript object that communicates events throughout
+the Nunaliit framework.</li>
 	
-	<li><b>directory.dispatchSupport</b> : Javascript object used to listen to some events and take
-	actions on them.</li>
+<li><b>directory.dispatchSupport</b> : Javascript object used to listen to some events and take
+actions on them.</li>
 
-	<li><b>directory.editService</b> : Javascript object that provides the functions to edit a
-	database document based on schemas.</li>
+<li><b>directory.editService</b> : Javascript object that provides the functions to edit a
+database document based on schemas.</li>
 	
-	<li><b>directory.eventService</b> : Javascript object used to derive some events given
-	original ones. Among others, it translates events such as 'userSelect' to 'selected'.</li>
+<li><b>directory.eventService</b> : Javascript object used to derive some events given
+original ones. Among others, it translates events such as 'userSelect' to 'selected'.</li>
 
-	<li><b>directory.exportService</b> : Javascript object used to communicate with the export
-	servlet and provides services to export data from the atlas.</li>
+<li><b>directory.exportService</b> : Javascript object used to communicate with the export
+servlet and provides services to export data from the atlas.</li>
 
-	<li><b>directory.geoNamesService</b> : Javascript object used to perform gazeteer services.</li>
+<li><b>directory.geoNamesService</b> : Javascript object used to perform gazeteer services.</li>
 
-	<li><b>directory.historyMonitor</b> : Javascript object used to monitor the changes in
-	browser history.</li>
+<li><b>directory.historyMonitor</b> : Javascript object used to monitor the changes in
+browser history.</li>
 
-	<li><b>directory.historyTracker</b> : Javascript object used to replay events relating to
-	changes in the browser's URL.</li>
+<li><b>directory.historyTracker</b> : Javascript object used to replay events relating to
+changes in the browser's URL.</li>
 
-	<li><b>directory.hoverSoundService</b> : Javascript object which plays ambient sound
-	that is generally associated with hovering over a feature.</li>
+<li><b>directory.hoverSoundService</b> : Javascript object which plays ambient sound
+that is generally associated with hovering over a feature.</li>
 
-	<li><b>directory.languageService</b> : Javascript object which keeps track of currently
-	selected language and provides the translated strings to the rest of the Nunaliit
-	components.</li>
+<li><b>directory.languageService</b> : Javascript object which keeps track of currently
+selected language and provides the translated strings to the rest of the Nunaliit
+components.</li>
 	
-	<li><b>directory.notifierService</b> : Javascript object that monitors changes in the document
-	database. This object will be deprecated in future.</li>
+<li><b>directory.notifierService</b> : Javascript object that monitors changes in the document
+database. This object will be deprecated in future.</li>
 	
-	<li><b>directory.progressService</b> : Javascript object that communicates with the progress
-	servlet.</li>
+<li><b>directory.progressService</b> : Javascript object that communicates with the progress
+servlet.</li>
 
-	<li><b>directory.requestService</b> : Javascript object that asynchronously retrieves documents
-	from the document database. The request service uses caches to minimize the
-	communication to the database.</li>
+<li><b>directory.requestService</b> : Javascript object that asynchronously retrieves documents
+from the document database. The request service uses caches to minimize the
+communication to the database.</li>
 
-	<li><b>directory.schemaEditorService</b> : Javascript object that provides a document editor
-	with the schema perspective.</li>
+<li><b>directory.schemaEditorService</b> : Javascript object that provides a document editor
+with the schema perspective.</li>
 
-	<li><b>directory.schemaRepository</b> : Javascript object that provides access to
-	all schemas defined in the atlas.</li>
+<li><b>directory.schemaRepository</b> : Javascript object that provides access to
+all schemas defined in the atlas.</li>
 
-	<li><b>directory.searchService</b> : Javascript object that provides search services for
-	the atlas.</li>
+<li><b>directory.searchService</b> : Javascript object that provides search services for
+the atlas.</li>
 
-	<li><b>directory.serverSideNotifier</b> : Javascript object that provides functions
-	needed access notifications sent from the server.</li>
+<li><b>directory.serverSideNotifier</b> : Javascript object that provides functions
+needed access notifications sent from the server.</li>
 
-	<li><b>directory.showService</b> : Javascript object that provides the functions needed
-	to display the content of a database document based on schemas.</li>
+<li><b>directory.showService</b> : Javascript object that provides the functions needed
+to display the content of a database document based on schemas.</li>
 
-	<li><b>directory.uploadService</b> : Javascript object that provides services to upload
-	files to the atlas.</li>
+<li><b>directory.uploadService</b> : Javascript object that provides services to upload
+files to the atlas.</li>
 
-	<li><b>directory.userService</b> : Javascript object that provides communications to
-	the users servlet and information from the users database.</li>
+<li><b>directory.userService</b> : Javascript object that provides communications to
+the users servlet and information from the users database.</li>
 </ul>
 </p>
 
