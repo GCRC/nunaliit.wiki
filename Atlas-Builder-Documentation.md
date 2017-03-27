@@ -1179,22 +1179,13 @@ documents generally contains web resources for on-line applications served out o
 
 <p>In Nunaliit, a number of design documents are in use:
 <ul>
-	<li><b>_design/atlas</b> : This design document contains all views (index functions)
-	and web resources necessary for Nunaliit.</li>
-	
-	<li><b>_design/site</b> : This design document contains all views (index functions)
-	and web resources that are specific to the atlas. This documents is built from
-	content found in the atlas directory. The attachments found in this
-	design documents are loaded from the "htdocs" sub-directory in the atlas
-	directory.</li>
-	
-	<li><b>_design/server</b> : This design document contains views necessary to the
-	proper functioning of the "robot" component of the atlas. This document is maintained
-	by the servlet that implements the "robot".</li>
-	
-	<li><b>_design/mobile</b> : This design document contains views and list functions
-	needed for mobile devices that attach to the atlas. This document is provided by the
-	framework.</li>
+<li><b>_design/atlas</b> : This design document contains all views (index functions) and web resources necessary for Nunaliit.</li>
+
+<li><b>_design/site</b> : This design document contains all views (index functions) and web resources that are specific to the atlas. This documents is built from content found in the atlas directory. The attachments found in this	design documents are loaded from the "htdocs" sub-directory in the atlas directory.</li>
+
+<li><b>_design/server</b> : This design document contains views necessary to the proper functioning of the "robot" component of the atlas. This document is maintained by the servlet that implements the "robot".</li>
+
+<li><b>_design/mobile</b> : This design document contains views and list functions needed for mobile devices that attach to the atlas. This document is provided by the framework.</li>
 </ul>
 </p>
 
