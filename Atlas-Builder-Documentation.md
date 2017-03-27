@@ -5714,16 +5714,16 @@ cluster and the map resoultion.</p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
-	<li><b>utilityType</b> : This is a required string attribute and must be set to
-	"mapClusterClickToMultiSelect".</li>
+<li><b>utilityType</b> : This is a required string attribute and must be set to
+"mapClusterClickToMultiSelect".</li>
 
-	<li><b>minimumCountToZoom</b> : This is an optional number attribute. If a cluster
-	is associated with a number of documents equal or greater to this number, then a zoom
-	of the map is performed.</li>
+<li><b>minimumCountToZoom</b> : This is an optional number attribute. If a cluster
+is associated with a number of documents equal or greater to this number, then a zoom
+of the map is performed.</li>
 
-	<li><b>minimumResolutionToZoom</b> : This is an optional number attribute. If the
-	resolution of the map is smaller or equal to this number, then a multi-selection
-	is performed instead of a zoom.</li>
+<li><b>minimumResolutionToZoom</b> : This is an optional number attribute. If the
+resolution of the map is smaller or equal to this number, then a multi-selection
+is performed instead of a zoom.</li>
 </ul>
 </p>
 
@@ -5860,41 +5860,41 @@ be of any type, and is dependent on the option.</p>
 
 <p>Here is a list of custom options currently supported by Nunaliit:
 <ul>
-	<li>authWidgetLoginLabel</li>
-	<li>authWidgetLogoutLabel</li>
-	<li>authWidgetWelcomeLabel</li>
-	<li>couchDbCachingDisabled</li>
-	<li>couchDbCachingEnabled</li>
-	<li>disableCreateUserButton</li>
-	<li>displayBriefInRelatedInfo</li>
-	<li>displayDocumentInfoFunction</li>
-	<li>displayFilterFactory</li>
-	<li>displayFormat</li>
-	<li>displayOnlyRelatedSchemas</li>
-	<li>displayPostProcessFunctions</li>
-	<li>displayRelatedInfoFunction</li>
-	<li>displayRelatedInfoProcess</li>
-	<li>displaySortFunction</li>
-	<li>displaySuppressLeaveConfirmation</li>
-	<li>editorEnableAddFile</li>
-	<li>editorSuppressFormView</li>
-	<li>editorSuppressSlideView</li>
-	<li>editorSuppressTreeView</li>
-	<li>mapClusterClickCallback</li>
-	<li>mapFeaturePopupCallback</li>
-	<li>mapFeaturePopupCallback</li>
-	<li>mapGetStyleFunctionForLayer</li>
-	<li>mapLabelCancelEdit</li>
-	<li>mapLabelEditFeature</li>
-	<li>moduleDisplayIntroFunction</li>
-	<li>relatedDocumentDiscoveryProcess</li>
-	<li>restrictAddRelatedButtonToLoggedIn</li>
-	<li>restrictReplyButtonToLoggedIn</li>
-	<li>searchButtonText</li>
-	<li>searchWidgetText</li>
-	<li>simplifiedGeometriesSizeLimit</li>
-	<li>simplifiedGeometriesTimeLimit</li>
-	<li>soundPlayMultipleOnFocus</li>
+<li>authWidgetLoginLabel</li>
+<li>authWidgetLogoutLabel</li>
+<li>authWidgetWelcomeLabel</li>
+<li>couchDbCachingDisabled</li>
+<li>couchDbCachingEnabled</li>
+<li>disableCreateUserButton</li>
+<li>displayBriefInRelatedInfo</li>
+<li>displayDocumentInfoFunction</li>
+<li>displayFilterFactory</li>
+<li>displayFormat</li>
+<li>displayOnlyRelatedSchemas</li>
+<li>displayPostProcessFunctions</li>
+<li>displayRelatedInfoFunction</li>
+<li>displayRelatedInfoProcess</li>
+<li>displaySortFunction</li>
+<li>displaySuppressLeaveConfirmation</li>
+<li>editorEnableAddFile</li>
+<li>editorSuppressFormView</li>
+<li>editorSuppressSlideView</li>
+<li>editorSuppressTreeView</li>
+<li>mapClusterClickCallback</li>
+<li>mapFeaturePopupCallback</li>
+<li>mapFeaturePopupCallback</li>
+<li>mapGetStyleFunctionForLayer</li>
+<li>mapLabelCancelEdit</li>
+<li>mapLabelEditFeature</li>
+<li>moduleDisplayIntroFunction</li>
+<li>relatedDocumentDiscoveryProcess</li>
+<li>restrictAddRelatedButtonToLoggedIn</li>
+<li>restrictReplyButtonToLoggedIn</li>
+<li>searchButtonText</li>
+<li>searchWidgetText</li>
+<li>simplifiedGeometriesSizeLimit</li>
+<li>simplifiedGeometriesTimeLimit</li>
+<li>soundPlayMultipleOnFocus</li>
 </ul>	
 </p>
 
@@ -5907,13 +5907,13 @@ be of any type, and is dependent on the option.</p>
 the atlas is displayed, it displays the default module and navigation. To modifiy this behaviour
 and have the atlas display different modules and navigation, by default, options on the custom
 service can be used:
-	<ol>
-		<li><b>defaultModuleIdentifier</b> : This custom service option is a string and represents
-		the document identifier of the default module. By default, it is 'module.demo'.</li>
+<ol>
+<li><b>defaultModuleIdentifier</b> : This custom service option is a string and represents
+the document identifier of the default module. By default, it is 'module.demo'.</li>
 
-		<li><b>defaultNavigationIdentifier</b> : This custom service option is a string and represents
-		the document identifier of the default navigation document. By default, it is 'navigation.demo'.</li>
-	</ol>
+<li><b>defaultNavigationIdentifier</b> : This custom service option is a string and represents
+the document identifier of the default navigation document. By default, it is 'navigation.demo'.</li>
+</ol>
 </p>
 
 <!-- .................................................................. -->
@@ -5955,24 +5955,24 @@ module document must be modified accordingly. Here is an exaample:
 <p>The tiled display format, by default, shows the related documents in tiles surrounding the selected
 one. However, the tiled display format is very flexible and can be configured using other options in the
 custom service:
-	<ol>
-		<li><b>relatedDocumentDiscoveryProcess</b> : This is an object that implements the interface
-		for requesting related documents. This controls what documents are deemed related to the
-		selected one.</li>
+<ol>
+<li><b>relatedDocumentDiscoveryProcess</b> : This is an object that implements the interface
+for requesting related documents. This controls what documents are deemed related to the
+selected one.</li>
 
-		<li><b>displayDocumentInfoFunction</b> : This is a function that, given a set of document
-		identifiers, returns an information structure on each document found. This information
-		structure gives information which is relevant to sorting and filtering.</li>
+<li><b>displayDocumentInfoFunction</b> : This is a function that, given a set of document
+identifiers, returns an information structure on each document found. This information
+structure gives information which is relevant to sorting and filtering.</li>
 
-		<li><b>displaySortFunction</b> : This is a function that, given an array of information
-		structures, the array in a sorted order. This dictates the order in which the related information
-		is presented to the user.</li>
+<li><b>displaySortFunction</b> : This is a function that, given an array of information
+structures, the array in a sorted order. This dictates the order in which the related information
+is presented to the user.</li>
 
-		<li><b>displayFilterFactory</b> : This is an object that implements an interface where a new
-		filter can be created. A filter is used to minimize the number of tiles displayed and allow a user
-		to quickly narrow the number of displayed document to the relevant ones. A filter operates on the
-		information structures returned by the document info function.</li>
-	</ol>
+<li><b>displayFilterFactory</b> : This is an object that implements an interface where a new
+filter can be created. A filter is used to minimize the number of tiles displayed and allow a user
+to quickly narrow the number of displayed document to the relevant ones. A filter operates on the
+information structures returned by the document info function.</li>
+</ol>
 </p>
 
 <!-- .................................................................. -->
@@ -6211,17 +6211,17 @@ customService.setOption('moduleDisplayIntroFunction',function(opts_){
 <p>The authentication widget, the portion of the UI dedicated to logging in and out of the atlas,
 uses default text strings to prompt the user. The custom service can be used to configure other
 text strings:
-	<ol>
-		<li><b>authWidgetLoginLabel</b> : This custom service option is a string and represents
-		the label used on the button to allow a user to log in. By default, it is 'Login'. </li>
+<ol>
+<li><b>authWidgetLoginLabel</b> : This custom service option is a string and represents
+the label used on the button to allow a user to log in. By default, it is 'Login'. </li>
 
-		<li><b>authWidgetLogoutLabel</b> : This custom service option is a string and represents
-		the label used on the button to allow a user to log out. By default, it is 'Logout'. </li>
+<li><b>authWidgetLogoutLabel</b> : This custom service option is a string and represents
+the label used on the button to allow a user to log out. By default, it is 'Logout'. </li>
 
-		<li><b>authWidgetWelcomeLabel</b> : This custom service option is a string and represents
-		the text showed in the box next to the login/logout button. This is the text that replaces the
-		user name when the atlas is in 'logged out' state. By default, it is 'Welcome'. </li>
-	</ol>
+<li><b>authWidgetWelcomeLabel</b> : This custom service option is a string and represents
+the text showed in the box next to the login/logout button. This is the text that replaces the
+user name when the atlas is in 'logged out' state. By default, it is 'Welcome'. </li>
+</ol>
 </p>
 
 <!-- .................................................................. -->
@@ -6231,13 +6231,13 @@ text strings:
 it passes limits as to the size of the response and the amount of time required
 to respond. These limits can be modified via the custom service.
 <ul>
-	<li><b>simplifiedGeometriesSizeLimit</b> : This is a number specifying the
-	maximum number of bytes that should be returned by the simplified geometry
-	services when querying for attachments.</li>
+<li><b>simplifiedGeometriesSizeLimit</b> : This is a number specifying the
+maximum number of bytes that should be returned by the simplified geometry
+services when querying for attachments.</li>
 	
-	<li><b>simplifiedGeometriesTimeLimit</b> : This is a number specifying the
-	maximum number of milliseconds that the simplified geometry
-	services should spend responding to the request.</li>
+<li><b>simplifiedGeometriesTimeLimit</b> : This is a number specifying the
+maximum number of milliseconds that the simplified geometry
+services should spend responding to the request.</li>
 </ul>
 </p>
 
@@ -6488,10 +6488,10 @@ agreement. By default, the generated user agreement is not enabled.</p>
 user agreement document (identifier is org.nunaliit.user_agreement),
 located at &lt;atlas-dir&gt;/docs/org.nunaliit.user_agreement:
 <ul>
-	<li>Customize the text of the user agreement (nunaliit_user_agreement/content). This
-	is a localized string which can be offered in multiple languages.</li>
-	<li>Enable the user agreement by changing the "enabled" field from false to true. Within the
-	document, this is located at nunaliit_user_agreement/enabled</li>
+<li>Customize the text of the user agreement (nunaliit_user_agreement/content). This
+is a localized string which can be offered in multiple languages.</li>
+<li>Enable the user agreement by changing the "enabled" field from false to true. Within the
+document, this is located at nunaliit_user_agreement/enabled</li>
 </ul>
 </p>
 
@@ -6516,9 +6516,9 @@ the name of a schema is not the document identifier.</p>
 
 <p>The schema used to hold the user questionnaire has to meet certain constraints:
 <ol>
-	<li>A version must be set (non-null) in the "create" section of the schema.</li>
-	<li>The schema must not be a root schema.</li>
-	<li>The schema name must be set to "nunaliit_user_questions"</li>
+<li>A version must be set (non-null) in the "create" section of the schema.</li>
+<li>The schema must not be a root schema.</li>
+<li>The schema name must be set to "nunaliit_user_questions"</li>
 </ol>
 </p>
 
@@ -6606,11 +6606,11 @@ using Handlebars templates.</p>
 <p>As show in the example, an e-mail template document names "email_template" as its schema and contains
 a structure under the key "nunaliit_email_template". The structure contains two string attributes:
 <ul>
-	<li><b>subject</b> : This is a Handlebars template that should yield to a plain text string. The
-	result of this template is used in the subject line of the e-mail message sent to the user.</li>
-	
-	<li><b>body</b> : This is a Handlebars template that should yield to a HTML string. The result
-	of this template is used in the HTML body of the message sent to the user.</li>
+<li><b>subject</b> : This is a Handlebars template that should yield to a plain text string. The
+result of this template is used in the subject line of the e-mail message sent to the user.</li>
+
+<li><b>body</b> : This is a Handlebars template that should yield to a HTML string. The result
+of this template is used in the HTML body of the message sent to the user.</li>
 </ul>
 </p>
 
@@ -6640,88 +6640,88 @@ using the Handlebars tag "{{link}}".</p>
 
 <p>The following list describes the various e-mail templates and the object available to the Handlbars
 templates:
-	<ul>
-		<li><b>org.nunaliit.email_template.daily_vetter</b> : This template is used to create
-		a message sent to a vetter user, once a day, to remind that a number of vetting tasks
-		are outstanding. The object used to populate the template has the following attributes:
-			<ul>
-				<li>count : The number of outstanding vetting tasks</li>
-				<li>approvalPageLink : URL to the media approval page.</li>
-			</ul>
-		</li>
+<ul>
+<li><b>org.nunaliit.email_template.daily_vetter</b> : This template is used to create
+a message sent to a vetter user, once a day, to remind that a number of vetting tasks
+are outstanding. The object used to populate the template has the following attributes:
+<ul>
+<li>count : The number of outstanding vetting tasks</li>
+<li>approvalPageLink : URL to the media approval page.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.password_recovery</b> : This template is used to create
-		a message sent to a user that has requested a password recovery. The object 
-		used to populate the template has the following attributes:
-			<ul>
-				<li>link : URL to the user recovery page, including the special token
-				to uniquely identify the user.</li>
-			</ul>
-		</li>
+<li><b>org.nunaliit.email_template.password_recovery</b> : This template is used to create
+a message sent to a user that has requested a password recovery. The object 
+used to populate the template has the following attributes:
+<ul>
+<li>link : URL to the user recovery page, including the special token
+to uniquely identify the user.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.password_reminder</b> : This template is used to create
-		a message sent to a user after it is first created. During the creation process, if the user
-		requests an e-mail with a password reminder, this message is created and sent. The object 
-		used to populate the template has the following attributes:
-			<ul>
-				<li>password : Password, in plain text, that the user entered.</li>
-			</ul>
-		</li>
+<li><b>org.nunaliit.email_template.password_reminder</b> : This template is used to create
+a message sent to a user after it is first created. During the creation process, if the user
+requests an e-mail with a password reminder, this message is created and sent. The object 
+used to populate the template has the following attributes:
+<ul>
+<li>password : Password, in plain text, that the user entered.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.submission_approval</b> : This template is used to create
-		a message sent to a vetter when a new database change is uploaded to the submission
-		database. The object used to populate the template has the following attributes:
-			<ul>
-				<li>submissionDocId : Identifier for the submission document.</li>
-				<li>submissionPageLink : URL to the submission tool page.</li>
-			</ul>
-		</li>
+<li><b>org.nunaliit.email_template.submission_approval</b> : This template is used to create
+a message sent to a vetter when a new database change is uploaded to the submission
+database. The object used to populate the template has the following attributes:
+<ul>
+<li>submissionDocId : Identifier for the submission document.</li>
+<li>submissionPageLink : URL to the submission tool page.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.submission_rejection</b> : This template is used to create
-		a message sent to a user that submitted changes to the database that have been rejected by
-		a vetter. The object used to populate the template has the following attributes:
-			<ul>
-				<li>submissionDocId : Identifier for the submission document.</li>
-				<li>submissionPageLink : URL to the submission tool page.</li>
-				<li>rejectionReason : Text entered by vetter explaining the reason that the
-				submission was rejected.</li>
-			</ul>
-		</li>
+<li><b>org.nunaliit.email_template.submission_rejection</b> : This template is used to create
+a message sent to a user that submitted changes to the database that have been rejected by
+a vetter. The object used to populate the template has the following attributes:
+<ul>
+<li>submissionDocId : Identifier for the submission document.</li>
+<li>submissionPageLink : URL to the submission tool page.</li>
+<li>rejectionReason : Text entered by vetter explaining the reason that the
+submission was rejected.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.upload</b> : This template is used to create
-		a message sent to a vetter when a new media file was uploaded to the database. The object 
-		used to populate the template has the following attributes:
-			<ul>
-				<li>docId : Identifier for the document where the media file was uploaded</li>
-				<li>attachmentName : Name of the attachment that was uploaded</li>
-				<li>approvalPageLink : URL to the media approval page.</li>
-			</ul>
-		</li>
+<li><b>org.nunaliit.email_template.upload</b> : This template is used to create
+a message sent to a vetter when a new media file was uploaded to the database. The object 
+used to populate the template has the following attributes:
+<ul>
+<li>docId : Identifier for the document where the media file was uploaded</li>
+<li>attachmentName : Name of the attachment that was uploaded</li>
+<li>approvalPageLink : URL to the media approval page.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.user_creation</b> : This template is used to create
-		a message sent to a user to validate the user's e-mail at creation time. The object 
-		used to populate the template has the following attributes:
-			<ul>
-				<li>link : URL to the user creation page, including the special token
-				to uniquely identify the user.</li>
-			</ul>
-		</li>
+<li><b>org.nunaliit.email_template.user_creation</b> : This template is used to create
+a message sent to a user to validate the user's e-mail at creation time. The object 
+used to populate the template has the following attributes:
+<ul>
+<li>link : URL to the user creation page, including the special token
+to uniquely identify the user.</li>
+</ul>
+</li>
 
-		<li><b>org.nunaliit.email_template.form_email</b> : This template is used to send e-mails
-		to recipients registered for "Form Submission E-mails". This is when a user submits an
-		e-mail to the Nunaliit Atlas using an on-line form. The object 
-		used to populate the template has the following attributes:
-			<ul>
-				<li>atlasName : Name of the atlas where form was submitted</li>
-				<li>destination : Destination for the e-mail. This represents a group
-				of users registered to receive those notifications.</li>
-				<li>subject : The subject of the message</li>
-				<li>body : The text of the message</li>
-				<li>contactInfo : This is a string representing the contact information.</li>
-			</ul>
-		Other attributes can be available, based on the options given in the form e-mail dialog.
-		</li>
-	</ul>
+<li><b>org.nunaliit.email_template.form_email</b> : This template is used to send e-mails
+to recipients registered for "Form Submission E-mails". This is when a user submits an
+e-mail to the Nunaliit Atlas using an on-line form. The object 
+used to populate the template has the following attributes:
+<ul>
+<li>atlasName : Name of the atlas where form was submitted</li>
+<li>destination : Destination for the e-mail. This represents a group
+of users registered to receive those notifications.</li>
+<li>subject : The subject of the message</li>
+<li>body : The text of the message</li>
+<li>contactInfo : This is a string representing the contact information.</li>
+</ul>
+Other attributes can be available, based on the options given in the form e-mail dialog.
+</li>
+</ul>
 </p>
 
 <!-- .................................................................. -->
@@ -6756,11 +6756,11 @@ contact information requested by specifying custom fields.</p>
 </pre>
 The meaning for each attribute for a field object is as follows:
 <ul>
-	<li>name : Required string. Name of the field. This is transmitted to the server.</li>
-	<li>label : Required string. The label associated with the field. This should be localized.</li>
-	<li>placeholder : Optional string. Explanation for the field. This should be localized.</li>
-	<li>required : Optional boolean. If set, the user must fill the field before submitting the mail form.</li>
-	<li>textarea : Optional boolean. If set, a textarea is used for entry of the field.</li>
+<li>name : Required string. Name of the field. This is transmitted to the server.</li>
+<li>label : Required string. The label associated with the field. This should be localized.</li>
+<li>placeholder : Optional string. Explanation for the field. This should be localized.</li>
+<li>required : Optional boolean. If set, the user must fill the field before submitting the mail form.</li>
+<li>textarea : Optional boolean. If set, a textarea is used for entry of the field.</li>
 </ul>
 </p>
 
@@ -6878,13 +6878,13 @@ to facilitate the process of recording them.</p>
 the precision of the time interval is proportional to the precision of the given date.
 For example:
 <ul>
-	<li>If a user was to record a date simply as a year like "2009", Nunaliit interprets this
-	as a time interval spanning from January 1st, 2009 to December 31st, 2009.</li>
-	<li>If a user was to record a date using a year-month format, such as "2009-08", Nunaliit 
-	interprets this as a time interval spanning from August 1st, 2009 to August 31st, 2009.</li>
-	<li>If a user was to record a date using a format that specifies minutes, such as 
-	"2009-08-05 10:02", Nunaliit interprets this as a time interval spanning from 10:02:00 to 
-	10:02:59 on August 5th, 2009.</li>
+<li>If a user was to record a date simply as a year like "2009", Nunaliit interprets this
+as a time interval spanning from January 1st, 2009 to December 31st, 2009.</li>
+<li>If a user was to record a date using a year-month format, such as "2009-08", Nunaliit 
+interprets this as a time interval spanning from August 1st, 2009 to August 31st, 2009.</li>
+<li>If a user was to record a date using a format that specifies minutes, such as 
+"2009-08-05 10:02", Nunaliit interprets this as a time interval spanning from 10:02:00 to 
+10:02:59 on August 5th, 2009.</li>
 </ul>
 </p>
 
@@ -6930,9 +6930,9 @@ to the user. Any date field accepts a time-interval. Here is the definition of a
 
 <p>Examples of entries that meet this syntax:
 <ul>
-	<li>2001-03-11 22:05</li>
-	<li>2003-04-19 / -</li>
-	<li>1990 / 1999</li>
+<li>2001-03-11 22:05</li>
+<li>2003-04-19 / -</li>
+<li>1990 / 1999</li>
 </ul>
 </p>
 
@@ -6956,19 +6956,19 @@ by the framework.</p>
 }
 </pre>
 <ul>
-	<li><b>nunaliit_type</b> : For a date structure, this must be set to "date".</li>
-	<li><b>date</b> : This is the string that was originally entered by the user. This is useful
-	in case the user wishes to edit and modify the original date.</li>
-	<li><b>min</b> : This is a number that represents the lower boundary time of the date
-	interval. The time is represented as the number of seconds, since January 1st, 1970.</li>
-	<li><b>max</b> : This is a number that represents the higher boundary time of the date
-	interval. The time is represented as the number of seconds, since January 1st, 1970. If
-	the attribute "ongoing" is set (true), then "max" is not required.</li>
-	<li><b>ongoing</b> : This is a boolean. If set, it means that the date is on-going. In this
-	case, the "max" parameter is superfluous.</li>
-	<li><b>index</b> : This is a number used by the Nunaliit framework to index the date
-	intervals. When a date is saved to the database, this parameter must not be present.
-	Only the Nunaliit server should be populating this attribute.</li>
+<li><b>nunaliit_type</b> : For a date structure, this must be set to "date".</li>
+<li><b>date</b> : This is the string that was originally entered by the user. This is useful
+in case the user wishes to edit and modify the original date.</li>
+<li><b>min</b> : This is a number that represents the lower boundary time of the date
+interval. The time is represented as the number of seconds, since January 1st, 1970.</li>
+<li><b>max</b> : This is a number that represents the higher boundary time of the date
+interval. The time is represented as the number of seconds, since January 1st, 1970. If
+the attribute "ongoing" is set (true), then "max" is not required.</li>
+<li><b>ongoing</b> : This is a boolean. If set, it means that the date is on-going. In this
+case, the "max" parameter is superfluous.</li>
+<li><b>index</b> : This is a number used by the Nunaliit framework to index the date
+intervals. When a date is saved to the database, this parameter must not be present.
+Only the Nunaliit server should be populating this attribute.</li>
 </ul>
 </p>
 
@@ -7199,8 +7199,8 @@ service does not contain a suitable translation, then the original string is lef
 
 <p>The localization service employs two methods to find translations:
 <ol>
-	<li>It loads a number of translation files</li>
-	<li>It loads translations found in the database</li>
+<li>It loads a number of translation files</li>
+<li>It loads translations found in the database</li>
 </ol>
 </p>
 
@@ -7383,16 +7383,16 @@ they are saved in the submission database.</p>
 <p>Submission documents that are stored in the submission database are monitored by the server application. The
 server application can make a number of decisions, based on the state of the submission document:
 <ul>
-	<li>If a regular user submitted the changes, an e-mail is sent to all users that are able to
-	approve the changes (users with the vetter role)</li>
+<li>If a regular user submitted the changes, an e-mail is sent to all users that are able to
+approve the changes (users with the vetter role)</li>
 
-	<li>If the user that submitted the changes has the ability to approve changes (user with vetter role),
-	then the submission is automatically approved.</li>
+<li>If the user that submitted the changes has the ability to approve changes (user with vetter role),
+then the submission is automatically approved.</li>
 
-	<li>If the submission is approved, the server application attempts to merge the changes to the
-	document database. If the merge succeeds, then the changes are available in the atlas. If the
-	merge does not succeed, an e-mail is sent to all users that are able to approve changes (users
-	with vetter role) to notify the conflict.</li>
+<li>If the submission is approved, the server application attempts to merge the changes to the
+document database. If the merge succeeds, then the changes are available in the atlas. If the
+merge does not succeed, an e-mail is sent to all users that are able to approve changes (users
+with vetter role) to notify the conflict.</li>
 </ul>
 </p>
 
@@ -7821,7 +7821,6 @@ the Debug Page. The Debug Page is located at <atlas>/tools/debug.html</p>
 
 <p>The configuration parameters as discussed below.</p>
 
-
 <h4><a name="atlas_tools_debug_badProxy">Bad Proxy</a></h4>
 
 <p>When this parameter is enabled, Nunaliit tries to reach resources using a different
@@ -7835,7 +7834,6 @@ issues with those servers.</p>
 
 <p>Note that one should not turn on this parameter if it is not warranted since it greatly
 reduce performance.</p>
-
 
 <h4><a name="atlas_tools_debug_logging">Event Logging</a></h4>
 
@@ -7867,10 +7865,10 @@ at &lt;url&gt;/tools/import.html</p>
 
 <p>The advantages of using import profiles are:
 <ul>
-	<li>Different formats are supported: JSON and GeoJSON.</li>
-	<li>Data sets can be re-synchronized over time. This means that if a data set is re-imported
-	later, the changes in the external values are taken into account and propagated to the
-	database. Collisions are detected and presented to the user for resolution.</li>
+<li>Different formats are supported: JSON and GeoJSON.</li>
+<li>Data sets can be re-synchronized over time. This means that if a data set is re-imported
+later, the changes in the external values are taken into account and propagated to the
+database. Collisions are detected and presented to the user for resolution.</li>
 </ul>
 </p>
 
@@ -7910,55 +7908,55 @@ of an import profile:
 In fact, this structure contains all the information conveyed by the import profile. The attributes
 of this structure are defined here:
 <ul>
-	<li><b>nunaliit_type</b> : For an import profile, this must be set to the string "import_profile".</li>
+<li><b>nunaliit_type</b> : For an import profile, this must be set to the string "import_profile".</li>
 
-	<li><b>id</b> : This is a compulsory string. This is the identifier for the import profile. It must
-	be unique among all import profiles.</li>
+<li><b>id</b> : This is a compulsory string. This is the identifier for the import profile. It must
+be unique among all import profiles.</li>
 
-	<li><b>label</b> : This is a localized string structure. It is optional. It represents the text
-	shown to a user when selecting this import profile.</li>
+<li><b>label</b> : This is a localized string structure. It is optional. It represents the text
+shown to a user when selecting this import profile.</li>
 
-	<li><b>type</b> : This is a compulsory string. It represents the type of data set imported
-	using this profile. Possible values are: "json" and "geojson".</li>
+<li><b>type</b> : This is a compulsory string. It represents the type of data set imported
+using this profile. Possible values are: "json" and "geojson".</li>
 
-	<li><b>options</b> : This is an optional object structure. It content is dependent on the
-	type of the import profile.</li>
+<li><b>options</b> : This is an optional object structure. It content is dependent on the
+type of the import profile.</li>
 
-	<li><b>operations</b> : This is an array of operation strings. The operation strings are
-	specifying how the data is copied from the data set into documents.</li>
+<li><b>operations</b> : This is an array of operation strings. The operation strings are
+specifying how the data is copied from the data set into documents.</li>
 
-	<li><b>schemaName</b> : This is an optional string. It represents the name of the schema
-	assigned to documents created by the import profile.</li>
+<li><b>schemaName</b> : This is an optional string. It represents the name of the schema
+assigned to documents created by the import profile.</li>
 
-	<li><b>layerName</b> : This is an optional string. It represents the identifier of the layer
-	assigned to documents created by the import profile.</li>
+<li><b>layerName</b> : This is an optional string. It represents the identifier of the layer
+assigned to documents created by the import profile.</li>
 </ul>
 </p>
 
 <p>The possible operation strings are:
 <ul>
-	<li><b>copyAll(&lt;key&gt;)</b> : This operation copies all properties found in import
-	entry to a location specified by &lt;key&gt;.</li>
+<li><b>copyAll(&lt;key&gt;)</b> : This operation copies all properties found in import
+entry to a location specified by &lt;key&gt;.</li>
 
-	<li><b>copyAllAndFixNames(&lt;key&gt;)</b> : This operation copies all properties found 
-	in import entry to a location specified by &lt;key&gt;, similar to "copyAll". However,
-	the attribute names are corrected to be more compatible with JSON. One such correction is
-	to replace spaces found in the attribute name with underscores.</li>
+<li><b>copyAllAndFixNames(&lt;key&gt;)</b> : This operation copies all properties found 
+in import entry to a location specified by &lt;key&gt;, similar to "copyAll". However,
+the attribute names are corrected to be more compatible with JSON. One such correction is
+to replace spaces found in the attribute name with underscores.</li>
 
-	<li><b>assign(&lt;key&gt;, '&lt;prop-name&gt;')</b> : This operation copies a single property
-	from the import entry to the target document. The name of the property to be copied is
-	specified by '&lt;prop-name&gt;'. The location in the database document where the property
-	is copied to is specified by the selector &lt;key&gt;.</li>
+<li><b>assign(&lt;key&gt;, '&lt;prop-name&gt;')</b> : This operation copies a single property
+from the import entry to the target document. The name of the property to be copied is
+specified by '&lt;prop-name&gt;'. The location in the database document where the property
+is copied to is specified by the selector &lt;key&gt;.</li>
 
-	<li><b>reference(&lt;key&gt;, '&lt;prop-name&gt;')</b> : This operation copies a single property
-	from the import entry to the target document, similar to "assign". However, the resulting
-	value in the database document is a reference to the property value.</li>
+<li><b>reference(&lt;key&gt;, '&lt;prop-name&gt;')</b> : This operation copies a single property
+from the import entry to the target document, similar to "assign". However, the resulting
+value in the database document is a reference to the property value.</li>
 
-	<li><b>importReference(&lt;key&gt;, '&lt;prop-id&gt;', '&lt;import-id&gt;')</b> : This operation 
-	copies a single property from the import entry to the target document, similar to "reference". 
-	However, this operation references other documents that were previously imported. The string
-	'&lt;prop-id&gt;' specifies the name of the import profile. The string '&lt;import-id&gt;'
-	is the name of the property in the import entry that supplies the import identifier.</li>
+<li><b>importReference(&lt;key&gt;, '&lt;prop-id&gt;', '&lt;import-id&gt;')</b> : This operation 
+copies a single property from the import entry to the target document, similar to "reference". 
+However, this operation references other documents that were previously imported. The string
+'&lt;prop-id&gt;' specifies the name of the import profile. The string '&lt;import-id&gt;'
+is the name of the property in the import entry that supplies the import identifier.</li>
 </ul>
 </p>
 
@@ -7967,8 +7965,8 @@ of this structure are defined here:
 <p>When the type of the import profile is "json", then the "options" structure is
 defined with the following attributes:
 <ul>
-	<li><b>idAttribute</b> : This is a compulsory string. This is the name of the property
-	that specifies a unique value for each import entry.</li>
+<li><b>idAttribute</b> : This is a compulsory string. This is the name of the property
+that specifies a unique value for each import entry.</li>
 </ul> 
 </p>
 
@@ -8014,9 +8012,9 @@ defined with the following attributes:
 <p>When the type of the import profile is "geojson", then the "options" structure is
 defined with the following attributes:
 <ul>
-	<li><b>idAttribute</b> : This is an optional string. This is the name of the property
-	that specifies a unique value for each import entry. This is needed only if the 
-	GeoJSON features do not include the "id" attribute.</li>
+<li><b>idAttribute</b> : This is an optional string. This is the name of the property
+that specifies a unique value for each import entry. This is needed only if the 
+GeoJSON features do not include the "id" attribute.</li>
 </ul> 
 </p>
 
@@ -8207,14 +8205,14 @@ a schema that specifies exported attributes.</p>
 
 <p>Each object in the "export" array should contain three properties:
 <ul>
-   <li><b>select</b>: This is a string containing a dotted notation of the document property
-   that is exported.</li>
+<li><b>select</b>: This is a string containing a dotted notation of the document property
+that is exported.</li>
 
-   <li><b>label</b>: This is a string which is the name of the key under which the selected
-   value is exported.</li>
+<li><b>label</b>: This is a string which is the name of the key under which the selected
+value is exported.</li>
 
-   <li><b>type</b>: This is a string which describes the type of the exported value. At this time,
-   only "text" is supported.</li>
+<li><b>type</b>: This is a string which describes the type of the exported value. At this time,
+only "text" is supported.</li>
 </ul>
 </p>
 
@@ -8260,7 +8258,6 @@ required information to export in CSV format:</p>
 be used in the csvExport entries. When "geometry" is specified, the "select" property must not
 be provided.</p>
 
-
 <h3><a name="exporting_data_tool_select">Modification Tool</a></h3>
 
 <p>Using the modification tool, a user can export data by selecting a set of document via a query.
@@ -8268,7 +8265,6 @@ Once this is done and that the list of documents is listed, the button titled "E
 initiates the export process. During this process, a file of the appropriate format is downloaded from Nunaliit
 containing an entry for most documents selected. Documents that are associated with a schema that 
 does not contain the required export information are skipped.</p>
-
 
 <h3><a name="exporting_data_tool_export">Export Tool</a></h3>
 
