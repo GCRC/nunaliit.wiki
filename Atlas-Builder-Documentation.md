@@ -5877,6 +5877,7 @@ be of any type, and is dependent on the option.</p>
 <li>displaySortFunction</li>
 <li>displaySuppressLeaveConfirmation</li>
 <li>editorEnableAddFile</li>
+<li>editorOnRefreshFunctions</li>
 <li>editorSuppressFormView</li>
 <li>editorSuppressSlideView</li>
 <li>editorSuppressTreeView</li>
