@@ -123,6 +123,7 @@
 <li><a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a></li>
 <li><a href="#atlas_widget_singleFilterSelectionWidget">Single Filter Selection Widget</a></li>
 <li><a href="#atlas_widget_multiFilterSelectionWidget">Multiple Filter Selection Widget</a></li>
+<li><a href="#atlas_widget_multiFilterSelectionDropDownWidget">Multiple Filter Selection Drop-Down Widget</a></li>
 <li><a href="#atlas_widget_splashPage">Splash Page</a></li>
 <li><a href="#atlas_widget_container">Widget Container</a></li>
 <li><a href="#atlas_widget_collapsibleWidgetContainer">Collapsible Widget Container</a></li>
@@ -4992,6 +4993,57 @@ demonstrates how the multiple filter selection widget can be used with one of th
 controlled document filter model.</li>
 <li><b>containerClass</b> : Optional string. Specified the class of the element where the
 widget should be displayed.</li>
+<li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
+select all choices.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_multiFilterSelectionDropDownWidget">Multiple Filter Selection Drop-Down Widget</a></h3>
+
+<p>There are a number of document filters that are based on the class SelectableDocumentFilter.
+The multiple filter selection widget is a generic widget that allows a user to modify the filter,
+allowing to control multiple selections simultaneously using a drop-down list.</p>
+
+<p>The multiple filter selection widget can be specified, like any other widgets, by adding a widget 
+configuration object in the "widgets" array of the module document. Since the document filter of
+type 'documentFilterByCreator' is a subclass of SelectableDocumentFilter, the following example
+demonstrates how the multiple filter selection widget can be used with one of those filters:
+<pre>
+{
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"documentFilterByCreator"
+				,"modelId": "filterByCreator"
+				,"sourceModelId": "couchDb"
+			}
+			...
+		]
+		,"widgets":[
+			{
+				"widgetType": "multiFilterSelectionDropDownWidget"
+				,"sourceModelId":"filterByCreator"
+			    ,"containerClass": "nunaliit_module_title"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the attributes found in the layer selection configuration object:
+<ul>
+<li><b>widgetType</b> : Required string that must be set to 'multiFilterSelectionDropDownWidget'.</li>
+<li><b>sourceModelId</b> : Required string that must be set to model identifier for the
+controlled document filter model.</li>
+<li><b>containerClass</b> : Optional string. Specified the class of the element where the
+widget should be displayed.</li>
+<li><b>label</b> : Optional string. Specifies the label that should be used on the button that toggles
+the display of the drop-down list.</li>
+<li><b>showAsLink</b> : Optional boolean. If true, the button is displayed as a link.</li>
 <li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
 select all choices.</li>
 </ul>
