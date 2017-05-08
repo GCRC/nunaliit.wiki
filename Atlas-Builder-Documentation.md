@@ -105,6 +105,7 @@
 <li><a href="#atlas_model_filter">Filter</a></li>
 <li><a href="#atlas_model_timeTransform">Time Transform</a></li>
 <li><a href="#atlas_model_union">Union Model</a></li>
+<li><a href="#atlas_model_intersect">Intersect Model</a></li>
 </ul>
 </li>
 <li><a href="#atlas_widget">Module Widgets</a>
@@ -4155,6 +4156,41 @@ union model observes</li>
 
 <p>All documents reported by the observed models are reported to the observers of the union
 model.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_model_intersect">Intersect Model</a></h3>
+
+<p>This is a utility model that accepts documents from multiple models and merge them into
+one set of managed documents. The documents are added to the managed set only if they
+are present in all the source models (intersection). Observers of this model are given 
+the managed perspective.</p>
+
+<p>An intersect model is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "intersect"
+	,"modelId": "intersectionDocs"
+	,"sourceModelIds": [
+		"time"
+		,"noTime"
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+<li><b>modelType</b> : Required string that must be set to "intersect"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelIds</b> : Required array of strings. Identifiers of the models that the 
+union model observes</li>
+</ul>
+</p>
+
+<p>Only the documents reported by the all observed models are reported to the observers 
+of the intersect model.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_widget">Module Widgets</a></h2>
