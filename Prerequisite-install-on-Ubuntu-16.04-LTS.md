@@ -33,7 +33,7 @@ Lastly, you must then enable the couchdb admin account by accessing the couchdb 
 
 #### Fixing Magic File on Ubuntu 16.04
 
-Create the file _/etc/magic_ and append the following lines to it:
+Edit the file _/etc/magic_ and append the following lines to it:
 
     4       string          ftyp            ISO Media
     >8      string          MSNV            \b, MPEG v4 system, version 2
