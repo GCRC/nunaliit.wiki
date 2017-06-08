@@ -5589,8 +5589,7 @@ demonstrated below:
 	 		,"elemIdToDocId": {
 				"g1001":"0cab53021976eba1d41e66479206aa97"
 				,"g1002":"327130f3851bfc0e0c5e025c7b04639c"
-        		...
-        	}
+                        }
 		}
 		...
 	}
