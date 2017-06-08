@@ -5603,6 +5603,55 @@ All documents associated with these schemas are loaded in the browser.</li>
 </ul>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_referenceBrowser">Grid Canvas</a></h3>
+
+<p>The "grid" canvas displays a collections of cells representing selected documents. </p>
+
+<p>A grid canvas is specified in a module document by using the canvas type "grid", as demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas": {
+			"canvasType": "grid"
+			,"sourceModelId": "modelId"
+			,"elementGeneratorType": "elementGeneratorName"
+			,"elementGeneratorOptions": {
+			}
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a grid canvas structure are defined here:
+<ul>
+<li><b>canvasType</b> : This is a required string and must be set to "grid"</li>
+
+<li><b>sourceModelId</b> : This is a required string providing the id of a model used by canvas. It represents the collection of documents used by the element generator for creating elements representing the grid cells.</li>
+
+<li><b>elementGeneratorType</b> : This is a required strings providing the name of the element generator which prepares the model documents for the grid canvas.</li>
+
+<li><b>elementGeneratorOptions</b> :  Optional property containing possible options for the element generator.</li>
+</ul>
+</p>
+
+
+<p>Grid cell documents are generated with a element generator with elements requiring the following properties to be use in a grid canvas:
+<ul>
+<li><b>element.id</b> : String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
+<li><b>element.sort</b> : Optional String. Used to sort the cells in the grid.</li>
+<li><b>element.fragments</b> : Map of fragments that make this element. Gives a list of documents used to make up this element.</li>
+<li><b>element.gridImage</b> : An object which contains two properties (doc and attachment) to provide the required information for the insertMediaView show service inserting an image into a grid cell. <ul>
+<li><b>element.gridImage.doc</b> : Provides the doc id of the image</li>
+<li><b>element.gridImage.attachement</b> : Provides the filename of the attachment</li>
+</ul></li>
+
+</ul>
+</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_utilities">Module Utilities</a></h2>
