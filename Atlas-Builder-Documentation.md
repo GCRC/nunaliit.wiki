@@ -5632,7 +5632,7 @@ All documents associated with these schemas are loaded in the browser.</li>
 <ul>
 <li><b>canvasType</b> : This is a required string and must be set to "grid"</li>
 
-<li><b>sourceModelId</b> : This is a required string providing the id of a model used by canvas. It represents the collection of documents used by the element generator for creating elements representing the grid cells.</li>
+<li><b>sourceModelId</b> : This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from.</li>
 
 <li><b>elementGeneratorType</b> : This is a required strings providing the name of the element generator which prepares the model documents for the grid canvas.</li>
 
