@@ -134,6 +134,7 @@
 <ul>
 <li><a href="#atlas_canvas_customSvg">Custom SVG Canvas</a></li>
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
+<li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
 </ul>
 </li>
 <li><a href="#atlas_utilities">Module Utilities</a>
@@ -5604,7 +5605,7 @@ All documents associated with these schemas are loaded in the browser.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_canvas_referenceBrowser">Grid Canvas</a></h3>
+<h3><a name="atlas_canvas_grid">Grid Canvas</a></h3>
 
 <p>The "grid" canvas displays a collections of cells representing selected documents. </p>
 
