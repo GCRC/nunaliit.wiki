@@ -139,6 +139,7 @@
 <li><a href="#atlas_utilities">Module Utilities</a>
 <ul>
 <li><a href="#atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></li>
+<li><a href="#atlas_utilities_filterMonitor">Filter Monitor</a></li>
 <li><a href="#atlas_utilities_selectDocumentOnModuleIntroduction">Select Document on Module Introduction</a></li>
 <li><a href="#atlas_utilities_selectDocumentOnFilterChange">Select Document on Filter Change</a></li>
 <li><a href="#atlas_utilities_mapClusterClickToZoom">Map Cluster Click to Zoom</a></li>
@@ -5665,6 +5666,44 @@ layer identifier to a newly created document.</p>
 <li><b>utilityType</b> : This is a required string attribute and must be set to "assignLayerOnDocumentCreation".</li>
 
 <li><b>layerId</b> : This is a required string attribute. It must be set to the identifier of the layer that should be added to a document upon creation.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_filterMonitor">Filter Monitor</a></h3>
+
+<p>The "filter monitor" utility observes the selected choices from a specified
+document filter. On given state, it performs a specified action.</p>
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "filterMonitor"
+		,"sourceModelId": "testModel"
+		,"onAllSelected": {
+			"actionType": "setFilterSelection"
+			,"modelId": "targetModel"
+			,"selection": ["choiceId1"]
+		}
+		,"onNotAllSelected": {
+			...
+		}
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+<li><b>utilityType</b> : This is a required string attribute and must be set to "filterMonitor".</li>
+
+<li><b>sourceModelId</b> : This is a required string attribute. It must be set to the identifier of the filter model 
+that is monitored.</li>
+
+<li><b>onAllSelected</b> : This is an optional object attribute. The object is an action definition. If specified, this action
+is executed when the monitored filter selects "all".</li>
+
+<li><b>onNotAllSelected</b> : This is an optional object attribute. The object is an action definition. If specified, this action
+is executed when the monitored filter performs a selection other than "all".</li>
 </ul>
 </p>
 
