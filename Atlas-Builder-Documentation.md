@@ -133,7 +133,9 @@
 <li><a href="#atlas_canvas">Module Canvas</a>
 <ul>
 <li><a href="#atlas_canvas_customSvg">Custom SVG Canvas</a></li>
+<li><a href="#atlas_canvas_customHtml">Custom HTML Canvas</a></li>
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
+<li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
 </ul>
 </li>
 <li><a href="#atlas_utilities">Module Utilities</a>
@@ -5569,6 +5571,56 @@ providing the de-selection. In the approach using an association dictionary, thi
 by listing the SVG identifiers in the section 'unselectIds' of the canvas definition.</p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_canvas_customHtml">Custom HTML Canvas</a></h3>
+
+<p>The "customHtml" canvas shows all the relationships between a number of selected
+documents. The relations are shown in a sortable tabular format that allows a user to perform
+analysis. Documents are selected based on schemas.</p>
+
+<p>A custom html canvas is specified in a module document by using the canvas type "customHtml", as
+demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas": {
+			"canvasType": "customHtml"
+    		,"htmlAttachment": "website.html",
+			,"cssAttachment": "styling.css",
+	 		,"elemIdToDocId": {
+				"g1001":"0cab53021976eba1d41e66479206aa97"
+				,"g1002":"327130f3851bfc0e0c5e025c7b04639c"
+                        }
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a customHtml canvas structure are defined
+here:
+<ul>
+<li><b>canvasType</b> : This is a required string and must be set to "customHtml"</li>
+
+<li><b>htmlAttachment</b> : This is a required string. It represents the attachment name
+for the HTML file. The HTML file must be an attachment to the module document.</li>
+
+<li><b>cssAttachment</b> : This is an optional attribute. If specified, it must be a string. 
+It represents the attachment name for a CSS file. The content of the CSS file is loaded and
+included within the HTML file.</li>
+
+<li><b>elemIdToDocId</b> : This is an optional attribute. If specified, it must be an object
+which is a dictionary of strings. This dictionary is used to match portions of the HTML
+with documents found in the atlas. The keys represent identifiers of HTML elements found in
+the file. The values represent identifiers for documents that are associated with the portions
+of the HTML.</li>
+
+</ul>
+</p>
+
+<!-- .................................................................. -->
 <h3><a name="atlas_canvas_referenceBrowser">Reference Browser Canvas</a></h3>
 
 <p>The "referenceBrowser" canvas shows all the relationships between a number of selected
@@ -5605,6 +5657,55 @@ All documents associated with these schemas are loaded in the browser.</li>
 </ul>
 </p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_grid">Grid Canvas</a></h3>
+
+<p>The "grid" canvas displays a collections of cells representing selected documents. </p>
+
+<p>A grid canvas is specified in a module document by using the canvas type "grid", as demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas": {
+			"canvasType": "grid"
+			,"sourceModelId": "modelId"
+			,"elementGeneratorType": "elementGeneratorName"
+			,"elementGeneratorOptions": {
+			}
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a grid canvas structure are defined here:
+<ul>
+<li><b>canvasType</b> : This is a required string and must be set to "grid"</li>
+
+<li><b>sourceModelId</b> : This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from.</li>
+
+<li><b>elementGeneratorType</b> : This is a required strings providing the name of the element generator which prepares the model documents for the grid canvas.</li>
+
+<li><b>elementGeneratorOptions</b> :  Optional property containing possible options for the element generator.</li>
+</ul>
+</p>
+
+
+<p>Grid cell documents are generated with a element generator with elements requiring the following properties to be use in a grid canvas:
+<ul>
+<li><b>element.id</b> : String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
+<li><b>element.sort</b> : Optional String. Used to sort the cells in the grid.</li>
+<li><b>element.fragments</b> : Map of fragments that make this element. Gives a list of documents used to make up this element.</li>
+<li><b>element.gridImage</b> : An object which contains two properties (doc and attachment) to provide the required information for the insertMediaView show service inserting an image into a grid cell. <ul>
+<li><b>element.gridImage.doc</b> : Provides the doc id of the image</li>
+<li><b>element.gridImage.attachement</b> : Provides the filename of the attachment</li>
+</ul></li>
+
+</ul>
+</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_utilities">Module Utilities</a></h2>
