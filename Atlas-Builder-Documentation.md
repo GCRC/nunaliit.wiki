@@ -149,6 +149,11 @@
 <li><a href="#atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a></li>
 </ul>
 </li>
+<li><a href="#atlas_instances">Instances in Module Definitions</a>
+<ul>
+<li><a href="#atlas_instances_action_setFilterSelection">Set Filter Selection Action</a></li>
+</ul>
+</li>
 <li><a href="#atlas_custom">Atlas Customization</a>
 <ul>
 <li><a href="#atlas_custom_loadScript">Loading of Script Files</a></li>
@@ -5801,11 +5806,13 @@ document filter. On given state, it performs a specified action.</p>
 <li><b>sourceModelId</b> : This is a required string attribute. It must be set to the identifier of the filter model 
 that is monitored.</li>
 
-<li><b>onAllSelected</b> : This is an optional object attribute. The object is an action definition. If specified, this action
-is executed when the monitored filter selects "all".</li>
+<li><b>onAllSelected</b> : This is an optional object attribute. The object is an instance 
+definition for an action. If specified, this action is executed when the monitored filter selects
+"all".</li>
 
-<li><b>onNotAllSelected</b> : This is an optional object attribute. The object is an action definition. If specified, this action
-is executed when the monitored filter performs a selection other than "all".</li>
+<li><b>onNotAllSelected</b> : This is an optional object attribute. The object is an instance
+definition for an action. If specified, this action is executed when the monitored filter performs
+a selection other than "all".</li>
 </ul>
 </p>
 
@@ -5956,6 +5963,71 @@ is performed instead of a zoom.</li>
 </ul>
 </p>
 
+<!-- ****************************************************************************** -->
+<h2><a name="atlas_instances">Instances in Module Definitions</a></h2>
+
+<p>In module definitions, a number of well defined constructs are built by providing the
+correct definitions. For example, constructs such as models, widgets and utilities can be added
+to a module in a "plug-in" fashion. These definitions specify the behaviour demonstrated to
+the end user of the Nunaliit application, at run-time.</p>
+
+<p>Some of these constructs need further specialization. For example, there is a module utility that
+monitors a model filter and performs an action on a given state
+(<a href="#atlas_utilities_filterMonitor">Filter Monitor</a>). This utility is configured with
+an action to perform when a given state is observed.</p>
+
+<p>The Nunaliit framework provides a means to define a configuration object in JSON
+and create a generic instance within the application. This facility makes it possible
+to extend the behaviour of the main constructs.</p>
+
+<p>Unlike the other constructs, instances created this way do not have a set interface. Instead, 
+the interface required by instances is defined by the construct that uses them.</p>
+
+<p>All instance definitions follow this format:
+<pre>
+	{
+		"type": "type of instance"
+		...
+	}
+</pre>
+</p>
+
+<p>Each instance definition includes a compulsory attribute: "type". This attribute is a
+string which identifies the type of instance the module designer is interested in having included.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_instances_action_setFilterSelection">Set Filter Selection Action</a></h3>
+
+<p>The "set filter selection action" instance is an action that sets the current selection
+on a document filter model defined in the module.</p>
+
+<p>An example of the configuration object for this instance is shown here:
+<pre>
+	{
+		"type": "setFilterSelection"
+		,"modelId": "test"
+		,"selection": [ "a", "b" ]
+		,"selectAll": true
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+<li><b>type</b> : This is a required string attribute and must be set to "setFilterSelection".</li>
+
+<li><b>modelId</b> : This is a required string attribute. It must be set to the identifier of 
+a document filter model. This is the model that is modified with a selection when the action
+is executed.</li>
+
+<li><b>selection</b> : This is an optional array of strings. This represents the selection
+that is set to the associated filter.</li>
+
+<li><b>selectAll</b> : This is an optional boolean. If set, then when the action is executed,
+all available choices on the filter are selected.</li>
+
+</ul>
+</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_custom">Atlas Customization</a></h2>
