@@ -4192,12 +4192,11 @@ options are explained here:
 </pre>
 
 <ul>
-	<li><b>initialSelection</b> : Optional array of strings. If specified, dictates what is the first
-	selection filtered by the model. Each string represents the identifier of an acceptable choice associated
-	with documents that are allowed through the model.</li>
-
-	<li><b>saveSelection</b> : Optional boolean. If set to true, the last selection is remembered from
-	one session to the next.</li>
+<li><b>initialSelection</b> : Optional array of strings. If specified, dictates what is the first
+selection filtered by the model. Each string represents the identifier of an acceptable choice associated
+with documents that are allowed through the model.</li>
+<li><b>saveSelection</b> : Optional boolean. If set to true, the last selection is remembered from
+one session to the next.</li>
 </ul>
 </p>
 
