@@ -30,6 +30,7 @@
 <li><a href="#command_dump">dump</a></li>
 <li><a href="#command_restore">restore</a></li>
 <li><a href="#command_upgrade">upgrade</a></li>
+<li><a href="#command_schemas-for-inreach">schemas-for-inreach</a></li>
 <li><a href="#command_options">&lt;global-options&gt;</a></li>
 </ul>
 </li>
@@ -262,6 +263,13 @@
 <li><a href="#exporting_data_csv">Exporting CSV Format</a></li>
 <li><a href="#exporting_data_tool_select">Modification Tool</a></li>
 <li><a href="#exporting_data_tool_export">Export Tool</a></li>
+</ul>
+</li>
+<li><a href="#inreach">inReach Device Support</a>
+<ul>
+<li><a href="#inreach_forms">Device Forms</a></li>
+<li><a href="#inreach_config">Nunaliit Configuration</a></li>
+<li><a href="#inreach_schemas">Schemas</a></li>
 </ul>
 </li>
 </ol>
@@ -737,6 +745,19 @@ upgrade process was allowed to take place. Also, the automatic "config" command 
 a "config" command automatically when completed.</li>
 </ul>
 </p>
+
+<h3><a name="command_schemas-for-inreach">schemas-for-inreach</a></h3>
+
+<pre>nunaliit [&lt;global-options&gt;] schemas-for-inreach [&lt;command-options&gt;]</pre>
+
+<p>This is a helper command to help generate schemas based on inReach form definitions. inReach form
+definitions are saved in a file named .../config/inreach_forms.xml. These forms are used to load
+inReach device to submit information back to the database. The Nunaliit robot uses these form to interpret
+and augment the documents submitted that way. However, schemas are needed for displaying the information
+correctly.</p>
+
+<p>The command "schemas-for-inreach" reads the form definitions and prints schema definitions derived from
+the forms. It is up to the atlas builder to integrate these schemas to the atlas.</p>
 
 <h3><a name="command_options">&lt;global-options&gt;</a></h3>
 
@@ -8673,3 +8694,75 @@ does not contain the required export information are skipped.</p>
 Based on the selection, the list of associated documents is retrieved and displayed (or downloaded)
 in the selected format by accessing the appropriate controls. During the export process, documents 
 that are associated with a schema that does not contain the required export information are skipped.</p>
+
+<!-- ****************************************************************************** -->
+<h2><a name="inreach">inReach Device Support</a></h2>
+
+<p>Nunaliit provides integration of inReach devices. It is possible to load inReach devices with preset
+forms that can be filled out in the field and sent back to the Nunaliit database.</p>
+
+<h3><a name="inreach_forms">Device Forms</a></h3>
+
+<p>Device forms are defined using a XML file with a format resembling this example:
+<pre>
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;root&gt;
+  &lt;table tableName="Forms" version="1"&gt;
+    &lt;form id="1"&gt;
+      &lt;title&gt;Place&lt;/title&gt;
+      &lt;destination&gt;tsfn-manager@gcrc.carleton.ca&lt;/destination&gt;
+      &lt;prefix&gt;TSFN-P-1-&lt;/prefix&gt;
+      &lt;delimiter&gt;|&lt;/delimiter&gt;
+      &lt;field id="1"&gt;
+        &lt;name&gt;Type&lt;/name&gt;
+        &lt;type&gt;PickList&lt;/type&gt;
+        &lt;value&gt;camp&lt;/value&gt;
+        &lt;value&gt;waypoint&lt;/value&gt;
+        &lt;value&gt;historic&lt;/value&gt;
+        &lt;value&gt;other (put in notes)&lt;/value&gt;
+        &lt;required&gt;Y&lt;/required&gt;
+      &lt;/field&gt;
+      &lt;field id="2"&gt;
+        &lt;name&gt;Name&lt;/name&gt;
+        &lt;type&gt;Text&lt;/type&gt;
+        &lt;length&gt;140&lt;/length&gt;
+        &lt;required&gt;N&lt;/required&gt;
+        &lt;default/&gt;
+      &lt;/field&gt;
+      &lt;field id="3"&gt;
+        &lt;name&gt;Notes&lt;/name&gt;
+        &lt;type&gt;Text&lt;/type&gt;
+        &lt;length&gt;140&lt;/length&gt;
+        &lt;required&gt;N&lt;/required&gt;
+        &lt;default/&gt;
+      &lt;/field&gt;
+    &lt;/form&gt;
+  &lt;/table&gt;
+&lt;/root&gt;
+</pre>
+</p>
+
+<h3><a name="inreach_config">Nunaliit Configuration</a></h3>
+
+<p>To configure Nunaliit to accepts the messages sent by inReach devices, copy the form
+definition file to &lt;atlas&gt;/config/inreach_forms.xml  After copying the file, the
+server must be restarted.</p>
+
+<p>This configuration is read and passed to the Nunaliit robot. The robot monitors the database for new incoming
+messages (documents) and augments them with the following information:
+<ul>
+<li>The geometry (nunaliit_geom) is derived from geographic information</li>
+<li>A schema name (nunaliit_schema) is assigned. If a form is associated with the message,
+then the schema name is "inReach_"+&lt;form name&gt;. In the case that no form is
+associated with the message, then the schema name is set to "inReach".</li>
+<li>The form data is added to a special document location. An object is added at
+location "inReach_"+&lt;form name&gt;. Each field is added to this structure with the
+appropriate value.</li>	
+</ul>
+</p>
+
+<h3><a name="inreach_schemas">Schemas</a></h3>
+
+<p>In order to display the values in the augmented documents, schemas are needed. These schemas
+can be generated from schema definitions automatically generated from the device forms. This command
+is explained <a href="#command_schemas-for-inreach">in this section</a>.</p>
