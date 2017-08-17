@@ -904,6 +904,24 @@ mail.debug=true
 <p>When the mail properties are changed, the server must be restarted for the changes to
 take effect.</p>
 
+<p>The following is an example of the mail properties configured to use a Gmail account (which uses SSL) to send emails on behalf of the atlas. Note that you may receive an email on your Gmail account blocking Nunaliit from using it to send emails, and that you must override this setting in Gmail to continue.</p>
+<pre>
+mail.transport.protocol=smtp
+mail.smtp.host=<i>smtp.gmail.com</i>
+mail.smtp.port=465
+mail.smtp.auth=true
+mail.smtp.socketFactory.port=465
+mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory
+mail.smtp.user=<i>atlasadmin@gmail.com</i>
+mail.smtp.password=<i>mygmailpassword</i>
+mail.debug=true
+
+user.sendNotification=true
+user.sender=<i>atlasadmin@gmail.com</i>
+user.url.creation=http://<i>atlasURL</i>/tools/user_creation.html
+user.url.passwordRecovery=http://<i>atlasURL</i>/tools/user_password_recovery.html
+</pre>
+
 <!-- .............................................................................. -->
 <h3><a name="configuration_registration">User Registration</a></h3>
 
