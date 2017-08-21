@@ -904,7 +904,8 @@ mail.debug=true
 <p>When the mail properties are changed, the server must be restarted for the changes to
 take effect.</p>
 
-<p>The following is an example of the mail properties configured to use a Gmail account (which uses SSL) to send emails on behalf of the atlas. Note that you may receive an email on your Gmail account blocking Nunaliit from using it to send emails, and that you must override this setting in Gmail to continue.</p>
+<p>The following is an example provided by a user of Nunaliit where they used their Gmail account (which uses SSL) to send emails on behalf of the atlas. They note that you may receive an email on your Gmail account blocking Nunaliit from using it to send emails, and that you must override this setting in Gmail to continue.
+ The Nunaliit developers recommend caution with this approach since it involves storing your Google password in plain text in the config file. Setting up your own SMTP relay or using one provided by your ISP would be better options in most cases.</p>
 <pre>
 mail.transport.protocol=smtp
 mail.smtp.host=<i>smtp.gmail.com</i>
