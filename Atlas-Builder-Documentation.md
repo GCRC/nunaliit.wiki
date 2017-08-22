@@ -252,6 +252,7 @@
 <ul>
 <li><a href="#importing_data_profile_json">JSON Import Profile</a></li>
 <li><a href="#importing_data_profile_geojson">GeoJSON Import Profile</a></li>
+<li><a href="#importing_data_profile_csv">CSV Import Profile</a></li>
 </ul>
 </li>
 <li><a href="#importing_data_geojson">GeoJSON Import</a></li>
@@ -8306,7 +8307,7 @@ at &lt;url&gt;/tools/import.html</p>
 
 <p>The advantages of using import profiles are:
 <ul>
-<li>Different formats are supported: JSON and GeoJSON.</li>
+<li>Different formats are supported: JSON, GeoJSON and CSV.</li>
 <li>Data sets can be re-synchronized over time. This means that if a data set is re-imported
 later, the changes in the external values are taken into account and propagated to the
 database. Collisions are detected and presented to the user for resolution.</li>
@@ -8358,7 +8359,7 @@ be unique among all import profiles.</li>
 shown to a user when selecting this import profile.</li>
 
 <li><b>type</b> : This is a compulsory string. It represents the type of data set imported
-using this profile. Possible values are: "json" and "geojson".</li>
+using this profile. Possible values are: "json", "geojson" and "csv".</li>
 
 <li><b>options</b> : This is an optional object structure. It content is dependent on the
 type of the import profile.</li>
@@ -8406,8 +8407,13 @@ is the name of the property in the import entry that supplies the import identif
 <p>When the type of the import profile is "json", then the "options" structure is
 defined with the following attributes:
 <ul>
-<li><b>idAttribute</b> : This is a compulsory string. This is the name of the property
-that specifies a unique value for each import entry.</li>
+<li><b>idAttribute</b> : This is a compulsory string, unless ignoreId is set. This is the name of the
+property that specifies a unique value for each import entry.</li>
+<li><b>unrelated</b> : This is an optional boolean. If set, the import profile is used to import
+unrelated data sets. If this is set, then every import is creating a new set of documents, regardless
+if the same data is provided.</li>
+<li><b>ignoreId</b> : This is an optional boolean. If set, ids are not assigned to the entries.
+This means that idAttribute does not need to be provided. This also sets the unrelated property.</li>
 </ul> 
 </p>
 
@@ -8456,6 +8462,9 @@ defined with the following attributes:
 <li><b>idAttribute</b> : This is an optional string. This is the name of the property
 that specifies a unique value for each import entry. This is needed only if the 
 GeoJSON features do not include the "id" attribute.</li>
+<li><b>unrelated</b> : This is an optional boolean. If set, the import profile is used to import
+unrelated data sets. If this is set, then every import is creating a new set of documents, regardless
+if the same data is provided.</li>
 </ul> 
 </p>
 
@@ -8519,6 +8528,56 @@ GeoJSON features do not include the "id" attribute.</li>
         }
     ]
 }
+</pre>
+</p>
+
+<h4><a name="importing_data_profile_csv">CSV Import Profile</a></h4>
+
+<p>When the type of the import profile is "csv", then the "options" structure is
+defined with the following attributes:
+<ul>
+<li><b>idAttribute</b> : This is a compulsory string, unless ignoreId is set. This is the name of the
+column that specifies a unique value for each import entry.</li>
+<li><b>unrelated</b> : This is an optional boolean. If set, the import profile is used to import
+unrelated data sets. If this is set, then every import is creating a new set of documents, regardless
+if the same data is provided.</li>
+<li><b>ignoreId</b> : This is an optional boolean. If set, ids are not assigned to the entries.
+This means that idAttribute does not need to be provided. This also sets the unrelated property.</li>
+</ul> 
+</p>
+
+<p>As a complete example for importing CSV data, here is a set of steps to test CSV import:</p>
+
+<p>1. Create an import profile document: 
+<pre>
+{
+   "_id": "import_profile.demo",
+   "nunaliit_import_profile": {
+       "nunaliit_type": "import_profile",
+       "id": "demo_csv",
+       "label": {
+           "nunaliit_type": "localized",
+           "en": "Demo Doc CSV"
+       },
+       "type": "csv",
+       "operations": [
+           "copyAllAndFixNames(demo_doc)",
+       ],
+       "options": {
+           "idAttribute": "id"
+       },
+       "schemaName": "demo_doc",
+       "layerName": "public"
+   }
+}
+</pre>
+</p>
+
+<p>2. Import CSV data: 
+<pre>
+id,title,description,x,y,%_graph
+0,"Test Import 0001","Description 1",-75.5,45.5,5
+1,"Test Import 0002","Description 2",-75.6,45.6,10
 </pre>
 </p>
 
