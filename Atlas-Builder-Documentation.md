@@ -6433,7 +6433,7 @@ to enter comments instead of adding related information.</p>
 locations as opposed to letting the user discover relationships between entities.</p>
 
 <p>To enable the comment customization, the following script fragment should be added to
-the nunaliit_custom.js file:
+the nunaliit_custom.js file, after the dispatchService has been defined:
 <pre>
 		config.directory.schemaRepository.getSchema({
 			name: 'demo_comment'
