@@ -117,6 +117,7 @@
 <ul>
 <li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
 <li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
+<li><a href="#atlas_widget_duplicate">Duplicate Document Widget</a></li>
 <li><a href="#atlas_widget_documentSelector">Document Selector</a></li>
 <li><a href="#atlas_widget_couchDbSelector">CouchDb Selector</a></li>
 <li><a href="#atlas_widget_legend">Legend Widget</a></li>
@@ -4478,6 +4479,61 @@ configuration should be used:
 	,"label": "Create a Demo Doc"
 }
 </pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_duplicate">Duplicate Document Widget</a></h3>
+
+<p>The duplicate document widget adds a button to the display. When the button is pressed
+by the user, a clone of the currently selected document is created and an edit session
+is started on the new copy.</p>
+
+<p>Here is an example for the configuration object required for this widget:
+<pre>
+{
+	"widgetType": "duplicateDocument"
+	,"containerClass": "nunaliit_module_title"
+	,"duplicateAllDocs": false
+	,"duplicateOnSchemas": {
+		"demo_doc": ["demo_doc","nunaliit_layers"]
+		,"demo_media": "ALL_ATTRIBUTES"
+	}
+}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+<li><b>widgetType</b> : This is a required attribute and must be set to the string 
+"duplicateDocument"</li>
+
+<li><b>duplicateAllDocs</b> : This is an optional attribute. If this attribute is set
+to anything other than "false", then it must be set to a copy descriptor. If a copy
+descriptor is set, then the duplicate document widget accepts to clone any selected document.</li>
+	
+<li><b>duplicateOnSchemas</b> : This is an optional Object attribute. The object should be
+set with keys set to schema names and values set to copy descriptors. When a schema is referenced
+in this manner, then the associated copy descriptor is used to create a clone of the selected
+document.</li>
+
+</ul>
+</p>
+
+<p><b>Copy Descriptor</b> A copy descriptor can be defined in one of the following ways:
+<ul>
+<li><b>false</b> : If set to false, then no copy is performed.</li>
+
+<li><b>"ALL_ATTRIBUTES"</b> : If a copy descriptor is the string "ALL_ATTRIBUTES", then
+all attributes found in a document are copied, except for attributes that should remain unique
+to a document (_id, _rev, _attachments, nunaliit_attachements, nunaliit_created, 
+nunaliit_last_updated, etc.)</li>
+
+<li><b>Array of Strings</b> : If a copy descriptor an array of strings, then each string is
+parsed as an object selector. Each selector is used to copy a portion of the source document
+to the cloned one. Object selectors are parsed from a series of dotted keys. For examples,
+"demo_doc", "demo_doc.title", etc. </li>
+
+</ul>
 </p>
 
 <!-- .................................................................. -->
