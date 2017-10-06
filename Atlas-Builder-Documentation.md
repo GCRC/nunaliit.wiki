@@ -1845,7 +1845,7 @@ is clicked again. If false, clicking on an already selected feature selects it a
 
 <li><b>enableWheelZoom</b> : If this key is specified and that this is associated with
 the Boolean true, then the map can be zoomed in and out using the mouse wheel. This option
-is off, by default.</li>
+is off, by default. This functionality is only available from Nunaliit 2.2.9 onwards.</li>
 
 <li><b>backgrounds</b> : This key must be associated with an array of objects, each object
 describing a background layer for the map. A background layer provides imaging on which
