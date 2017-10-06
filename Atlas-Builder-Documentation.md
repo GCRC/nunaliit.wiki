@@ -5886,9 +5886,9 @@ All documents associated with these schemas are loaded in the browser.</li>
 <ul>
 <li><b>canvasType</b> : This is a required string and must be set to "grid"</li>
 
-<li><b>sourceModelId</b> : This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from.</li>
+<li><b>sourceModelId</b> : This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
 
-<li><b>elementGeneratorType</b> : This is a required strings providing the name of the element generator which prepares the model documents for the grid canvas.</li>
+<li><b>elementGeneratorType</b> : This is a required string providing the name of the element generator which prepares the model documents for the grid canvas. This is a name that you choose to give the element generator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 
 <li><b>elementGeneratorOptions</b> :  Optional property containing possible options for the element generator.</li>
 </ul>
