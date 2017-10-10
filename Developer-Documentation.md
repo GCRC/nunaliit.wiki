@@ -94,9 +94,13 @@
 <li><a href="#webapp_dispatcher_event_types_reportModuleDocument">reportModuleDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestDocument">requestDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestDocuments">requestDocuments</a></li>
+<li><a href="#webapp_dispatcher_event_types_requestLayerDefinition">requestLayerDefinition</a></li>
+<li><a href="#webapp_dispatcher_event_types_requestLayerDefinitions">requestLayerDefinitions</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocument">requestUserDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_requestUserDocumentComplete">requestUserDocumentComplete</a></li>
 <li><a href="#webapp_dispatcher_event_types_ribbonGetInfoDisplay">ribbonGetInfoDisplay</a></li>
+<li><a href="#webapp_dispatcher_event_types_searchActivated">searchActivated</a></li>
+<li><a href="#webapp_dispatcher_event_types_searchDeactivated">searchDeactivated</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_searchResults">searchResults</a></li>
 <li><a href="#webapp_dispatcher_event_types_selected">selected</a></li>
@@ -1563,6 +1567,21 @@ The structure is explained as:
 		<li>name: (Input) String. Name of the information display class./li>
 		<li>infoDisplay: (Output) Object. Instance of InformaitonDisplay.</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_searchActivated">searchActivated</a></h4>
+<p>
+	This event directs the search service to open the search input UI element. This prompts
+	the user to enter search terms to perform a research of the database.
+	This event does not contain any attribute.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_searchDeactivated">searchDeactivated</a></h4>
+<p>
+	This event directs the search service to close the search input UI element. This can be
+	as a result of the user abandoning the search or the focus of the atlas taken to another
+	state. This can happen if the user selects a document.
+	This event does not contain any attribute.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_searchInitiate">searchInitiate</a></h4>
