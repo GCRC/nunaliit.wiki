@@ -1572,15 +1572,14 @@ The structure is explained as:
 <h4><a name="webapp_dispatcher_event_types_searchActivated">searchActivated</a></h4>
 <p>
 	This event directs the search service to open the search input UI element. This prompts
-	the user to enter search terms to perform a research of the database.
+	the user to enter search terms to perform a search of the database.
 	This event does not contain any attribute.
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_searchDeactivated">searchDeactivated</a></h4>
 <p>
-	This event directs the search service to close the search input UI element. This can be
-	as a result of the user abandoning the search or the focus of the atlas taken to another
-	state. This can happen if the user selects a document.
+	This event directs the search service to close the search input UI element. This can result from the user abandoning their search, the focus of the atlas taken to another
+	state, or can happen if the user selects a document.
 	This event does not contain any attribute.
 </p>
 
