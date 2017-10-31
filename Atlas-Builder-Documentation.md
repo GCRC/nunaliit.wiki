@@ -3229,10 +3229,13 @@ a text node. The content of the text node should be a number that represents tim
 Javascript Date convention. When the Show Service detects the class "n2s_insertTime", it replaces
 the content of the element with textual representation of the time based on the user's locale.</li>
 
-<li><b>n2s_insertUserName</b> : A HTML element with this class must contain only one child, which is
-a text node. The content of the text node should be the identifier for a database user. When the
-Show Service detects the class "n2s_insertUserName", it replaces the content of the element with
-the display name associated with the user.</li>
+<li><b>n2s_insertUserName</b> : A HTML element with this class has its content modified with displaying
+the name of a user. The user name is initially obtained using one of two ways. One way is to insert
+the user name has the only text element of the element. The second way is to set the user name
+in the attribute named 'nunaliit-user'. The latter approach is preferred. The user name refers
+to the identifier for that user found in the user database. When the Show Service detects the 
+class "n2s_insertUserName", it replaces the content of the element with a span containing the display
+name, if available, and a span containing the user name.</li>
 
 <li><b>n2s_insertWidget</b> : A HTML element with this class has its content replaced with a widget.
 The type of widget is specified by the attribute "nunaliit-widget". The configuration for the
