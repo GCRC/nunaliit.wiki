@@ -48,6 +48,10 @@ Edit the file _/etc/magic_ and append the following lines to it:
     #MP3 with ID3 tag
     0       string      ID3     audio/mpeg
     !:mime  audio/mpeg
+    
+There are situations where the file _/etc/magic_ does not exist. If this is the case and that errors
+are encountered after the file _/etc/magic_ is created, store the content shown above to
+_/usr/share/misc/magic/nunaliit_
 
 
 ### Optionally configuring Apache2 as a reverse proxy virtual host (after installing Nunaliit and creating an atlas)
