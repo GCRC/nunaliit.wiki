@@ -1720,6 +1720,9 @@ be displayed.</p>
 			}
 			,"addPointsOnly": false
 			,"toggleClick": true
+                        ,"scaleLine":{
+                            "visible": true
+                        }
 			,"enableWheelZoom": true
 			,"layerSelector":{
 				"suppress": false
@@ -1842,6 +1845,18 @@ Otherwise, the map offers point, lines and polygons for newly created geometries
 <li><b>toggleClick</b> : If this key is specified and that this is associated with
 the Boolean true, then the map unselects a feature when an already selected feature
 is clicked again. If false, clicking on an already selected feature selects it again.</li>
+
+<li><b>scaleLine</b>: An object that specifies options related to the scale line.  This functionality is only available from Nunaliit 2.2.9 onwards. A scale line can have the following options: 
+<ul>
+<li><b>visible</b>: Required Boolean. Determines if the scale line is initially visible (true), or not (false). Default is false.</li>
+<li><b>bottomOutUnits</b>: Optional String. Define the type of units used for the bottom label of the scale line when zoomed out. Valid unit types include: “m”, “km”, “inches”, “ft”, and “mi”. Default is "mi".</li> 
+<li><b>bottomInUnits</b>: Optional String. Define the type of units used for the bottom label of the scale line when zoomed in. Default is "ft". </li>
+<li><b>topOutUnits</b>: Optional String. Define the type of units used for the top label of the scale line when zoomed out. Default is "km". </li>
+<li><b>topInUnits</b>: Optional String. Define the type of units used for the top label of the scale line when zoomed in.  Default is "m". </li>
+<li><b>maxWidth</b>: Optional Number. Defines in pixels the max width of the scale line. Default is 100.</li> 
+<li><b>geodesic</b>: Optional Boolean. Use a geodesic measurement. Default is false.</li>
+</ul>
+</li>
 
 <li><b>enableWheelZoom</b> : If this key is specified and that this is associated with
 the Boolean true, then the map can be zoomed in and out using the mouse wheel. This option
