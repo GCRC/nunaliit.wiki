@@ -2,8 +2,8 @@
 
 Before starting, make sure your repositories and system are up to date:
 
-    sudo apt-get update
-    sudo apt-get dist-upgrade
+    sudo apt update
+    sudo apt full-upgrade
 
 And consider rebooting if core libraries or kernel updates were part of the updates:
 
@@ -11,11 +11,11 @@ And consider rebooting if core libraries or kernel updates were part of the upda
 
 #### Installing Headless Java JRE on Ubuntu 16.04
 
-    sudo apt-get install -y openjdk-8-jre-headless
+    sudo apt install -y openjdk-8-jre-headless
 
 #### Installing Couch DB on Ubuntu 16.04
 
-    sudo apt-get install -y couchdb
+    sudo apt install -y couchdb
 
 You must then set **bind_address = 0.0.0.0** in _/etc/couchdb/local.ini_ and restart couchdb:
 
@@ -25,11 +25,11 @@ Lastly, you must then enable the couchdb admin account by accessing the couchdb 
 
 #### Installing ImageMagick on Ubuntu 16.04</a></h3>
 
-    sudo apt-get install -y imagemagick
+    sudo apt install -y imagemagick
 
 #### Installing ffmpeg and extras on Ubuntu 16.04
 
-    sudo apt-get install -y ffmpeg libav-tools ubuntu-restricted-extras libavcodec-extra
+    sudo apt install -y ffmpeg libav-tools ubuntu-restricted-extras libavcodec-extra
 
 #### Fixing Magic File on Ubuntu 16.04
 
@@ -58,7 +58,7 @@ _/usr/share/misc/magic/nunaliit_
 
 #### Install Apache2
 
-    sudo apt-get install -y apache2
+    sudo apt install -y apache2
 
 #### Enable modules
 
@@ -122,7 +122,7 @@ Add directives to your apache config file similar to the following. See the apac
 
 #### Install NGINX
 
-    sudo apt-get install -y nginx
+    sudo apt install -y nginx
 
 #### Create the proxy configuration
 
