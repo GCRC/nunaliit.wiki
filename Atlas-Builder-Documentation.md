@@ -763,11 +763,32 @@ the forms. It is up to the atlas builder to integrate these schemas to the atlas
 
 <h3><a name="command_options">&lt;global-options&gt;</a></h3>
 
-<p>Global options are accepted by a number of commands and are defined as follows:<ul>
+<p>Global options are accepted by a number of commands and are defined as follows:
+<ul>
 
 <li><b>--atlas-dir &lt;dir&gt;</b> : If specified, indicates the location of the atlas
 directory. If this option is omitted, then the current directory is assumed to be the
 atlas directory. The atlas directory contains all the atlas files.</li>
+
+<li><b>--debug</b> : When specified, sets the logging level of the current logger to DEBUG.
+The current logger is controlled by --set-logger. If --set-logger has not yet been specified,
+then the root logger is affected.</li>
+
+<li><b>--trace</b> : When specified, sets the logging level of the current logger to TRACE.
+The current logger is controlled by --set-logger. If --set-logger has not yet been specified,
+then the root logger is affected.</li>
+
+<li><b>--info</b> : When specified, sets the logging level of the current logger to INFO.
+The current logger is controlled by --set-logger. If --set-logger has not yet been specified,
+then the root logger is affected.</li>
+
+<li><b>--error</b> : When specified, sets the logging level of the current logger to ERROR.
+The current logger is controlled by --set-logger. If --set-logger has not yet been specified,
+then the root logger is affected.</li>
+
+<li><b>--set-logger &lt;logger-name&gt;</b> : This option can be specified multiple times.
+It sets the current logger to the named one. Subsequent --debug, --trace, --info and --error
+options set the level of the current logger.</li>
 
 </ul></p>
 
