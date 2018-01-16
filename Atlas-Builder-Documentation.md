@@ -798,10 +798,24 @@ options set the level of the current logger.</li>
 <!-- .............................................................................. -->
 <h3><a name="configuration_logs">Logging</a></h3>
 
-<p>Internally, Nunaliit uses log4j to report logging messages. It is possible to configure
-the level that is reported by adding a file named "log4j.properties" to the "config"
-directory of an atlas. As an example, the following content would prompt Nunaliit to
-log all DEBUG messages:
+<p>It is possible to change the behaviour of the logging system used in Nunaliit by
+adding options to the command line. The options used are '--set-logger', '--error',
+'--info', '--debug' and '--trace'. These options can be specified multiple times. The
+'--set-logger' option is used to name a specific logger and make it current. All other
+logging options affect this current logger.</p>
+
+<p>For example, to have all processes at ERROR level, all GCRC code at INFO level and
+the utility classes reporting at DEBUG, the following command can be used:
+
+<pre>
+  > nunaliit run --error --set-logger ca.carleton.gcrc --info --set-logger ca.carleton.gcrc.utils --debug
+</pre>
+</p>
+
+<p>If this level is insufficient, it is possible to configure the level that is reported by 
+adding a file named "log4j.properties" to the "config" directory of an atlas. This file 
+follows the syntax imposed by log4j. As an example, the following content would prompt 
+Nunaliit to log all DEBUG messages:
 <pre>
 log4j.debug=TRUE
 
