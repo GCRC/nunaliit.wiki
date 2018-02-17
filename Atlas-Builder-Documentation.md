@@ -2401,7 +2401,7 @@ a string field called "select", which is selector to pick the field from the obj
 This selector is using a dotted notation, where inner fields are accessed by naming the parent field,
 followed by a period and completed using the inner field's name.</li>
 
-<li><b>relatedSchema</b> : Optional array. This array contains strings, which are names of other
+<li><b>relatedSchemas</b> : Optional array. This array contains strings, which are names of other
 schemas. During the operation of the atlas, when a user is adding information relating to
 a document, this array is used to figure which schemas can be used to relate this new information.</li>
 
