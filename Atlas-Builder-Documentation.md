@@ -1754,10 +1754,11 @@ be displayed.</p>
 				}
 			}
 			,"addPointsOnly": false
+			,"showSRSAttribution": true
 			,"toggleClick": true
-                        ,"scaleLine":{
-                            "visible": true
-                        }
+			,"scaleLine":{
+				"visible": true
+			}
 			,"enableWheelZoom": true
 			,"layerSelector":{
 				"suppress": false
@@ -1876,6 +1877,9 @@ geometries. Optionally, a map projection can be specified with the key "srsName"
 <li><b>addPointsOnly</b> : If this key is specified and that this is associated with
 the Boolean true, then while editing, the map accepts only new geometries that are points.
 Otherwise, the map offers point, lines and polygons for newly created geometries.</li>
+
+<li><b>showSRSAttribution</b> : If this property is specified and is set to true, then
+the map shows attribution for the spatial reference system (SRS) in use.</li>
 
 <li><b>toggleClick</b> : If this key is specified and that this is associated with
 the Boolean true, then the map unselects a feature when an already selected feature
