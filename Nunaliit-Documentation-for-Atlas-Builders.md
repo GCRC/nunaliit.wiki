@@ -1836,7 +1836,7 @@ specifying the name of a schema to be included at the creation process.</li>
 <li><b>search</b> : If specified, this object is used to provide configuration information
 to the search service. The attribute "disabled" (boolean) can be defined, which specifies
 if the search bar will be included in the display of the module. The attribute "constraint",
-if specified, is a string which identifies the constraint imposed on the search results. If
+if specified, is a string or array of strings which identifies the constraint imposed on the search results. If
 a layer identifier is specified, then only documents posted on that layer are reported from
 in search results.</li>
 
