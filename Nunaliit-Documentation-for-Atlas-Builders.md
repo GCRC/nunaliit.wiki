@@ -141,6 +141,7 @@
 <li><a href="#atlas_canvas_customSvg">Custom SVG Canvas</a></li>
 <li><a href="#atlas_canvas_customHtml">Custom HTML Canvas</a></li>
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
+<li><a href="#atlas_canvas_table">Table Canvas</a></li>
 <li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
 </ul>
 </li>
@@ -5916,6 +5917,129 @@ All documents associated with these schemas are loaded in the browser.</li>
 </p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_canvas_table">Table Canvas</a></h3>
+
+<p>The table canvas displays data in an HTML table consisting of elements produced by an element generators, which can be in the format of a row or a cell.</p>
+
+<p>Row elements represent a row in a table which contain cells that represent the values under each heading. 
+A table canvas is specified in a module document by using the canvas type "table", as demonstrated below:</p>
+<pre>
+{
+        "nunaliit_module": {
+                "title":"Generic Atlas"
+                ...
+                ,"canvas": {
+                        "canvasType": "table"
+                	,"elementGeneratorType": "nameOfElementGenerator"
+			,"elementGeneratorOptions": {
+			}
+			,"sourceModelId": "idOfSourceModel"
+			,"styleRules":[
+			]
+                }
+                ...
+        }
+}
+</pre>
+
+<p>The attributes that should be specified in a table canvas structure are defined here:</p>
+<ul>
+<li><strong>canvasType</strong>: This is a required string and must be set to "table"</li>
+<li><strong>sourceModelId</strong>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the table cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
+<li><strong>elementGeneratorType</strong>: This is a required string providing the name of the element generator which prepares the model documents for the table canvas. This is the name of the element generator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><strong>elementGeneratorOptions</strong>: Optional property containing possible options for the element generator.</li>
+<li><strong>styleRyles</strong>: Optional property containing an array of style rules relating to the table. See example below:</li>
+</ul>
+<pre>
+[
+	{
+		"condition":"true"
+		,"selected":{
+			"font-weight":"bold"
+		}
+		,"normal":{
+			"background-color":"none" 
+			,"font-weight":"normal"
+		}
+		,"hovered":{
+			"background-color":"#ccffcc"
+		}
+	}
+]
+</pre>
+
+<strong>Format of Row Elements</strong>: 
+<pre>
+{
+	id: <string>  (Unique identifier for this element)
+	cells: {
+		"heading1": {
+			value: "value1"
+			,sortValue: "value1"
+			,exportValue: "value1"
+			,type: "string"
+		}
+		,"heading2": {
+			value: "123456789"
+			,display: function($td, cell, element){ ... }
+			,sortValue: "ABC"
+			,exportValue: "ABC"
+			,type: "reference"
+		}
+	}
+}
+</pre>
+
+<strong>Format of Cell Elements:</strong> 
+<pre>
+{
+	id: <string>  (Unique identifier for this element)
+	,row: <string> (Identifier of the row)
+	,column: <string> (Identifier of the colmun)
+	,value: "value1"
+	,display: function($td, cell, element){ ... }
+	,sortValue: "value1"
+	,exportValue: "value1"
+	,type: "string"  ("string" or "reference")
+}
+</pre>
+
+<p>The attribute for each cell is described here:</p>
+<ul>
+<li><strong>value</strong>: Required. This is the value of the cell. It can be a string, a number, a boolean, etc. If it is a function, it will be called with the following signature: function(cell, row). Note that depending on the type of elements provided by the element generator, it is possible that the element is the cell or the row.</li>
+<li><strong>sortValue</strong>: Optional. Value to be used when sorting the column based on this value. If not specified, the value is used.</li>
+<li><strong>exportValue</strong>: Optional. Value to be used when table is exported. If not specified, the value is used. If this is a function, the following signature is used: function(cell, row). Note that depending on the type of elements provided by the element generator, it is possible that the element is the cell or the row.</li>
+<li><strong>type</strong>: Optional. Type of the value. If not specified, it assumed to be 'string'. Supported types are 'string' and 'reference'.</li>
+<li><strong>display</strong>: Optional. Function to be used when displaying this value to the user. This replaces the default behaviour and allows the element generator to supply any display function. When used, the following signature is used: function($td, cell, row).</li>
+</ul> 
+
+<strong>Table Header Element:</strong>
+<p>One element can be provided to specify the columns and the order in which they should be displayed. This element has the following format:</p>
+<pre>
+{
+	isHeader: true,
+	columns: [
+		{
+			name: 'heading1'
+			,label: 'First'
+			,title: 'Explanation of First'
+		}
+		,{
+			name: 'heading2'
+			,label: {
+				nunaliit_type: 'localized'
+				,en: 'Second'
+			}
+			,title: {
+				nunaliit_type: 'localized'
+				,en: 'Explanation of Second'
+			}
+		}
+	]
+}
+</pre>
+
+<!-- .................................................................. -->
 <h3><a name="atlas_canvas_grid">Grid Canvas</a></h3>
 
 <p>The "grid" canvas displays a collections of cells representing selected documents. </p>
@@ -5941,13 +6065,13 @@ All documents associated with these schemas are loaded in the browser.</li>
 
 <p>The attributes that should be specified in a grid canvas structure are defined here:
 <ul>
-<li><b>canvasType</b> : This is a required string and must be set to "grid"</li>
+<li><b>canvasType</b>: This is a required string and must be set to "grid"</li>
 
-<li><b>sourceModelId</b> : This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
+<li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
 
-<li><b>elementGeneratorType</b> : This is a required string providing the name of the element generator which prepares the model documents for the grid canvas. This is a name that you choose to give the element generator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><b>elementGeneratorType</b>: This is a required string providing the name of the element generator which prepares the model documents for the grid canvas. This is the name of the element generator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 
-<li><b>elementGeneratorOptions</b> :  Optional property containing possible options for the element generator.</li>
+<li><b>elementGeneratorOptions</b>: Optional property containing possible options for the element generator.</li>
 </ul>
 </p>
 
