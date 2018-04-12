@@ -1,6 +1,6 @@
 Welcome to the Nunaliit wiki!
 
-To get started using Nunaliit, please consult the [[Nunaliit Documentation for Atlas Builders]]. (For developers, the [[Nunaliit Documentation for Developers]] page provides more detailed information on building and contributing code.)
+To get started using Nunaliit, please consult the [[Nunaliit Documentation for Atlas Builders]]. (For developers, the [[Nunaliit Documentation for Developers]] provides more detailed information on building and contributing code.)
 
 If you have a question, please [open a new issue](https://github.com/GCRC/nunaliit/issues/new) in GitHub. We will label the issue as a question, and close them when we think they have been answered.
 
