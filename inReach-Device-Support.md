@@ -55,10 +55,10 @@ messages (documents) and augments them with the following information:
 <ul>
 <li>The geometry (nunaliit_geom) is derived from geographic information</li>
 <li>A schema name (nunaliit_schema) is assigned. If a form is associated with the message,
-then the schema name is "inReach_"+&lt;form name&gt;. In the case that no form is
+then the schema name is "inReach_&lt;form title&gt;". In the case that no form is
 associated with the message, then the schema name is set to "inReach".</li>
 <li>The form data is added to a special document location. An object is added at
-location "inReach_"+&lt;form name&gt;. Each field is added to this structure with the
+location "inReach_&lt;form title&gt;". Each field is added to this structure with the
 appropriate value.</li>	
 </ul>
 </p>
