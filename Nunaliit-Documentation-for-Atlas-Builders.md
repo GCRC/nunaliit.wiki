@@ -2723,8 +2723,8 @@ represents the name of the custom type.</li>
 "form" version of the schema. Nunaliit provides the following functions:
 <ul>
 <li>getDocumentId</li>
-<li>getDocumentFromSchema('<schema-name>')</li>
-<li>getDocumentFromLayer('<layer-id>')</li>
+<li>getDocumentFromSchema('&lt;schema-name&gt;')</li>
+<li>getDocumentFromLayer('&lt;layer-id&gt;')</li>
 <li>getLayers</li>
 <li>getRelatedMedia</li>
 <li>getRelatedImage</li>
