@@ -2317,7 +2317,7 @@ The following example of a cluster intent style defines a square marker labelled
 	<li><b>isSchema(name)</b>: Returns true if the geometry is of the specified schema name.</li>
 </ul>
 
-
+<br/>
 <strong>Style Rules:</strong> 
 <p>A geometry’s appearance can be defined using style rules, which are applied similar to many modern styling systems (e.g. css). The following style rules are available;</p> 
 <ul>
