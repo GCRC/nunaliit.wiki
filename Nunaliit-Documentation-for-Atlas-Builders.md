@@ -2119,7 +2119,7 @@ initialization.</li>
 
 <p>The styling of geometries is controlled by an object found within the map object contained in a 
 <a href="#atlas_content_module">module document</a>. There are many styles that can be defined
-for a map:<ul>
+for a map, and two map styling approaches exist; a legacy map styling and new conditional map styling:<ul>
 <li><b>base</b> : The base style is the default style of a map. While drawing a map,
 if a geometry is not matched by any particular style, then the map base style is applied.
 Since all other styles found in a map are derived from the base style, it is important that
@@ -2157,7 +2157,8 @@ is:
 <li>base style</li>
 </ol></p>
 
-<p>Each style can be defined with four states. The four states refers to
+<h4>Legacy Map Styling:</h4>
+<p>The legacy map styling, has four defined states. The four states refers to
 the states that geometries migrate through during user interactions:
 <ul>
 <li><b>normal</b>: This is the default state of a geometry.</li>
@@ -2296,6 +2297,130 @@ The following example of a cluster intent style defines a square marker labelled
 </pre>
 </p>
 
+<h4>Conditional Map Styling:</h4>
+<p>The conditional map styling, also has four defined states, including; normal, hovered, clicked and found.</p> 
+<ul>
+<li>normal: This is the default state of a geometry.</li>
+<li>hovered: This is the state of a geometry when the user's mouse is on top of (hovering over) the geometry.</li>
+<li>clicked: This is the state of a geometry when it has previously been selected by a user. This generally happens when a user clicks on the geometry.</li>
+<li>found: This is the state of a geometry when a geometry is found using the "Find on Map" button.</li>
+
+<p>Similar to legacy map styling, the "normal" component of a style definition is taken as the base and all other states are simply denoting the differences from the "normal" styling.</p>
+
+<strong>Style Condition Methods:</strong>
+<p>A number of style condition methods exist, which allow an atlas builder to style geometries in multiple ways. Style conditions can be associated with; a geometry type (e.g. point, line, polygon), schema, layer, and document attributes.</p> 
+<ul>
+	<li><b>isPoint()</b>: Returns true if the geometry is of type point.</li>
+	<li><b>isLine()</b>: Returns true if the geometry is of type line.</li>
+	<li><b>isPolygon()</b>: Returns true if the geometry is of type polygon.</li>
+	<li><b>onLayer(name)</b>: Returns true if the geometry is on the specified layer name.</li>
+	<li><b>isSchema(name)</b>: Returns true if the geometry is of the specified schema name.</li>
+</ul>
+
+<strong>Style Rules:</strong> 
+<p>A geometry’s appearance can be defined using style rules, which are applied similar to many modern styling systems (e.g. css). The following style rules are available;</p> 
+<ul>
+	<li><b>fill</b>: The fill rule defines the colour used for the fill of a geometry. e.g. "fill":"#ff0000"</li>
+	<li><b>fill-opacity</b>: The fill-opacity rule defines the opacity of the fill in a geometry, ranging from 0 (transparent) to 1 (opaque). e.g. "fill-opacity":0.5</li> 
+	<li><b>stroke</b>: The stroke rule defines the colour used for the stroke (i.e. the outline) of a geometry. e.g. "stroke":"#00ff00"</li>
+	<li><b>stroke-width</b>: The stroke-width rule defines the width of the stroke. e.g. "stroke-width":4</li>
+	<li><b>stroke-opacity</b>: The stroke-opacity rule defines the opacity of the stroke in a geometry, ranging from 0 (completely see though) to 1 (completely opaque). e.g. "stroke-opacity":0.8 </li>
+	<li><b>stroke-linecap</b>: The stroke-linecap rule defines the style of the start and end points of the stroke line, and can be set to round, butt, or square. e.g. "stroke-linecap":"round"</li>
+	<li><b>stroke-dasharray</b>: The stroke-dasharray rule defines the stroke style pattern, and can be set to; dot, dash, dashdot, longdash, longdashdot, or solid (default). e.g. "stroke-dasharray":"dash"</li>
+	<li><b>r</b>: The r rule defines the radius of a point geometry.  e.g. "r": 8</li>
+	<li><b>graphicName</b>: The name of a graphic which defines a shape used by a point geometry. e.g. "graphicName": "square"</li>
+	<li><b>label</b>: The label rule defines the map label placed over the feature. e.g. "label":"Nunaliit" or "label":"=doc.demo_doc.title"</li>
+	<li><b>color</b>: The color rule defines the font colour of text. e.g. "color":"#ffffff"</li>
+	<li><b>font-family</b>: The font-family rule defines the font family used by text. e.g. "font-family": "Courier New, monospace"</li>
+	<li><b>font-size</b>: The font-size rule defines the size of the font used by text. e.g. "font-size": “12px”</li>
+	<li><b>font-weight</b>: The font-weight rule defines the font weight used by text. e.g. "font-weight": "bold"</li>
+</ul>
+<pre> 
+...
+,"styles":[
+	{ 
+		"condition": "true"
+		,"normal": {
+			"stroke-width": 2
+			,"stroke": "#559955"
+			,"fill": "#99FF99"
+			,"fill-opacity": 0.4
+			,"r": 8
+		}
+		,"selected": {
+			"stroke-width": 4
+			,"stroke": "#FF9999"
+			,"fill": "#FF9999"
+			,"r": 10
+		}
+		,"hovered": {
+			"stroke-width": 3
+			,"stroke": "#9999FF"
+			,"fill": "#9999FF"
+			,"r": 12
+		}
+		,"found": {
+			"stroke-width": 4
+			,"stroke": "#FF9999"
+			,"fill": "#9999FF"
+		}
+	}
+	,{
+		"condition": "isPoint()"
+		,"normal": {
+			"r": 4
+		}
+	}
+	,{
+		"condition": "isLine()"
+		,"normal": {
+			"stroke-width": 8
+			,"stroke-linecap": "round"
+			,"stroke-dasharray": "dash"
+			,"stroke": "#555555"
+		}
+	}
+	,{
+		"condition": "isPolygon()"
+		,"normal": {
+			"stroke-width": 1
+			,"stroke": "#333333"
+			,"fill": "#bbbbbb"
+			,"fill-opacity": 0.8
+		}
+	}
+	,{
+		"condition": "onLayer('approved')"
+		,"normal": {
+			"stroke": "#009955"
+			,"fill": "#00FF99"
+			,"fill-opacity": 0.4
+		}
+	}
+	,{
+		"condition": "isSchema('demo_media')"
+		,"normal": {
+			"stroke": "#AAAAAA"
+			,"fill": "#AA8888"
+			,"fill-opacity": 0.6
+		}
+	}
+	,{
+		"condition": "doc.nunaliit_layers.length > 2"
+		,"normal": {
+			"fill": "rgb(223,223,12)"
+			,"r": 15
+			,"label": "=doc.demo_doc.title"
+			,"color": "#000000"
+			,"font-family": "Courier New, monospace"
+			,"font-size": "12px"
+			,"font-weight": "bold"
+			,"graphicName": "square"
+		}
+	}
+]
+...
+</pre>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_schema_document">Schema Document</a></h3>
