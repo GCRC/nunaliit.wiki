@@ -676,12 +676,12 @@ the dump command creates a dated sub-directory under the "dump" directory.</li>
 
 <li><b>--doc-id &lt;doc-id&gt;</b> : If this option is specified, it indicates 
 a document that is to be dumped. This option can be specified multiple times.</li>
-
+<li><b>--schema &lt;schema id&gt;</b> : Specifies which document(s) should be dumped by selecting a schema type.</li>
+<li><b>--layer &lt;layer id&gt;</b> : Specifies which document(s) should be dumped by selecting a layer identifier.</li>
 <li><b>--skeleton</b> : If this option is specified, it indicates that the documents
 that form the atlas itself, not the documents that represent the data, are desired in
 the dump. This usually include the schema documents, the module documents, the navigation
 documents and documents specially marked as skeleton documents.</li>
-
 <li><b>--overwrite-docs</b> : If this option is specified, it implies the --skeleton option.
 Furthermore, it implies that the --dump-dir option is set to the "docs" directory of the
 atlas. This should be used to update the atlas implementation with the documents found
