@@ -143,7 +143,7 @@
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
 <li><a href="#atlas_canvas_table">Table Canvas</a></li>
 <li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
-<li><a name="atlas_elementgenerator">ElementGenerator</a></li>
+<li><a href="#atlas_elementgenerator">ElementGenerator</a></li>
 </ul>
 </li>
 <li><a href="#atlas_utilities">Module Utilities</a>
