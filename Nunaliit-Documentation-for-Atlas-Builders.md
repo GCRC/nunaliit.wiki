@@ -143,6 +143,7 @@
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
 <li><a href="#atlas_canvas_table">Table Canvas</a></li>
 <li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
+<li><a name="atlas_elementgenerator">ElementGenerator</a></li>
 </ul>
 </li>
 <li><a href="#atlas_utilities">Module Utilities</a>
@@ -6083,7 +6084,7 @@ A table canvas is specified in a module document by using the canvas type "table
 <ul>
 <li><strong>canvasType</strong>: This is a required string and must be set to "table"</li>
 <li><strong>sourceModelId</strong>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the table cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
-<li><strong>elementGeneratorType</strong>: This is a required string providing the name of the element generator which prepares the model documents for the table canvas. This is the name of the element generator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><strong>elementGeneratorType</strong>: This is a required string providing the name of the <a href="#atlas_elementgenerator">ElementGenerator</a> which prepares the model documents for the table canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 <li><strong>elementGeneratorOptions</strong>: Optional property containing possible options for the element generator.</li>
 <li><strong>styleRyles</strong>: Optional property containing an array of style rules relating to the table. See example below:</li>
 </ul>
@@ -6206,14 +6207,14 @@ A table canvas is specified in a module document by using the canvas type "table
 
 <li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
 
-<li><b>elementGeneratorType</b>: This is a required string providing the name of the element generator which prepares the model documents for the grid canvas. This is the name of the element generator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the grid canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 
-<li><b>elementGeneratorOptions</b>: Optional property containing possible options for the element generator.</li>
+<li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
 </ul>
 </p>
 
 
-<p>Grid cell documents are generated with a element generator with elements requiring the following properties to be use in a grid canvas:
+<p>Grid cell documents are commonly generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a> with elements requiring the following properties to be use in a grid canvas:
 <ul>
 <li><b>element.id</b> : String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
 <li><b>element.sort</b> : Optional String. Used to sort the cells in the grid.</li>
@@ -6225,6 +6226,65 @@ A table canvas is specified in a module document by using the canvas type "table
 
 </ul>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_elementgenerator">ElementGenerator</a></h3>
+
+<p><strong>Description:</strong> An instance of the ElementGenerator class is responsible for taking a set of documents from a data source and producing a set of graphic elements for a canvas.</p>
+
+<p>The instance of the ElementGenerator is informed when the data set is changed and propagates those changes, in terms of elements, to the canvas. It is also responsible to keep track of user intents on the source documents, translate these intents in terms of elements and inform the canvas.</p>
+
+<p>In reverse, an instance of the ElementGenerator is informed by the canvas when the user clicks or hovers an element. It translates these intents from elements to documents and informs the remainder of the system by sending the appropriate events through the dispatcher.</p>
+
+<p>The algorithm used by instances of the ElementGenerator is to break up documents into fragments and then combine the fragments into elements.</p>
+
+<strong>Elements provided to the canvas have the following attributes:</strong>
+<ul>
+<li><b>id</b>: String. Unique identifier for this element fragments: Array of Objects. Used internally by ElementGenerator</li>
+<li><b>n2_selected</b>: Boolean. Set if element is selected</li>
+<li><b>n2_selectedIntent</b>: String. Selection intent, if one is specified.</li>
+<li><b>n2_hovered</b>: Boolean. Set if element is in focus</li>
+<li><b>n2_hoveredIntent</b>: String. Focus intent, if one is specified.</li>
+<li><b>n2_found</b>: Boolean. Set if the element is found.</li>
+<li><b>n2_intent</b>: String. Effective intention (selected or hovered), if one is specified.</li>
+<li><b>n2_doc</b>: Optional Object. Document, if only one is associated with the element.</li>
+</ul>
+
+<p>
+<strong>Conversion of Documents to Elements:</strong>
+doc 1---1 context 1---N fragment N---N element</p>
+
+<ul>
+<li><b>doc</b>: Must have the following attributes:<ul>
+	<li>_id</li>
+</ul></li>
+<li><b>context</b>: Must have the following attributes:
+	<ul>
+	<li>n2_id : document identifier for the supporting document</li>
+	<li>n2_doc : supporting document</li>
+	<li>fragments : list of fragments generated from supporting document</li>
+	</ul>
+</li>
+
+<li><b>fragment</b>: Must have the following attributes:
+	<ul>
+	<li>id : unique identifier for fragment</li>
+	<li>n2_id : document identifier for the supporting document</li>
+	<li>n2_doc : supporting document</li>
+	<li>context : context associated with supporting document</li>
+	<li>elements : element map, by element id, for each element associated with the fragment</li>
+	</ul>
+</li>
+
+<li><b>element</b>: Must have the following attributes:
+	<ul>
+	<li>id : unique identifier for element</li>
+	<li>fragments : map of fragments, by fragment id, making up element</li>
+	</ul>
+</li>
+</ul>
+
+<p>Elements are typically used with Nunaliit canvases, however each canvas has specific element property requirements. For example the <a href="#atlas_canvas_grid">Grid Canvas</a> requires elements to have a property called gridImage which specifies the document information for an image document. Consequently it’s common practice to extend the existing $n2.canvasElementGenerator.ElementGenerator class to create a custom ElementGenerator instance which generates elements with the required properties for the canvas type.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_utilities">Module Utilities</a></h2>
