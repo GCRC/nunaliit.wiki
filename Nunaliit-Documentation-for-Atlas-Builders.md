@@ -1376,7 +1376,6 @@ header or the body of a HTML file as follows:
 &lt;script type="text/javascript" src="js-external/js/sha1.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="lib/atlas.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="nunaliit2/nunaliit2.js"&gt;&lt;/script&gt;
-&lt;script type="text/javascript" src="nunaliit2/nunaliit2-couch.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="lib/utils.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="config/configuration.js"&gt;&lt;/script&gt;
 &lt;script type="text/javascript" src="nunaliit_custom.js"&gt;&lt;/script&gt;
