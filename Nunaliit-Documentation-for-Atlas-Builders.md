@@ -67,7 +67,12 @@
 <li><a href="#atlas_content_init">Initialization</a></li>
 <li><a href="#atlas_content_atlas_document">Atlas Documents</a></li>
 <li><a href="#atlas_content_module">Module Document</a></li>
-<li><a href="#atlas_content_map_styles">Map Styles</a></li>
+<li><a href="#atlas_content_map_styles">Map Styles</a>
+<ul>
+<li><a href="#atlas_content_map_styles_legacy">Legacy Map Styling</a></li>
+<li><a href="#atlas_content_map_styles_conditional">Conditional Map Styling</a></li>
+</ul>
+</li>
 <li><a href="#atlas_content_schema_document">Schema Document</a></li>
 <li><a href="#atlas_content_schema_arrays">Arrays in Schema Templates</a></li>
 <li><a href="#atlas_content_schema_definition">Schema Definition</a></li>
@@ -269,13 +274,7 @@
 <li><a href="#exporting_data_tool_export">Export Tool</a></li>
 </ul>
 </li>
-<li><a href="#inreach">inReach Device Support</a>
-<ul>
-<li><a href="#inreach_forms">Device Forms</a></li>
-<li><a href="#inreach_config">Nunaliit Configuration</a></li>
-<li><a href="#inreach_schemas">Schemas</a></li>
-</ul>
-</li>
+<li><a href="#inreach">inReach Device Support</a></li>
 </ol>
 
 
@@ -348,7 +347,7 @@ Enter the URL to CouchDB [http://127.0.0.1:5984/]:
 Enter the name of the database where atlas resides [atlas1]: 
 Do you wish to manually verify each document submission?(Y/N) [N]:
 Enter the name of the admin user for CouchDB [admin]: 
-Enter the password for the admin user [admin_password]: password
+Enter the password for the admin user: password
 Enter the port where the atlas is served [8080]:
 Enter a Google Map API key (empty if not using):
 </pre>
@@ -2120,7 +2119,32 @@ initialization.</li>
 
 <p>The styling of geometries is controlled by an object found within the map object contained in a 
 <a href="#atlas_content_module">module document</a>. There are many styles that can be defined
-for a map, and two map styling approaches exist; a legacy map styling and new conditional map styling:<ul>
+for a map, and two map styling approaches exist; a conditional map styling and a legacy map styling.</p>
+
+<p>Both approaches include a value to the "styles" attribute of a map object. In the case of the conditional
+styling, an array is installed as the value of the "styles" attribute; in the legacy case, it is an object.</p>
+
+
+<h4><a name="atlas_content_map_styles_legacy">Legacy Map Styling</a></h4>
+
+<p>In legacy map styling, a number of styles are computed. Each style is composed of four basic rendering styles that corresponds
+to the four states:
+<ul>
+<li><b>normal</b>: This is the default state of a geometry.</li>
+
+<li><b>hovered</b>: This is the state of a geometry when the user's mouse is on top of 
+(hovering over)	the geometry.</li>
+
+<li><b>clicked</b>: This is the state of a geometry when it has previously been selected
+by a user. This generally happens when a user clicks on the geometry.</li>
+
+<li><b>hoveredClicked</b>: This is the state of a geometry when a geometry is both
+selected and hovered over.</li>
+</ul>
+</p>
+
+<p>The styles computed in this approach are:
+<ul>
 <li><b>base</b> : The base style is the default style of a map. While drawing a map,
 if a geometry is not matched by any particular style, then the map base style is applied.
 Since all other styles found in a map are derived from the base style, it is important that
@@ -2148,8 +2172,7 @@ fully defined, since the definition of the intent style simply indicates the cha
 map base style.</li>
 </ul></p>
 
-<p>In the event that multiple styles can be selected for a given geometry, the precedence of selection
-is: 
+<p>For a geometry, all styles are considered and those that apply are merged in order of precedence: 
 <ol>
 <li>intent style</li>
 <li>schema style</li>
@@ -2158,23 +2181,12 @@ is:
 <li>base style</li>
 </ol></p>
 
-<h4>Legacy Map Styling:</h4>
-<p>The legacy map styling, has four defined states. The four states refers to
-the states that geometries migrate through during user interactions:
-<ul>
-<li><b>normal</b>: This is the default state of a geometry.</li>
+<p>The way that two styles are merged is performed by merging the matching basic rendering styles (normal, hovered, clicked,
+hoveredClicked) of each merged style. The resulting basic rendering style is a union of all attributes found in the two
+merged ones. In the case of a collision, the basic rendering style with precedence wins.</p>
 
-<li><b>hovered</b>: This is the state of a geometry when the user's mouse is on top of 
-(hovering over)	the geometry.</li>
-
-<li><b>clicked</b>: This is the state of a geometry when it has previously been selected
-by a user. This generally happens when a user clicks on the geometry.</li>
-
-<li><b>hoveredClicked</b>: This is the state of a geometry when a geometry is both
-selected and hovered over.</li>
-</ul></p>
-
-<p>When a style is built from its definition, the "normal" component is taken as the base and all
+<p>The final rendering style for a geometry is based on the state of the geometry. The four basic rendering styles are
+merged to represent the state of the geometry. In this process, the "normal" component is taken as the base and all
 other states are simply denoting the differences from the "normal" styling.</p>
 
 <p>An example of a map style object is as follow:<pre>
@@ -2298,29 +2310,79 @@ The following example of a cluster intent style defines a square marker labelled
 </pre>
 </p>
 
-<h4>Conditional Map Styling:</h4>
-<p>The conditional map styling, also has four defined states, including; normal, hovered, clicked and found.</p> 
-<ul>
-<li>normal: This is the default state of a geometry.</li>
-<li>hovered: This is the state of a geometry when the user's mouse is on top of (hovering over) the geometry.</li>
-<li>clicked: This is the state of a geometry when it has previously been selected by a user. This generally happens when a user clicks on the geometry.</li>
-<li>found: This is the state of a geometry when a geometry is found using the "Find on Map" button.</li>
 
-<p>Similar to legacy map styling, the "normal" component of a style definition is taken as the base and all other states are simply denoting the differences from the "normal" styling.</p>
+<h4><a name="atlas_content_map_styles_conditional">Conditional Map Styling</a></h4>
 
-<strong>Style Condition Methods:</strong>
-<p>A number of style condition methods exist, which allow an atlas builder to style geometries in multiple ways. Style conditions can be associated with; a geometry type (e.g. point, line, polygon), schema, layer, and document attributes.</p> 
+<p>In conditional map styling, a number of rules are defined in an array. The order of the rules in
+the array is important as it defines the order of precedence, with a later rule taking precedence
+over all previous ones.</p>
+
+<p>Each rule is made of a condition a set of named basic rendering styles. The condition of the rule,
+is used to determine if a rule applies to a geometry, or not. The basic rendering styles are used to
+holds styling information to be applied to the geometries.</p>
+
+<p>The named basic rendering styles are:
 <ul>
-	<li><b>isPoint()</b>: Returns true if the geometry is of type point.</li>
-	<li><b>isLine()</b>: Returns true if the geometry is of type line.</li>
-	<li><b>isPolygon()</b>: Returns true if the geometry is of type polygon.</li>
-	<li><b>onLayer(name)</b>: Returns true if the geometry is on the specified layer name.</li>
-	<li><b>isSchema(name)</b>: Returns true if the geometry is of the specified schema name.</li>
+<li>normal: This is the default style for a geometry.</li>
+<li>hovered: This is the style applied when the user's mouse is on top of (hovering over) the geometry.</li>
+<li>clicked: This is the style applied when the geometry is selected. This generally happens when a user clicks on the geometry.</li>
+<li>found: This is the style applied when a geometry is found using the "Find on Map" button.</li>
 </ul>
+</p>
 
-<br/>
-<strong>Style Rules:</strong> 
-<p>A geometry’s appearance can be defined using style rules, which are applied similar to many modern styling systems (e.g. css). The following style rules are available;</p> 
+<p>For a given geometry, all rules are considered. The rules where the condition is met (condition returns true), are retained
+and merged in order of precedence. Two rules are merged by combining the basic rendering styles with the same name. The merging is
+the union of the attributes found in each basic rendering style. In case of collision, the style with precedence wins.</p>
+
+<p>Once all the rules have been merged, a final rendering style is derived from the basic rendering styles. This merging is performed 
+as described above, with the following precedence:
+<ul>
+<li>hovered</li>
+<li>found</li>
+<li>clicked</li>
+<li>normal</li>
+</ul>
+</p>
+
+<p>The rendering style computed from this last merge is used to affect the rendering of geometry.</p>
+
+<strong>Rule Conditions:</strong>
+<p>A rule condition is written similar to a condition in a Javascript program. In the context of a condition, not all facilities
+available in standard Javascript are provided. However, a number of objects and functions are defined to ease the writing of those
+conditions:
+<ul>
+<li>doc : The document associated with this geometry</li>
+<li>n2_selected : A boolean representing if this geometry is selected</li>
+<li>n2_hovered : A boolean representing if this geometry is in focus</li>
+<li>n2_found : A boolean representing if this geometry is in "found" state</li>
+<li>n2_elem : The actual DOM element being rendered</li>
+<li>isSelected() : A function that returns true if the geometry is selected</li>
+<li>isHovered() : A function that returns true if the geometry is in focus</li>
+<li>isFound() : A function that returns true if the geometry is in focus</li>
+<li>isPoint() : A function that returns true if the geometry is a point</li>
+<li>isLine() : A function that returns true if the geometry is a line</li>
+<li>isPolygon() : A function that returns true if the geometry is a polygon</li>
+<li>isSchema(schemaName) : A function that returns true if the document associated with this geometry 
+                           is of the type "schemaName".</li>
+<li>onLayer(layerId) : A function that returns true if the document associated with this geometry 
+                       is on the layer "layerId".</li>
+<li>hasClass(className) : A function that returns true if the DOM element associated with this geometry 
+                          contains the class "className).</li>
+<li>Math : Javascript object that provides all mathematical functions.</li>
+</ul>
+</p>
+<p>In addition to all the attributes and function defined above, all variables provided in the context by an element
+generator are also available in the context of a rule condition.
+</p>
+<p>Finally, other functions can be added to the list via the global context. The global context can be obtained via
+the function nunaliit.styleRuleParser.getGlobalContext().
+</p>
+
+
+<strong>Basic Rendering Style:</strong> 
+<p>Each rule has a number of basic rendering styles. Each of those styles is made of a set of attributes (key-value pairs).
+These attributes are applied similar to many modern styling systems (e.g. css). The following style attributes
+are available: 
 <ul>
 	<li><b>fill</b>: The fill rule defines the colour used for the fill of a geometry. e.g. "fill":"#ff0000"</li>
 	<li><b>fill-opacity</b>: The fill-opacity rule defines the opacity of the fill in a geometry, ranging from 0 (transparent) to 1 (opaque). e.g. "fill-opacity":0.5</li> 
@@ -2337,6 +2399,12 @@ The following example of a cluster intent style defines a square marker labelled
 	<li><b>font-size</b>: The font-size rule defines the size of the font used by text. e.g. "font-size": “12px”</li>
 	<li><b>font-weight</b>: The font-weight rule defines the font weight used by text. e.g. "font-weight": "bold"</li>
 </ul>
+</p>
+
+<p>In addition to the style attributes mentioned above, any style attribute understood by the underlying rendering engine
+can be used.</p>
+
+<p>The following is an example of map conditional styling:</p>
 <pre> 
 ...
 ,"styles":[
