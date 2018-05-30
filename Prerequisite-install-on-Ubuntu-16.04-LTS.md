@@ -13,15 +13,33 @@ And consider rebooting if core libraries or kernel updates were part of the upda
 
     sudo apt install -y openjdk-8-jre-headless
 
-#### Installing Couch DB on Ubuntu 16.04
+#### Installing latest Couch DB from Apache Foundation on Ubuntu 16.04
 
-    sudo apt install -y couchdb
+Ensure you are running a Nunaliit build newer than [this commit](https://github.com/GCRC/nunaliit/commit/5826d0df0cdb17641aeb524323114c7eb5a28541) on April 12, 2018. [Issue #733](https://github.com/GCRC/nunaliit/issues/733) documents the changes made to Nunaliit to support CouchDB 2.x.
 
-You must then set **bind_address = 0.0.0.0** in _/etc/couchdb/local.ini_ and restart couchdb:
+As root:
 
-    sudo systemctl restart couchdb
+```
+systemctl stop nunaliit
+apt autoremove couchdb
+apt install apt-transport-https curl
+echo "deb https://apache.bintray.com/couchdb-deb xenial main" | sudo tee -a /etc/apt/sources.list
+curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
+apt update
+apt install -y couchdb
+```
 
-Lastly, you must then enable the couchdb admin account by accessing the couchdb web interface (called Futon) by pointing your web browser at your server URL (e.g. http://example.com:5984/_utils/ ) and click the link in the bottom right to create the admin user and set its password. Make a note of these details as you will need them when creating a Nunaliit atlas later.
+* Choose "standalone"
+
+* Enter bind address of "0.0.0.0"
+
+* Choose a strong admin password. Nunaliit will ask for it during atlas creation.
+
+After install, we suggest editing `/opt/couchdb/etc/local.ini` to set `max_http_request_size = 4294967296` (or a smaller number of bytes as desired) to the `[httpd]` section to allow for the possibility of larger documents and attachments in CouchDB with Nunaliit. The default is only 64MB and this new value represents 4GB and maintains the behaviour of previous versions of CouchDB. Details can be found in the [CouchDB documentation](http://docs.couchdb.org/en/latest/config/http.html#httpd/max_http_request_size).
+
+Afterwards, restart CouchDB:
+
+`systemctl restart couchdb`
 
 #### Installing ImageMagick on Ubuntu 16.04</a></h3>
 
