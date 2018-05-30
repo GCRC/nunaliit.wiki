@@ -11,10 +11,14 @@ curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
 apt update
 apt install -y couchdb
 ```
-Choose "standalone"
-Enter bind address of "0.0.0.0"
 
-After install, if upgrading to CouchDB 2.1 or later, edit `/opt/couchdb/etc/local.ini` to add `max_http_request_size = 4294967296` to the `[httpd]` section to maintain the previous behaviour allowing large documents and attachments in CouchDB. See [this note](http://docs.couchdb.org/en/latest/whatsnew/2.1.html) on the CouchDB what's new page if you want details on this new parameter.
+* Choose "standalone"
+
+* Enter bind address of "0.0.0.0"
+
+* Choose a strong admin password. Nunaliit will ask for it during atlas creation.
+
+After install, edit `/opt/couchdb/etc/local.ini` to add `max_http_request_size = 4294967296` to the `[httpd]` section to maintain the previous behaviour allowing very large documents and attachments in CouchDB. See [this note](http://docs.couchdb.org/en/latest/whatsnew/2.1.html) on the CouchDB what's new page if you want details on this new parameter.
 
 ```
 systemctl restart couchdb
