@@ -3620,15 +3620,15 @@ Results of Wiki Markup
 
 | Wiki Markup     	                  | Result	                      |
 | --------------------------------------- |:---------------------------------:|
-| ```[[http://nunaliit.org]] ```          |   <http://nunaliit.org>           |
-| ```[[http://nunaliit.org|Nunaliit]] ``` |    [Nunaliit](http://nunaliit.org)|
+| <code>[[http://nunaliit.org]]</code>          |   <http://nunaliit.org>           |
+| <code>[[http://nunaliit.org&#124;Nunaliit]]</code>  |   [Nunaliit](http://nunaliit.org) |
 
 **Insert a Nunaliit Show Service**
 
 | Show Service   	                  | Wiki Markup	                      |
 | --------------------------------------- |:---------------------------------:|
-| Insert a full view of a document (e.g. doc id = 0987654321) | ```[[nunaliit:n2s_fullDisplay|nunaliit-document="0987654321"]]```  |
-| Insert an atlas media document (e.g. doc id =1234567890) | ```[[nunaliit:n2s_insertMediaView|nunaliit-document="1234567890" nunaliit-attachment="imagename.png"]]```|
+| Insert a full view of a document (e.g. doc id = 0987654321) | <code>[[nunaliit:n2s_fullDisplay&#124;nunaliit-document="0987654321"]]</code>  |
+| Insert an atlas media document (e.g. doc id =1234567890) | <code>[[nunaliit:n2s_insertMediaView&#124;nunaliit-document="1234567890" nunaliit-attachment="imagename.png"]]</code>|
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>
