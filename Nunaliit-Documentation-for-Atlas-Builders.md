@@ -5407,7 +5407,8 @@ widget should be displayed.</li>
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_singleFilterSelectionWidget">Single Selection Filter Widget</a></h3>
 
-<p>There are a number of document filters that are based on the class SelectableDocumentFilter.
+<p>There are a number of document filters that are based on the class
+<a href="#atlas_model_selectableDocumentFilter">SelectableDocumentFilter</a>.
 The single filter selection widget is a generic widget that allows a user to modify the filter,
 one selection at a time.</p>
 
@@ -5457,7 +5458,8 @@ deselect all choices.</li>
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_multiFilterSelectionWidget">Multiple Selection Filter Widget</a></h3>
 
-<p>There are a number of document filters that are based on the class SelectableDocumentFilter.
+<p>There are a number of document filters that are based on the class 
+<a href="#atlas_model_selectableDocumentFilter">SelectableDocumentFilter</a>.
 The multiple filter selection widget is a generic widget that allows a user to modify the filter,
 allowing to control multiple selections simultaneously.</p>
 
@@ -5505,7 +5507,8 @@ select all choices.</li>
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_multiFilterSelectionDropDownWidget">Multiple Selection Filter Drop-Down Widget</a></h3>
 
-<p>There are a number of document filters that are based on the class SelectableDocumentFilter.
+<p>There are a number of document filters that are based on the class 
+<a href="#atlas_model_selectableDocumentFilter">SelectableDocumentFilter</a>.
 The multiple filter selection widget is a generic widget that allows a user to modify the filter,
 allowing to control multiple selections simultaneously using a drop-down list.</p>
 
