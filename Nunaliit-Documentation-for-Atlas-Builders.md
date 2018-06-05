@@ -4478,9 +4478,9 @@ of the intersect model.</p>
 <p>There exists a set of document filters that are based on the class SelectableDocumentFilter. All these
 filters are used to filter out documents from a model stream based on specific conditions. What sets those
 filters apart from others is that they all work with the generic filter widgets such as 
-<a href="#single-filter-selection-widget">Single Selection Filter Widget</a>,
-<a href="#multiple-filter-selection-widget">Multiple Selection Filter Widget</a> and
-<a href="#multiple-filter-selection-drop-down-widget">Multiple Selection Filter Drop-Down Widget</a>.</p>
+<a href="#atlas_widget_singleFilterSelectionWidget">Single Selection Filter Widget</a>,
+<a href="#atlas_widget_multiFilterSelectionWidget">Multiple Selection Filter Widget</a> and
+<a href="#atlas_widget_multiFilterSelectionDropDownWidget">Multiple Selection Filter Drop-Down Widget</a>.</p>
 
 <p>Since all these filters are based on the same class, they inherit a number of common options. These
 options are explained here:
