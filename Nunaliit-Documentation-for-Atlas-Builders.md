@@ -4508,7 +4508,7 @@ one session to the next.</li>
 <!-- .................................................................. -->
 <h3><a name="atlas_model_documentFilterByCreator">Document Filter By Creator</a></h3>
 
-<p>This is a subclass of <a href="atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
+<p>This is a subclass of <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
 Therefore all options of that class apply to this filter.</p>
 
 <p>This is a document model that implements a filter. It filters documents based on the user that
@@ -4525,7 +4525,7 @@ created a document. Here is an example of a configuration:
 <!-- .................................................................. -->
 <h3><a name="atlas_model_layerFilter2">Layer Filter 2</a></h3>
 
-<p>This is a subclass of <a href="atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
+<p>This is a subclass of <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
 Therefore all options of that class apply to this filter.</p>
 
 <p>This is a document model that implements a filter. It filters documents based on the layers associated
@@ -4542,7 +4542,7 @@ with a document. Here is an example of a configuration:
 <!-- .................................................................. -->
 <h3><a name="atlas_model_schemaFilter">Schema Filter</a></h3>
 
-<p>This is a subclass of <a href="atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
+<p>This is a subclass of <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
 Therefore all options of that class apply to this filter.</p>
 
 <p>This is a document model that implements a filter. It filters documents based on the schema associated
@@ -4560,7 +4560,7 @@ with a document. Here is an example of a configuration:
 <h3><a name="atlas_model_simultaneousFilters">Simultaneous Filters</a></h3>
 
 <p>This is a document model constructs that combines multiple filters together.
-It accepts multiple filters of type <a href="atlas_model_selectableDocumentFilter">Selectable Document Filter</a>
+It accepts multiple filters of type <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>
 and let them work in parallel.</p>
 
 <p>A simultaneous filters model is configured in a module document under the "models" attribute. Here
@@ -4593,7 +4593,7 @@ distinguishes this model from other ones</li>
 model that is observed.</li>
 <li><b>filters</b> : Required array of objects. Each object in the array represent the
 configuration object for a filter. The filter must be an implementation of 
-<a href="atlas_model_selectableDocumentFilter">Selectable Document Filter</a>. The configuration
+<a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>. The configuration
 objects in this array should respect the requirements of each type of filter with one exception:
 the "sourceModelId" attribute should not be set. There should be at least two filters defined in
 this array.</li>
