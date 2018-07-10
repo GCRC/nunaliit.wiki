@@ -304,7 +304,7 @@ community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have
 
 <p>The documentation you are reading lives at <a href="https://github.com/GCRC/nunaliit/wiki/">https://github.com/GCRC/nunaliit/wiki/</a></p>
 
-<p>If you are interested in working on the development of Nunaliit itself, see the [[Developer Documentation|Developer Documentation]]
+<p>If you are interested in working on the development of Nunaliit itself, see the [[Nunaliit Documentation for Developers|Nunaliit Documentation for Developers]]
 
 <p>Nunaliit bugs, questions, and feature requests can be submitted in our 
 <a href="https://github.com/GCRC/nunaliit/issues">issue tracker</a>.</p>
@@ -312,7 +312,7 @@ community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have
 <!-- ****************************************************************************** -->
 <h2><a name="obtaining">Obtaining and Installing Nunaliit</a></h2>
 
-<p>Please consult the [[Installation]] page for a fresh installation. If you are upgrading from a previous release, it is important that you consult the [[Changes and Upgrades]] page to see what, if any, special steps must be taken. Then refer to the [[Nunaliit Commands - Upgrade|Atlas Builder Documentation#upgrade]] section of this document for documentation on Nunaliit's built-in upgrade command.</p>
+<p>Please consult the [[Installation]] page for a fresh installation. If you are upgrading from a previous release, it is important that you consult the [[Changes and Upgrades]] page to see what, if any, special steps must be taken. Then refer to the [[Nunaliit Commands - Upgrade|Nunaliit Documentation for Atlas Builders#upgrade]] section of this document for documentation on Nunaliit's built-in upgrade command.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="using">Using Nunaliit</a></h2>
