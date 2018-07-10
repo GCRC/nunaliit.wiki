@@ -260,7 +260,7 @@ git clone https://github.com/GCRC/nunaliit.git
 <h3>2. Build Nunaliit</h3>
 <pre>
 cd nunaliit
-mvn install
+mvn clean install
 </pre>
 
 <h3>3. Locate packaged files</h3>
@@ -268,7 +268,8 @@ mvn install
 process: one TAR file (gzipped) and one ZIP file. For Linux/MacOS installation,
 the TAR file is preferred.</p>
 
-<p>Both files are located in the directory: .../nunaliit/nunaliit2-couch-sdk/target</p>
+<p>Both files are located in the directory:</p>
+<pre>nunaliit2-couch-sdk/target</pre>
 
 <!-- ****************************************************************************** -->
 <h2><a name="project">Nunaliit Project</a></h2>
