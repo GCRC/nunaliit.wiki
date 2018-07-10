@@ -1,3 +1,6 @@
+If you followed our older instructions to install Nunaliit using the version of CouchDB packaged with Ubuntu 16.04 (CouchDB 1.6) then you should upgrade to the latest CouchDB using the instructions below.
+----
+
 Ensure you are running a Nunaliit build newer than [this commit](https://github.com/GCRC/nunaliit/commit/5826d0df0cdb17641aeb524323114c7eb5a28541) on April 12, 2018. [Issue #733](https://github.com/GCRC/nunaliit/issues/733) documents the changes made to Nunaliit to support CouchDB 2.x.
 
 As root:
