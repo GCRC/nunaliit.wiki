@@ -13,6 +13,8 @@ And consider rebooting if core libraries or kernel updates were part of the upda
 
     sudo apt install -y openjdk-8-jre-headless
 
+Note: If you will be building Nunaliit from source, replace jre with jdk in that command.
+
 #### Installing latest Couch DB from Apache Foundation on Ubuntu 16.04
 
 Ensure you are running a Nunaliit build newer than [this commit](https://github.com/GCRC/nunaliit/commit/5826d0df0cdb17641aeb524323114c7eb5a28541) on April 12, 2018. [Issue #733](https://github.com/GCRC/nunaliit/issues/733) documents the changes made to Nunaliit to support CouchDB 2.x.
