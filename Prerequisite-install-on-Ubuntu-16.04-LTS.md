@@ -22,7 +22,6 @@ Ensure you are running a Nunaliit build newer than [this commit](https://github.
 As root:
 
 ```
-systemctl stop nunaliit
 apt autoremove couchdb
 apt install apt-transport-https curl
 echo "deb https://apache.bintray.com/couchdb-deb xenial main" | sudo tee -a /etc/apt/sources.list
