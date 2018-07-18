@@ -61,4 +61,4 @@ export PATH=$PATH:/usr/local/nunaliit2-couch-sdk-X.Y-nunaliit/bin
 </pre>
 
 <!-- ****************************************************************************** -->
-<p>Once installed, return to the [[Atlas Builder Documentation]] to get started.</p>
+<p>Once installed, return to the [[Nunaliit Documentation for Atlas Builders]] to get started.</p>
