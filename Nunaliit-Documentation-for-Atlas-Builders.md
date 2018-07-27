@@ -3465,6 +3465,14 @@ a link that opens a web mail form, when selected. The link is displayed only if 
 is configured to send web mail. The attribute 'nunaliit-label' can be added to the element to 
 specify the text displayed by the link.</li>
 
+<li><b>n2s_insertMediaPlayer</b> : A HTML element with this class must contain an attribute named
+"nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment 
+associated with the document in context. When the Show Service detects the class "n2s_insertMediaPlayer", 
+it replaces the content of the element with an inline media player for the attachment. If a thumbnail is 
+available, the thumbnail will be used as the initial image in the media player. Optionally, the attribute 
+"nunaliit-document" can be supplied to specify which document contains the attachment. If "nunaliit-document" 
+is not specified, then the document in context is used.</li>
+
 <li><b>n2s_insertMediaView</b> : A HTML element with this class must contain an attribute named
 "nunaliit-attachment". The "nunaliit-attachment" attribute must contain the name of an attachment 
 associated with the document in context. When the Show Service detects the class "n2s_insertMediaView", 
