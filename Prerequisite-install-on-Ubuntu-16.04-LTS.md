@@ -80,12 +80,10 @@ _/usr/share/misc/magic/nunaliit_
 
 #### Enable modules
 
-    sudo ln -s /etc/apache2/mods-available/proxy.conf /etc/apache2/mods-enabled/
-    sudo ln -s /etc/apache2/mods-available/proxy.load /etc/apache2/mods-enabled/
-    sudo ln -s /etc/apache2/mods-available/proxy_http.load /etc/apache2/mods-enabled/
-    sudo ln -s /etc/apache2/mods-available/reqtimeout.conf /etc/apache2/mods-enabled/
-    sudo ln -s /etc/apache2/mods-available/reqtimeout.load /etc/apache2/mods-enabled/
-    sudo ln -s /etc/apache2/mods-available/vhost_alias.load /etc/apache2/mods-enabled/
+    sudo a2enmod proxy
+    sudo a2enmod proxy_http
+    sudo a2enmod reqtimeout
+    sudo a2enmod vhost_alias
 
 Create a virtual host definition file in _/etc/apache2/sites-available_ (make sure it looks something like _001-example.conf_) and add something like the following to it (adjust for your atlas hostname, nunaliit port, directory path, etc.):
 
