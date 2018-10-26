@@ -100,7 +100,7 @@
 <li><a href="#atlas_model">Module Models</a>
 <ul>
 <li><a href="#atlas_model_couchdb_data_source">CouchDB Data Source</a></li>
-<li><a href="#atlas_model_static_documentSource">Static Document Source</a></li>
+<li><a href="#atlas_model_static_document_source">Static Document Source</a></li>
 <li><a href="#atlas_model_time_filter">Time Filter</a></li>
 <li><a href="#atlas_model_no_time_filter">No-Time Filter</a></li>
 <li><a href="#atlas_model_reference_filter">Reference Filter</a></li>
