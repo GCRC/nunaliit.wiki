@@ -83,11 +83,11 @@
 <li><a href="#atlas_content_schema_custom_type_rendering">Rendering of Custom Type</a></li>
 </ul>
 </li>
-<li><a href="#atlas_content_showService">Show Service</a>
+<li><a href="#atlas_content_show_service">Show Service</a>
 <ul>
-<li><a href="#atlas_content_showService_invoking">Invoking the Show Service</a></li>
-<li><a href="#atlas_content_showService_context">Context Document</a></li>
-<li><a href="#atlas_content_showService_classes">Classes</a></li>
+<li><a href="#atlas_content_show_service_invoking">Invoking the Show Service</a></li>
+<li><a href="#atlas_content_show_service_context">Context Document</a></li>
+<li><a href="#atlas_content_show_service_classes">Classes</a></li>
 </ul>
 </li>
 <li><a href="#atlas_content_wiki_markup">Wiki Markup</a></li>
@@ -120,25 +120,25 @@
 </li>
 <li><a href="#atlas_widget">Module Widgets</a>
 <ul>
-<li><a href="#atlas_widget_createDocument">Create Document Widget</a></li>
-<li><a href="#atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></li>
+<li><a href="#atlas_widget_create_document">Create Document Widget</a></li>
+<li><a href="#atlas_widget_create_document_from_schema">Create Document From Schema Widget</a></li>
 <li><a href="#atlas_widget_duplicate">Duplicate Document Widget</a></li>
-<li><a href="#atlas_widget_documentSelector">Document Selector</a></li>
-<li><a href="#atlas_widget_couchDbSelector">CouchDb Selector</a></li>
+<li><a href="#atlas_widget_document_selector">Document Selector</a></li>
+<li><a href="#atlas_widget_couchDb_selector">CouchDb Selector</a></li>
 <li><a href="#atlas_widget_legend">Legend Widget</a></li>
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
-<li><a href="#atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></li>
-<li><a href="#atlas_widget_timeLine">Timeline</a></li>
-<li><a href="#atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></li>
-<li><a href="#atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></li>
-<li><a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a></li>
-<li><a href="#atlas_widget_singleFilterSelectionWidget">Single Selection Filter Widget</a></li>
-<li><a href="#atlas_widget_multiFilterSelectionWidget">Multiple Selection Filter Widget</a></li>
-<li><a href="#atlas_widget_multiFilterSelectionDropDownWidget">Multiple Selection Filter Drop-Down Widget</a></li>
-<li><a href="#atlas_widget_splashPage">Splash Page</a></li>
+<li><a href="#atlas_widget_polar_stereographic_projection_selector">Polar Stereographic Projection Selector Widget</a></li>
+<li><a href="#atlas_widget_time_line">Timeline</a></li>
+<li><a href="#atlas_widget_map_time_line_bridge">Timeline Associated with a Map</a></li>
+<li><a href="#atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></li>
+<li><a href="#atlas_widget_layer_selection_widget">Layer Selection Widget</a></li>
+<li><a href="#atlas_widget_single_filter_selection_widget">Single Selection Filter Widget</a></li>
+<li><a href="#atlas_widget_multi_filter_selection_widget">Multiple Selection Filter Widget</a></li>
+<li><a href="#atlas_widget_multi_filter_selection_drop_down_widget">Multiple Selection Filter Drop-Down Widget</a></li>
+<li><a href="#atlas_widget_splash_page">Splash Page</a></li>
 <li><a href="#atlas_widget_container">Widget Container</a></li>
-<li><a href="#atlas_widget_collapsibleWidgetContainer">Collapsible Widget Container</a></li>
+<li><a href="#atlas_widget_collapsible_widget_container">Collapsible Widget Container</a></li>
 </ul>
 </li>
 <li><a href="#atlas_canvas">Module Canvas</a>
