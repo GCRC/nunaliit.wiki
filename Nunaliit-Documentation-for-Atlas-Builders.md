@@ -99,23 +99,23 @@
 </li>
 <li><a href="#atlas_model">Module Models</a>
 <ul>
-<li><a href="#atlas_model_couchDbDataSource">CouchDB Data Source</a></li>
-<li><a href="#atlas_model_staticDocumentSource">Static Document Source</a></li>
-<li><a href="#atlas_model_timeFilter">Time Filter</a></li>
-<li><a href="#atlas_model_noTimeFilter">No-Time Filter</a></li>
-<li><a href="#atlas_model_referenceFilter">Reference Filter</a></li>
-<li><a href="#atlas_model_singleDocumentFilter">Single Document Filter</a></li>
-<li><a href="#atlas_model_layerFilter">Layer Filter</a></li>
-<li><a href="#atlas_model_documentFilterByCreator">Document Filter By Creator</a></li>
+<li><a href="#atlas_model_couchdb_data_source">CouchDB Data Source</a></li>
+<li><a href="#atlas_model_static_documentSource">Static Document Source</a></li>
+<li><a href="#atlas_model_time_filter">Time Filter</a></li>
+<li><a href="#atlas_model_no_time_filter">No-Time Filter</a></li>
+<li><a href="#atlas_model_reference_filter">Reference Filter</a></li>
+<li><a href="#atlas_model_single_document_filter">Single Document Filter</a></li>
+<li><a href="#atlas_model_layer_filter">Layer Filter</a></li>
+<li><a href="#atlas_model_document_filter_by_creator">Document Filter By Creator</a></li>
 <li><a href="#atlas_model_filter">Filter</a></li>
-<li><a href="#atlas_model_timeTransform">Time Transform</a></li>
+<li><a href="#atlas_model_time_transform">Time Transform</a></li>
 <li><a href="#atlas_model_union">Union Model</a></li>
 <li><a href="#atlas_model_intersect">Intersect Model</a></li>
-<li><a href="#atlas_model_selectableDocumentFilter">Selectable Document Filters</a></li>
-<li><a href="#atlas_model_documentFilterByCreator">Document Filter By Creator</a></li>
-<li><a href="#atlas_model_layerFilter2">Layer Filter 2</a></li>
-<li><a href="#atlas_model_schemaFilter">Schema Filter</a></li>
-<li><a href="#atlas_model_simultaneousFilters">Simultaneous Filters</a></li>
+<li><a href="#atlas_model_selectable_document_filter">Selectable Document Filters</a></li>
+<li><a href="#atlas_model_document_filter_by_creator">Document Filter By Creator</a></li>
+<li><a href="#atlas_model_layer_filter2">Layer Filter 2</a></li>
+<li><a href="#atlas_model_schema_filter">Schema Filter</a></li>
+<li><a href="#atlas_model_simultaneous_filters">Simultaneous Filters</a></li>
 </ul>
 </li>
 <li><a href="#atlas_widget">Module Widgets</a>
@@ -4022,7 +4022,7 @@ imposed by each model. Refer to the documentation associated with each model typ
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_couchDbDataSource">CouchDB Data Source</a></h3>
+<h3><a name="atlas_model_couchdb_data_source">CouchDB Data Source</a></h3>
 
 <p>A CouchDB Data Source is a model that retrieves documents from the back end CouchDB
 database. It selects the retrieved documents based on selectors. All documents obtained
@@ -4059,7 +4059,7 @@ is an example of a configuration object:
 of selectors: one selector based on layers and one based on schemas.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_staticDocumentSource">Static Document Source</a></h3>
+<h3><a name="atlas_model_static_document_source">Static Document Source</a></h3>
 
 <p>A static document source is a model that holds a set of documents that usually
 does not change (static) and makes it available to other components observing the model.</p>
@@ -4092,7 +4092,7 @@ is an example of a configuration object:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_timeFilter">Time Filter</a></h3>
+<h3><a name="atlas_model_time_filter">Time Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter is based on a time interval.</p>
@@ -4134,7 +4134,7 @@ set for a time filter is to employ a widget. See the <a href="#atlas_widget_time
 for more details.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_noTimeFilter">No-Time Filter</a></h3>
+<h3><a name="atlas_model_no_time_filter">No-Time Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that do not
@@ -4161,7 +4161,7 @@ distinguishes this model from other ones</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_referenceFilter">Reference Filter</a></h3>
+<h3><a name="atlas_model_reference_filter">Reference Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that are associated
@@ -4200,7 +4200,7 @@ matches one of the configured document identifiers, the the document is allowed 
 All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_singleDocumentFilter">Single Document Filter</a></h3>
+<h3><a name="atlas_model_single_document_filter">Single Document Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows through only one document,
@@ -4240,7 +4240,7 @@ Generally, the selected document identifier is set dynamically with the use of t
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_layerFilter">Layer Filter</a></h3>
+<h3><a name="atlas_model_layer_filter">Layer Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that are associated
@@ -4270,7 +4270,7 @@ distinguishes this model from other ones</li>
 <a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a> for example.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_documentFilterByCreator">Document Filter By Creator</a></h3>
+<h3><a name="atlas_model_document_filter_by_creator">Document Filter By Creator</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
 and filters documents from it. In this case, the filter allows documents that are associated
@@ -4346,7 +4346,7 @@ used for testing each document. The possible built-in funcitons are:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_timeTransform">Time Transform</a></h3>
+<h3><a name="atlas_model_time_transform">Time Transform</a></h3>
 
 <p>This is a transform model, meaning that it connects to another model, a source model,
 and tranforms documents from it. In this case, the documents are augmented with information
@@ -4481,7 +4481,7 @@ union model observes</li>
 of the intersect model.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_selectableDocumentFilter">Selectable Document Filters</a></h3>
+<h3><a name="atlas_model_selectable_document_filter">Selectable Document Filters</a></h3>
 
 <p>There exists a set of document filters that are based on the class SelectableDocumentFilter. All these
 filters are used to filter out documents from a model stream based on specific conditions. What sets those
@@ -4514,9 +4514,9 @@ one session to the next.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_documentFilterByCreator">Document Filter By Creator</a></h3>
+<h3><a name="atlas_model_document_filter_by_creator">Document Filter By Creator</a></h3>
 
-<p>This is a subclass of <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
+<p>This is a subclass of <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>.
 Therefore all options of that class apply to this filter.</p>
 
 <p>This is a document model that implements a filter. It filters documents based on the user that
@@ -4531,9 +4531,9 @@ created a document. Here is an example of a configuration:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_layerFilter2">Layer Filter 2</a></h3>
+<h3><a name="atlas_model_layer_filter2">Layer Filter 2</a></h3>
 
-<p>This is a subclass of <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
+<p>This is a subclass of <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>.
 Therefore all options of that class apply to this filter.</p>
 
 <p>This is a document model that implements a filter. It filters documents based on the layers associated
@@ -4548,9 +4548,9 @@ with a document. Here is an example of a configuration:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_schemaFilter">Schema Filter</a></h3>
+<h3><a name="atlas_model_schema_filter">Schema Filter</a></h3>
 
-<p>This is a subclass of <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>.
+<p>This is a subclass of <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>.
 Therefore all options of that class apply to this filter.</p>
 
 <p>This is a document model that implements a filter. It filters documents based on the schema associated
@@ -4565,10 +4565,10 @@ with a document. Here is an example of a configuration:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_model_simultaneousFilters">Simultaneous Filters</a></h3>
+<h3><a name="atlas_model_simultaneous_filters">Simultaneous Filters</a></h3>
 
 <p>This is a document model constructs that combines multiple filters together.
-It accepts multiple filters of type <a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>
+It accepts multiple filters of type <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>
 and let them work in parallel.</p>
 
 <p>A simultaneous filters model is configured in a module document under the "models" attribute. Here
@@ -4601,7 +4601,7 @@ distinguishes this model from other ones</li>
 model that is observed.</li>
 <li><b>filters</b> : Required array of objects. Each object in the array represent the
 configuration object for a filter. The filter must be an implementation of 
-<a href="#atlas_model_selectableDocumentFilter">Selectable Document Filter</a>. The configuration
+<a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>. The configuration
 objects in this array should respect the requirements of each type of filter with one exception:
 the "sourceModelId" attribute should not be set. There should be at least two filters defined in
 this array.</li>
@@ -4819,7 +4819,7 @@ contains a set of documents and the widget enables a user to select one of them.
 drop-down</li>
 
 <li><b>single document filter</b> : a filter for a single document. Usually, an 
-instance of <a href="#atlas_model_singleDocumentFilter">single document filter</a></li>
+instance of <a href="#atlas_model_single_document_filter">single document filter</a></li>
 </ol>
 </p>
 
@@ -4847,13 +4847,13 @@ instance of <a href="#atlas_model_singleDocumentFilter">single document filter</
 used on the first drop-down option. This option is used when no document is selected.</li>
 
 <li><b>filterModelId</b> : This is a required string attribute. This is the identifier for
-a <a href="#atlas_model_singleDocumentFilter">single document filter</a>, or another
+a <a href="#atlas_model_single_document_filter">single document filter</a>, or another
 model that behaves similarly.</li>
 
 <li><b>filterParameterId</b> : This is an optional string attribute. If provided, it specifies
 the name of the model parameter used to set the selected document identifier. If not specified,
 it is assumed to be 'selectedDocumentId', since this is the parameter name used by the
-<a href="#atlas_model_singleDocumentFilter">single document filter</a>.</li>
+<a href="#atlas_model_single_document_filter">single document filter</a>.</li>
 <li><b>listModelId</b> : This is a required string attribute. This is the identifier for
 a document model. The drop-down list is built from the documents observed from this
 model. For each document reported by this model, an entry is added to the drop-down list.
@@ -5386,7 +5386,7 @@ the following attributes:
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_layerSelectionWidget">Layer Selection Widget</a></h3>
 
-<p>When a layer filter document model is in use (see <a href="#atlas_model_layerFilter">Layer Filter</a>),
+<p>When a layer filter document model is in use (see <a href="#atlas_model_layer_filter">Layer Filter</a>),
 a widget is required to control the which layers are filtered. This widget is used to control
 the layer filter. 
 </p>
@@ -5416,7 +5416,7 @@ widget should be displayed.</li>
 <h3><a name="atlas_widget_singleFilterSelectionWidget">Single Selection Filter Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class
-<a href="#atlas_model_selectableDocumentFilter">SelectableDocumentFilter</a>.
+<a href="#atlas_model_selectable_document_filter">SelectableDocumentFilter</a>.
 The single filter selection widget is a generic widget that allows a user to modify the filter,
 one selection at a time.</p>
 
@@ -5467,7 +5467,7 @@ deselect all choices.</li>
 <h3><a name="atlas_widget_multiFilterSelectionWidget">Multiple Selection Filter Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class 
-<a href="#atlas_model_selectableDocumentFilter">SelectableDocumentFilter</a>.
+<a href="#atlas_model_selectable_document_filter">SelectableDocumentFilter</a>.
 The multiple filter selection widget is a generic widget that allows a user to modify the filter,
 allowing to control multiple selections simultaneously.</p>
 
@@ -5516,7 +5516,7 @@ select all choices.</li>
 <h3><a name="atlas_widget_multiFilterSelectionDropDownWidget">Multiple Selection Filter Drop-Down Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class 
-<a href="#atlas_model_selectableDocumentFilter">SelectableDocumentFilter</a>.
+<a href="#atlas_model_selectable_document_filter">SelectableDocumentFilter</a>.
 The multiple filter selection widget is a generic widget that allows a user to modify the filter,
 allowing to control multiple selections simultaneously using a drop-down list.</p>
 
