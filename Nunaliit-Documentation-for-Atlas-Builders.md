@@ -129,7 +129,7 @@
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
 <li><a href="#atlas_widget_polar_stereographic_projection_selector">Polar Stereographic Projection Selector Widget</a></li>
-<li><a href="#atlas_widget_timeline">Timeline</a></li>
+<li><a href="#atlas_widget_time_line">Timeline</a></li>
 <li><a href="#atlas_widget_map_time_line_bridge">Timeline Associated with a Map</a></li>
 <li><a href="#atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></li>
 <li><a href="#atlas_widget_layer_selection_widget">Layer Selection Widget</a></li>
@@ -4130,7 +4130,7 @@ is not set, then range is computed as the union of all intervals observed in doc
 the source model.</p>
 
 <p>The interval used by a time filter can be controlled dynamically. One way to change the interval
-set for a time filter is to employ a widget. See the <a href="#atlas_widget_timeLine">Timeline Widget</a>
+set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a>
 for more details.</p>
 
 <!-- .................................................................. -->
@@ -5143,7 +5143,7 @@ in degrees, to the prime meridian in the image.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_timeLine">Timeline</a></h3>
+<h3><a name="atlas_widget_time_line">Timeline</a></h3>
 
 <p>A timeline is dependent on one of two models: TimeFilter or TimeTransform. In fact, those two
 models analyze the incoming documents for date structures and adjust the range of time according
