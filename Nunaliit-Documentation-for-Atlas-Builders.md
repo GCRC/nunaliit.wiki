@@ -124,7 +124,7 @@
 <li><a href="#atlas_widget_create_document_from_schema">Create Document From Schema Widget</a></li>
 <li><a href="#atlas_widget_duplicate">Duplicate Document Widget</a></li>
 <li><a href="#atlas_widget_document_selector">Document Selector</a></li>
-<li><a href="#atlas_widget_couchDb_selector">CouchDb Selector</a></li>
+<li><a href="#atlas_widget_couchdb_selector">CouchDb Selector</a></li>
 <li><a href="#atlas_widget_legend">Legend Widget</a></li>
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
@@ -4236,7 +4236,7 @@ All other observed documents are filtered out.</p>
 
 <p>This filter can be set statically by using the attribute "selectedDocId" in the configuration.
 Generally, the selected document identifier is set dynamically with the use of the 
-<a href=#atlas_widget_documentSelector">document selector widget</a>.</p>
+<a href=#atlas_widget_document_selector">document selector widget</a>.</p>
 
 
 <!-- .................................................................. -->
@@ -4267,7 +4267,7 @@ distinguishes this model from other ones</li>
 </p>
 
 <p>The filter needs a widget to control which layer is allowed through the filter. See
-<a href="#atlas_widget_layerSelectionWidget">Layer Selection Widget</a> for example.</p>
+<a href="#atlas_widget_layer_selection_widget">Layer Selection Widget</a> for example.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_document_filter_by_creator">Document Filter By Creator</a></h3>
@@ -4384,7 +4384,7 @@ is not set, then range is computed as the union of all intervals observed in doc
 the source model.</p>
 
 <p>The interval used by a time filter can be controlled dynamically. One way to change the interval
-set for a time filter is to employ a widget. See the <a href="#atlas_widget_timeLine">Timeline Widget</a>
+set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a>
 for more details.</p>
 
 <p>All documents observed from the source model are made available to observers of the time transform.
@@ -4486,9 +4486,9 @@ of the intersect model.</p>
 <p>There exists a set of document filters that are based on the class SelectableDocumentFilter. All these
 filters are used to filter out documents from a model stream based on specific conditions. What sets those
 filters apart from others is that they all work with the generic filter widgets such as 
-<a href="#atlas_widget_singleFilterSelectionWidget">Single Selection Filter Widget</a>,
-<a href="#atlas_widget_multiFilterSelectionWidget">Multiple Selection Filter Widget</a> and
-<a href="#atlas_widget_multiFilterSelectionDropDownWidget">Multiple Selection Filter Drop-Down Widget</a>.</p>
+<a href="#atlas_widget_single_filter_selection_widget">Single Selection Filter Widget</a>,
+<a href="#atlas_widget_multi_filter_selection_widget">Multiple Selection Filter Widget</a> and
+<a href="#atlas_widget_multi_filter_selection_drop_down_widget">Multiple Selection Filter Drop-Down Widget</a>.</p>
 
 <p>Since all these filters are based on the same class, they inherit a number of common options. These
 options are explained here:
@@ -4670,7 +4670,7 @@ documentation associated with each widget type.</p>
 the associated configuration objects.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_createDocument">Create Document Widget</a></h3>
+<h3><a name="atlas_widget_create_document">Create Document Widget</a></h3>
 
 <p>The "create document" widget adds a button to the display. When the button is pressed
 by the user, the process of creating a new document is initiated.</p>
@@ -4706,7 +4706,7 @@ following definition is probably preferred:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_createDocumentFromSchema">Create Document From Schema Widget</a></h3>
+<h3><a name="atlas_widget_create_document_from_schema">Create Document From Schema Widget</a></h3>
 
 <p>The "create document from schema" widget adds a button to the display. When the button is pressed
 by the user, the process of creating a new document based on the configured schema is initiated.</p>
@@ -4808,7 +4808,7 @@ to the cloned one. Object selectors are parsed from a series of dotted keys. For
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_documentSelector">Document Selector</a></h3>
+<h3><a name="atlas_widget_document_selector">Document Selector</a></h3>
 
 <p>The "document selector" widget adds a drop-down list to the display. The list
 contains a set of documents and the widget enables a user to select one of them.</p>
@@ -4908,7 +4908,7 @@ Here is an example using the excerpt of a module document:
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_couchDbSelector">CouchDb Selector</a></h3>
+<h3><a name="atlas_widget_couchdb_selector">CouchDb Selector</a></h3>
 
 <p>This widget displays a panel where different CouchDbDataSource selectors can be
 enable/disable. Disabling a selector renders the documents managed by that selector invisible
@@ -5107,7 +5107,7 @@ the tasks waiting for completion.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_polarStereographicProjectionSelector">Polar Stereographic Projection Selector Widget</a></h3>
+<h3><a name="atlas_widget_polar_stereographic_projection_selector">Polar Stereographic Projection Selector Widget</a></h3>
 
 <p>The "polar stereographic projection selector" widget adds a graphic representation of the north
 to enable a user to select one of the polar stereographic projections used in a module. When specifying 
@@ -5196,7 +5196,7 @@ changes the interval reported by the model.</p>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_mapTimeLineBridge">Timeline Associated with a Map</a></h3>
+<h3><a name="atlas_widget_map_time_line_bridge">Timeline Associated with a Map</a></h3>
 
 <p>The technology built to display a map, mapAndControl, is much older than some of the
 models and widgets. Therefore, to use timelines with maps, a bridge is required.</p>
@@ -5262,7 +5262,7 @@ time transform model.</li>
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_modelToMapAndControlBridge">Model to Map Bridge</a></h3>
+<h3><a name="atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></h3>
 
 <p>The previous example shows how a timeline and a time tranform model can be used to
 control the features displayed on a legacy map (the "map" attribute of a module document).
@@ -5384,7 +5384,7 @@ the following attributes:
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_layerSelectionWidget">Layer Selection Widget</a></h3>
+<h3><a name="atlas_widget_layer_selection_widget">Layer Selection Widget</a></h3>
 
 <p>When a layer filter document model is in use (see <a href="#atlas_model_layer_filter">Layer Filter</a>),
 a widget is required to control the which layers are filtered. This widget is used to control
@@ -5413,7 +5413,7 @@ widget should be displayed.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_singleFilterSelectionWidget">Single Selection Filter Widget</a></h3>
+<h3><a name="atlas_widget_single_filter_selection_widget">Single Selection Filter Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class
 <a href="#atlas_model_selectable_document_filter">SelectableDocumentFilter</a>.
@@ -5464,7 +5464,7 @@ deselect all choices.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_multiFilterSelectionWidget">Multiple Selection Filter Widget</a></h3>
+<h3><a name="atlas_widget_multi_filter_selection_widget">Multiple Selection Filter Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class 
 <a href="#atlas_model_selectable_document_filter">SelectableDocumentFilter</a>.
@@ -5513,7 +5513,7 @@ select all choices.</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_multiFilterSelectionDropDownWidget">Multiple Selection Filter Drop-Down Widget</a></h3>
+<h3><a name="atlas_widget_multi_filter_selection_drop_down_widget">Multiple Selection Filter Drop-Down Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class 
 <a href="#atlas_model_selectable_document_filter">SelectableDocumentFilter</a>.
@@ -5566,7 +5566,7 @@ select all choices.</li>
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_splashPage">Splash Page</a></h3>
+<h3><a name="atlas_widget_splash_page">Splash Page</a></h3>
 
 <p>Many sites feature a help splash page the first time a site is visited. Nunaliit offers
 this function via the use of a widget. If the splash page widget is configured for a module,
@@ -5709,7 +5709,7 @@ attribute</li>
 </p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_widget_collapsibleWidgetContainer">Collapsible Widget Container</a></h3>
+<h3><a name="atlas_widget_collapsible_widget_container">Collapsible Widget Container</a></h3>
 
 <p>This is a widget container used to add a button to a canvas. When the button is opened, a
 sheet is shown with the content of other widgets. The internal widgets are selected from the
