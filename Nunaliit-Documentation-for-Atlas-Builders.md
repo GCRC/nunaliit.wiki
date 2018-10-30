@@ -2725,7 +2725,7 @@ For example: <i>Layers: {{#:array nunaliit_layers}}&lt;div&gt;{{#:field}}.{{/:fi
 
 <p>Once a HTML fragment is generated using the Handlebars templating, the Show Service is called on the 
 result to modify the HTML tags according to a set of rules. See the section on the 
-<a href="#atlas_content_showService">Show Service</a> for more details.
+<a href="#atlas_content_show_service">Show Service</a> for more details.
 </p>
 
 
@@ -3268,7 +3268,7 @@ give the opportunity to the other views of the document to update themselves.</p
 
 
 <!-- .................................................................. -->
-<h3><a name="atlas_content_showService">Show Service</a></h3>
+<h3><a name="atlas_content_show_service">Show Service</a></h3>
 
 <p>Nunaliit provides the "Show Service" in its configuration. The Show Service is logic
 that tranforms HTML according to a set of rules. The rules are defined by HTML classes assigned
@@ -3290,7 +3290,7 @@ occurs only if a translation is found in the localization dictionary.
 <p>In general, the classes used by the Show Service have a prefix of "n2s_".</p>
 
 
-<h4><a name="atlas_content_showService_invoking">Invoking the Show Service</a></h4>
+<h4><a name="atlas_content_show_service_invoking">Invoking the Show Service</a></h4>
 
 <p>The Show Service can be retrieved in the configuration object via the directory object.</p>
 
@@ -3321,7 +3321,7 @@ window.nunaliit_custom.configuration = function(config, callback){
 </p>
 
 
-<h4><a name="atlas_content_showService_context">Context Document</a></h4>
+<h4><a name="atlas_content_show_service_context">Context Document</a></h4>
 
 <p>Some transformations performed by the Show Service need a document in context. For example,
 the class "n2s_insertFirstThumbnail" requests that the first thumbnail associated with a
@@ -3348,7 +3348,7 @@ associated with a particular document. The document in question has the identifi
 </p>
 
 
-<h4><a name="atlas_content_showService_classes">Classes</a></h4>
+<h4><a name="atlas_content_show_service_classes">Classes</a></h4>
 
 <p>The following list describes the classes understood by the Show Service:
 <ul>
