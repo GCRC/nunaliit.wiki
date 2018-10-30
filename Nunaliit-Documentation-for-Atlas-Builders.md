@@ -129,7 +129,7 @@
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
 <li><a href="#atlas_widget_polar_stereographic_projection_selector">Polar Stereographic Projection Selector Widget</a></li>
-<li><a href="#atlas_widget_time_line">Timeline</a></li>
+<li><a href="#atlas_widget_timeline">Timeline</a></li>
 <li><a href="#atlas_widget_map_time_line_bridge">Timeline Associated with a Map</a></li>
 <li><a href="#atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></li>
 <li><a href="#atlas_widget_layer_selection_widget">Layer Selection Widget</a></li>
