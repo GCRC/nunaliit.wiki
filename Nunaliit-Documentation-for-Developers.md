@@ -244,7 +244,7 @@ threads monitor the database and perform work such as uploading approved media f
 to build Nunaliit are:
 <ul>
 	<li>Git</li>
-	<li>Java JDK</li>
+	<li>Java JDK 8</li>
 	<li>maven2</li>
 	<li>ant</li>
 </ul>
@@ -262,6 +262,8 @@ git clone https://github.com/GCRC/nunaliit.git
 cd nunaliit
 mvn clean install
 </pre>
+
+Note: If you encounter build errors, check that maven is using jdk 8 for building (`mvn -version`) and if you are using a headless jdk, you may need to disable GNOME accessibility options  by editing `/etc/java-8-openjdk/accessibility.properties` and commenting out the line `assistive_technologies=org.GNOME.Accessibility.AtkWrapper`. Newer JDK versions than 8 are not currently supported.
 
 <h3>3. Locate packaged files</h3>
 <p>Nunaliit is packaged in two versions during the build 
