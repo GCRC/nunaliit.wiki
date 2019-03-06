@@ -148,6 +148,7 @@
 <li><a href="#atlas_canvas_referenceBrowser">Reference Browser Canvas</a></li>
 <li><a href="#atlas_canvas_table">Table Canvas</a></li>
 <li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
+<li><a href="#atlas_canvas_vertical_timeline">Vertical Timeline Canvas</a></li>
 <li><a href="#atlas_elementgenerator">ElementGenerator</a></li>
 </ul>
 </li>
@@ -6302,6 +6303,55 @@ A table canvas is specified in a module document by using the canvas type "table
 <li><b>element.gridImage.attachement</b> : Provides the filename of the attachment</li>
 </ul></li>
 
+</ul>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_vertical_timeline">Vertical Timeline Canvas</a></h3>
+
+<p>The vertical timeline canvas presents a chronological vertical listing of selected documents. </p>
+
+<p>A vertical timeline canvas is specified in a module document by using the canvas type "vertical_timeline", as demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas": {
+			"canvasType": "vertical_timeline"
+			,"sourceModelId": "modelId"
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that can be specified in a vertical timeline canvas structure are defined here:
+<ul>
+<li><b>canvasType</b>: This is a required string and must be set to "vertical_timeline"</li>
+
+<li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
+
+<li><b>ascendingSortOrder</b>: This is an optional boolean value which can be set to either true (default) or false. If set to true, the timeline order is ascending, otherwise it's descending.</li>
+
+<li><b>displayIndex</b>: This is an optional boolean value which can be set to either true (default) or false. If set to true, the side vertical timeline index is shown, if set to false the index is excluded from the canvas.</li>
+
+<li><b>labelDateFormat</b>: This is an optional string which allows the user to define the format for the date labels in the canvas (e.g. “MMMM DD, YYYY”). Date formatting is provided using the moment.js library, and available formatting options can be found on the <a href="https://momentjs.com/docs/#/displaying/">momentjs.com documentation page</a>.</li>
+
+<li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the grid canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+
+<li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
+</ul>
+</p>
+
+
+<p>If vertical timeline items are generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a>, each element should have the following properties;
+<ul>
+<li><b>element.id</b> : String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
+<li><b>element.sort</b> : String. Used to sort the items in the vertical timeline canvas.</li>
+<li><b>element.label</b> : String. Used to specify the label for each item in the vertical timeline canvas.</li>
+<li><b>element.fragments</b> : Map of fragments that make this element. Gives a list of documents used to make up this element.</li>
 </ul>
 </p>
 
