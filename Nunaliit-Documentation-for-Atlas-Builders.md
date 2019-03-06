@@ -6331,7 +6331,7 @@ A table canvas is specified in a module document by using the canvas type "table
 <ul>
 <li><b>canvasType</b>: This is a required string and must be set to "vertical_timeline"</li>
 
-<li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the grid cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
+<li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the vertical timeline cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
 
 <li><b>ascendingSortOrder</b>: This is an optional boolean value which can be set to either true (default) or false. If set to true, the timeline order is ascending, otherwise it's descending.</li>
 
@@ -6339,7 +6339,7 @@ A table canvas is specified in a module document by using the canvas type "table
 
 <li><b>labelDateFormat</b>: This is an optional string which allows the user to define the format for the date labels in the canvas (e.g. “MMMM DD, YYYY”). Date formatting is provided using the moment.js library, and available formatting options can be found on the <a href="https://momentjs.com/docs/#/displaying/">momentjs.com documentation page</a>.</li>
 
-<li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the grid canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the vertical timeline canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 
 <li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
 </ul>
