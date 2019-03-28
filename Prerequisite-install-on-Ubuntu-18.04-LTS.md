@@ -21,7 +21,7 @@ As root:
 
 ```
 apt install apt-transport-https curl
-echo "deb https://apache.bintray.com/couchdb-deb xenial main" | sudo tee -a /etc/apt/sources.list
+echo "deb https://apache.bintray.com/couchdb-deb bionic main" | sudo tee -a /etc/apt/sources.list
 curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
 apt update
 apt install -y couchdb
@@ -66,5 +66,5 @@ Edit the file _/etc/magic_ and append the following lines to it:
     !:mime  audio/mpeg
     
 There are situations where the file _/etc/magic_ does not exist. If this is the case and that errors
-are encountered after the file _/etc/magic_ is created, store the content shown above to
+are encountered after the file _/etc/magic_ is created, place the content shown above in
 _/usr/share/misc/magic/nunaliit_
