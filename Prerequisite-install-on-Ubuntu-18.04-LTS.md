@@ -13,7 +13,7 @@ And consider rebooting if core libraries or kernel updates were part of the upda
 
     sudo apt install -y openjdk-8-jre-headless
 
-Note: If you have any other openjdk versions, including newer versions, remove them to avoid problems.
+Note: If you have any other openjdk versions, including newer versions, uninstall them to avoid problems.
 
 #### Installing latest Couch DB from Apache Foundation on Ubuntu 18.04
 
