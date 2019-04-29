@@ -2325,7 +2325,7 @@ holds styling information to be applied to the geometries.</p>
 <ul>
 <li>normal: This is the default style for a geometry.</li>
 <li>hovered: This is the style applied when the user's mouse is on top of (hovering over) the geometry.</li>
-<li>clicked: This is the style applied when the geometry is selected. This generally happens when a user clicks on the geometry.</li>
+<li>selected: This is the style applied when the geometry is selected. This generally happens when a user clicks on the geometry.</li>
 <li>found: This is the style applied when a geometry is found using the "Find on Map" button.</li>
 </ul>
 </p>
@@ -2339,7 +2339,7 @@ as described above, with the following precedence:
 <ul>
 <li>hovered</li>
 <li>found</li>
-<li>clicked</li>
+<li>selected</li>
 <li>normal</li>
 </ul>
 </p>
