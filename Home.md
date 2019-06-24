@@ -8,4 +8,4 @@ If you have a question, please [open a new issue](https://github.com/GCRC/nunali
 
 [Open Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=open)
 
-If you want to discuss Nunaliit with our community of developers and users, visit register to participate in our [Nunaliit chat channel](https://rocketchat.gcrc.carleton.ca/channel/nunaliit).
+If you want to discuss Nunaliit with our community of developers and users, you may register to participate in our [Nunaliit chat channel](https://rocketchat.gcrc.carleton.ca/channel/nunaliit).
