@@ -1998,7 +1998,7 @@ clustering algorithm: "distance", an integer representing the maximum distance, 
 for two	geometries to be considered as a cluster; "threshold", an integer that represents
 the minimum number of geometries in a cluster; "disableDynamicClustering", a boolean that
 controls how small lines and polygons are clustered; "clusterPointsOnly", a boolean
-that, if set, disable the clustering algorithm for lines and polygons. If "clusterPointsOnly" is set to true, "disableDynamicClustering" needs to also be set to true.</li>
+that, if set, disable the clustering algorithm for lines and polygons. If "clusterPointsOnly" is set to true, "disableDynamicClustering" also needs to be set to true.</li>
 <li><b>visibility</b> : Optional Boolean. Determines if the layer is initially visible (true),
 or not (false).</li>
 <li><b>minimumLinePixelSize</b> : Optional Number. Determines the smallest size for a line.
