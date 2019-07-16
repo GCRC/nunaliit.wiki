@@ -47,7 +47,7 @@ Afterwards, restart CouchDB:
 
 #### Installing ffmpeg and extras on Ubuntu 18.04
 
-    sudo apt install -y ffmpeg libav-tools ubuntu-restricted-extras libavcodec-extra
+    sudo apt install -y ffmpeg ubuntu-restricted-extras
 
 #### Fixing Magic File on Ubuntu 18.04
 
