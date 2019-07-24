@@ -185,6 +185,10 @@
 </li>
 </ol>
 
+<h2><a name="contributing">Contributing</a></h2>
+<p>Nunaliit is a project run by the Geomatics and Cartographic Research Centre at Carleton University in Ottawa, Ontario, Canada. Code, documentation, and process contributions are very welcome. Please use Github to generate a pull request with changes or contact the development team using our <a href="https://rocketchat.gcrc.carleton.ca/channel/nunaliit">developer Rocket.Chat channel</a>. When making a contribution, you will be expected to openly license your code using the BSD (revised) open source license and also license the project administrators to re-license Nunaliit (including your contributions) in the future using an OSI-approved open source license as they deem fit.
+
+<!-- ****************************************************************************** -->
 <h2><a name="sdk">SDK Structure</a></h2>
 
 <p>The Nunaliit SDK is a command-line program written in Java. This program
