@@ -1,5 +1,6 @@
 <h2>Table of Contents</h2>
 <ol>
+<li><a href="#contributing">Contributing</a>
 <li><a href="#sdk">SDK Structure</a>
 <ul>
 <li><a href="#sdk_webapp">Web Application</a></li>
