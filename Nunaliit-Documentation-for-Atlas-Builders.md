@@ -1965,8 +1965,22 @@ apply style to each named layer.</li>
 <p>A "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
 object associated with a OSM layer does not require any other option. However, the following options can be specified:
 <ul>
-<li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer</li>
+<li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer.</li>
 </ul>
+An exmaple osm background definition would be:
+<pre>
+{
+                        "name": "Open Street Map",
+                        "type": "osm"
+                        ,"options": {
+                                "url": [
+                                        "https://cartodb-basemaps-a.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
+                                        ,"https://cartodb-basemaps-b.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
+                                        ,"https://cartodb-basemaps-c.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
+                                ]
+                        }
+                }
+</pre>
 </p>
 
 <p>A "stamen" background layer refers to a layer that is served from <a href="http://maps.stamen.com/">Stamen Design</a>. For Stamen background layers
