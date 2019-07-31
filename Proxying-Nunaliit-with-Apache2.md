@@ -2,21 +2,41 @@
 
 #### Install Apache2
 
-    sudo apt install -y apache2
+    sudo apt-get install -y apache2
 
 #### Enable modules
 
     sudo a2enmod proxy proxy_http reqtimeout rewrite ssl vhost_alias headers
 
-Create a virtual host definition file in _/etc/apache2/sites-available_ (make sure it looks something like _001-example.conf_) and add something like the following to it (adjust for your atlas hostname, nunaliit port, directory path, etc.):
 
-    <VirtualHost *:80>
+#### Create SSL key & certificate
+
+SSL is a big topic. If you know what you are doing, go for it. If you don't, an easy way to get going is to set up certbot using these commands:
+
+    sudo apt-get update
+    sudo apt-get install software-properties-common
+    sudo add-apt-repository universe
+    sudo add-apt-repository ppa:certbot/certbot
+    sudo apt-get update
+    sudo apt-get install certbot
+    echo -e '#!/bin/bash\n\nsystemctl stop apache2\nsleep 5s' > /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
+    echo -e '#!/bin/bash\n\nsystemctl start apache2' > /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
+
+Then:
+
+    sudo certbot certonly --standalone -d example.com
+
+#### Create an apache config file
+
+Create a virtual host definition file in `/etc/apache2/sites-available` (make sure it looks something like `001-example.com.conf`) and add something like the following to it (adjust for your atlas hostname, nunaliit port, directory path, etc.):
+
+    <VirtualHost *:443>
         ServerAdmin admin@example.com
         ServerName example.com
 
-        ErrorLog /home/nunaliit/example/apache_logs/error.log
+        ErrorLog /home/nunaliit/apache_logs/error.log
         LogLevel warn
-        CustomLog /home/nunaliit/example/apache_logs/access.log combined
+        CustomLog /home/nunaliit/apache_logs/access.log combined
 
         ProxyRequests Off
 
@@ -27,15 +47,19 @@ Create a virtual host definition file in _/etc/apache2/sites-available_ (make su
 
         ProxyPass / http://127.0.0.1:8080/
         ProxyPassReverse / http://127.0.0.1:8080/
+
+        SSLCertificateFile /etc/letsencrypt/live/example.com/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/example.com/privkey.pem
     </VirtualHost>
 
-#### Link to sites-enabled
+#### Link to sites-enabled and remove the default site
 
-    ln -s /etc/apache2/sites-available/001-example.conf /etc/apache2/sites-enabled
+    ln -s /etc/apache2/sites-available/001-example.com.conf /etc/apache2/sites-enabled
+    rm /etc/apache2/sites-available/000-default.conf
 
 #### Create logs directory specified above
 
-    sudo mkdir /home/nunaliit/example/apache_logs
+    sudo mkdir /home/nunaliit/apache_logs
 
 #### Restart Apache2
 
