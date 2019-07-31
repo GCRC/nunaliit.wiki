@@ -70,3 +70,7 @@ Edit the file _/etc/magic_ and append the following lines to it:
 There are situations where the file _/etc/magic_ does not exist. If this is the case and that errors
 are encountered after the file _/etc/magic_ is created, place the content shown above in
 _/usr/share/misc/magic/nunaliit_
+
+#### Enable PDF thumbnail generation
+
+Edit `/etc/ImageMagick-6/policy.xml` and change the line `<policy domain="coder" rights="none" pattern="PDF" />` to `<policy domain="coder" rights="read" pattern="PDF" />`
