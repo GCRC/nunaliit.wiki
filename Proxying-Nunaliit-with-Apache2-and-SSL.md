@@ -18,8 +18,15 @@ SSL is a big topic. If you know what you are doing, go for it. If you don't, an 
     sudo add-apt-repository -y ppa:certbot/certbot
     sudo apt-get update
     sudo apt-get install -y certbot
+
+Set up certbot to stop and start apache when renewing certs. It needs to use apache's ports.
+
+    sudo mkdir -p /etc/letsencrypt/renewal-hooks/pre
     echo -e '#!/bin/bash\n\nsystemctl stop apache2\nsleep 5s' > /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
+    chmod a+x /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
+    sudo mkdir -p /etc/letsencrypt/renewal-hooks/post
     echo -e '#!/bin/bash\n\nsystemctl start apache2' > /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
+    chmod a+x /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
 
 Then:
 
