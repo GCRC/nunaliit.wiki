@@ -14,11 +14,10 @@
 SSL is a big topic. If you know what you are doing, go for it. If you don't, an easy way to get going is to set up certbot using these commands:
 
     sudo apt-get update
-    sudo apt-get install software-properties-common
-    sudo add-apt-repository universe
-    sudo add-apt-repository ppa:certbot/certbot
+    sudo apt-get install -y software-properties-common
+    sudo add-apt-repository -y ppa:certbot/certbot
     sudo apt-get update
-    sudo apt-get install certbot
+    sudo apt-get install -y certbot
     echo -e '#!/bin/bash\n\nsystemctl stop apache2\nsleep 5s' > /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
     echo -e '#!/bin/bash\n\nsystemctl start apache2' > /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
 
