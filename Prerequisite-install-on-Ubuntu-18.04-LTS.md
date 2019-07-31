@@ -73,4 +73,4 @@ _/usr/share/misc/magic/nunaliit_
 
 #### Enable PDF thumbnail generation
 
-Edit `/etc/ImageMagick-6/policy.xml` and change the line `<policy domain="coder" rights="none" pattern="PDF" />` to `<policy domain="coder" rights="read" pattern="PDF" />`
+Edit `/etc/ImageMagick-6/policy.xml` and change `rights="none"` to `rights="read"` in the line `<policy domain="coder" rights="none" pattern="PDF" />`.
