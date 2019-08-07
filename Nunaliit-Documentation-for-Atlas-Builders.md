@@ -161,6 +161,7 @@
 <li><a href="#atlas_utilities_mapClusterClickToZoom">Map Cluster Click to Zoom</a></li>
 <li><a href="#atlas_utilities_mapClusterClickToMultiSelect">Map Cluster Click to Multi Selection</a></li>
 <li><a href="#atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a></li>
+<li><a href="#atlas_utilities_mapAlwaysIncludesExtentsZoom">Map Always Includes Extents Zoom</a></li>
 </ul>
 </li>
 <li><a href="#atlas_instances">Instances in Module Definitions</a>
@@ -6681,6 +6682,28 @@ of the map is performed.</li>
 resolution of the map is smaller or equal to this number, then a multi-selection
 is performed instead of a zoom.</li>
 </ul>
+</p>
+<!-- .................................................................. -->
+<h3><a name="atlas_utilities_mapAlwaysIncludesExtentsZoom">Map Always Includes Extents Zoom</a></h3>
+<p>This utility automatically changes the viewport to fit all the features on the map, whenever there is a layer source model updating (for instance, adding, removing, changing of the feature sets). This happens after all the updated features finishing the loading.
+
+<p>An example of the configuration object for this utility is shown here:
+<pre>
+	{
+		"utilityType": "mapAlwaysIncludesExtentsZoom"
+		,"includes" : [
+                      [-75.72,45.41,-75.67,45.43]
+                 ]
+	}
+</pre>
+</p>
+
+<p>The attributes of the configuration have the following meaning:
+<ul>
+<li><b>utilityType</b> : This is a required string attribute and must be set to
+"mapAlwaysIncludesExtentsZoom".</li>
+
+<li><b>includes</b> : This is an optional array attribute. Each entry in this array needs to be a extents represents in EPSG:4326. If this attribute is provided, the auto-zoom will always includes the extent(s) specified in this array.</li>
 </p>
 
 <!-- ****************************************************************************** -->
