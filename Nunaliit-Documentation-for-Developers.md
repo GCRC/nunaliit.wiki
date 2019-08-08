@@ -1152,7 +1152,7 @@ those events. The dispatcher offers the following features:
 <h4><a name="webapp_dispatcher_event_types_mapRedrawLayer">mapRedrawLayer</a></h4>
 <p>
 	This event directs all maps to redraw a specific layer. This is useful
-	if attributes or styles were chnaged on some features.
+	if attributes or styles were changed on some features.
 	This event has the following attributes:
 	<ul>
 		<li>layerId: Identifier for the layer to be redrawn.</li>
