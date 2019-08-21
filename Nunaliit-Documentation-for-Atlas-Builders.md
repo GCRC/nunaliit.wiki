@@ -1926,7 +1926,7 @@ when the map is first drawn.</li>
 <p>When defining a map background, the object must contain a key named "name" for specifying
 the name of the background, a key named "type" for specifying the type of the background and
 a key named "options", which is an object that contains information about the background
-depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "osm" and "stamen".</p>
+depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "wmts", "osm" and "stamen".</p>
 
 <p>A "Bing" background layer must specify the following options:
 <ul>
@@ -1961,6 +1961,55 @@ apply style to each named layer.</li>
 
 <li><b>srsName</b> : Optional. Sets the projection associated with the layer.</li>
 </ul>
+</p>
+
+<p>A "wmts" background layer refers to a layer that is served from a WMTS server. The
+object associated with a WMTS layer can specify the following options:
+<ul>
+<li><b>url</b> : Required. The URL of the WMTS server</li>
+
+<li><b>layer</b> : Required. A string containing the layer name, to
+be assembled by the WMTS server.</li>
+
+<li><b>style</b> : Required. A string containing the style name, to
+apply style to each named layer.</li>
+
+<li><b>requestEncoding</b> : Required. Sets the encoding (REST|KVP) of the tile requests.
+
+<li><b>numZoomLevels</b> : Required. Sets the number of zoom levels associated with the service.</li>
+
+<li><b>matrixSet</b> : Required. Sets the matrixSet/projection name associated with the layer.</li>
+
+<li><b>srsName</b> : Optional. Sets the projection associated with the layer.</li>
+
+<li><b>layername</b> : Optional. Sets the layername associated with the layer.</li>
+
+<li><b>opacity</b> : Optional. Sets the opacity associated with the layer.
+
+<li><b>isBaseLayer</b> : Required if Openlayers 2 is used, optional if Openlayers 5 is on-call.
+</ul>
+Hint: Similar to wms service, the information and options list above, can be obtained from GetCapabilities request.
+An exmaple wmts background definition would be:
+<pre>
+{
+			"name" : "GCRC"
+			,"type" : "wmts"
+			,"options":{
+				"name": "GCRC",
+				"layer": "s2cloudless",
+				"requestEncoding": "REST",
+				"url": "http://localhost:8080/geowebcache/service/wmts/rest/s2cloudless-2018_3857/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/jpeg"
+				,"style": "raster",
+				"matrixSet": "EPSG:900913",
+				"numZoomLevels" : 31,
+				"srsName" :"EPSG:900913",
+				"opacity": 1.0,
+				"layername": "s2cloudless",
+				"isBaseLayer": true
+				}
+
+}
+</pre>
 </p>
 
 <p>A "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
