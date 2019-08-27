@@ -105,6 +105,7 @@
 <li><a href="#atlas_model_no_time_filter">No-Time Filter</a></li>
 <li><a href="#atlas_model_reference_filter">Reference Filter</a></li>
 <li><a href="#atlas_model_single_document_filter">Single Document Filter</a></li>
+<li><a href="#atlas_model_multi_document_filter">Multi Document Filter</a></li>
 <li><a href="#atlas_model_layer_filter">Layer Filter</a></li>
 <li><a href="#atlas_model_document_filter_by_creator">Document Filter By Creator</a></li>
 <li><a href="#atlas_model_filter">Filter</a></li>
@@ -4303,6 +4304,44 @@ All other observed documents are filtered out.</p>
 Generally, the selected document identifier is set dynamically with the use of the 
 <a href=#atlas_widget_document_selector">document selector widget</a>.</p>
 
+
+<!-- .................................................................. -->
+<h3><a name="atlas_model_multi_document_filter">Multi Document Filter</a></h3>
+
+<p>This model is a filter, meaning that it connects to another model, a source model,
+and filters documents from it. In this case, the filter allows through only a specified 
+list of selected document identifiers (selectedDocumentIds). All other
+documents are filtered out.</p>
+
+<p>A single document filter is configured in a module document under the "models" attribute. Here
+is an example of a configuration object:
+<pre>
+{
+	"modelType": "multiDocumentFilter"
+	,"modelId": "multiDocFilter"
+	,"sourceModelId":"databaseDocuments"
+	,"selectedDocIds": [
+            "fa17a8bab74388d7e6a8c5fb5d010a71",
+            "fa17a8bab74388d7e6a8c5fb5d00fb25"
+        ]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+<li><b>modelType</b> : Required string that must be set to "multiDocumentFilter"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string. Identifier of the model that the filter observes</li>
+<li><b>selectedDocIds</b> : Optional array of strings. This is a list of document identifiers that are
+allowed through the filter.</li>
+</ul>
+</p>
+
+<p>The filter is associated with a multiple document identifiers, optionally established at configuration.
+Only the document with an identifier matching the selected one is allowed through the filter.
+All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_layer_filter">Layer Filter</a></h3>
