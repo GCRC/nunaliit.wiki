@@ -6253,6 +6253,7 @@ A table canvas is specified in a module document by using the canvas type "table
                 	,"elementGeneratorType": "nameOfElementGenerator"
 			,"elementGeneratorOptions": {
 			}
+                        ,"showRowCount": true
 			,"sourceModelId": "idOfSourceModel"
 			,"styleRules":[
 			]
@@ -6268,6 +6269,7 @@ A table canvas is specified in a module document by using the canvas type "table
 <li><strong>sourceModelId</strong>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the table cells are created from. The string should point towards a ModelID that you define in the models.json for this module.</li>
 <li><strong>elementGeneratorType</strong>: This is a required string providing the name of the <a href="#atlas_elementgenerator">ElementGenerator</a> which prepares the model documents for the table canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 <li><strong>elementGeneratorOptions</strong>: Optional property containing possible options for the element generator.</li>
+<li><strong>showRowCount</strong>: Optional property. When set to true, a row counter is displayed above the table.</li>
 <li><strong>styleRyles</strong>: Optional property containing an array of style rules relating to the table. See example below:</li>
 </ul>
 <pre>
