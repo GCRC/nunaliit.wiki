@@ -1844,7 +1844,7 @@ to the search service. The attribute "disabled" (boolean) can be defined, which 
 if the search bar will be included in the display of the module. The attribute "constraint",
 if specified, can be a layer string (i.e. a single layer constraint), an array of layer constraints, 
 or an object with a type of either "layer" or "model" with an array of strings which identify 
-the constraint imposed on the search results (either layer names or source model ids). E.g. 
+the constraint imposed on the search results (either "layerNames" or "sourceModelIds"). E.g. 
 If layer identifiers are specified, then only documents posted on those layers are reported 
 in search results.</li>
 
