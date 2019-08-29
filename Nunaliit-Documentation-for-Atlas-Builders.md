@@ -150,6 +150,10 @@
 <li><a href="#atlas_canvas_table">Table Canvas</a></li>
 <li><a href="#atlas_canvas_grid">Grid Canvas</a></li>
 <li><a href="#atlas_canvas_vertical_timeline">Vertical Timeline Canvas</a></li>
+<li><a href="#atlas_canvas_force_graph">Force Graph Canvas</a></li>
+<li><a href="#atlas_canvas_radial">Radial Canvas</a></li>
+<li><a href="#atlas_canvas_radial_tree">Radial Tree Canvas</a></li>
+<li><a href="#atlas_canvas_collapsible_radial_tree">Collapsible Radial Tree Canvas</a></li>
 <li><a href="#atlas_elementgenerator">ElementGenerator</a></li>
 </ul>
 </li>
@@ -6464,6 +6468,18 @@ A table canvas is specified in a module document by using the canvas type "table
 <li><b>element.fragments</b> : Map of fragments that make this element. Gives a list of documents used to make up this element.</li>
 </ul>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_force_graph">Force Graph Canvas</a></h3>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_radial">Radial Canvas</a></h3>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_radial_tree">Radial Tree Canvas</a></h3>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_collapsible_radial_tree">Collapsible Radial Tree Canvas</a></h3>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_elementgenerator">ElementGenerator</a></h3>
