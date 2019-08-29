@@ -6493,7 +6493,7 @@ A table canvas is specified in a module document by using the canvas type "table
 			}
 			,"sourceModelId": "documentModel"
 			,"background": {
-				"color": "#333333"
+				"fill": "#333333"
 			}
 			,"popup":{
 				"delay": 2000
@@ -6524,7 +6524,7 @@ A table canvas is specified in a module document by using the canvas type "table
 <li><b>linkDistance</b>: 30</li>
 <li><b>linkStrength</b>: 1</li>
 </ul></li>
-<li><b>background</b>: Optional property to define the background colour of the canvas</li>
+<li><b>background</b>: Optional style properties for the canvas background</li>
 <li><b>popup</b>: Optional property used to define the popup delay in milliseconds</li>
 <li><b>toggleSelection</b>: Optional property used to turn on/off toggleSelection. 
 If toggleSelection is set to true, a user is able to select a node when clicking on it, 
