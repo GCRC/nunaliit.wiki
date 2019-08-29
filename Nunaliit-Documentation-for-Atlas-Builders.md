@@ -6471,10 +6471,6 @@ A table canvas is specified in a module document by using the canvas type "table
 
 <!-- .................................................................. -->
 <h3><a name="atlas_canvas_force_graph">Force Graph Canvas</a></h3>
-canvas forcegraph, canvas radial, canvas radial tree, canavas collapsible radial tree, 
-
-<!-- .................................................................. -->
-<h3><a name="atlas_canvas_force_graph">Force Graph Canvas</a></h3>
 
 <p>The force graph canvas displays nodes and links using a d3js (v 3.4.13) force graph layout.</p>
 
@@ -6520,13 +6516,13 @@ canvas forcegraph, canvas radial, canvas radial tree, canavas collapsible radial
 <li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
 <li><b>force</b>: Optional property containing overrides of various d3js force graph parameters. Default parameter values include; 
 <ul>
-<li>gravity: 0.1,</li>
-<li>friction: 0.9,</li>
-<li>theta: 0.8,</li>
-<li>charge: -30,</li>
-<li>chargeDistance: null,</li>
-<li>linkDistance: 30,</li>
-<li>linkStrength: 1,</li>
+<li><b>gravity</b>: 0.1,</li>
+<li><b>friction</b>: 0.9,</li>
+<li><b>theta</b>: 0.8,</li>
+<li><b>charge</b>: -30,</li>
+<li><b>chargeDistance</b>: null,</li>
+<li><b>linkDistance</b>: 30,</li>
+<li><b>linkStrength</b>: 1,</li>
 </ul></li>
 <li><b>background</b>: Optional property to define the background colour of the canvas</li>
 <li><b>popup</b>: Optional property used to define the popup delay in milliseconds</li>
@@ -6548,8 +6544,8 @@ and unselect it when they click on it again.</li>
 
 The following attributes are added to the elements by the force graph canvas
 <ul>
-<li>x: <number> X position. Added only to nodes.</li>
-<li>y: <number> Y position. Added only to nodes.</li>
+<li><b>x</b>: <number> X position. Added only to nodes.</li>
+<li><b>y</b>: <number> Y position. Added only to nodes.</li>
 </ul>
 </p>
 
