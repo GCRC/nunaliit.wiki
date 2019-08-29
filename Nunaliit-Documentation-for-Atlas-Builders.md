@@ -6516,13 +6516,13 @@ A table canvas is specified in a module document by using the canvas type "table
 <li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
 <li><b>force</b>: Optional property containing overrides of various d3js force graph parameters. Default parameter values include; 
 <ul>
-<li><b>gravity</b>: 0.1,</li>
-<li><b>friction</b>: 0.9,</li>
-<li><b>theta</b>: 0.8,</li>
-<li><b>charge</b>: -30,</li>
-<li><b>chargeDistance</b>: null,</li>
-<li><b>linkDistance</b>: 30,</li>
-<li><b>linkStrength</b>: 1,</li>
+<li><b>gravity</b>: 0.1</li>
+<li><b>friction</b>: 0.9</li>
+<li><b>theta</b>: 0.8</li>
+<li><b>charge</b>: -30</li>
+<li><b>chargeDistance</b>: null</li>
+<li><b>linkDistance</b>: 30</li>
+<li><b>linkStrength</b>: 1</li>
 </ul></li>
 <li><b>background</b>: Optional property to define the background colour of the canvas</li>
 <li><b>popup</b>: Optional property used to define the popup delay in milliseconds</li>
@@ -6535,11 +6535,11 @@ and unselect it when they click on it again.</li>
 
 <p>Force graph elements are commonly generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a> with elements requiring the following properties to be use in a force graph canvas:
 <ul>
-<li><b>element.id</b> : Required. Identifier that uniquely identifies the node or the link</li>
-<li><b>element.isNode</b> : Set if this element is a node</li>
-<li><b>element.isLink</b> : Set if this element is a link between two nodes</li>
-<li><b>element.source</b> : Required for links. Node that is one end of the link</li>
-<li><b>element.target</b> : Required for links. Node that is the other end of the link</li>
+<li><b>element.id</b>: Required. Identifier that uniquely identifies the node or the link</li>
+<li><b>element.isNode</b>: Set if this element is a node</li>
+<li><b>element.isLink</b>: Set if this element is a link between two nodes</li>
+<li><b>element.source</b>: Required for links. Node that is one end of the link</li>
+<li><b>element.target</b>: Required for links. Node that is the other end of the link</li>
 </ul>
 
 The following attributes are added to the elements by the force graph canvas
