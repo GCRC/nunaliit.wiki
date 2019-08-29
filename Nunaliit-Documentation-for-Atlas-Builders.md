@@ -6471,6 +6471,87 @@ A table canvas is specified in a module document by using the canvas type "table
 
 <!-- .................................................................. -->
 <h3><a name="atlas_canvas_force_graph">Force Graph Canvas</a></h3>
+canvas forcegraph, canvas radial, canvas radial tree, canavas collapsible radial tree, 
+
+<!-- .................................................................. -->
+<h3><a name="atlas_canvas_force_graph">Force Graph Canvas</a></h3>
+
+<p>The force graph canvas displays nodes and links using a d3js (v 3.4.13) force graph layout.</p>
+
+<p>A force graph canvas is specified in a module document by using the canvas type "forceGraph", as demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		,"canvas":{
+			"canvasType": "forceGraph"
+			,"elementGeneratorType": "nameOfElementGenerator"
+			,"elementGeneratorOptions": {
+			}
+			,"force":{
+				"gravity": 0.5
+				,"friction": 0.6
+				,"charge": -150
+				
+			}
+			,"sourceModelId": "documentModel"
+			,"background": {
+				"color": "#333333"
+			}
+			,"popup":{
+				"delay": 2000
+			}
+			,toggleSelection: true
+			,"styleRules":[
+			]
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a force graph canvas structure are defined here:
+<ul>
+<li><b>canvasType</b>: This is a required string and must be set to "forceGraph"</li>
+<li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the canvas nodes and links. The string should point towards a modelId that you define in the models.json for this module.</li>
+<li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the force graph canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
+<li><b>force</b>: Optional property containing overrides of various d3js force graph parameters. Default parameter values include; 
+<ul>
+<li>gravity: 0.1,</li>
+<li>friction: 0.9,</li>
+<li>theta: 0.8,</li>
+<li>charge: -30,</li>
+<li>chargeDistance: null,</li>
+<li>linkDistance: 30,</li>
+<li>linkStrength: 1,</li>
+</ul></li>
+<li><b>background</b>: Optional property to define the background colour of the canvas</li>
+<li><b>popup</b>: Optional property used to define the popup delay in milliseconds</li>
+<li><b>toggleSelection</b>: Optional property used to turn on/off toggleSelection. 
+If toggleSelection is set to true, a user is able to select a node when clicking on it, 
+and unselect it when they click on it again.</li>
+<li><b>styleRyles</b>: Optional property containing an array of style rules relating to the force graph. See Table Canvas documentation for example.</li> 
+</ul>
+</p>
+
+<p>Force graph elements are commonly generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a> with elements requiring the following properties to be use in a force graph canvas:
+<ul>
+<li><b>element.id</b> : Required. Identifier that uniquely identifies the node or the link</li>
+<li><b>element.isNode</b> : Set if this element is a node</li>
+<li><b>element.isLink</b> : Set if this element is a link between two nodes</li>
+<li><b>element.source</b> : Required for links. Node that is one end of the link</li>
+<li><b>element.target</b> : Required for links. Node that is the other end of the link</li>
+</ul>
+
+The following attributes are added to the elements by the force graph canvas
+<ul>
+<li>x: <number> X position. Added only to nodes.</li>
+<li>y: <number> Y position. Added only to nodes.</li>
+</ul>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_canvas_radial">Radial Canvas</a></h3>
