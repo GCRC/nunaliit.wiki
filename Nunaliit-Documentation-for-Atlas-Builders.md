@@ -6648,7 +6648,7 @@ and unselect it when they click on it again.</li>
 <ul>
 <li><b>radius</b>: 10</li>
 <li><b>distortion</b>: 2</li>
-<li><b>thresholdCount</b>: 120</li>
+<li><b>thresholdCount</b>: 100</li>
 </ul></li>
 <li><b>background</b>: Optional style properties for the canvas background</li>
 <li><b>toggleSelection</b>: Optional property used to turn on/off toggleSelection. 
