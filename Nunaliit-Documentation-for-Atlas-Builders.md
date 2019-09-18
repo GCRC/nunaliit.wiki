@@ -6644,12 +6644,6 @@ and unselect it when they click on it again.</li>
 <li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the canvas nodes and links. The string should point towards a modelId that you define in the models.json for this module.</li>
 <li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the radial canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 <li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
-<li><b>magnify</b>: Optional property containing overrides default magnify parameters. Default parameter values include; 
-<ul>
-<li><b>radius</b>: 10</li>
-<li><b>distortion</b>: 2</li>
-<li><b>thresholdCount</b>: 100</li>
-</ul></li>
 <li><b>background</b>: Optional style properties for the canvas background</li>
 <li><b>toggleSelection</b>: Optional property used to turn on/off toggleSelection. 
 If toggleSelection is set to true, a user is able to select a node when clicking on it, 
@@ -6672,6 +6666,69 @@ and unselect it when they click on it again.</li>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_canvas_collapsible_radial_tree">Collapsible Radial Tree Canvas</a></h3>
+
+<p>The collapsible radial tree canvas displays nodes and links using d3js (v 3.4.13).</p>
+
+<p>A collapsible radial tree canvas is specified in a module document by using the canvas type "collapsibleRadialTree", as demonstrated below:
+<pre>
+{
+	"nunaliit_module": {
+		"title":"Generic Atlas"
+		...
+		{
+			"canvasType": "collapsibleRadialTree"
+			,"elementGeneratorType": "nameOfElementGenerator"
+			,"sourceModelId": "documentModel"
+			,"background": {
+				"color": "#333333"
+			}
+			,"toggleSelection": true
+			,"radius": 300
+			,"originalAngle": 0
+			,"collapseBeforeExpand": true
+			,"transitionDuration": 250
+			,"styleRules":[
+			...
+			]
+		}
+		...
+	}
+}
+</pre>
+</p>
+
+<p>The attributes that should be specified in a radial canvas structure are defined here:
+<ul>
+<li><b>canvasType</b>: This is a required string and must be set to "radial"</li>
+<li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the canvas nodes and links. The string should point towards a modelId that you define in the models.json for this module.</li>
+<li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the radial canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
+<li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
+<li><b>background</b>: Optional style properties for the canvas background</li>
+<li><b>toggleSelection</b>: Optional property used to turn on/off toggleSelection. 
+If toggleSelection is set to true, a user is able to select a node when clicking on it, 
+and unselect it when they click on it again.</li>
+<li><b>radius</b>: Optional property used to set the radius size of canvas graph. Default radius is 300 pixels in size.</li>
+<li><b>originalAngle</b>: Optional property used to define the starting angle for radial canvas. 0 is the default angle. </li>
+<li><b>collapseBeforeExpand</b>: Optional property used to turn on/off collapsing before expanding a selection. Default is true</li>
+<li><b>transitionDuration</b>: Optional property used to set the duration of transition. Default is 250 ms.</li>
+<li><b>styleRyles</b>: Optional property containing an array of style rules relating to the radial canvas. See Table Canvas documentation for example.</li>
+</ul>
+</p>
+
+<p>If collapsible radial tree items are generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a>, each element should have the following properties;
+<ul>
+<li><b>element.id</b>: String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
+<li><b>element.parentId</b>: String. If this element is part of a tree, id of parent element, otherwise set to null.</li>
+<li><b>element.isNode</b>: Boolean. Set true if this is a node element (part of tree).</li>
+<li><b>element.isLink</b>: Boolean. Set true if this is a link element (lines between nodes).</li>
+<li><b>element.source</b>: Object. Element which is at the beginning of the line (only links).</li>
+<li><b>element.target</b>: Object. Element which is at the end of the line (only links).</li>
+<li><b>element.sortValue</b>: String. Value used to sort the elements between themselves.</li>
+<li><b>element.group</b>: String. Optional. Grouping nodes.</li>
+<li><b>element.showArc</b>: Boolean. Optional. If set, an arc is drawn around this node.</li>
+</ul>
+</p>
+
 
 <!-- .................................................................. -->
 <h3><a name="atlas_elementgenerator">ElementGenerator</a></h3>
