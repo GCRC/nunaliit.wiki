@@ -6569,11 +6569,6 @@ The following attributes are added to the elements by the force graph canvas
 			,"background": {
 				"fill": "#333333"
 			}
-			,"magnify": {
-				"radius": 10
-				,"distortion": 2
-				,"thresholdCount": 120
-			}
 			,toggleSelection: true
 			,"styleRules":[
 			]
@@ -6590,12 +6585,6 @@ The following attributes are added to the elements by the force graph canvas
 <li><b>sourceModelId</b>: This is a required string providing the id of a model. The model represents the collection of documents in which elements representing the canvas nodes and links. The string should point towards a modelId that you define in the models.json for this module.</li>
 <li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the radial canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 <li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
-<li><b>magnify</b>: Optional property containing overrides default magnify parameters. Default parameter values include; 
-<ul>
-<li><b>radius</b>: 10</li>
-<li><b>distortion</b>: 2</li>
-<li><b>thresholdCount</b>: 120</li>
-</ul></li>
 <li><b>background</b>: Optional style properties for the canvas background</li>
 <li><b>toggleSelection</b>: Optional property used to turn on/off toggleSelection. 
 If toggleSelection is set to true, a user is able to select a node when clicking on it, 
@@ -6621,11 +6610,6 @@ and unselect it when they click on it again.</li>
 			,"sourceModelId": "documentModel"
 			,"background": {
 				"color": "#333333"
-			}
-			,"magnify": {
-				"radius": 10
-				,"distortion": 2
-				,"thresholdCount": 100
 			}
 			,"toggleSelection": true
 			,"styleRules":[
