@@ -3951,6 +3951,10 @@ assumes that it is not set (false).</li>
 is a vetter (see "vetter" role), then this user is sent a e-mail each time a new file
 is uploaded, notifying the user that an approval action is required. If this option
 is not specified, Nunaliit assumes that it is set (true).</li>
+
+<li><b>advanced</b>: If this option is set (true), then this user
+will have access to two advanced UI features: 1. The model browser at bottom right corner. 2. The tree view button at doc info display panel. If this option
+is not specified, Nunaliit assumes that it is set (false).</li>
 </ul>
 </p>
 
