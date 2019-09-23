@@ -3670,11 +3670,18 @@ Results of Wiki Markup
 <hr>
 
 **Sections**
+Wiki Markup Sample
 ```
 {{ class="abc" | alt="alt text"
 Section content
 }}
 ```
+
+Results of Wiki Markup
+<div class="abc" alt="alt text">
+Section content
+</div>
+
 
 **Lists**
 Wiki Markup Sample
