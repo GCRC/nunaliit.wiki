@@ -3661,7 +3661,6 @@ Nunaliit supports the use of various wiki markups for styling text contained in 
 | ```''Italicizied'' text   ``` |    *Italicizied* text    |
 
 **Horizontal Rule**
-
 Wiki Markup Sample
 ```
 ----
@@ -3669,6 +3668,13 @@ Wiki Markup Sample
 
 Results of Wiki Markup
 <hr>
+
+**Sections**
+```
+{{ class="abc" | alt="alt text"
+Section content
+}}
+```
 
 **Lists**
 Wiki Markup Sample
