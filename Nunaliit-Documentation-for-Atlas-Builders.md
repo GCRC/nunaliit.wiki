@@ -7048,8 +7048,8 @@ is performed instead of a zoom.</li>
 </p>
 <!-- .................................................................. -->
 <h3><a name="atlas_utilities_mapAutoZoom">Map Auto Zoom</a></h3>
-<p>This utility automatically changes the viewport to fit all the features on the map, whenever there is a layer source model updating (for instance, adding, removing, changing of the feature sets). This happens after all the updated features finishing the loading.
-
+<p>This utility automatically changes the viewport to fit all the features on a module's map (or new ol5 canvas), whenever its source model updates. This happens after all the updated features finish loading.
+</p>
 <p>An example of the configuration object for this utility is shown here:
 <pre>
 	{
@@ -7061,13 +7061,13 @@ is performed instead of a zoom.</li>
 </pre>
 </p>
 
-<p>The attributes of the configuration have the following meaning:
+<p>The attributes of the configuration have the following meaning:</p>
 <ul>
 <li><b>utilityType</b> : This is a required string attribute and must be set to
 "mapAutoZoom".</li>
 
-<li><b>includes</b> : This is an optional array attribute. Each entry in this array needs to be a extents represents in EPSG:4326. If this attribute is provided, the auto-zoom will always includes the extent(s) specified in this array.</li>
-</p>
+<li><b>includes</b> : This is an optional array attribute. Each entry in this array is a bounding box of the format [minX, minY, maxX, maxY] in decimal degrees (EPSG:4326) (similar to the autoInitialBounds map option). If this attribute is provided, the mapAutoZoom functionality will always ensure that the areas specified will remain included in the area rendered. An example use could be to anchor the map to a community so the user can retain context as features are shown nearby.</li>
+</ul>
 
 <!-- ****************************************************************************** -->
 <h2><a name="atlas_instances">Instances in Module Definitions</a></h2>
