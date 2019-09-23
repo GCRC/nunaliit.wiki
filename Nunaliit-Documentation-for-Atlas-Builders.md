@@ -3644,7 +3644,7 @@ markup.</li>
 <h3><a name="atlas_content_wiki_markup">Wiki Markup</a></h3>
 Nunaliit supports the use of various wiki markups for styling text contained in HTML elements that have the n2s_wikiTransform class. Found below are examples of how to add various markups supported by Nunaliit.
 
-**Headings**
+<h4>Headings</h4>
 
 | Wiki Markup     	    | Result	               |
 | ------------------------- |:------------------------:|
@@ -3653,14 +3653,14 @@ Nunaliit supports the use of various wiki markups for styling text contained in 
 | ```===Heading 3===```     |  <h3>Heading 3</h3>      |
 | ```====Heading 4====```   |    <h4>Heading 4</h4>    |
 
-**Bold and Italicizing Text**
+<h4>Bold and Italicizing Text</h4>
 
 | Wiki Markup     	        | Result	           |
 | ----------------------------- |:------------------------:|
 | ```'''Bold''' text ```        |   **Bold** text          |
 | ```''Italicizied'' text   ``` |    *Italicizied* text    |
 
-**Horizontal Rule**
+<h4>Horizontal Rule</h4>
 Wiki Markup Sample
 ```
 ----
@@ -3669,7 +3669,8 @@ Wiki Markup Sample
 Results of Wiki Markup
 <hr>
 
-**Sections**
+<h4>Sections</h4>
+
 Wiki Markup Sample
 ```
 {{ class="abc" | alt="alt text"
@@ -3678,12 +3679,13 @@ Section content
 ```
 
 Results of Wiki Markup
+
 <div class="abc" alt="alt text">
 Section content
 </div>
 
 
-**Lists**
+<h4>Lists</h4>
 Wiki Markup Sample
 ```
 *item a
@@ -3712,14 +3714,14 @@ Results of Wiki Markup
 </li>
 </ol>
 
-**Hyperlinks**
+<h4>Hyperlinks</h4>
 
 | Wiki Markup     	                  | Result	                      |
 | --------------------------------------- |:---------------------------------:|
 | <code>[[http://nunaliit.org]]</code>          |   <http://nunaliit.org>           |
 | <code>[[http://nunaliit.org&#124;Nunaliit]]</code>  |   [Nunaliit](http://nunaliit.org) |
 
-**Insert a Nunaliit Show Service**
+<h4>Insert a Nunaliit Show Service</h4>
 
 | Show Service   	                  | Wiki Markup	                      |
 | --------------------------------------- |:---------------------------------:|
