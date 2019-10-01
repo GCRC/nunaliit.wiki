@@ -7053,7 +7053,7 @@ is performed instead of a zoom.</li>
 <p>An example of the configuration object for this utility is shown here:
 <pre>
 	{
-		"utilityType": "mapAutoZoom"
+		"utilityType": "mapAlwaysIncludesExtentsZoom"
 		,"includes" : [
                       [-75.72,45.41,-75.67,45.43]
                  ]
