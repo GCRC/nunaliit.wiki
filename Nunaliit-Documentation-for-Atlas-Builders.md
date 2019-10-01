@@ -7066,7 +7066,7 @@ is performed instead of a zoom.</li>
 <li><b>utilityType</b> : This is a required string attribute and must be set to
 "mapAutoZoom".</li>
 
-<li><b>includes</b> : This is an optional array attribute. Each entry in this array is a bounding box of the format [minX, minY, maxX, maxY] in decimal degrees (EPSG:4326) (similar to the autoInitialBounds map option). If this attribute is provided, the mapAutoZoom functionality will always ensure that the areas specified will remain included in the area rendered. An example use could be to anchor the map to a community so the user can retain context as features are shown nearby.</li>
+<li><b>includes</b> : This is an optional array attribute. Each entry in this array is a bounding box of the format [minX, minY, maxX, maxY] in decimal degrees (EPSG:4326) (similar to the autoInitialBounds map option). If this attribute is provided, the mapAlwaysIncludesExtentsZoom functionality will always ensure that the areas specified will remain included in the area rendered. An example use could be to anchor the map to a community so the user can retain context as features are shown nearby.</li>
 </ul>
 
 <!-- ****************************************************************************** -->
