@@ -2995,7 +2995,7 @@ represents the name of the custom type.</li>
 <li><strong>getDocumentFromSchema('&lt;schema-name&gt;')</strong>: Generates a list of documents using a specified schema name (e.g. 'demo-doc').</li>
 <li><strong>getDocumentFromLayer('&lt;layer-id&gt;')</strong>: Generates a list of documents on a specified layer id (e.g. public).</li>
 <li><strong>getLayers</strong>: Displays a list of available atlas layers, similar to the layer select dialog window.</li>
-<li><strong>getRelatedMedia</strong>: Filters the search results to a list of documents which have an attachment (e.g. if you did a search for the key word test, and that returned a list of 10 documents, but only 3 of which had an attached media file. Only those 3 documents would display in the list).</li>
+<li><strong>getRelatedMedia</strong>: Filters the search results to a list of documents which have an attachment (e.g. if you did a search for the key word 'demo', and that returned a list of 10 documents, but only 3 of which had an attached media file. Only those 3 documents would display in the list).</li>
 <li><strong>getRelatedImage</strong>: Filters the search results to a list of documents which have an attachment of the file class type 'image'.</li>
 <li><strong>getRelatedAudio</strong>: Filters the search results to a list of documents which have an attachment of the file class type 'audio'.</li>
 <li><strong>getRelatedVideo</strong>: Filters the search results to a list of documents which have an attachment of the file class type 'video'.</li>
