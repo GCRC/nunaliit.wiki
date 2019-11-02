@@ -5592,6 +5592,7 @@ widget should be displayed.</li>
 select all choices.</li>
 <li><b>noChoiceLabel</b> : Optional string. Specifies the label that should be used to
 deselect all choices.</li>
+<li><b>tooltip</b> : Optional string. Specifies the tooltip text shown when a user hovers the cursor over the widget.</li>
 </ul>
 </p>
 
@@ -5641,6 +5642,7 @@ controlled document filter model.</li>
 widget should be displayed.</li>
 <li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
 select all choices.</li>
+<li><b>tooltip</b> : Optional string. Specifies the tooltip text shown when a user hovers the cursor over the widget.</li>
 </ul>
 </p>
 
@@ -5693,6 +5695,7 @@ the display of the drop-down list.</li>
 <li><b>showAsLink</b> : Optional boolean. If true, the button is displayed as a link.</li>
 <li><b>allChoicesLabel</b> : Optional string. Specifies the label that should be used to
 select all choices.</li>
+<li><b>tooltip</b> : Optional string. Specifies the tooltip text shown when a user hovers the cursor over the widget.</li>
 </ul>
 </p>
 
