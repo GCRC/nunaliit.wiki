@@ -7559,7 +7559,7 @@ the cluster be displayed in the display pane.</p>
 
 <p>To enable this optional behaviour, the custom service is used, as follows:
 <pre>
-	customService.setOption('mapClusterClickCallback',nunaliit2.mapAndControls.MultiSelectClusterClickCallback);
+	customService.setOption('mapClusterClickCallback',$n2.mapAndControls.MultiSelectClusterClickCallback);
 </pre>
 </p>
 
