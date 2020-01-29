@@ -1936,7 +1936,7 @@ when the map is first drawn.</li>
 <p>When defining a map background, the object must contain a key named "name" for specifying
 the name of the background, a key named "type" for specifying the type of the background and
 a key named "options", which is an object that contains information about the background
-depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "wmts", "osm" and "stamen".</p>
+depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "wmts", "osm", "stamen", and "image".</p>
 
 <p>A "Bing" background layer must specify the following options:
 <ul>
@@ -2022,12 +2022,12 @@ An exmaple wmts background definition would be:
 </pre>
 </p>
 
-<p>A "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
+<p>An "osm" background layer refers to a layer that is served by <a href="http://www.openstreetmap.org/">OpenStreetMap</a>. The
 object associated with a OSM layer does not require any other option. However, the following options can be specified:
 <ul>
 <li><b>url</b> : An array of URL strings, denoting the URL scheme to access the OpenStreetMap layer.</li>
 </ul>
-An exmaple osm background definition would be:
+An example osm background definition would be:
 <pre>
 {
                         "name": "Open Street Map",
@@ -2054,6 +2054,31 @@ host page (index.html). Ensure that the following Javascript inclusion statement
 of OpenLayers:
 <pre>
 &lt;script type="text/javascript" src="http://maps.stamen.com/js/tile.stamen.js?v1.2.1"&gt;&lt;/script&gt;
+</pre>
+</p>
+
+<p>An "image" background layer refers to a layer that serves an image file. The
+object associated with an image layer requires a url for the image file, image dimensions (width and height), and spatial extent to be specified:
+<ul>
+<li><b>url</b>: A string denoting the URL to access the image file.</li>
+<li><b>width</b>: The width of the image file in pixels</li>
+<li><b>height</b>: The height of the image file in pixels</li>
+<li><b>extent</b>: An array representing the spatial extent the image will cover. e.g. [lower-left-x, lower-left-y, upper-right-x, upper-right-y]</li>
+<li><b>numZoomLevels</b>: The number of zoom levels provided for the image (optional)</li>
+</ul>
+An example image background definition would be:
+<pre>
+{
+                        "name": "My Image",
+                        "type": "image"
+                        ,"options": {
+                            "url": "images/my_image.gif",
+                            "width": 2000,
+                            "height": 1200,
+                            "extent": [-180, -88, 180, 88],
+                            "numZoomLevels": 5
+                        }
+                }
 </pre>
 </p>
 
