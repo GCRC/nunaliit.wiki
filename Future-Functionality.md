@@ -1,0 +1,75 @@
+This page describes some potential upcoming features in Nunaliit.  Please keep in mind that these features are under active development and iteration, and may evolve before they are integrated into a release.
+
+# Atlas Document
+* Introduces a new document to Nunaliit atlases.  This document has a fixed identifier of "atlas".
+* Resides under `/docs/atlas/`, and should be named `atlas.json`.
+* The atlas document contains a title, navigation, and metadata.  For example:
+```
+{
+  "nunaliit_type": "atlas",
+  "title": "Atlas Title",
+  "nunaliit_navigation": {
+    "nunaliit_type": "navigation",
+    "title": {
+      "nunaliit_type": "localized",
+      "en": "Atlas",
+      "fr": "L'Atlas"
+    },
+    "items": [
+      {
+        "title": {
+          "nunaliit_type": "localized",
+          "en": "Default Module",
+          "fr": "Module de Base"
+        },
+        "module": "module.demo",
+        "items": [
+          {
+            "module": "module.demo"
+          }
+        ]
+      },
+      {
+        "title": {
+          "nunaliit_type": "localized",
+          "en": "Tools",
+          "fr": "Outils"
+        },
+        "href": "./tools/index.html"
+      }
+    ]
+  },
+  "nunaliit_metadata": {
+    "license": "https://www.apache.org/licenses/LICENSE-2.0.html",
+    "creator": {
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Office",
+        "telephone": "+1-111-111-1111",
+        "email": "info@example.com"
+      },
+      "@type": "Organization",
+      "name": "Example.com",
+      "url": "https://example.com/"
+    },
+    "dateCreated": "2020-01-31",
+    "keywords": [
+    ],
+    "temporalCoverage": "2018-01/..",
+    "@type": "Dataset",
+    "name": "An Atlas Example",
+    "description": "A description of the atlas, should be minimum of 50 characters to meet the Schema.org specification.",
+    "spatialCoverage": {
+      "geo": {
+        "@type": "GeoShape",
+        "box": "-75.1,45.1 -75.2,45.2"
+      },
+      "@type": "Place"
+    },
+    "@context": {
+      "@vocab": "http://schema.org"
+    },
+    "url": "https://example.com/atlas"
+  }
+}
+```
