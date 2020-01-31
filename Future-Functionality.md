@@ -1,7 +1,7 @@
 This page describes some potential upcoming features in Nunaliit.  Please keep in mind that these features are under active development and iteration, and may evolve before they are integrated into a release.
 
 # Atlas Document
-* Introduces a new document to Nunaliit atlases.  This document has a fixed identifier of "atlas".
+* Introduces a new document to Nunaliit atlases.  This document has a fixed identifier of `atlas`.
 * Resides under `/docs/atlas/`, and should be named `nunaliit_atlas.json`. The contents of the `/docs/atlas` folder are:
 ```
 atlas
