@@ -81,14 +81,16 @@ atlas
 ```
 
 The immediate intents of using this new atlas document are:
-1. A single location for atlas-wide settings;
-1. New location to store the atlas navigation configuration, under `nunaliit_navigation`;
-1. Location for storing atlas metadata (e.g., Schema.org) for dataset discovery and any other motivations to share atlas metadata. Metadata goes under `nunaliit_metadata`;
+1. A single document for atlas-wide settings;
+1. Document to store the atlas navigation configuration, under `nunaliit_navigation`;
+1. Document to store atlas metadata (e.g., Schema.org), for dataset discovery and any other motivations to share atlas metadata. Metadata goes under `nunaliit_metadata`;
 
 ## Navigation
 
 
 ## Metadata
+
+## Sitemap
 
 
 # Atlas and Module Metadata
