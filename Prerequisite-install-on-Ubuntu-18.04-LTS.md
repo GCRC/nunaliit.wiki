@@ -52,21 +52,23 @@ Afterwards, restart CouchDB:
 #### Fixing Magic File on Ubuntu 18.04
 
 Edit the file _/etc/magic_ and append the following lines to it:
-
-    4       string          ftyp            ISO Media
-    >8      string          MSNV            \b, MPEG v4 system, version 2
-    !:mime  video/mp4
-    >8      string          isom            \b, MP4 Base Media v1
-    !:mime  video/mp4
-    >8      string/b        qt              video/quicktime
-    !:mime  video/quicktime
-    >8      string          3gp4             \b, Apple iTunes ALAC/AAC-LC (.M4A) Audio
-    !:mime  audio/x-m4a
-
-    #MP3 with ID3 tag
-    0       string      ID3     audio/mpeg
-    !:mime  audio/mpeg
-    
+```
+#Nunaliit Magic BEGIN
+4       string          ftyp            ISO Media
+>8      string          MSNV            \b, MPEG v4 system, version 2
+!:mime  video/mp4
+>8      string          isom            \b, MP4 Base Media v1
+!:mime  video/mp4
+>8      string/b        qt              video/quicktime
+!:mime  video/quicktime
+>8      string          3gp4             \b, Apple iTunes ALAC/AAC-LC (.M4A) Audio
+!:mime  audio/x-m4a
+#MP3 with ID3 tag
+0       string      ID3     audio/mpeg
+!:mime  audio/mpeg
+#Nunaliit Magic END
+```
+ 
 There are situations where the file _/etc/magic_ does not exist. If this is the case and that errors
 are encountered after the file _/etc/magic_ is created, place the content shown above in
 _/usr/share/misc/magic/nunaliit_
