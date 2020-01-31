@@ -2,7 +2,13 @@ This page describes some potential upcoming features in Nunaliit.  Please keep i
 
 # Atlas Document
 * Introduces a new document to Nunaliit atlases.  This document has a fixed identifier of "atlas".
-* Resides under `/docs/atlas/`, and should be named `atlas.json`.
+* Resides under `/docs/atlas/`, and should be named `nunaliit_atlas.json`. The contents of the `/docs/atlas` folder are:
+```
+atlas
+├── _id.txt
+├── nunaliit_atlas.json
+└── nunaliit_schema.txt
+```
 * The atlas document contains a title, navigation, and metadata.  For example:
 ```
 {
@@ -73,3 +79,17 @@ This page describes some potential upcoming features in Nunaliit.  Please keep i
   }
 }
 ```
+
+The immediate intents of using this new atlas document are:
+1. A single location for atlas-wide settings;
+1. New location to store the atlas navigation configuration, under `nunaliit_navigation`;
+1. Location for storing atlas metadata (e.g., Schema.org) for dataset discovery and any other motivations to share atlas metadata. Metadata goes under `nunaliit_metadata`;
+
+## Navigation
+
+
+## Metadata
+
+
+# Atlas and Module Metadata
+
