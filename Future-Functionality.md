@@ -92,9 +92,11 @@ The immediate intents of using this new atlas document are:
 
 ## sitemap.xml
 
+Nunaliit now provides a servlet mapping to `<scheme>://<atlas-url>:<optional-port>/sitemap.xml`. The sitemap is built using the `nunaliit_navigation` items in the `atlas` document.  The contents of `sitemap.xml` cannot be overwritten by an atlas builder.
+
 ## robots.txt
 
-Nunaliit now provides a servlet mapping to <scheme>://<atlas-url>:<optional-port>/robots.txt.  The default response is simply:
+Nunaliit now provides a servlet mapping to `<scheme>://<atlas-url>:<optional-port>/robots.txt`.  The default response is simply:
 
 ```
 Sitemap: <scheme>://<atlas-url>:<optional-port>/sitemap.xml
