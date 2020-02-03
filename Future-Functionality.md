@@ -128,4 +128,4 @@ The functionality described above can be upgrade into an existing atlas without 
 ## Add Metadata
 
 * Login as an admin or vetter user and go to `Tools > Metadata Editor`.
-* For the overall Atlas and each Module, add metadata information to those documents, and save.
+* Add descriptive metadata information to the atlas and each module document.
