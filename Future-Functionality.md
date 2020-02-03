@@ -90,8 +90,17 @@ The immediate intents of using this new atlas document are:
 
 ## Metadata
 
-## Sitemap
+## sitemap.xml
 
+## robots.txt
+
+Nunaliit now provides a servlet mapping to <scheme>://<atlas-url>:<optional-port>/robots.txt.  The default response is simply:
+
+```
+Sitemap: <scheme>://<atlas-url>:<optional-port>/sitemap.xml
+```
+
+An atlas builder can customize the robots.txt that is served to web crawlers.  Simply add a `robots.txt` file to the root of `htdocs`, add any custom configuration and run `nunaliit update`.  Remember that the servlet automatically adds a path to the sitemap, so this should not be included in the custom `robots.txt` file.
 
 # Atlas and Module Metadata
 
