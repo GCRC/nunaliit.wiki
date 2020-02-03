@@ -87,8 +87,11 @@ The immediate intents of using this new atlas document are:
 
 ## Navigation
 
+Within the `atlas` document is a new location to store atlas navigation.  Navigation configuration is found under `nunaliit_atlas/nunaliit_navigation`, and follows the same format as existing navigation documents.
 
 ## Metadata
+
+Also in the `atlas` document is a field to store metadata, under `nunaliit_atlas/nunaliit_metadata`. See below for more information on metadata support.
 
 ## sitemap.xml
 
@@ -106,3 +109,23 @@ An atlas builder can customize the robots.txt that is served to web crawlers.  S
 
 # Atlas and Module Metadata
 
+The new `atlas` and existing module documents now support additional descriptors in the form of `nunaliit_metadata`.  Nunaliit will automatically insert this metadata in Schema.org compliant format when either the root atlas URL is requested, or when a specific module URL is requested.  This allows crawlers such as Google Dataset Search to located and describe datasets.
+
+# Upgrade Notes
+
+The functionality described above can be upgrade into an existing atlas without any additional effort.  When the atlas builder is ready, the following changes should be made post `upgrade` and `update`.  As always, run a `nunaliit upgrade --test` to verify what changes will happen.
+
+## Migrate Navigation
+
+* Move the contents of `nunaliit_navigation` from the current navigation document into the atlas document. 
+* Update `nunaliit_custom.js` to comment-out or remove the line of code that configures the navigation document identifier.  For example, comment-out the navigation document configuration:
+```
+	// Default table of content
+	//customService.setOption('defaultNavigationIdentifier','navigation.demo');
+```
+* If this option is removed, by default the navigation configuration is pulled from the `atlas` document.
+
+## Add Metadata
+
+* Login as an admin or vetter user and go to `Tools > Metadata Editor`.
+* For the overall Atlas and each Module, add metadata information to those documents, and save.
