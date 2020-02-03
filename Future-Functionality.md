@@ -124,6 +124,7 @@ The functionality described above can be upgrade into an existing atlas without 
 	//customService.setOption('defaultNavigationIdentifier','navigation.demo');
 ```
 * If this option is removed, by default the navigation configuration is pulled from the `atlas` document.
+* Once navigation has been moved to the `atlas` document, it is recommended to delete the old navigation document.
 
 ## Add Metadata
 
