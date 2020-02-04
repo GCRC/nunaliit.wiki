@@ -1,5 +1,15 @@
 This page describes some potential upcoming features in Nunaliit.  Please keep in mind that these features are under active development and iteration, and may evolve before they are integrated into a release.
 
+- [Atlas Document](#atlas-document)
+  * [Navigation](#navigation)
+  * [Metadata](#metadata)
+  * [sitemap.xml](#sitemapxml)
+  * [robots.txt](#robotstxt)
+- [Atlas and Module Metadata](#atlas-and-module-metadata)
+- [Upgrade Notes](#upgrade-notes)
+  * [Migrate Navigation](#migrate-navigation)
+  * [Add Metadata](#add-metadata)
+
 # Atlas Document
 * Introduces a new document to Nunaliit atlases.  This document has a fixed identifier of `atlas`.
 * Resides under `/docs/atlas/`, and should be named `nunaliit_atlas.json`. The contents of the `/docs/atlas` folder are:
