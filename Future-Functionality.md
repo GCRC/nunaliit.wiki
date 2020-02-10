@@ -37,8 +37,8 @@ atlas
       {
         "title": {
           "nunaliit_type": "localized",
-          "en": "Default Module",
-          "fr": "Module de Base"
+          "en": "Demo Module",
+          "fr": "Module de Demo"
         },
         "module": "module.demo",
         "items": [
@@ -107,7 +107,7 @@ A future release will remove support for specifying the navigation document in `
 
 ## Default Module
 
-The default module should now be configured in the `atlas` document.  This setting is under `default_module` and should refer to the module document identifier.
+The default module should now be configured in the `atlas` document.  This setting is under `default_module` and  refers to the module document identifier.
 
 A future release will remove support for specifying the default module in `nunaliit_custom.js`.
 
