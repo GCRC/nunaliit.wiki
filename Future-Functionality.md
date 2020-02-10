@@ -2,6 +2,7 @@ This page describes some potential upcoming features in Nunaliit.  Please keep i
 
 - [Atlas Document](#atlas-document)
   * [Navigation](#navigation)
+  * [Default Module](#default-module)
   * [Metadata](#metadata)
   * [sitemap.xml](#sitemapxml)
   * [robots.txt](#robotstxt)
