@@ -8,6 +8,7 @@ This page describes some potential upcoming features in Nunaliit.  Please keep i
 - [Atlas and Module Metadata](#atlas-and-module-metadata)
 - [Upgrade Notes](#upgrade-notes)
   * [Migrate Navigation](#migrate-navigation)
+  * [Migrate Default Module](#migrate-default-module)
   * [Add Metadata](#add-metadata)
 
 # Atlas Document
