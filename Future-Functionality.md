@@ -55,6 +55,7 @@ atlas
       }
     ]
   },
+  "default_module": "module.demo",
   "nunaliit_metadata": {
     "license": "https://www.apache.org/licenses/LICENSE-2.0.html",
     "creator": {
@@ -92,16 +93,25 @@ atlas
 
 The immediate intents of using this new atlas document are:
 1. A single document for atlas-wide settings;
-1. Document to store the atlas navigation configuration, under `nunaliit_navigation`;
-1. Document to store atlas metadata (e.g., Schema.org), for dataset discovery and any other motivations to share atlas metadata. Metadata goes under `nunaliit_metadata`;
+1. Store the atlas navigation configuration, under `nunaliit_navigation`;
+1. Specify the default module to load, via `default_module`;
+1. Store atlas metadata (e.g., Schema.org), for dataset discovery and any other motivations to share atlas metadata. Metadata goes under `nunaliit_metadata`;
 
 ## Navigation
 
 Within the `atlas` document is a new location to store atlas navigation.  Navigation configuration is found under `nunaliit_atlas/nunaliit_navigation`, and follows the same format as existing navigation documents.
 
+A future release will remove support for specifying the navigation document in `nunaliit_custom.js`.
+
+## Default Module
+
+The default module should now be configured in the `atlas` document.  This setting is under `default_module` and should refer to the module document identifier.
+
+A future release will remove support for specifying the default module in `nunaliit_custom.js`.
+
 ## Metadata
 
-Also in the `atlas` document is a field to store metadata, under `nunaliit_atlas/nunaliit_metadata`. See below for more information on metadata support.
+Also in the `atlas` document is a structure to store metadata, under `nunaliit_atlas/nunaliit_metadata`. See below for more information on metadata support.
 
 ## sitemap.xml
 
@@ -135,6 +145,16 @@ The functionality described above can be upgrade into an existing atlas without 
 ```
 * If this option is removed, by default the navigation configuration is pulled from the `atlas` document.
 * Once navigation has been moved to the `atlas` document, it is recommended to delete the old navigation document.
+
+## Migrate Default Module
+
+* Set the value of `default_module` in the `atlas` document. 
+* Update `nunaliit_custom.js` to comment-out or remove the line of code that configures the default module identifier.  For example, delete or comment-out the following:
+```
+	// Default module
+	//customService.setOption('defaultModuleIdentifier','module.demo');
+```
+* If this option is removed, the default module is taken from the `atlas` document.
 
 ## Add Metadata
 
