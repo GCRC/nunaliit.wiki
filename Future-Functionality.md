@@ -115,7 +115,7 @@ Nunaliit now provides a servlet mapping to `<scheme>://<atlas-url>:<optional-por
 Sitemap: <scheme>://<atlas-url>:<optional-port>/sitemap.xml
 ```
 
-An atlas builder can customize the robots.txt that is served to web crawlers.  Simply add a `robots.txt` file to the root of `htdocs`, add any custom configuration and run `nunaliit update`.  Remember that the servlet automatically adds a path to the sitemap, so this should not be included in the custom `robots.txt` file.
+An atlas builder can customize the robots.txt that is served to web crawlers.  Simply add a `robots.txt` file to the root of `htdocs`, add any custom configuration and run `nunaliit update`.  Remember that the servlet automatically adds a path to the sitemap, so this should not be included in the custom `robots.txt` file.  The robots.txt specification is documented here:  https://developers.google.com/search/reference/robots_txt
 
 # Atlas and Module Metadata
 
