@@ -67,4 +67,4 @@ appropriate value.</li>
 
 <p>In order to display the values in the augmented documents, schemas are needed. These schemas
 can be generated from schema definitions automatically generated from the device forms. This command
-is explained [in this section](https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#schemas-for-inreach).</p>
+is explained <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#schemas-for-inreach">in this section</a>.</p>
