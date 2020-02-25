@@ -30,11 +30,11 @@ Milestones are used to assign issues to releases (e.g., `2.2.9`). This is used f
 Issues should be reasonably manageable in size, for the sake of frequent
 
 Ideally a single issue won't be an epic.  If you have an epic issue, create a parent issue and add a task list that links to all the issues within the epic.  For example, in an epic issue, do the following:
-
-[] Create requirements #1230
-[] Database upgrades #1231
-[] Design and implement UI changes #1232
-
+```
+[ ] Create requirements #1230
+[ ] Database upgrades #1231
+[ ] Design and implement UI changes #1232
+```
 # GitHub Flow
 
 A work flow for using working on issues, from GitHub (more info:  https://guides.github.com/introduction/flow/).
