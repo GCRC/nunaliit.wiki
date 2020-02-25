@@ -7,7 +7,23 @@
 
 # Guidelines
 
-The following lightweight rules and processes are designed to ensure quality and consistency in developing the Nunaliit framework.  These practices were taken from a variety of organizations who are getting things done well.
+The following lightweight rules and processes are designed to ensure quality and consistency in developing the Nunaliit framework. These practices were taken from a variety of organizations who are getting things done well.
+
+## Code Style Guidelines
+
+1. When indenting, use tabs not spaces in all file formats.
+2. Function names with a `_` prefix imply that the function is private (i.e. not to be used outside of that class).
+3. Variables which represent jQuery selections are prefixed with a `$`. e.g. `var $foobar = $('#foobar')`.
+4. When adding class names and ids to HTML elements using JavaScript, use snake case. e.g. `<div class="foo_bar">`
+5. When creating lists of object properties, a comma should be at the start of the line beginning on the second list item.
+```javascript
+var foo = {
+	a: 1
+	,b: 'two'
+	,c: true
+}
+```
+6. When defining css style rules avoid defining them inline, instead try to break out the styling into an existing or new css document.
 
 TODO
 
