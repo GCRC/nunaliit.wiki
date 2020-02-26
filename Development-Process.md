@@ -28,6 +28,11 @@ var foo = {
 }
 ```
 
+Existing style guides and best practices from big names:
+* [AirBnB ES4 Style Guide](https://github.com/airbnb/javascript/tree/es5-deprecated/es5)
+* [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
+* [JavaScript ES6 Style Guide](https://github.com/JustinBeaudry/javascript-es6-styleguide)
+
 ### CSS
 1. When defining css style rules avoid defining them inline, instead try to break out the styling into an existing or new css document.
 
@@ -37,7 +42,7 @@ var foo = {
 2. Do not use `*` in import statements (e.g., `import package.*`). Configure IntelliJ to a very high number of imports before using the `*`, say 100.
 3. Camel casing.
 
-In the interest of not repeating what others have done, there are plenty of style guides and best practices out there, such as:
+Existing style guides and best practices from big names:
 * [Android Java Style Guide](https://source.android.com/setup/contribute/code-style)
 * [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
 
