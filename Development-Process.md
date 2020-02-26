@@ -55,8 +55,8 @@ Ideally a single issue won't be an epic.  If you have an epic issue, create a pa
 
 A work flow for using working on issues, from GitHub (more info:  https://guides.github.com/introduction/flow/).
 
-1. __**Choose an issue**__ to work on.
-1. **Create a branch** off `master`.  Give it a descriptive name, like `refactor-authentication` or `add-atlas-document`.
-1. **Commit frequently**, and push these commits to remote so you are backing up your work.  Always include the issue number and a useful commit message (e.g., `fix #123 Add atlas schema for future atlas document`).
-1. **Open a pull request**, add two developers as reviewers.  Code reviews should encourage and capture discussions about the code and design, in addition to identifying coding style issues, or missing unit tests.
-1. **Merge into master**. Once all reviewers are satisfied and your branch passes tests, the pull request can be merged into master.
+1. _**Choose an issue**_ to work on.
+1. _**Create a branch**_ off `master`.  Give it a descriptive name, like `refactor-authentication` or `add-atlas-document`.
+1. _**Commit frequently**_, and push these commits to remote so you are backing up your work.  Always include the issue number and a useful commit message (e.g., `fix #123 Add atlas schema for future atlas document`).
+1. _**Open a pull request**_, add two developers as reviewers.  Code reviews should encourage and capture discussions about the code and design, in addition to identifying coding style issues, or missing unit tests.
+1. _**Merge into master**_. Once all reviewers are satisfied and your branch passes tests, the pull request can be merged into master.
