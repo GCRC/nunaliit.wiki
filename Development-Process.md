@@ -11,11 +11,15 @@ The following lightweight rules and processes are designed to ensure quality and
 
 ## Code Style Guidelines
 
+### All Languages
 1. When indenting, use tabs not spaces in all file formats.
-2. Function names with a `_` prefix imply that the function is private (i.e. not to be used outside of that class).
-3. Variables which represent jQuery selections are prefixed with a `$`. e.g. `var $foobar = $('#foobar')`.
-4. When adding class names and ids to HTML elements using JavaScript, use snake case. e.g. `<div class="foo_bar">`
-5. When creating lists of object properties, a comma should be at the start of the line beginning on the second list item.
+
+### JavaScript
+
+1. Function names with a `_` prefix imply that the function is private (i.e. not to be used outside of that class).
+2. Variables which represent jQuery selections are prefixed with a `$`. e.g. `var $foobar = $('#foobar')`.
+3. When adding class names and ids to HTML elements using JavaScript, use snake case. e.g. `<div class="foo_bar">`
+4. When creating lists of object properties, a comma should be at the start of the line beginning on the second list item.
 ```javascript
 var foo = {
 	a: 1
@@ -23,9 +27,19 @@ var foo = {
 	,c: true
 }
 ```
-6. When defining css style rules avoid defining them inline, instead try to break out the styling into an existing or new css document.
 
-TODO
+### CSS
+1. When defining css style rules avoid defining them inline, instead try to break out the styling into an existing or new css document.
+
+### Java
+
+1. Use IntelliJ to format the code for you (changes settings to use tabs since it defaults to spaces). This saves some cognitive load and disagreements on the team.
+2. Do not use `*` in import statements (e.g., `import package.*`). Configure IntelliJ to a very high number of imports before using the `*`, say 100.
+3. Camel casing.
+
+In the interest of not repeating what others have done, there are plenty of style guides out there, such as:
+* [Android Java Style Guide](https://source.android.com/setup/contribute/code-style)
+* [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
 
 # Issue Tracking
 
