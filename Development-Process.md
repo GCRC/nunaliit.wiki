@@ -37,7 +37,7 @@ var foo = {
 2. Do not use `*` in import statements (e.g., `import package.*`). Configure IntelliJ to a very high number of imports before using the `*`, say 100.
 3. Camel casing.
 
-In the interest of not repeating what others have done, there are plenty of style guides out there, such as:
+In the interest of not repeating what others have done, there are plenty of style guides and best practices out there, such as:
 * [Android Java Style Guide](https://source.android.com/setup/contribute/code-style)
 * [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)
 
