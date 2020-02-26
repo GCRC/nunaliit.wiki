@@ -33,9 +33,32 @@ Issues are organized using `Labels` and `Milestone`.
 
 ## Labels
 
-Typically an issue is a `Bug` or an `Enhancement`, but there are other labels that can be applied.
+We use labels to organize issues as follows:
+* Priority (importance of completion);
+* Severity (system impact);
+* Category (type of issue).
 
-Use the label `Important` to identify an issue that is critical to a milestone.  These issues should be worked on first.  __Use sparingly.__
+### Priority
+Arguably the most important flag.  Indicates the priority of getting this issue done, and helps developers choose which issues to work on.  _The project manager performs triage and assigns priority._
+
+| Priority   | Description                                                   | AKA            |
+| ---------- | ------------------------------------------------------------- | -------------- |
+| P0         | Highest priority, typically something that prevents a release | Blocker        |
+| P1         | Important but would not stop a release                        | Critical, High |
+| P2         | Things to fix once P0's and P1's are resolved                 | Medium, Low    |
+
+### Severity
+An objective assessment of an issue's impact to the functionality of the system.  Something can be severe , but not high priority (e.g., crashing bug on rarely used screen might get `P2`).  _This label is set by the person raising the issue._
+
+| Severity   | Description                              |
+| ---------- | ---------------------------------------- | 
+| Critical   | Crash or hang                            |
+| Major      | Functionality doesn't work               |
+| Minor      | Minor functional or cosmetic issues      |
+
+### Category 
+
+Typically an issue is a `Bug` or an `Enhancement`, but there are other labels that can be applied.
 
 ## Milestones
 
@@ -43,14 +66,17 @@ Milestones are used to assign issues to releases (e.g., `2.2.9`). This is used f
 
 ## Creating Issues
 
-Issues should be reasonably manageable in size, for the sake of frequent
+Issues should be reasonably manageable in size, for the sake of frequent commits and merges into master. We've all done it, but it's not good practice to keep a feature in a working branch long term.
 
-Ideally a single issue won't be an epic.  If you have an epic issue, create a parent issue and add a task list that links to all the issues within the epic.  For example, in an epic issue, do the following:
+Ideally a single issue won't be an epic (see last sentence).  If you have an issue that can be broken into logical sub-tasks, or perhaps involves more than one developer, it's likely an epic.  Create a parent issue and add a task list that links to all the issues within the epic.  For example, in an epic issue, do the following:
 ```
 [ ] Create requirements #1230
 [ ] Database upgrades #1231
 [ ] Design and implement UI changes #1232
 ```
+
+If possible, aim to merge each of these sub-tasks (distinct issues) into master as they are developed.  If that's not possible, at least work on the same branch (the "epic" branch).
+
 # GitHub Flow
 
 A work flow for using working on issues, from GitHub (more info:  https://guides.github.com/introduction/flow/).
