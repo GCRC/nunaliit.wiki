@@ -19,6 +19,8 @@ Note: If you will be building Nunaliit from source, replace jre with jdk in that
 
 Ensure you are running a Nunaliit build newer than [this commit](https://github.com/GCRC/nunaliit/commit/5826d0df0cdb17641aeb524323114c7eb5a28541) on April 12, 2018. [Issue #733](https://github.com/GCRC/nunaliit/issues/733) documents the changes made to Nunaliit to support CouchDB 2.x.
 
+**Please Note**: The command below has been updated to specify version 2.3.1 of couchdb and have apt hold it there. Nunaliit has not yet been tested with version 3.0 or above. Pay attention to couchdb updates. You may need to update to a newer version of couchdb 2.x if they issue an security update.
+
 As root:
 
 ```
@@ -26,7 +28,8 @@ apt install apt-transport-https curl
 echo "deb https://apache.bintray.com/couchdb-deb xenial main" | sudo tee -a /etc/apt/sources.list
 curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
 apt update
-apt install -y couchdb
+apt install -y couchdb=2.3.1~xenial
+apt-mark hold couchdb
 ```
 
 * Choose "standalone"
