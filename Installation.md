@@ -18,7 +18,7 @@ must be installed on the system where the framework is to be used. Java JRE vers
 
 <li><b>CouchDb</b> : This version of Nunaliit stores
 it information in CouchDb, a schema-less database. A version of CouchDb
-with a revision of 1.2 or better is recommended.</li>
+with a revision of 2.x is recommended. The new version 3 of CouchDB has not been tested with Nunaliit yet but is expected to cause problems so please avoid it for now.</li>
 
 <li><b>ImageMagick</b> : The command-line tools from ImageMagick are called
 to transform images uploaded to the atlas. ImageMagick with a version of 6.6
