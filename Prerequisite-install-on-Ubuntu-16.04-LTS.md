@@ -29,7 +29,6 @@ echo "deb https://apache.bintray.com/couchdb-deb xenial main" | sudo tee -a /etc
 curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
 apt update
 apt install -y couchdb=2.3.1~xenial
-apt-mark hold couchdb
 ```
 
 * Choose "standalone"
@@ -37,6 +36,10 @@ apt-mark hold couchdb
 * Enter bind address of "0.0.0.0"
 
 * Choose a strong admin password. Nunaliit will ask for it during atlas creation.
+
+```
+apt-mark hold couchdb
+```
 
 After install, we suggest editing `/opt/couchdb/etc/local.ini` to set `max_http_request_size = 4294967296` (or a smaller number of bytes as desired) to the `[httpd]` section to allow for the possibility of larger documents and attachments in CouchDB with Nunaliit. The default is only 64MB and this new value represents 4GB and maintains the behaviour of previous versions of CouchDB. Details can be found in the [CouchDB documentation](http://docs.couchdb.org/en/latest/config/http.html#httpd/max_http_request_size).
 
