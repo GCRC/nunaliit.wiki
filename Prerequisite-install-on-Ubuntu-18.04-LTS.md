@@ -19,6 +19,8 @@ Note: If you have any other openjdk versions, including newer versions, uninstal
 
 Ensure you are running a Nunaliit build newer than [this commit](https://github.com/GCRC/nunaliit/commit/5826d0df0cdb17641aeb524323114c7eb5a28541) on April 12, 2018. [Issue #733](https://github.com/GCRC/nunaliit/issues/733) documents the changes made to Nunaliit to support CouchDB 2.x.
 
+**Please Note**: Nunaliit currently supports couchdb 2.x. The newer 3.0 version is expected to cause some problems so the commands below specify installing 2.3.1 and applying an apt hold to keep it there. Please watch the couchdb updates for any security updates to 2.x and update accordingly. This document will be updated when we are happy that Nunaliit runs well on 3.x.
+
 As root:
 
 ```
@@ -26,7 +28,7 @@ apt install apt-transport-https curl
 echo "deb https://apache.bintray.com/couchdb-deb bionic main" | sudo tee -a /etc/apt/sources.list
 curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -
 apt update
-apt install -y couchdb
+apt install -y couchdb=2.3.1~bionic
 ```
 
 * Choose "standalone"
@@ -34,6 +36,10 @@ apt install -y couchdb
 * Enter bind address of "0.0.0.0"
 
 * Choose a strong admin password. Nunaliit will ask for it during atlas creation.
+
+```
+apt-mark hold couchdb
+```
 
 After install, we suggest editing `/opt/couchdb/etc/local.ini` to set `max_http_request_size = 4294967296` (or a smaller number of bytes as desired) to the `[httpd]` section to allow for the possibility of larger documents and attachments in CouchDB with Nunaliit. The default is only 64MB and this new value represents 4GB and maintains the behaviour of previous versions of CouchDB. Details can be found in the [CouchDB documentation](http://docs.couchdb.org/en/latest/config/http.html#httpd/max_http_request_size).
 
