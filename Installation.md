@@ -1,11 +1,19 @@
 <h2>Obtaining and Installing Nunaliit</h2>
+<p>Nunaliit is a developer framework for building web applications. It is also packaged in a way that makes it straightforward to get up and running with an atlas with only a moderate amount of configuration and without having to write any JavaScript.</p>
+<p>Nunaliit is server software and does require some system administration skills to install and configure properly. If you are not comfortable using the command-line terminal in your operating system, then you may need some assistance from someone to get up and running.</p>
 <ol>
+<li><a href="#requirements">System Requirements</a></li>
 <li><a href="#prerequisites">Installing Prerequisites</a></li>
 <li><a href="#obtaining">Obtaining Nunaliit</a></li>
 <li><a href="#installing">Installing Nunaliit</a></li>
 </ol>
 
 <!-- ****************************************************************************** -->
+<h2><a name="requirements">System Requirements</a></h2>
+<p>With a few rare exceptions, everyone who develops and uses Nunaliit does so on Ubuntu Linux. If you are using that, there are [[some documents in this wiki|Prerequisite install on Ubuntu 18.04 LTS]] to help you get Ubuntu set up and ready for Nunaliit. If you aren't using Ubuntu, we recommend [[trying it out|https://www.lifewire.com/beginners-guide-to-ubuntu-2205722]] on an old computer, a virtual machine, or in the cloud (search for "linux VPS" services). If you want to try installing on a different operating system, that is great. Please let us know how it goes but understand we can't spend too much time trying to solve any problems you run into.</p>
+<p>For hardware (or virtual hardware), Nunaliit and it's dependancies are happiest with a bit of room to breathe. When running Ubuntu (server edition), a 64-bit, dual-core system (or VPS) with 4GB of RAM is a safe minimum for experimenting with Nunaliit and putting an atlas into production for a relatively small audience. Nunaliit itself only takes up about 100MB so the amount of storage you need will depend on the amount of data (and especially multimedia) you intend to build into your atlas. Storage is relatively cheap, growing it after the fact can be a big pain, and running out of space can be disastrous, so start with enough.</p>
+<p>Note: If you have a bit more experience and are thinking about running Nunaliit in Docker/Kubernetes, don't. Docker disk and network IO is not fast enough for any serious use with CouchDB, according to the developers.</p>
+
 <h2><a name="prerequisites">Installing Prerequisites</a></h2>
 
 <p>Nunaliit depends on several other open-source pieces of software.</p>
