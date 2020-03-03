@@ -1,4 +1,4 @@
-[[GeoWebCache|https://www.geowebcache.org/] is an open source Java web application used to cache map tiles coming from a variety of sources such as OGC Web Map Service (WMS). It implements various service interfaces (such as WMS-C, WMTS, TMS, Google Maps KML, Virtual Earth) in order to accelerate and optimize map image delivery. It can also recombine tiles to work with regular WMS clients.
+[[GeoWebCache|https://www.geowebcache.org/]] is an open source Java web application used to cache map tiles coming from a variety of sources such as OGC Web Map Service (WMS). It implements various service interfaces (such as WMS-C, WMTS, TMS, Google Maps KML, Virtual Earth) in order to accelerate and optimize map image delivery. It can also recombine tiles to work with regular WMS clients.
 
 Nunaliit can access a GeoWebCache endpoint using its map overlays (see the "wmts" overlay type in the [[Nunaliit Documentation for Atlas Builders]].)
 
