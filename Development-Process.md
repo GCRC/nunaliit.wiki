@@ -2,10 +2,10 @@
 
 # Table of Contents
 1. [Guidelines](#guidelines)
-2. [Issue Tracking](#issue-tracking)
-3. [GitHub Flow](#github-flow)
-4. [JavaScript Style Guide](#javascript-coding-style)
-5. [Java Style Guide](#java-coding-style)
+    1. [Javascript Coding Style](###javascript-coding-style)
+    1. [Java Coding Style](###java-coding-style)
+1. [Issue Tracking](#issue-tracking)
+1. [GitHub Flow](#github-flow)
 
 # Guidelines
 
@@ -16,7 +16,7 @@ The following lightweight rules and processes are designed to ensure quality and
 ### All Languages
 1. When indenting, use tabs not spaces in all file formats.
 
-### JavaScript
+### Javascript Coding Style
 
 1. Function names with a `_` prefix imply that the function is private (i.e. not to be used outside of that class).
 2. Variables which represent jQuery selections are prefixed with a `$`. e.g. `var $foobar = $('#foobar')`.
@@ -108,4 +108,3 @@ A work flow for using working on issues, from GitHub (more info:  https://guides
 1. _**Open a pull request**_, add two developers as reviewers.  Code reviews should encourage and capture discussions about the code and design, in addition to identifying coding style issues, or missing unit tests.
 1. _**Merge into master**_. Once all reviewers are satisfied and your branch passes tests, the pull request can be merged into master.
 
-# Javascript Coding Style
