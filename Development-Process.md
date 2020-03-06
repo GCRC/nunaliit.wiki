@@ -2,8 +2,8 @@
 
 # Table of Contents
 1. [Guidelines](#guidelines)
-    1. [Javascript Coding Style](###javascript-coding-style)
-    1. [Java Coding Style](###java-coding-style)
+    1. [Javascript Coding Style](#javascript-coding-style)
+    1. [Java Coding Style](#java-coding-style)
 1. [Issue Tracking](#issue-tracking)
 1. [GitHub Flow](#github-flow)
 
@@ -17,11 +17,61 @@ The following lightweight rules and processes are designed to ensure quality and
 1. When indenting, use tabs not spaces in all file formats.
 
 ### Javascript Coding Style
+  #### Table of Contents
+   1. [Comments](#comments)
+   1. [Miscellaneous](#miscellaneous)
 
-1. Function names with a `_` prefix imply that the function is private (i.e. not to be used outside of that class).
-2. Variables which represent jQuery selections are prefixed with a `$`. e.g. `var $foobar = $('#foobar')`.
-3. When adding class names and ids to HTML elements using JavaScript, use snake case. e.g. `<div class="foo_bar">`
-4. When creating lists of object properties, a comma should be at the start of the line beginning on the second list item.
+  #### Comments
+
+Classes, interfaces and records must be documented with a description and any template parameters, implemented interfaces, visibility, or other appropriate tags. The class description should provide the reader with enough information to know how and when to use the class, as well as any additional considerations necessary to correctly use the class.
+```
+/**
+ * @classdesc
+ * An element to be displayed over the map and attached to a single map
+ * location.  Like {@link module:ol/control/Control~Control}, Overlays are
+ * visible widgets. Unlike Controls, they are not in a fixed position on the
+ * screen, but are tied to a geographical coordinate, so panning the map will
+ * move an Overlay but not a Control.
+ *
+ * Example:
+ *
+ *     import Overlay from 'ol/Overlay';
+ *
+ *     var popup = new Overlay({
+ *       element: document.getElementById('popup')
+ *     });
+ *     popup.setPosition(coordinate);
+ *     map.addOverlay(popup);
+ *
+ * @api
+ * @listens eventname
+ * @fires eventname
+ */
+class Overlay extends BaseObject {...}
+```
+```
+/**
+ * Detect features that intersect a pixel on the viewport, and execute a
+ * callback with each intersecting feature.
+ * @param {import("./pixel.js").Pixel} pixel Pixel.
+ * @param {function} callback Feature callback. The callback will be
+ *     called with two arguments.
+ * @param {AtPixelOptions} opt_options Optional options.
+ * @return {T|undefined} Callback result, i.e. the return value of last
+ * callback execution, or the first truthy callback return value.
+ */
+forEachFeatureAtPixel(pixel, callback, opt_options) {...}
+   ```
+
+  #### Miscellaneous
+
+    1. Function names with a `_` prefix imply that the function is private (i.e. not to be used outside of that 
+      class).
+    2. Variables which represent jQuery selections are prefixed with a `$`. e.g. `var $foobar = $('#foobar')`.
+    3. When adding class names and ids to HTML elements using JavaScript, use snake case. e.g. `<div 
+      class="foo_bar">`
+    4. When creating lists of object properties, a comma should be at the start of the line beginning on the 
+     second list item.
 ```javascript
 var foo = {
 	a: 1
@@ -29,12 +79,6 @@ var foo = {
 	,c: true
 }
 ```
-
-Existing style guides and best practices from big names:
-* [AirBnB ES4 Style Guide](https://github.com/airbnb/javascript/tree/es5-deprecated/es5)
-* [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
-* [JavaScript ES6 Style Guide](https://github.com/JustinBeaudry/javascript-es6-styleguide)
-
 ### CSS
 1. When defining css style rules avoid defining them inline, instead try to break out the styling into an existing or new css document.
 
