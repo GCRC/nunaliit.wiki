@@ -4,6 +4,8 @@
 1. [Guidelines](#guidelines)
 2. [Issue Tracking](#issue-tracking)
 3. [GitHub Flow](#github-flow)
+4. [JavaScript Style Guide](#javascript-coding-style)
+5. [Java Style Guide](#java-coding-style)
 
 # Guidelines
 
@@ -105,3 +107,5 @@ A work flow for using working on issues, from GitHub (more info:  https://guides
 1. _**Commit frequently**_, and push these commits to remote so you are backing up your work.  Always include the issue number and a useful commit message (e.g., `fix #123 Add atlas schema for future atlas document`).
 1. _**Open a pull request**_, add two developers as reviewers.  Code reviews should encourage and capture discussions about the code and design, in addition to identifying coding style issues, or missing unit tests.
 1. _**Merge into master**_. Once all reviewers are satisfied and your branch passes tests, the pull request can be merged into master.
+
+# Javascript Coding Style
