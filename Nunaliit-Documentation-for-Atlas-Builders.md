@@ -4179,6 +4179,37 @@ is an example of a configuration object:
 of selectors: one selector based on layers and one based on schemas.</p>
 
 <!-- .................................................................. -->
+<h3><a name="atlas_model_couchdbview_document_source">couchDbView Document Source</a></h3>
+
+<p>A couchDbView document source is a model that holds a set of documents derived from a couch database view.</p>
+ 
+<p>A couchDbView Document Source is configured in a module document under the "models" attribute. Here is an example of a configuration object:
+<pre>
+{
+	"modelType": "couchDbView"
+	,”modelId”: “myModelId”
+	,”view": "myViewName"
+	,”isSiteView”: true
+	,”includeValue”: true
+	,”startKey”: “2012-01-01”
+	,”endKey”: “2018-01-01”
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+<li><b>modelType</b>: Required string that must be set to "couchDbView".</li>
+<li><b>modelId</b>: Required string that must be set to an identifier that uniquely distinguishes this model from other ones.</li>
+<li><b>view</b>: Required string that must be set to the CouchDb view name.</li>
+<li><b>isSiteView</b>: Optional boolean. If set to true, the modelType will attempt to query a view in the site design document, otherwise it will query the view in the atlas design document.</li>
+<li><b>includeValue</b>: Optional boolean. If set to true, the queried view document results will be include the returned docs in a ‘__view’ property. Otherwise, only the document will be returned.</li>
+<li><b>startKey</b>: Optional string that if set would define the start of a range of key values to include from the queried view. For example if you had a view which included key values from “1” – “10”, and you only wanted documents from “5” – “10”, you could set the startKey value to “5”.</li>
+<li><b>endKey</b>: Optional string that if set would define the end of a range of key values to include from a queried view.</li>
+</ul>
+</p>
+
+<!-- .................................................................. -->
 <h3><a name="atlas_model_static_document_source">Static Document Source</a></h3>
 
 <p>A static document source is a model that holds a set of documents that usually
