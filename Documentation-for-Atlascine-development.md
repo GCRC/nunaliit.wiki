@@ -247,7 +247,7 @@ The following is an example of v2_style rendering style:
 ```
 ### Point Aggregator (N2StackingHistory)
 
-The StackingHistory class is created to memorized the "stacking" history of previous donuts at the very same geographical point. 
+The StackingHistory class is created to retain the "stacking" history of previous donuts at the very same geographical point. 
 
 Every geometry point applies the N2CustomPointStyle will be automatically memorized and stacked accordingly. For instance, two geometry points located at the same geographical (lon-lat) position will be stacked as a donut with two rings.
 
