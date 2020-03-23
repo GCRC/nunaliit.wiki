@@ -12,7 +12,8 @@ Make sure you have all the prerequisites installed before starting your atlas.
 Please consult the [[Installation]] page for installing prerequisites.
 
 ## Details for Atlascine programmer
-
+- [Facilities for Atlascine](#facilities-for-atlascine)
+- [Customized Rendering Style (Donut) for Atlascine](#customized-rendering-style--donut--for-atlascine)
 ### Facilities for Atlascine
 [[images/atlascine/atlascine_facilities.png|]]
 
@@ -217,6 +218,30 @@ An example of the configuration for this widget is shown here:
 	"widgetType": "annotationEditorWidget"
 }
 ```
+### Customized Rendering Style (Donut) for Atlascine
 
+The atlascine style is build off the conditional map styling system in nunaliit. 
 
+In classic conditional map styling, a number of rules are defined. Each rule is made of a condition and a set of named basic rendering styles. The basic rendering style has a number of basic rendering styles. Each of those styles is made of a set of attributes (key-value pairs). In comparison, the customized rendering style (v2_style), is made of a style class name and style instance configuration.
+
+The following is an example of v2_style rendering style:
+
+```
+{
+	"condition": "hasProperty('doc._ldata')",
+	"normal":{
+		"v2_style": true,
+		"n2es6.n2mapModule.N2CustomPointStyle": {
+			"donutScaleFactor": "=doc._ldata.scaleFactor"
+			"color": "=doc._ldata.style.fillColor"
+			"data": "=doc._ldata"
+			"startupOffset": 5
+			"text": ""
+			"type": "treeRingB"
+			"opacity": 0.8
+			"stroke": "#ffffff"
+		}
+	}
+}
+```
 
