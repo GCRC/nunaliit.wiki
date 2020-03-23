@@ -233,13 +233,13 @@ The following is an example of v2_style rendering style:
 	"normal":{
 		"v2_style": true,
 		"n2es6.n2mapModule.N2CustomPointStyle": {
-			"donutScaleFactor": "=doc._ldata.scaleFactor"
-			"color": "=doc._ldata.style.fillColor"
-			"data": "=doc._ldata"
-			"startupOffset": 5
-			"text": ""
-			"type": "treeRingB"
-			"opacity": 0.8
+			"donutScaleFactor": "=doc._ldata.scaleFactor",
+			"color": "=doc._ldata.style.fillColor",
+			"data": "=doc._ldata",
+			"startupOffset": 5,
+			"text": "",
+			"type": "treeRingB",
+			"opacity": 0.8,
 			"stroke": "#ffffff"
 		}
 	}
