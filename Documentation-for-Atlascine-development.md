@@ -13,7 +13,7 @@ Please consult the [[Installation]] page for installing prerequisites.
 
 ## Details for Atlascine programmer
 - [Facilities for Atlascine](#facilities-for-atlascine)
-- [Customized Rendering Style (Donut) for Atlascine](#customized-rendering-style--donut--for-atlascine)
+- [Customized Rendering Style (Donut) for Atlascine](#customized-rendering-style-donut-for-atlascine)
 ### Facilities for Atlascine
 [[images/atlascine/atlascine_facilities.png|]]
 
