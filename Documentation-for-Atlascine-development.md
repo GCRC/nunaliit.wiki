@@ -14,6 +14,7 @@ Please consult the [[Installation]] page for installing prerequisites.
 ## Details for Atlascine programmer
 - [Facilities for Atlascine](#facilities-for-atlascine)
 - [Customized Rendering Style (Donut) for Atlascine](#customized-rendering-style-donut-for-atlascine)
+- [Point Aggregator (N2StackingHistory)](#point-aggregator-n2stackinghistory)
 ### Facilities for Atlascine
 [[images/atlascine/atlascine_facilities.png|]]
 
@@ -244,4 +245,10 @@ The following is an example of v2_style rendering style:
 	}
 }
 ```
+### Point Aggregator (N2StackingHistory)
 
+The StackingHistory class is created to memorized the "stacking" history of the previous donuts at the very same geographical point. 
+
+Every geometry point applies the N2CustomPointStyle will be automatically memorized and stacked accordingly. For instance, two geometry points located at the same geographical (lon-lat) position will be stacked as a donut with two rings.
+
+Because the styling system is extremely tight with the openlayer's rendering system, thus highly time-sensitive, the N2StackingHistory is statically registered to the N2CustomPointStyle class.
