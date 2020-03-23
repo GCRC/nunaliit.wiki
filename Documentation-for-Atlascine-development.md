@@ -11,8 +11,212 @@ mvn -T4 clean install
 Make sure you have all the prerequisites installed before starting your atlas. 
 Please consult the [[Installation]] page for installing prerequisites.
 
-### Necessary Facilities for Atlascine to run
-
-
-
 ## Details for Atlascine programmer
+
+### Facilities for Atlascine
+[[images/atlascine/atlascine_facilities.png|]]
+
+- [Utilities](#utilities)
+  * [cinemaSelectionRedirector](#cinemaselectionredirector)
+  * [tagUtility](#tagutility)
+  * [placeUtility](#placeutility)
+- [Models](#models)
+  * [couchDb (atlascine2_places)](#couchdb--atlascine2-places-)
+  * [couchDb (atlascine2_cinemaps)](#couchdb--atlascine2-cinemaps-)
+  * [cineMapFilter](#cinemapfilter)
+  * [cineTimeIndexTransform](#cinetimeindextransform)
+  * [cineData2DonutTransform](#cinedata2donuttransform)
+- [Widgets](#widgets)
+  * [singleFilterSelectionWidget](#singlefilterselectionwidget)
+  * [transcriptWidget](#transcriptwidget)
+  * [annotationEditorWidget](#annotationeditorwidget)
+
+#### Utilities
+
+##### cinemaSelectionRedirector
+
+This utility changes the behaviour that happens when a atlascine geometry is clicked/hovered on a map canvas. 
+
+An example of the configuration for this utility is shown here:
+
+```
+{
+	"utilityType" : "cinemaSelectionRedirector"
+}
+```
+
+##### tagUtility
+
+This utility facilitates the tag profile retriving and sentence coloring, based on the cinemap document.
+
+An example of the configuration for this utility is shown here:
+
+```
+{
+    "utilityType" :  "tagUtility",
+    "name" : "tagUtility",
+    "sourceModelId" : "cineMapFilter"
+}
+```
+
+##### placeUtility
+
+This utility returns the placename:placeDocId dictionary, which is computed based on atlascine2_place documents.
+
+An example of the configuration for this utility is shown here:
+
+```
+{
+	"utilityType" : "placeUtility",
+	"name" : "placeUtility",
+	"logging" : false,
+	"sourceModelId" : "atlascine2_places"
+}
+```
+
+#### Models
+
+##### couchDb (atlascine2_places)
+
+An couchDb type model that selects on schema:atlascine2_place
+
+An example of the configuration for this model is shown here:
+
+```
+{ 
+	"modelType": "couchDb",
+	"selectors":[
+		{
+			"type" : "couchDbSchema",
+			"name" : "",
+			"options" : {
+						"schemaName" : "atlascine2_place"
+			}
+		}
+	] }
+
+```
+
+##### couchDb (atlascine2_cinemaps)
+
+An couchDb type model selects on schema:atlascine2_cinemaps
+
+An example of the configuration for this model is shown here:
+
+```
+{ 
+	"modelType": "couchDb",
+	"selectors":[
+		{
+			"type" : "couchDbSchema",
+			"name" : "",
+			"options" : {
+						"schemaName" : "atlascine2_cinemap"
+			}
+		}
+	] }
+
+```
+
+##### cineMapFilter
+
+A subclass of the SelectableDocumentFilter, which connects to the  singleFilterSelectionWidget and outputs the user selected cinemap.
+
+An example of the configuration for this model is shown here:
+
+```
+{
+	    "modelType": "cineMapFilter",
+		 "modelId": "cineMapFilter",
+		 "initialSelection": [
+		 			"stock.cinemap.anita3"
+		 ],
+	    "saveSelection": true,
+	    "sourceModelId": "atlascine2_cinemaps"
+}
+```
+
+##### cineTimeIndexTransform
+
+This is a document transform. This means that it is a document model that generates virtual documents visible to downstream models, widgets and canvas. It is a subclass of the TimeIntervalModel, which computes effective cineData(s) based on current timeInterval and existing placeDoc.
+
+An example of the configuration for this model is shown here:
+
+```
+{
+	"modelId": "time",
+	"cinemapModelId": "cineMapFilter",
+	"modelType": "cineTimeIndexTransform",
+	"sourceModelId": "couchDb",
+	
+}
+```
+##### cineData2DonutTransform
+
+This is a document transform. This means that it is a document model that generates virtual documents visible to downstream models, widgets and canvas. This transform calculates the populated place point opacity and radius based on upstream cineData.
+
+An example of the configuration for this model is shown here:
+
+
+```
+{
+	"modelId": "donut",
+	"modelType": "cineData2DonutTransform",
+	"sourceModelId": "time",
+	"modelId": "donut",
+	"modelType": "cineData2DonutTransform",
+	"sourceModelId": "time"
+}
+```
+
+#### Widgets
+
+##### singleFilterSelectionWidget
+
+This is the singleFilterSelectionWidget that connects to the cineMapFilter model
+
+An example of the configuration for this widget is shown here:
+
+```
+{
+	"containerClass": "nunaliit_module_title",
+	"suppressAllChoices": true,
+	"suppressNoChoice": true,
+	"sourceModelId": "cineMapFilter",
+	"widgetType": "singleFilterSelectionWidget"
+
+}
+```
+
+##### transcriptWidget
+
+This is the widget that renders the video and transcript panel. This widget listens on the interval parameter of sourceModel and sends the timeInterval updates whenever users clicking on the sentence or clicking and dragging the playback cursor.
+
+An example of the configuration for this widget is shown here:
+
+```
+{
+	"containerClass": "n2_content_text",
+	"name": "trans1",
+	"sourceModelId": "time",
+	"widgetType": "transcriptWidget"
+
+}
+```
+
+##### annotationEditorWidget
+
+This is the widget that renders the annotation editor in leftside drawer. This widget renders the annotationEditorView in response to "annotationEditorStart" event.
+
+An example of the configuration for this widget is shown here:
+
+```
+{
+	"containerId": "content",
+	"sourceModelId": "cineMapFilter",
+	"widgetType": "annotationEditorWidget"
+}
+```
+
+
+
