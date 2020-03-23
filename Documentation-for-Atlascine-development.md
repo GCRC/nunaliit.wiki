@@ -85,7 +85,8 @@ An couchDb type model that selects on schema:atlascine2_place
 An example of the configuration for this model is shown here:
 
 ```
-{ 
+{         
+        "modelId": "atlascine2_places",
 	"modelType": "couchDb",
 	"selectors":[
 		{
@@ -106,7 +107,8 @@ An couchDb type model selects on schema:atlascine2_cinemaps
 An example of the configuration for this model is shown here:
 
 ```
-{ 
+{         
+        "modelId": "atlascine2_cinemaps",
 	"modelType": "couchDb",
 	"selectors":[
 		{
@@ -128,11 +130,12 @@ An example of the configuration for this model is shown here:
 
 ```
 {
-	    "modelType": "cineMapFilter",
-		 "modelId": "cineMapFilter",
-		 "initialSelection": [
+            "modelId": "cineMapFilter",	  
+            "modelType": "cineMapFilter",
+	    
+	    "initialSelection": [
 		 			"stock.cinemap.anita3"
-		 ],
+	    ],
 	    "saveSelection": true,
 	    "sourceModelId": "atlascine2_cinemaps"
 }
@@ -165,7 +168,6 @@ An example of the configuration for this model is shown here:
 	"modelId": "donut",
 	"modelType": "cineData2DonutTransform",
 	"sourceModelId": "time",
-	"modelId": "donut",
 	"modelType": "cineData2DonutTransform",
 	"sourceModelId": "time"
 }
