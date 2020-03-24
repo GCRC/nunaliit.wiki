@@ -177,6 +177,8 @@ An example of the configuration for this model is shown here:
 
 ##### singleFilterSelectionWidget
 
+[Jump to n2.widgetSelectableFilter.js](https://github.com/GCRC/nunaliit/blob/319d793b4846abd8f70b4327460b277bc247af43/nunaliit2-js/src/main/js/nunaliit2/n2.widgetSelectableFilter.js#L45)
+
 This is the singleFilterSelectionWidget that connects to the cineMapFilter model
 
 An example of the configuration for this widget is shown here:
@@ -193,6 +195,8 @@ An example of the configuration for this widget is shown here:
 ```
 
 ##### transcriptWidget
+
+[Jump to n2.widgetTranscript.js](https://github.com/GCRC/nunaliit/blob/319d793b4846abd8f70b4327460b277bc247af43/nunaliit2-js/src/main/js/nunaliit2/n2.widgetTranscript.js#L42)
 
 This is the widget that renders the video and transcript panel. This widget listens on the interval parameter of sourceModel and sends the timeInterval updates whenever users clicking on the sentence or clicking and dragging the playback cursor.
 
