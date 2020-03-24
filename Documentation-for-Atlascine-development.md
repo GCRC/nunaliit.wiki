@@ -16,7 +16,7 @@ Please consult the [[Installation]] page for installing prerequisites.
 - [Customized Rendering Style (Donut) for Atlascine](#customized-rendering-style-donut-for-atlascine)
 - [Point Aggregator (N2StackingHistory)](#point-aggregator-n2stackinghistory)
 ### Facilities for Atlascine
-[[images/atlascine/atlascine_facility_relation.png|]]
+[[images/atlascine/atlascine_facility_relaton.png|]]
 
 - [Utilities](#utilities)
   * [cinemaSelectionRedirector](#cinemaselectionredirector)
