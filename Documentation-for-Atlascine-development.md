@@ -196,7 +196,7 @@ An example of the configuration for this widget is shown here:
 
 ##### transcriptWidget
 
-[Jump to n2.widgetTranscript.js](https://github.com/GCRC/nunaliit/blob/319d793b4846abd8f70b4327460b277bc247af43/nunaliit2-js/src/main/js/nunaliit2/n2.widgetTranscript.js#L42)
+[Jump to n2.widgetTranscript.js](https://github.com/GCRC/nunaliit/blob/9ddd950bae022a9349fdb6e4cd902d24e3437287/nunaliit2-js/src/main/js/nunaliit2/n2.widgetTranscript.js#L63)
 
 This is the widget that renders the video and transcript panel. This widget listens on the interval parameter of sourceModel and sends the timeInterval updates whenever users clicking on the sentence or clicking and dragging the playback cursor.
 
@@ -213,6 +213,8 @@ An example of the configuration for this widget is shown here:
 ```
 
 ##### annotationEditorWidget
+
+[Jump to n2.widgetAnnotationEditor.js](https://github.com/GCRC/nunaliit/blob/9ddd950bae022a9349fdb6e4cd902d24e3437287/nunaliit2-js/src/main/js/nunaliit2/n2.widgetAnnotationEditor.js#L1294)
 
 This is the widget that renders the annotation editor in leftside drawer. This widget renders the annotationEditorView in response to "annotationEditorStart" event.
 
