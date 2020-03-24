@@ -255,6 +255,8 @@ The following is an example of v2_style rendering style:
 ```
 ### Point Aggregator (N2StackingHistory)
 
+[Jump to N2StackingHistory.js](https://github.com/GCRC/nunaliit/blob/9ddd950bae022a9349fdb6e4cd902d24e3437287/nunaliit2-js/src/main/nunaliit-es6/src/n2es6/n2mapModule/N2StackingHistory.js#L6)
+
 The StackingHistory class is created to retain the "stacking" history of previous donuts at the very same geographical point. 
 
 Every geometry point applies the N2CustomPointStyle will be automatically memorized and stacked accordingly. For instance, two geometry points located at the same geographical (lon-lat) position will be stacked as a donut with two rings.
