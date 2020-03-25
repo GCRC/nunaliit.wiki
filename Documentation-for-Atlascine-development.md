@@ -86,6 +86,8 @@ An example of the configuration for this utility is shown here:
 
 ##### couchDb (atlascine2_places)
 
+[Jump to n2.couchDbPerspective.js](https://github.com/GCRC/nunaliit/blob/9ddd950bae022a9349fdb6e4cd902d24e3437287/nunaliit2-js/src/main/js/nunaliit2/n2.couchDbPerspective.js#L233)
+
 An couchDb type model that selects on schema:atlascine2_place
 
 An example of the configuration for this model is shown here:
@@ -107,6 +109,8 @@ An example of the configuration for this model is shown here:
 ```
 
 ##### couchDb (atlascine2_cinemaps)
+
+[Jump to n2.couchDbPerspective.js](https://github.com/GCRC/nunaliit/blob/9ddd950bae022a9349fdb6e4cd902d24e3437287/nunaliit2-js/src/main/js/nunaliit2/n2.couchDbPerspective.js#L233)
 
 An couchDb type model selects on schema:atlascine2_cinemaps
 
