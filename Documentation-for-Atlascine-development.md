@@ -37,6 +37,8 @@ Please consult the [[Installation]] page for installing prerequisites.
 
 ##### cinemaSelectionRedirector
 
+(ATLAS_FOLDER/htdocs/js/redirector.js)
+
 This utility changes the behaviour that happens when a atlascine geometry is clicked/hovered on a map canvas. 
 
 An example of the configuration for this utility is shown here:
@@ -48,6 +50,8 @@ An example of the configuration for this utility is shown here:
 ```
 
 ##### tagUtility
+
+(ATLAS_FOLDER/htdocs/nunaliit_custom.js)
 
 This utility facilitates the tag profile retriving and sentence coloring, based on the cinemap document.
 
@@ -62,6 +66,8 @@ An example of the configuration for this utility is shown here:
 ```
 
 ##### placeUtility
+
+(ATLAS_FOLDER/htdocs/nunaliit_custom.js)
 
 This utility returns the placename:placeDocId dictionary, which is computed based on atlascine2_place documents.
 
@@ -124,6 +130,8 @@ An example of the configuration for this model is shown here:
 
 ##### cineMapFilter
 
+(ATLAS_FOLDER/htdocs/nunaliit_custom.js)
+
 A subclass of the SelectableDocumentFilter, which connects to the  singleFilterSelectionWidget and outputs the user selected cinemap.
 
 An example of the configuration for this model is shown here:
@@ -143,6 +151,8 @@ An example of the configuration for this model is shown here:
 
 ##### cineTimeIndexTransform
 
+(ATLAS_FOLDER/htdocs/nunaliit_custom.js)
+
 This is a document transform. This means that it is a document model that generates virtual documents visible to downstream models, widgets and canvas. It is a subclass of the TimeIntervalModel, which computes effective cineData(s) based on current timeInterval and existing placeDoc.
 
 An example of the configuration for this model is shown here:
@@ -157,6 +167,8 @@ An example of the configuration for this model is shown here:
 }
 ```
 ##### cineData2DonutTransform
+
+(ATLAS_FOLDER/htdocs/nunaliit_custom.js)
 
 This is a document transform. This means that it is a document model that generates virtual documents visible to downstream models, widgets and canvas. This transform calculates the populated place point opacity and radius based on upstream cineData.
 
