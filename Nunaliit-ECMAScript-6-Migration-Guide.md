@@ -58,7 +58,7 @@ This command detects the changes on es6 js files, and every time a change is det
 
 ## How to define a javascript module in ES6 standard.
 ```
-// Declare the module for jsdoc. Also, this comment is usd to generate the index
+// Declare the module for jsdoc. Also, this comment is used to generate the index
 /**
  * @module n2es6/subpackage/className
 */
@@ -87,9 +87,11 @@ export default className;
 ```
 ## How to transfer a nunaliit es5 js file into a js file following es6 standands.
 ```
+// Again, declare the module for jsdoc. Also, this annotation is used to generate the index
 /**
 * @module n2es6/widget/Time
 */
+// Annotate the module as API module function, so ES6 packager can pick it up and compiles it into the final result.
 /**
  * @function module:Time
  * @api
@@ -101,6 +103,8 @@ var
  _loc = function(str,args){ return $n2.loc(str,'nunaliit2',args); }
  ,DH = 'n2.widgetTime'
  ;
+
+// The Implementation for the class using nunaliit class declaration syntax.
 var TimelineWidget = $n2.Class({
 	
 	dispatchService: null,
@@ -126,6 +130,8 @@ var TimelineWidget = $n2.Class({
 
 });
 //--------------------------------------------------------------------------
+
+// Register the function and class into global namespaces.
 $n2.widgetTime = {
 	TimelineWidget: TimelineWidget
 	,HandleWidgetAvailableRequests: HandleWidgetAvailableRequests
