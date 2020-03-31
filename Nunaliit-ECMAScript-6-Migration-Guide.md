@@ -44,15 +44,15 @@ A customized Google Closure compiler. The mvn build target:
 
 ## npm compiling commands:
 
-- `npm full-build`
+- `npm run full-build`
 
 The command re-generates the index file and recompiles the es6 javascript files. The command should be run at the first time of compiling and every time a new js file has been created. 
 
-- `npm part-build`
+- `npm run part-build`
 
 The command recompiles the es6 js files. The command should be run every time a change has been made to es6 js files.
 
-- `npm watch`
+- `npm run watch`
 
 This command detects the changes on es6 js files, and every time a change is detected, it executes `npm part-build`.
 
