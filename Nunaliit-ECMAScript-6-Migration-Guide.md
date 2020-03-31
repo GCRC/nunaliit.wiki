@@ -91,6 +91,7 @@ export default className;
 /**
 * @module n2es6/widget/Time
 */
+
 // Annotate the module as API module function, so ES6 packager can pick it up and compiles it into the final result.
 /**
  * @function module:Time
