@@ -85,6 +85,58 @@ export function functionName(){
 // Exporting the class defined in this file to outside world.
 export default className;
 ```
+## How to transfer a nunaliit es5 js file into a js file following es6 standands.
+```
+/**
+* @module n2es6/widget/Time
+*/
+/**
+ * @function module:Time
+ * @api
+ */
+var Time = (function($,$n2) {
+"use strict";
 
+var 
+ _loc = function(str,args){ return $n2.loc(str,'nunaliit2',args); }
+ ,DH = 'n2.widgetTime'
+ ;
+var TimelineWidget = $n2.Class({
+	
+	dispatchService: null,
+	
+	sourceModelId: null,
+	
+	elemId: null,
+
+	initialize: function(opts_){
+		var opts = $n2.extend({
+			containerId: null
+			,dispatchService: null
+			,sourceModelId: null
+		},opts_);
+		
+		var _this = this;
+	
+	},
+	
+	_getElem: function(){
+		return $('#'+this.elemId);
+	}
+
+});
+//--------------------------------------------------------------------------
+$n2.widgetTime = {
+	TimelineWidget: TimelineWidget
+	,HandleWidgetAvailableRequests: HandleWidgetAvailableRequests
+	,HandleWidgetDisplayRequests: HandleWidgetDisplayRequests
+};
+
+return TimelineWidget;
+
+})(jQuery,nunaliit2);
+
+export default Time;
+```
 
 
