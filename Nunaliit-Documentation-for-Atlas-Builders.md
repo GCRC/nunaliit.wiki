@@ -5187,8 +5187,8 @@ be configured appropriately:
 		,"widgets": [
 			{
 				"widgetType": "legendWidget"
-		        ,"containerClass": "nunaliit_content"
-		        ,"sourceCanvasName": "The Map"
+				,"containerClass": "nunaliit_content"
+				,"sourceCanvasName": "The Map"
 			}
 		]
 		...
@@ -5200,7 +5200,8 @@ be configured appropriately:
 
 <p>In the previous example, the attributes "widgetType" and "containerClass" are similar
 to any other widget. What is particular about this widget is the association to a specific
-canvas via a named specified using "sourceCanvasName".</p>
+canvas via a named specified using "sourceCanvasName". Optionally a user can also define a  
+"labels" array of strings to include in the legend and what order they should appear in.</p>
 
 <p>To continue this example, the following excerpt could be used in the same module, where the
 legend widget is associated with a map canvas:
@@ -5215,8 +5216,8 @@ legend widget is associated with a map canvas:
 					"condition": "true"
 					,"label" :"Observation"
 					,"normal": {
-		                "strokeColor": "#FF0093",
-		                "fillOpacity": 0.2
+		                		"strokeColor": "#FF0093",
+		                		"fillOpacity": 0.2
 					}
 				}
 				,{
