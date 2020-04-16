@@ -842,7 +842,7 @@ log4j.appender.GCRC_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS
 <h3><a name="configuration_multimedia">Multimedia</a></h3>
 
 <p>Nunaliit uses external tools to handle multimedia files submitted to an atlas. For processing images, 
-the tool ImageMagik is used. For audio and video files, avconv (formerly ffmpeg) is invoked.</p>
+the tool ImageMagick is used. For audio and video files, avconv (formerly ffmpeg) is invoked.</p>
 
 <p>From platform to platform, these tools can be slightly different. For example, not all CODECs are 
 available on all platforms. Therefore, Nunaliit offers a means to change the commands that are used to 
@@ -859,6 +859,60 @@ ffmpegInfoCommand=ffprobe %1$s
 ffmpegConvertVideoCommand=ffmpeg -i %1$s -y -acodec libvo_aacenc -ab 48000 -ac 2 -vcodec libx264 -b 128000 -s 320x240 -threads 0 -f mp4 %2$s
 ffmpegConvertAudioCommand=ffmpeg -i %1$s -y -acodec libmp3lame -ab 48000 -ac 2 -threads 0 -f mp3 %2$s
 ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -vframes 1 -f image2 %2$s
+</pre>
+</p>
+
+<h4>Configuring Audio and Video Upload Requirements</a></h4>
+
+<p>The "multimedia.properties" has settings that allows an atlas builder to specifiy the required audio and video requirements when an upload occurs.  If these requirements aren't met, the media file will be converted using the in-built default, or the commands specified above.</p>
+
+<p>It is generally best to use the preconfigured defaults for multimedia file conversion.  These settings offered here can be used to support specific atlas limitations (e.g., bandwidth, file sizes, etc.)</p>
+
+<h5>Image Requirements</h5>
+<p>
+<pre>
+#
+# multimedia.conversion.image.threshold
+#
+# Values, separated by commas, used as threshold to initiate conversion of external image
+# files.
+# 0 : Acceptable image format (* for any)
+# 1 : Largest acceptable dimension, in pixels (* for any)
+#
+#multimedia.conversion.image.threshold=JPEG,500
+</pre>
+</p>
+
+<h5>Audio Requirements</h5>
+<p>
+<pre>
+#
+# multimedia.conversion.audio.threshold
+#
+# Values, separated by commas, used as threshold to initiate conversion of external audio
+# files.
+# 0 : Acceptable codec (* for any)
+# 1 : Maximum audio bitrate (* for any)
+#
+#multimedia.conversion.audio.threshold=mpeg,250000
+</pre>
+</p>
+
+<h5>Video Requirements</h5>
+<p>
+<pre>
+#
+# multimedia.conversion.video.threshold
+#
+# Values, separated by commas, used as threshold to initiate conversion of external video
+# files.
+# 0 : Acceptable video codec (* for any)
+# 1 : Maximum video bitrate (* for any)
+# 2 : Acceptable audio codec (* for any)
+# 3 : Maximum audio bitrate (* for any)
+# 4 : Largest acceptable dimension, in pixels (* for any)
+#
+#multimedia.conversion.video.threshold=h264,250000,mpeg4aac,250000,*
 </pre>
 </p>
 
