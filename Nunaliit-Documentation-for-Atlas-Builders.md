@@ -869,7 +869,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 <p>It is generally best to use the preconfigured defaults for multimedia file conversion.  These settings offered here can be used to support specific atlas limitations (e.g., bandwidth, file sizes, etc.)</p>
 
 <h5>Image Requirements</h5>
-<p>The default image requirements are that the image file is in JPG, GIF, or PNG format and has a maximum width or height of 500px or less. These settings can be changed with the following configuration item.</p>
+<p>The default image requirements are that the image file is in JPG, GIF, or PNG format and has a maximum width or height of 500px. These settings can be changed with the following configuration item.</p>
 <p>
 <pre>
 #
@@ -901,7 +901,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 </p>
 
 <h5>Video Requirements</h5>
-<p>The default video requirements are that the video file is in H264 format, the audio encoding is AAC, and the media has a bitrate of 250,0000 or less. These settings can be changed with the following configuration item.</p>
+<p>The default video requirements are that the video file is in H264 format, the audio encoding is AAC, has a maximum bitrate of 250,0000, and has a maximum width or height of 500px. These settings can be changed with the following configuration item.</p>
 <p>
 <pre>
 #
