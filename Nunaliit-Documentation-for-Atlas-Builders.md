@@ -882,7 +882,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # Each threshold is defined with these fields:
 # 0 : Acceptable image format (* for any)
 # 1 : Largest acceptable dimension, in pixels (* for any)
-# 2 : Maximum file size in megabytes (MB) (* for any)
+# 2 : Maximum file size in megabytes (MB), whole numbers only (* for any)
 #
 #multimedia.conversion.image.threshold=JPEG,500,*
 </pre>
@@ -902,7 +902,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # Each threshold is defined with these fields:
 # 0 : Acceptable codec (* for any)
 # 1 : Maximum audio bitrate (* for any)
-# 2 : Maximum file size in megabytes (MB) (* for any)
+# 2 : Maximum file size in megabytes (MB), whole numbers only (* for any)
 #
 #multimedia.conversion.audio.threshold=mpeg,250000,10
 </pre>
@@ -925,7 +925,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # 2 : Acceptable audio codec (* for any)
 # 3 : Maximum audio bitrate (* for any)
 # 4 : Largest acceptable dimension, in pixels (* for any)
-# 5 : Maximum file size in megabytes (MB) (* for any)
+# 5 : Maximum file size in megabytes (MB), whole numbers only (* for any)
 #
 #multimedia.conversion.video.threshold=h264,250000,aac,250000,*,1000
 </pre>
