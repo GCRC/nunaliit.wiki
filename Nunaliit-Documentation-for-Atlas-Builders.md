@@ -876,7 +876,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # multimedia.conversion.image.threshold
 #
 # Values, separated by commas, used as threshold to initiate conversion of external image
-# files. Multiple thresholds can be defined and separated by a pipe '|'. For example:
+# files. Multiple thresholds can be defined and separated by a pipe ('|'). For example:
 #    jpeg,500,*|png,500,*|gif,500,*
 #
 # Each threshold is defined with these fields:
@@ -896,7 +896,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # multimedia.conversion.audio.threshold
 #
 # Values, separated by commas, used as threshold to initiate conversion of external audio
-# files. Multiple thresholds can be defined and separated by a pipe '|'. For example:
+# files. Multiple thresholds can be defined and separated by a pipe ('|'). For example:
 #    mpeg,250000,10|mov,128000,10
 #
 # Each threshold is defined with these fields:
@@ -916,7 +916,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # multimedia.conversion.video.threshold
 #
 # Values, separated by commas, used as threshold to initiate conversion of external video
-# files.  Multiple thresholds can be defined and separated by a pipe '|'. For example:
+# files.  Multiple thresholds can be defined and separated by a pipe ('|'). For example:
 #    h264,250000,aac,250000,*,1000|mp4,250000,aac,250000,*,1000
 #
 # Each threshold is defined with these fields:
