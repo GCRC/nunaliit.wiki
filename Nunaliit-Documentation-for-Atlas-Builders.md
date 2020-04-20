@@ -866,7 +866,7 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 
 <p>The "multimedia.properties" has settings that allows an atlas builder to specifiy the required audio and video requirements when an upload occurs.  If these requirements aren't met, the media file will be converted using the in-built default, or the commands specified above.</p>
 
-<p>It is generally best to use the preconfigured defaults for multimedia file conversion.  These settings offered here can be used to support specific atlas limitations (e.g., bandwidth, file sizes, etc.)</p>
+<p>It is generally best to use the preconfigured defaults for multimedia file conversion.  These settings offered here can be used to support specific atlas limitations (e.g., bandwidth, file sizes, etc.).</p>
 
 <h5>Image Requirements</h5>
 <p>The default image requirements are that the image file is in JPG, GIF, or PNG format and has a maximum width or height of 500px. These settings can be changed with the following configuration item.</p>
@@ -876,11 +876,15 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # multimedia.conversion.image.threshold
 #
 # Values, separated by commas, used as threshold to initiate conversion of external image
-# files.
+# files. Multiple thresholds can be defined and separated by a pipe '|'. For example:
+#    jpeg,500,*|png,500,*|gif,500,*
+#
+# Each threshold is defined with these fields:
 # 0 : Acceptable image format (* for any)
 # 1 : Largest acceptable dimension, in pixels (* for any)
+# 2 : Maximum file size in megabytes (MB) (* for any)
 #
-#multimedia.conversion.image.threshold=JPEG,500
+#multimedia.conversion.image.threshold=JPEG,500,*
 </pre>
 </p>
 
@@ -892,11 +896,15 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # multimedia.conversion.audio.threshold
 #
 # Values, separated by commas, used as threshold to initiate conversion of external audio
-# files.
+# files. Multiple thresholds can be defined and separated by a pipe '|'. For example:
+#    mpeg,250000,10|mov,128000,10
+#
+# Each threshold is defined with these fields:
 # 0 : Acceptable codec (* for any)
 # 1 : Maximum audio bitrate (* for any)
+# 2 : Maximum file size in megabytes (MB) (* for any)
 #
-#multimedia.conversion.audio.threshold=mpeg,250000
+#multimedia.conversion.audio.threshold=mpeg,250000,10
 </pre>
 </p>
 
@@ -908,14 +916,18 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 # multimedia.conversion.video.threshold
 #
 # Values, separated by commas, used as threshold to initiate conversion of external video
-# files.
+# files.  Multiple thresholds can be defined and separated by a pipe '|'. For example:
+#    h264,250000,aac,250000,*,1000|mp4,250000,aac,250000,*,1000
+#
+# Each threshold is defined with these fields:
 # 0 : Acceptable video codec (* for any)
 # 1 : Maximum video bitrate (* for any)
 # 2 : Acceptable audio codec (* for any)
 # 3 : Maximum audio bitrate (* for any)
 # 4 : Largest acceptable dimension, in pixels (* for any)
+# 5 : Maximum file size in megabytes (MB) (* for any)
 #
-#multimedia.conversion.video.threshold=h264,250000,mpeg4aac,250000,*
+#multimedia.conversion.video.threshold=h264,250000,aac,250000,*,1000
 </pre>
 </p>
 
