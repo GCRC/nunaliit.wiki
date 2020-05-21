@@ -4749,7 +4749,6 @@ of the intersect model.</p>
 
 <p>A schema documents join model is configured in a module document under the "models" attribute. Here is an example of a configuration object:
 <pre>
-...
 {
 	"modelType": "schemaDocsJoin"
 	,"modelId": "joinedDocs"
@@ -4789,7 +4788,7 @@ schemaDocJoin model observes</li>
 <li><b>copyToJoinKey</b> : Required string that must specify the key in the copyToSchema document which will be used to match with the copyFromSchema document.</li>
 <li><b>copyFromSchema</b> : Required string that must be set to the name of the copyFromSchema.</li>
 <li><b>copyFromJoinKey</b> : Required string that must specify the key in the copyFromSchema document which will be used to match with the copyToSchema document.</li>
-<li><b>keysToCopy</b> : Optional array of strings which specify the keys which should be copied from the copyFromSchema to the copyToSchema.</li>
+<li><b>keysToCopy</b> : Optional array of strings which specify the keys which should be copied from the copyFromSchema to the copyToSchema. If this option is not used, the entire document's content will be copied.</li>
 </ul>
 </li>
 </ul>
