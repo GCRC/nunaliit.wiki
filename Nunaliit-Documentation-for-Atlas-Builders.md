@@ -4749,6 +4749,7 @@ of the intersect model.</p>
 
 <p>A schema documents join model is configured in a module document under the "models" attribute. Here is an example of a configuration object:
 <pre>
+...
 {
 	"modelType": "schemaDocsJoin"
 	,"modelId": "joinedDocs"
