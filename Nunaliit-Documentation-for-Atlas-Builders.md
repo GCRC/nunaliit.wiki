@@ -4745,7 +4745,7 @@ of the intersect model.</p>
 <!-- .................................................................. -->
 <h3><a name="atlas_model_schema_docs_join">Schema Documents Join Model</a></h3>
 
-<p>This is a utility model that simplifies the process of consolidating document content. The utility accepts documents from a model and copies copyFromSchema document content into a copyToSchema document, which is stored under a '_<schema-name>' key in the copyToSchema. This allows atlas builders to access related document content more easily.</p>
+<p>This is a utility model that simplifies the process of consolidating document content. The utility accepts documents from a model and copies copyFromSchema document content into a copyToSchema document, which is stored under a '_schema-name' key in the copyToSchema. This allows atlas builders to access related document content more easily.</p>
 
 <p>A schema documents join model is configured in a module document under the "models" attribute. Here is an example of a configuration object:
 <pre>
