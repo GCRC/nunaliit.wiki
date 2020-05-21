@@ -113,6 +113,7 @@
 <li><a href="#atlas_model_time_transform">Time Transform</a></li>
 <li><a href="#atlas_model_union">Union Model</a></li>
 <li><a href="#atlas_model_intersect">Intersect Model</a></li>
+<li><a href="#atlas_model_schema_docs_join">Schema Documents Join Model</a></li>
 <li><a href="#atlas_model_selectable_document_filter">Selectable Document Filters</a></li>
 <li><a href="#atlas_model_document_filter_by_creator">Document Filter By Creator</a></li>
 <li><a href="#atlas_model_layer_filter2">Layer Filter 2</a></li>
