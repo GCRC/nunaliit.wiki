@@ -4734,12 +4734,64 @@ is an example of a configuration object:
 <li><b>modelId</b> : Required string that must be set to an identifier that uniquely
 distinguishes this model from other ones</li>
 <li><b>sourceModelIds</b> : Required array of strings. Identifiers of the models that the 
-union model observes</li>
+intersect model observes</li>
 </ul>
 </p>
 
 <p>Only the documents reported by the all observed models are reported to the observers 
 of the intersect model.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_model_schema_docs_join">Schema Documents Join Model</a></h3>
+
+<p>This is a utility model that simplifies the process of consolidating document content. The utility accepts documents from a model and copies copyFromSchema document content into a copyToSchema document, which is stored under a '_<schema-name>' key in the copyToSchema. This allows atlas builders to access related document content more easily.</p>
+
+<p>A schema documents join model is configured in a module document under the "models" attribute. Here is an example of a configuration object:
+<pre>
+{
+	"modelType": "schemaDocsJoin"
+	,"modelId": "joinedDocs"
+	,"sourceModelId": "documentModel"
+	,"joins": [
+		{
+			"copyToSchema": "myatlas_account",
+			"copyToJoinKey": "myatlas_account.bank",
+			"copyFromSchema": "myatlas_bank",
+			"copyFromJoinKey": "_id",
+			"keysToCopy": [
+				"_id",
+				"myatlas_bank.name"
+			]
+		},
+		{
+			"copyToSchema": "myatlas_account",
+			"copyToJoinKey": "myatlas_account.person",
+			"copyFromSchema": myatlas_person",
+			"copyFromJoinKey": "_id" 
+		}
+	]
+}
+</pre>
+</p>
+
+<p>Here is an explanation of the configuration attributes:
+<ul>
+<li><b>modelType</b> : Required string that must be set to "schemaDocsJoin"</li>
+<li><b>modelId</b> : Required string that must be set to an identifier that uniquely
+distinguishes this model from other ones</li>
+<li><b>sourceModelId</b> : Required string identifying the model that the 
+schemaDocJoin model observes</li>
+<li><b>joins</b> : Required array of objects which describes the joins performed with the following attributes;
+<ul>
+<li><b>copyToSchema</b> : Required string that must be set to the name of the copyToSchema.</li>
+<li><b>copyToJoinKey</b> : Required string that must specify the key in the copyToSchema document which will be used to match with the copyFromSchema document.</li>
+<li><b>copyFromSchema</b> : Required string that must be set to the name of the copyFromSchema.</li>
+<li><b>copyFromJoinKey</b> : Required string that must specify the key in the copyFromSchema document which will be used to match with the copyToSchema document.</li>
+<li><b>keysToCopy</b> : Optional array of strings which specify the keys which should be copied from the copyFromSchema to the copyToSchema.</li>
+</ul>
+</li>
+</ul>
+</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_selectable_document_filter">Selectable Document Filters</a></h3>
