@@ -134,6 +134,8 @@
 <li><a href="#atlas_widget_polar_stereographic_projection_selector">Polar Stereographic Projection Selector Widget</a></li>
 <li><a href="#atlas_widget_time_line">Timeline</a></li>
 <li><a href="#atlas_widget_map_time_line_bridge">Timeline Associated with a Map</a></li>
+<li><a href="#atlas_widget_date_range">Date Range</a></li>
+<li><a href="#atlas_widget_map_date_range_bridge">Date Range Associated with a Map</a></li>
 <li><a href="#atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></li>
 <li><a href="#atlas_widget_layer_selection_widget">Layer Selection Widget</a></li>
 <li><a href="#atlas_widget_single_filter_selection_widget">Single Selection Filter Widget</a></li>
@@ -5577,6 +5579,121 @@ time transform model.</li>
 
 
 <!-- .................................................................. -->
+<h3><a name="atlas_widget_date_range">Date Range</a></h3>
+
+<p>A date range widget can be used independently or with one of two models: TimeFilter or TimeTransform. In fact, those two models analyze the incoming documents for date structures and adjust the range of time according to what is reported.</p>
+
+<p>Here is an example of a date range widget along with a TimeFilter model:
+<pre>
+{
+	...
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"couchDbDataSource"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+				]
+			}
+			,{
+				"modelType":"timeFilter"
+				,"modelId": "timeFilter"
+				,"sourceModelId": "documentModel"
+			}
+		]
+		,"widgets":[
+			{
+				"widgetType": "dateRange",
+				"containerId": "module_title_bar",
+				"sourceModelId": "timefilter"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_widget_map_date_range_bridge">Date Range Associated with a Map</a></h3>
+
+<p>The technology built to display a map, mapAndControl, is much older than some of the
+models and widgets. Therefore, to use a date range widget with maps, a bridge is required.</p>
+
+<p>Mainly, once a map is defined, a model to retrieve the same documents as the map is required.
+Then, a timeTransform model is needed along with a bridge between the timeTransform model and
+the map.</p>
+
+<p>Here is an example:
+<pre>
+{
+	...
+	"nunaliit_module":{
+		"models":[
+			{
+				"modelType":"couchDbDataSource"
+				,"modelId": "documentModel"
+				,"selectors": [
+					{
+						"type":"couchDbLayer"
+						,"options": {
+							"layerId": "public"
+						}
+						,"name": {
+							"nunaliit_type": "localized"
+							,"en": "Public"
+						}
+						,"visibility": true
+					}
+				]
+			}
+			,{
+				"modelType":"timeTransform"
+				,"modelId": "timeTransform"
+				,"sourceModelId": "documentModel"
+			}
+		]
+		,"widgets":[
+			{
+				"widgetType": "dateRange",
+				"containerId": "module_title_bar",
+				"sourceModelId": "timeTransform"
+			}
+			,{
+				"widgetType": "timeTransformToMapAndControlBridge"
+				,"sourceModelId": "timeTransform"
+			}
+		]
+		...
+	}
+	...
+}
+</pre>
+</p>
+
+<p>The configuration object for defining a timeTransformToMapAndControlBridge widget can contain 
+the following attributes:
+<ul>
+<li><b>widgetType</b> : Required string. Must be set to "timeTransformToMapAndControlBridge"</li>
+<li><b>sourceModelId</b> : Required string. Must be set to the identifier of the associated
+time transform model.</li>
+</ul>
+</p>
+
+
+<!-- .................................................................. -->
 <h3><a name="atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></h3>
 
 <p>The previous example shows how a timeline and a time tranform model can be used to
@@ -5696,6 +5813,7 @@ the following attributes:
 <li><b>sourceModelId</b> : Required string. Must be set to the identifier of the source model.</li>
 </ul>
 </p>
+
 
 
 <!-- .................................................................. -->
