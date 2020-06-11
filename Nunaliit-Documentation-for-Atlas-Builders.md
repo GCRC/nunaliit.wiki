@@ -4355,9 +4355,7 @@ distinguishes this model from other ones</li>
 is not set, then range is computed as the union of all intervals observed in documents presented from
 the source model.</p>
 
-<p>The interval used by a time filter can be controlled dynamically. One way to change the interval
-set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a>
-for more details.</p>
+<p>The interval used by a time filter can be controlled dynamically. There are multiple ways to change the interval set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a> or <a href="#atlas_widget_date_range">Date Range Widget</a> for more details.</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_no_time_filter">No-Time Filter</a></h3>
@@ -4647,9 +4645,7 @@ distinguishes this model from other ones</li>
 is not set, then range is computed as the union of all intervals observed in documents presented from
 the source model.</p>
 
-<p>The interval used by a time filter can be controlled dynamically. One way to change the interval
-set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a>
-for more details.</p>
+<p>The interval used by a time filter can be controlled dynamically. There are multiple ways to change the interval set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a> or <a href="#atlas_widget_date_range">Date Range Widget</a> for more details.</p>
 
 <p>All documents observed from the source model are made available to observers of the time transform.
 The work performed by the time transform is stored in a special attribute on the document, named 
