@@ -82,9 +82,9 @@ var foo = {
 
 Existing style guides and best practices from big names:
 
-AirBnB ES4 Style Guide
-Google JavaScript Style Guide
-JavaScript ES6 Style Guide
+* [AirBnB Style Guide](https://airbnb.io/javascript/)
+* [Google JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
+* [JavaScript Standard Style Guide](https://github.com/standard/standard)
 
 ### CSS
 1. When defining css style rules avoid defining them inline, instead try to break out the styling into an existing or new css document.
