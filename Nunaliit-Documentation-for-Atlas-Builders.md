@@ -119,6 +119,7 @@
 <li><a href="#atlas_model_layer_filter2">Layer Filter 2</a></li>
 <li><a href="#atlas_model_schema_filter">Schema Filter</a></li>
 <li><a href="#atlas_model_simultaneous_filters">Simultaneous Filters</a></li>
+<li><a href="#atlas_model_custom_filters">Custom Model Filters</a></li>
 </ul>
 </li>
 <li><a href="#atlas_widget">Module Widgets</a>
@@ -4422,6 +4423,19 @@ identifier.</li>
 Each document observed from the source model is scanned from all references If any of the references
 matches one of the configured document identifiers, the the document is allowed through the filter.
 All other observed documents are filtered out.</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_model_custom_filters">Custom Model Filter:</a></h3>
+
+<p>Nunaliit provides a large selection of model filters (as listed above), however its also possible to create your own custom model filter. This can be done by either extending an existing model filter class, or creating your own from scratch.</p>
+
+<p>There’s no single way to create a custom model filter since it’s design and functionality is only limited by the imagination of the developer. So instead, this section provides the general process that is commonly followed to create and use a custom model filter.</p>
+
+<b>General Steps:</b>
+1. Develop the custom filter class code. Often this is written in nunaliit_custom.js, but it doesn’t need to be stored in this file. Again there is no single way to create a custom filter class, but Nunaliit does provide a large selection of different filter classes in it’s codebase to draw inspiration from. I would recommend looking at the [n2.modelFilter.js](https://github.com/GCRC/nunaliit/blob/master/nunaliit2-js/src/main/js/nunaliit2/n2.modelFilter.js) module for numerous filter examples, since you may find a class which can be extended.
+2. You will also need to include a function (often stored in nunaliit_custom.js), to handle model create events. This function will be used to create a new custom filter object (based on class developed in step 1) when a dispatcher message includes a specific model type.
+3. Next, inside an atlas module document, the custom filter will need to be used. Since the filters are model driven you will need to define the model(s) in your models.json file. Inside your models.json file, one of the defined models should have a model types that matches the model type being handled by the function in step 2.
+4. (Optional) Lastly if the filter includes a widget, you will need to add it to your modules widgets.json file, and make sure the model id matches the model id specified in step 3.
 
 <!-- .................................................................. -->
 <h3><a name="atlas_model_single_document_filter">Single Document Filter</a></h3>
