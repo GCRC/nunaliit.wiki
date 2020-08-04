@@ -4766,7 +4766,7 @@ of the intersect model.</p>
 		{
 			"copyToSchema": "myatlas_account",
 			"copyToJoinKey": "myatlas_account.person",
-			"copyFromSchema": myatlas_person",
+			"copyFromSchema": "myatlas_person",
 			"copyFromJoinKey": "_id" 
 		}
 	]
