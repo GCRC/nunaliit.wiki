@@ -185,6 +185,7 @@
 <li><a href="#atlas_custom_service">Custom Service</a></li>
 <li><a href="#atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></li>
 <li><a href="#atlas_custom_displayFormatTiled">Tiled Display Format</a></li>
+<li><a href="#atlas_custom_sliding_display">Sliding Display</a></li>
 <li><a href="#atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></li>
 <li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
 <li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
@@ -7696,6 +7697,33 @@ filter can be created. A filter is used to minimize the number of tiles displaye
 to quickly narrow the number of displayed document to the relevant ones. A filter operates on the
 information structures returned by the document info function.</li>
 </ol>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_sliding_display">Sliding Display</a></h3>
+
+<p>When Nunaliit displays an atlas page and a document is selected, a display pane is used to
+given information about this document. By default, Nunaliit displays selected documents and its related
+documents on a static panel on the right.</p>
+
+<p>Alternatively, a module can allow the side panel to function as a sliding panel, which can free up 
+screen real estate, when a document is not selected or being edited.</p>
+
+<p>To enable the sliding side panel add the "sliding" key to the module display.json, and set it the 
+option to true:
+<pre>
+{
+	...
+	"nunaliit_module":{
+		...
+		"display":{
+			"sliding": true
+		}
+		...
+	}
+	...
+}
+</pre>
 </p>
 
 <!-- .................................................................. -->
