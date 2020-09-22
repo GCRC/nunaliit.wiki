@@ -1,6 +1,8 @@
 Welcome to the Nunaliit wiki!
 
-To get started using Nunaliit, please consult the [[Nunaliit Documentation for Atlas Builders]]. (For developers, the [[Nunaliit Documentation for Developers]] provides more detailed information on building and contributing code.)
+If you're seeking a step-by-step tutorial on running your own Nunaliit atlas, please consult the [Nunaliit Tutorial Wiki](https://github.com/boikle/nunaliit_tutorial/wiki).
+
+For a more comprehensive reference manual on building atlases with Nunaliit, please consult the [[Nunaliit Documentation for Atlas Builders]].
 
 If you have a question, please [open a new issue](https://github.com/GCRC/nunaliit/issues/new) in GitHub. We will label the issue as a question, and close them when we think they have been answered.
 
@@ -10,4 +12,4 @@ If you have a question, please [open a new issue](https://github.com/GCRC/nunali
 
 If you want to discuss Nunaliit with our community of developers and users, you may register to participate in our [Nunaliit chat channel](https://rocketchat.gcrc.carleton.ca/channel/nunaliit).
 
-If you're seeking a step-by-step tutorial on running your own Nunaliit atlas, please consult the frequently updated [Nunaliit Tutorial Wiki](https://github.com/boikle/nunaliit_tutorial/wiki).
+If you are interested in helping to enhance Nunaliit or fix bugs, the [[Nunaliit Documentation for Developers]] provides more detailed information on building and contributing code.
