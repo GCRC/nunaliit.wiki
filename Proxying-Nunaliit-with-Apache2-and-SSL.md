@@ -8,6 +8,10 @@
 
     sudo a2enmod proxy proxy_http reqtimeout rewrite ssl vhost_alias headers
 
+#### Stop apache in preparation for installing an SSL key and reconfiguring
+
+    sudo systemctl stop apache2
+
 
 #### Create SSL key & certificate
 
@@ -28,7 +32,7 @@ Set up certbot to stop and start apache when renewing certs. It needs to use apa
     echo -e '#!/bin/bash\n\nsystemctl start apache2' > /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
     chmod a+x /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
 
-Then:
+Then, make sure apache2 was stopped (see above) and run:
 
     sudo certbot certonly --standalone -d example.com
 
@@ -67,9 +71,9 @@ Create a virtual host definition file in `/etc/apache2/sites-available` (make su
 
     sudo mkdir /home/nunaliit/apache_logs
 
-#### Restart Apache2
+#### Start Apache2 again with the SSL key and configurations in place
 
-    sudo systemctl restart apache2
+    sudo systemctl start apache2
 
 #### Optional Note:
 In order to put a site behind Apache basic authentication, you will need to do a couple additional things.
