@@ -9741,7 +9741,7 @@ This means that idAttribute does not need to be provided. This also sets the unr
        },
        "type": "json",
        "operations": [
-           "copyAllAndFixNames(demo_doc)",
+           "copyAllAndFixNames(demo_doc)"
        ],
        "options": {
            "idAttribute": "id"
@@ -9870,7 +9870,7 @@ This means that idAttribute does not need to be provided. This also sets the unr
        },
        "type": "csv",
        "operations": [
-           "copyAllAndFixNames(demo_doc)",
+           "copyAllAndFixNames(demo_doc)"
        ],
        "options": {
            "idAttribute": "id"
