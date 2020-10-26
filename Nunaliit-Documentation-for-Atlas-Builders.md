@@ -847,7 +847,7 @@ log4j.appender.GCRC_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS
 <h3><a name="configuration_multimedia">Multimedia</a></h3>
 
 <p>Nunaliit uses external tools to handle multimedia files submitted to an atlas. For processing images, 
-the tool ImageMagick is used. For audio and video files, avconv (formerly ffmpeg) is invoked.</p>
+the tool ImageMagick is used. For audio and video files, ffmpeg is invoked.</p>
 
 <p>From platform to platform, these tools can be slightly different. For example, not all CODECs are 
 available on all platforms. Therefore, Nunaliit offers a means to change the commands that are used to 
@@ -855,28 +855,27 @@ invoke external tools for processing multimedia uploads. A file named ".../confi
 contains a number of commented out entries which relate to the way Nunaliit calls external tools. 
 This file can be modified to change the behaviour of those calls.</p>
 
-<p>For example, some platforms are still using "ffmpeg" and have not yet migrated to "avconv". Since Nunaliit
-uses "avconv" by default, failures can be encountered when uploading a video. To fix this situation, the 
-following lines can be added to the "multimedia.properties" file:
+<p>For example, some platforms used "avconv" in place of "ffmpeg". Since Nunaliit
+uses "ffmpeg" by default, failures can be encountered when uploading a video. To fix this situation, avconv equivalents can be substituted in the "multimedia.properties" file. This might look similar to:
 <pre>
-ffmpegVersionCommand=ffmpeg -version
-ffmpegInfoCommand=ffprobe %1$s
-ffmpegConvertVideoCommand=ffmpeg -i %1$s -y -acodec libvo_aacenc -ab 48000 -ac 2 -vcodec libx264 -b 128000 -s 320x240 -threads 0 -f mp4 %2$s
-ffmpegConvertAudioCommand=ffmpeg -i %1$s -y -acodec libmp3lame -ab 48000 -ac 2 -threads 0 -f mp3 %2$s
-ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -vframes 1 -f image2 %2$s
+ffmpegVersionCommand=avconv -version
+ffmpegInfoCommand=avprobe %1$s
+ffmpegConvertVideoCommand=avconv -i %1$s -y -acodec aac -ab 48000 -ac 2 -vcodec libx264 -b:v 128000 -r 24 -vf scale=320:-2 -threads 0 -f mp4 %2$s
+ffmpegConvertAudioCommand=avconv -i %1$s -y -acodec libmp3lame -ab 48000 -ac 2 -threads 0 -f mp3 %2$s
+ffmpegCreateThumbnailCommand=avconv -y -ss %5$s -i %1$s -s %3$dx%4$d -r 1 -vframes 1 -f image2 %2$s
 </pre>
 </p>
 
-<h4>Configuring Audio and Video Upload Requirements</a></h4>
+<h4>Configuring Audio and Video Upload Thresholds</a></h4>
 
-<p>The "multimedia.properties" has settings that allows an atlas builder to specifiy one or more sets of valid image, audio, and video requirements when an upload occurs.  If at least one of these requirement sets was met, then no conversion is required.  If none of the requirements are met, the media file will be converted using the in-built default, or the commands specified above.</p>
+<p>The "multimedia.properties" file has settings that allows an atlas builder to specifiy one or more sets of valid image, audio, and video threshholds to be evaluated when an upload occurs.  If at least one of these threshold sets is met, then no conversion is performed.  If none of the thresholds are met, the media file will be converted using Nunaliit's default settings or the overriding settings in multimedia.properties.</p>
 
 <p>It is generally best to use the preconfigured defaults for multimedia file conversion.  These settings offered here can be used to support specific atlas limitations (e.g., bandwidth, file sizes, etc.).</p>
 
-<p>Media type-specific thresholds (requirements) are explained below. All media type threshold settings offer the ability to specify more than one requirement. These requirements are evaluated as "OR" conditions, meaning that only one requirement must be met in order to not need conversion. The '|' is an "OR" conditional. However, all settings in a single threshold must be met for the requirement to pass. For example, an image threshold of "jpg,500,*" requires that image file be of JPG type, 500px maximum dimension, and any file size.</p>  
+<p>Media type-specific thresholds are explained below. All media type threshold settings offer the ability to specify more than one threshold. Only one must be met in order to pass and not undergo conversion. The '|' is an "OR" conditional. However, all tests in a single threshold must be met for the requirement to pass. For example, an image threshold of "jpeg,500,*" requires that image file be of JPEG type **and** 500px maximum dimension **and** any file size.</p>
 
-<h5>Image Requirements</h5>
-<p>The default image requirements are that the image file is in JPG, GIF, or PNG format and has a maximum width or height of 500px. These settings can be changed with the following configuration item.</p>
+<h5>Image Thresholds</h5>
+<p>The default image thresholds require that the image file is in JPEG, GIF, or PNG format and has a maximum width or height of 500px to avoid conversion. These settings can be changed with the following configuration item.</p>
 <p>
 <pre>
 #
@@ -895,8 +894,8 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 </pre>
 </p>
 
-<h5>Audio Requirements</h5>
-<p>The default audio requirements are that the audio file is in AAC format and has a bitrate of 250,0000 or less. These settings can be changed with the following configuration item.</p>
+<h5>Audio Thresholds</h5>
+<p>The default audio thresholds require that the audio file is in AAC format and has a bitrate of 250,0000 or less to avoid conversion. These settings can be changed with the following configuration item.</p>
 <p>
 <pre>
 #
@@ -915,8 +914,8 @@ ffmpegCreateThumbnailCommand=ffmpeg -y -ss 00:00:05 -i %1$s -s %3$dx%4$d -r 1 -v
 </pre>
 </p>
 
-<h5>Video Requirements</h5>
-<p>The default video requirements are that the video file is in H264 format, the audio encoding is AAC, has a maximum bitrate of 250,0000, and has a maximum width or height of 500px. These settings can be changed with the following configuration item.</p>
+<h5>Video Thresholds</h5>
+<p>The default video thresholds require that the video file is in H264 format, the audio encoding is AAC, both tracks have a maximum average bitrate of 250,0000, and has a maximum file size of 1GB to avoid conversion. These settings can be changed with the following configuration item.</p>
 <p>
 <pre>
 #
