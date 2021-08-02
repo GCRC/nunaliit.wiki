@@ -27,7 +27,7 @@ As root:
 apt update
 apt install apt-transport-https curl gnupg
 curl https://couchdb.apache.org/repo/keys.asc | /usr/bin/gpg --dearmor | /usr/bin/tee /usr/share/keyrings/couchdb-archive-keyring.gpg >/dev/null 2>&1
-echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ xenial main" | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ bionic main" | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
 apt update
 apt install -y couchdb=2.3.1~bionic
 ```
