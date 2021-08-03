@@ -46,7 +46,7 @@ After install, we suggest editing `/opt/couchdb/etc/local.ini` to set `max_http_
 
 Afterwards, restart CouchDB:
 
-`systemctl restart couchdb`
+`service couchdb restart`
 
 #### Installing ImageMagick on Ubuntu 18.04</a></h3>
 
