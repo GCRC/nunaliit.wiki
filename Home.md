@@ -1,6 +1,6 @@
 Welcome to the Nunaliit wiki!
 
-If you're seeking a step-by-step tutorial on running your own Nunaliit atlas, please consult the [Nunaliit Tutorial Wiki](https://github.com/boikle/nunaliit_tutorial/wiki).
+If you're seeking a step-by-step tutorial on running your own Nunaliit atlas, please consult the [Nunaliit Tutorial Wiki](https://github.com/GCRC/nunaliit_tutorial/wiki).
 
 For a more comprehensive reference manual on building atlases with Nunaliit, please consult the [[Nunaliit Documentation for Atlas Builders]].
 
