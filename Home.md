@@ -10,6 +10,6 @@ If you have a question, please [open a new issue](https://github.com/GCRC/nunali
 
 [Open Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=open)
 
-If you want to discuss Nunaliit with our community of developers and users, you may register to participate in our [Nunaliit chat channel](https://rocketchat.gcrc.carleton.ca/channel/nunaliit).
+If you want to discuss Nunaliit with our community of developers and users, you may register with a free [matrix](https://matrix.org) homeserver to participate in our [Nunaliit chat channel](https://matrix.to/#/#NunaliitAtlasBuilders:gcrc.carleton.ca).
 
 If you are interested in helping to enhance Nunaliit or fix bugs, the [[Nunaliit Documentation for Developers]] provides more detailed information on building and contributing code.
