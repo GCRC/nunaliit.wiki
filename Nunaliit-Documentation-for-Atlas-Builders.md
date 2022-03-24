@@ -2079,22 +2079,21 @@ Hint: Similar to wms service, the information and options list above, can be obt
 An exmaple wmts background definition would be:
 <pre>
 {
-			"name" : "GCRC"
-			,"type" : "wmts"
-			,"options":{
-				"name": "GCRC",
-				"layer": "s2cloudless",
-				"requestEncoding": "REST",
-				"url": "http://localhost:8080/geowebcache/service/wmts/rest/s2cloudless-2018_3857/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/jpeg"
-				,"style": "raster",
-				"matrixSet": "EPSG:900913",
-				"numZoomLevels" : 31,
-				"srsName" :"EPSG:900913",
-				"opacity": 1.0,
-				"layername": "s2cloudless",
-				"isBaseLayer": true
-				}
-
+	"name" : "GCRC"
+	,"type" : "wmts"
+	,"options" : {
+		"name": "GCRC"
+		,"layer": "s2cloudless"
+		,"requestEncoding": "REST"
+		,"url": "http://localhost:8080/geowebcache/service/wmts/rest/s2cloudless-2018_3857/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/jpeg"
+		,"style": "raster"
+		,"matrixSet": "EPSG:900913"
+		,"numZoomLevels" : 31
+		,"srsName" :"EPSG:900913"
+		,"opacity": 1.0
+		,"layername": "s2cloudless"
+		,"isBaseLayer": true
+	}
 }
 </pre>
 </p>
