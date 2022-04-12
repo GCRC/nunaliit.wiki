@@ -266,6 +266,7 @@
 </ul>
 </li>
 </ul>
+<li><a href="#atlas_tools_bulk_media_upload">Bulk Media Upload</a></li>
 </li>
 <li><a href="#importing_data">Importing Data</a>
 <ul>
@@ -9595,13 +9596,13 @@ unexpected behavior displayed by Nunaliit. </p>
 it greatly reduce performance.</p>
 
 <!-- .................................................................. -->
-<h3><a name="atlas_tools_bulk_upload">Bulk Media Upload</a></h3>
+<h3><a name="atlas_tools_bulk_media_upload">Bulk Media Upload</a></h3>
 <p>This tool is for uploading lots of media files in bulk. The tool starts with selecting a
 schema to use for the uploaded media. After selecting the schema the fields of the schema are displayed.
 Values put into the fields will be applied to every media file uploaded. Last select the media to upload
 using the file chooser 'Choose Files' and then click the upload button. The files will all have an 
 import_profile created with the id bulk_media_upload_<date time string>. As the files are uploaded
-a status table is displayed to show the progress.
+a status table is displayed to show the progress.</p>
 
 <!-- ****************************************************************************** -->
 <h2><a name="importing_data">Importing Data</a></h2>
