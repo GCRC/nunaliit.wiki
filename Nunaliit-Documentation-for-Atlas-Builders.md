@@ -265,8 +265,8 @@
 <li><a href="#atlas_tools_debug_logging">Event Logging</a></li>
 </ul>
 </li>
-</ul>
 <li><a href="#atlas_tools_bulk_media_upload">Bulk Media Upload</a></li>
+</ul>
 </li>
 <li><a href="#importing_data">Importing Data</a>
 <ul>
