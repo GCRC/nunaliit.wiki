@@ -186,6 +186,7 @@
 <li><a href="#atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></li>
 <li><a href="#atlas_custom_displayFormatTiled">Tiled Display Format</a></li>
 <li><a href="#atlas_custom_sliding_display">Sliding Display</a></li>
+<li><a href="#atlas_custom_tag_assignment_display">Tag Assignment Display</a></li>
 <li><a href="#atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></li>
 <li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
 <li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
@@ -6739,6 +6740,7 @@ A table canvas is specified in a module document by using the canvas type "table
 <li><b>elementGeneratorType</b>: This is a required string providing the name of the ElementGenerator which prepares the model documents for the grid canvas. This is the name of the ElementGenerator, whose behaviour will be defined by the following elementGeneratorOptions</li>
 
 <li><b>elementGeneratorOptions</b>: Optional property containing possible options for the ElementGenerator.</li>
+<li><b>multiSelect</b>: Optional property, false by default. If true then multiple documents can be selected by clicking on them.</li>
 </ul>
 </p>
 
@@ -7725,6 +7727,25 @@ option to true:
 	...
 }
 </pre>
+</p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_tag_assignment_display">Tag Assignment Display</a></h3>
+<p>The tag assignment display is used to assign tags to multiple selected documents. It should be used
+with the grid display with multi select. Here is an example config:
+```
+{
+	...
+	"nunaliit_module":{
+		...
+		"display":{
+			"type": "tagAssignment"
+		}
+		...
+	}
+	...
+}
+```
 </p>
 
 <!-- .................................................................. -->
