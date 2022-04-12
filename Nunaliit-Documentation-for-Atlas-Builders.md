@@ -9589,11 +9589,19 @@ reduce performance.</p>
 
 <p>When this parameter is enabled, Nunaliit prints to the console an entry for each dispatching
 event that is sent. This is useful if one is attempting to track the reason behind an
-unexpected behaviour displayed by Nunaliit. </p>
+unexpected behavior displayed by Nunaliit. </p>
 
 <p>This is a debugging tool and one should not turn on this parameter if it is not warranted since
 it greatly reduce performance.</p>
 
+<!-- .................................................................. -->
+<h3><a name="atlas_tools_bulk_upload">Bulk Media Upload</a></h3>
+<p>This tool is for uploading lots of media files in bulk. The tool starts with selecting a
+schema to use for the uploaded media. After selecting the schema the fields of the schema are displayed.
+Values put into the fields will be applied to every media file uploaded. Last select the media to upload
+using the file chooser 'Choose Files' and then click the upload button. The files will all have an 
+import_profile created with the id bulk_media_upload_<date time string>. As the files are uploaded
+a status table is displayed to show the progress.
 
 <!-- ****************************************************************************** -->
 <h2><a name="importing_data">Importing Data</a></h2>
