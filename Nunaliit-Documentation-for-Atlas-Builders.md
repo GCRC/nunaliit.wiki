@@ -3041,6 +3041,7 @@ is stored in documents associated with the schema. It is compulsory for all type
 <li>date</li>
 <li>reference</li>
 <li>array</li>
+<li>tag</li>
 <li>selection</li>
 <li>checkbox</li>
 <li>checkbox_group</li>
