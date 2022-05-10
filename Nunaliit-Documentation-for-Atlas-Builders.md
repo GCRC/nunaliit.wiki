@@ -5395,6 +5395,45 @@ legend widget is associated with a map canvas:
 the one specified in the legend widget definition. Also, the two styles in use are given labels
 (Observation and Cluster). Styles without a label are not shown in the legend.</p>
 
+<h4>Filterable Legend Widget</h4>
+The filterable legend widget allows for model filtering control within a legend for a map canvas.
+
+Note that the logic of the filterable legend widget is contained mostly in the upstream filter model (sourceModelId) where it will decide what documents to allow through and what labels show up.
+
+A sample configuration follows:  
+<pre>
+{
+	"widgetType": "filterableLegendWidgetWithGraphic",
+	"name": "My Filterable Legend Widget",
+	"containerId": "htmlElementId",
+	"sourceModelId": "myFilteringModel",
+	"sourceCanvasName": "My Map",
+	"allLabel": "All Selections",
+	"graphicType": "none"
+}
+</pre>
+
+<ul>
+<li><b>widgetType</b>: A string. It must be "filterableLegendWidgetWithGraphic" for the default behaviour.</li>
+<li><b>name</b>: A string.</li>
+<li><b>containerId</b>: A string. The "id" of an HTML element on the page that this element should start rendering in reference to.</li>
+<li><b>sourceModelId</b>: A string. The "modelId" of the model that is providing documents to the filterable legend widget. This model should be a filter model. This will also be the source of documents for the state of the graphic to draw from, if the widget is specified to have a graphic.</li>
+<li><b>sourceCanvasName</b>: A string. This is the name of the corresponding canvas that this widget will be drawn on.</li>
+<li><b>allLabel</b>: A string. The name of the label that toggles all entries in the legend widget on or off.</li>
+<li><b>graphicType</b>: A string.</li>
+<ul>
+		<li>
+			"none", for no graphic to appear beside the legend
+		</li>
+		<li>
+			"custom", where the user must override/extend the existing widget and define behaviour for drawing the graphic themselves. The function <i>drawCustom</i> must be implemented.
+		</li>
+</ul>
+</ul>
+
+If graphicType is not "none", then <i>prepareGraphicData</i> must be implemented.  
+  
+Advanced: The filterable legend widget contains a property <i>this.preloadCallback</i>, which is available to receive a function reference to load in data before loading in other data/graphics.
 
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_navigation">Navigation Widget</a></h3>
