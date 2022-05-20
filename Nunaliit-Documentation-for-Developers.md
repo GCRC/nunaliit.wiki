@@ -179,7 +179,7 @@
 <li><a href="#server_upload">Uploaded Files</a>
 <ul>
 <li><a href="#server_upload_documentStructure">Document Structure</a></li>
-<li><a href="#server_upload_uploadPorcess">Upload Process</a></li>
+<li><a href="#server_upload_uploadProcess">Upload Process</a></li>
 </ul>
 </li>
 </ul>
@@ -3193,7 +3193,7 @@ ends up attached to the document once the upload process is completed:
 </p>
 
 <!-- ------------------------------------------------------------------ -->
-<h4><a name="server_upload_uploadPorcess">Upload Process</a></h4>
+<h4><a name="server_upload_uploadProcess">Upload Process</a></h4>
 
 <p>The process of uploading a file and attaching it to a document is as follows:
 <ol>
