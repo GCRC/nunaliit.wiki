@@ -129,7 +129,7 @@
 <li><a href="#atlas_widget_duplicate">Duplicate Document Widget</a></li>
 <li><a href="#atlas_widget_document_selector">Document Selector</a></li>
 <li><a href="#atlas_widget_couchdb_selector">CouchDb Selector</a></li>
-<li><a href="atlas_widget_exporting">Exporting Widgets</a></li>
+<li><a href="#atlas_widget_exporting">Exporting Widgets</a></li>
 <li><a href="#atlas_widget_legend">Legend Widget</a></li>
 <li><a href="#atlas_widget_navigation">Navigation Widget</a></li>
 <li><a href="#atlas_widget_wait">Wait Widget</a></li>
