@@ -5306,6 +5306,52 @@ a CouchDbDataSource model.</li>
 </ul>
 </p>
 
+<!-- ... -->
+<h3>Exporting Widgets</h3>
+
+<h4>Export Widget</h4>
+
+<p>This widget accepts a source model and will bring up the Export By Script dialog found in the Tools section.</p>
+
+<pre>
+{
+	"widgetType": "exportWidget",
+	"containerId": "myContainerWhereTheWidgetShouldGo",
+	"sourceModelId": "mySourceModelId",
+	"label": "Export"
+}
+</pre>
+
+<ul>
+	<li><b>widgetType</b>: A string. It must be "exportWidget" for the default behaviour.</li>
+	<li><b>containerId</b>: A string. The "id" of an HTML element on the page that this element should render within.</li>
+	<li><b>sourceModelId</b>: A string. The model ID of the model that contains state.</li>
+	<li><b>label</b>: Optional, a string. The text that should be shown on the created widget element. Defaults to "Export" if not provided.</li>
+</ul>
+
+<h4>Model Export Widget</h4>
+
+<p>This widget accepts a source model and will provide the state of the model for download as JSON. This will immediately start a download when clicked.</p>
+
+<pre>
+{
+	"widgetType": "modelExportWidget",
+	"containerId": "myContainerWhereTheWidgetShouldGo",
+	"sourceModelId": "mySourceModelId",
+	"label": "Download Model State"
+}
+</pre>
+
+<ul>
+	<li><b>widgetType</b>: A string. It must be "modelExportWidget" for the default behaviour.</li>
+	<li><b>containerId</b>: A string. The "id" of an HTML element on the page that this element should render within.</li>
+	<li><b>sourceModelId</b>: A string. The model ID of the model that contains state.</li>
+	<li><b>label</b>: Optional, a string. The text that should be shown on the created widget element. Defaults to "Export <sourceModelId> Data" if not provided.</li>
+</ul>
+
+<p>If this widget is extended, it will also require "dispatchService" and "moduleDisplay" (from nunaliit_custom). If this widget is extended, note that there are pre and post download functions, plus a <b>shapeState</b> function that can be implemented.</p>
+
+
 <!-- .................................................................. -->
 <h3><a name="atlas_widget_legend">Legend Widget</a></h3>
 
