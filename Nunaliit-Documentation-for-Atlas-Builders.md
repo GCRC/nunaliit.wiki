@@ -7255,7 +7255,7 @@ layer identifier to a newly created document.</p>
 <pre>
 	{
 		"utilityType": "assignLayerOnDocumentCreation"
-		,"layerId": ["test", "test2", "test3]
+		,"layerId": ["test", "test2", "test3"]
 		,"onlyWithGeometries": false
 	}
 </pre>
