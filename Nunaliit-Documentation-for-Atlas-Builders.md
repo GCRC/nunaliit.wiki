@@ -7252,13 +7252,20 @@ layer identifier to a newly created document.</p>
 		,"onlyWithGeometries": false
 	}
 </pre>
+<pre>
+	{
+		"utilityType": "assignLayerOnDocumentCreation"
+		,"layerId": ["test", "test2", "test3]
+		,"onlyWithGeometries": false
+	}
+</pre>
 </p>
 
 <p>The attributes of the configuration have the following meaning:
 <ul>
 <li><b>utilityType</b> : This is a required string attribute and must be set to "assignLayerOnDocumentCreation".</li>
 
-<li><b>layerId</b> : This is a required string attribute. It must be set to the identifier of the layer that should be added to a document upon creation.</li>
+<li><b>layerId</b> : This is a required string or array of strings attribute. It must be set to the identifier of the layer that should be added to a document upon creation.</li>
 
 <li><b>onlyWithGeometries</b> : This is an optional boolean attribute. If set, the layer identifier is set on the new document only if
 a geometry is associated with the document.</li>
