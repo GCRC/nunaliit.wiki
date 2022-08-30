@@ -1,0 +1,1 @@
+placeholder for OpenLayers 6 canvas documentation.
