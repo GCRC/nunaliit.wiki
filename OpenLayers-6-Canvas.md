@@ -107,11 +107,10 @@ Fetch features to display from a model (https://github.com/GCRC/nunaliit/wiki/Nu
 * `"sourceModelId": <string>`: The model ID to get features from.
 
 #### wms
-
+Same options as for WMS background, see: https://github.com/GCRC/nunaliit/wiki/OpenLayers-6-Canvas#wms
 
 ### styles
 See the conditional map styling documentation  at https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#conditional-map-styling
-
 
 ### Optional configuration
 Configuration that can be provided but has defaults.
