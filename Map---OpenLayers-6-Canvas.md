@@ -1,5 +1,5 @@
-# OpenLayers Canvas Documentation
-The OpenLayers (`map`) canvas is based on the new OpenLayers library. This provides a lot of functionality not available in the old OpenLayers 2 map configuration. This new canvas is still in active development but is in use in production atlases.
+# Map Canvas Documentation
+The map canvas is based on the OpenLayers 6 library. This provides a lot of functionality not available in the old OpenLayers 2 map configuration. This new canvas is still in active development but is in use in production atlases.
 
 ## Required configuration
 ### canvasType
