@@ -64,6 +64,7 @@ Provide options with keys:
 * `"VERSION": "<version>"`: (optional) WMS version parameter.
 * `"BBOX": "<bbox>"`: (optional) WMS bbox parameter.
 * `"CRS": "<crs>"`: (optional) WMS CRS (coordinate reference system) parameter.
+* `"bgcolor": "<bgcolor>": (optional) Background color parameter.
 
 #### wmst
 Provide options with keys:
@@ -77,6 +78,35 @@ Provide options with keys:
 * `"layername": "<layername>"`: (optional) Sets the layername associated with the layer.
 * `"opacity": "<opacity>"`: (optional) Sets the opacity associated with the layer.
 * `"isBaseLayer": "<boolean>"`: (optional) `true` or `false`.
+
+### Overlays
+Overlays to show on the map. Each entry in the overlay array has configuration for that overlay.
+```
+    "overlays": [
+    {
+      "name": "2070's - RCP8.5 (in.)",
+      "type": "wms",
+      "visibility": false,
+      "swipe": "right",
+      "options": {}    
+     ]
+```
+name : String that specifies the name of the layer
+type : String that specifies the type of overlay. Possible values are: "couchdb", "model" and "wms".
+options : Object defining parameters. Based on the type of overlay.
+clustering : (optional) `true` or `false
+swipe: (optional) `left` or `right`. Defaults to showing on both sides. Requires that `layerSwipe` is `true`.
+visibility: (optional) if `true` the layer is visible by default, if `false` it is hidden by default.
+
+#### couchdb
+
+#### model
+
+#### wms
+
+### styles
+See the conditional map styling documentation  at https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#conditional-map-styling
+
 
 ### Optional configuration
 Configuration that can be provided but has defaults.
