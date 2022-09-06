@@ -58,12 +58,12 @@ Provide options with keys:
 * `"layers": "<layer>"`: WMS layer
 * `"srs": "<srs>"`: Source reference system projection (e.x. "EPSG:3338")
 * `"styles": "<styles>"`: (optional) WMS styles
-* `"wmsLegend": "<boolean>": (optional) defaults to false. If true a legend will be fetched and displayed in the legend widget.
-* `"WIDTH": "<width>": (optional) WMS width parameter.
-* `"HEIGHT": "<height>": (optional) WMS height parameter.
-* `"VERSION": "<version>": (optional) WMS version parameter.
-* `"BBOX": "<bbox>": (optional) WMS bbox parameter.
-* `"CRS": "<crs>": (optional) WMS CRS (coordinate reference system) parameter.
+* `"wmsLegend": "<boolean>"`: (optional) defaults to false. If true a legend will be fetched and displayed in the legend widget.
+* `"WIDTH": "<width>"`: (optional) WMS width parameter.
+* `"HEIGHT": "<height>"`: (optional) WMS height parameter.
+* `"VERSION": "<version>"`: (optional) WMS version parameter.
+* `"BBOX": "<bbox>"`: (optional) WMS bbox parameter.
+* `"CRS": "<crs>"`: (optional) WMS CRS (coordinate reference system) parameter.
 
 #### wmst
 
