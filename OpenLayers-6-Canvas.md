@@ -66,6 +66,17 @@ Provide options with keys:
 * `"CRS": "<crs>"`: (optional) WMS CRS (coordinate reference system) parameter.
 
 #### wmst
+Provide options with keys:
+* `"url": "<url>"`: The URL of the WMTS server
+* `"layer": "<layer>"`: A string containing the layer name, to be assembled by the WMTS server.
+* `"style": "<style>"`: A string containing the style name, to apply style to each named layer.
+* `"requestEncoding": "<requestEncoding>"`: Sets the encoding (REST|KVP) of the tile requests.
+* `"numZoomLevels": "<numZoomLevels>"`: Sets the number of zoom levels associated with the service.
+* `"matrixSet": "<matrixSet>"`: Sets the matrixSet/projection name associated with the layer.
+* `"srsName": "<srsName>"`: (optional) Sets the projection associated with the layer.
+* `"layername": "<layername>"`: (optional) Sets the layername associated with the layer.
+* `"opacity": "<opacity>"`: (optional) Sets the opacity associated with the layer.
+* `"isBaseLayer": "<boolean>"`: (optional) `true` or `false`.
 
 ### Optional configuration
 Configuration that can be provided but has defaults.
