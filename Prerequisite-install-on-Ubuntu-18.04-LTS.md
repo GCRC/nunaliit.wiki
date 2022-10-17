@@ -9,13 +9,13 @@ And consider rebooting if core libraries or kernel updates were part of the upda
 
     sudo reboot
 
-#### Installing Headless Java JRE on Ubuntu 18.04
+### Installing Headless Java JRE on Ubuntu 18.04
 
     sudo apt install -y openjdk-8-jre-headless
 
 **Note**: If you have any other openjdk versions, including newer versions, uninstall them to avoid problems. If you are planning to develop the nunaliit framework itself, see the [[Nunaliit Documentation for Developers]] for some important info about installing the `openjdk-8-jdk-headless` instead of `openjdk-8-jre-headless`.
 
-#### Installing latest Couch DB from Apache Foundation on Ubuntu 18.04
+### Installing latest Couch DB from Apache Foundation on Ubuntu 18.04
 
 Ensure you are running a Nunaliit build newer than [this commit](https://github.com/GCRC/nunaliit/commit/5826d0df0cdb17641aeb524323114c7eb5a28541) on April 12, 2018. [Issue #733](https://github.com/GCRC/nunaliit/issues/733) documents the changes made to Nunaliit to support CouchDB 2.x.
 
@@ -53,15 +53,15 @@ Afterwards, restart CouchDB:
 
 `service couchdb restart`
 
-#### Installing ImageMagick on Ubuntu 18.04</a></h3>
+### Installing ImageMagick on Ubuntu 18.04</a></h3>
 
     sudo apt install -y imagemagick
 
-#### Installing ffmpeg and extras on Ubuntu 18.04
+### Installing ffmpeg and extras on Ubuntu 18.04
 
     sudo apt install -y ffmpeg ubuntu-restricted-extras
 
-#### Fixing Magic File on Ubuntu 18.04
+### Fixing Magic File on Ubuntu 18.04
 
 Edit the file _/etc/magic_ and append the following lines to it:
 ```
@@ -85,6 +85,6 @@ There are situations where the file _/etc/magic_ does not exist. If this is the 
 are encountered after the file _/etc/magic_ is created, place the content shown above in
 _/usr/share/misc/magic/nunaliit_
 
-#### Enable PDF thumbnail generation
+### Enable PDF thumbnail generation
 
 Edit `/etc/ImageMagick-6/policy.xml` and change `rights="none"` to `rights="read"` in the line `<policy domain="coder" rights="none" pattern="PDF" />`.
