@@ -2726,17 +2726,17 @@ a servlet that accepts a request specifying a number of document identifiers
 with associated attachment names. As a result, it returns the content of all
 attachments in one response.</p>
 
-<p>This service simply supports the browser application since the browser could
-make all those attachment requests independently. However, CouchDB does not support
+<p>This service simply supports the browser application. The browser could
+make all those attachment requests independently; however, CouchDB does not support
 a bulk request of multiple attachments at once. In some conditions, letting the
-browser make all the requests independently yields to a performance degradation
+browser make all the requests independently leads to a noticeable performance degradation
 in obtaining the simplified geometries.</p>
 
 <p>The servlet also supports two limits: a limit specified by time and a limit
 specified by size. Since retrieving a large number of attachments can take some
-time, and that during this time the user is able to browse the atlas, it is possible
+time, and during this time the user is able to browse the atlas, it is possible
 that when the response is returned to the client, the list of desired
-geometries have changed.</p>
+geometries will have changed.</p>
 
 <p>To counter this lag, the two limits can be adjusted to fit the presented
 data set. While the servlet is responding to a request, it keeps track of the
