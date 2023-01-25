@@ -15,15 +15,12 @@
 
 #### Create SSL key & certificate
 
-SSL is a big topic. If you know what you are doing, go for it. If you don't, an easy way to get going is to set up certbot using these commands:
+SSL is a big topic. If you know what you are doing, go for it. If you don't, and are on Ubuntu 20.04 or later, an easy way to get going is to set up certbot using these commands:
 
-    sudo apt-get update
-    sudo apt-get install -y software-properties-common
-    sudo add-apt-repository -y ppa:certbot/certbot
     sudo apt-get update
     sudo apt-get install -y certbot
 
-Set up certbot to stop and start apache when renewing certs. It needs to use apache's ports.
+Additionally set up certbot to stop and start apache when renewing certs so it is able to use apache's ports briefly while confirming domain possession.
 
     sudo mkdir -p /etc/letsencrypt/renewal-hooks/pre
     echo -e '#!/bin/bash\n\nsystemctl stop apache2\nsleep 5s' > /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
@@ -32,9 +29,11 @@ Set up certbot to stop and start apache when renewing certs. It needs to use apa
     echo -e '#!/bin/bash\n\nsystemctl start apache2' > /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
     chmod a+x /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
 
-Then, make sure apache2 was stopped (see above) and run:
+Then, make sure apache2 was stopped (see above) and run the following, making sure to specify your fully qualified hostname in place of `example.com`:
 
     sudo certbot certonly --standalone -d example.com
+
+At this point certbot will ask a couple questions, start listening on port 80 to be able to receive the connection from the certbot servers and confirm possession of the domain specified, then save the keys and certs in the `/etc/letsencrypt` directory where we will reference them later in the apache config.
 
 #### Create an apache config file
 
