@@ -9802,7 +9802,7 @@ specifying how the data is copied from the data set into documents.</li>
 <li><b>schemaName</b> : This is an optional string. It represents the name of the schema
 assigned to documents created by the import profile.</li>
 
-<li><b>layerName</b> : This is an optional string. It represents the identifier of the layer
+<li><b>layerName</b> : This is an optional string or array of strings. It represents the identifier of the layer(s)
 assigned to documents created by the import profile.</li>
 </ul>
 </p>
