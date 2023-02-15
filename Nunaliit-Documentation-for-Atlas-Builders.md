@@ -7826,7 +7826,7 @@ option to true:
 <h3><a name="atlas_custom_tag_assignment_display">Tag Assignment Display</a></h3>
 <p>The tag assignment display is used to assign tags to multiple selected documents. It should be used
 with the grid display with multi select. Here is an example config:
-```
+<pre>
 {
 	...
 	"nunaliit_module":{
@@ -7838,7 +7838,7 @@ with the grid display with multi select. Here is an example config:
 	}
 	...
 }
-```
+</pre>
 </p>
 
 <!-- .................................................................. -->
