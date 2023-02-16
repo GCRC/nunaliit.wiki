@@ -70,7 +70,7 @@ Restart couchdb with:
 
 Then run:
 
-`curl admin:password@localhost:5984/_users/_security -XPUT -d '{}'`
+`curl 'admin:password@localhost:5984/_users/_security' -XPUT -d '{}'`
 
 with admin user & password to clear the CouchDB 3.x default _users db security object.
 
