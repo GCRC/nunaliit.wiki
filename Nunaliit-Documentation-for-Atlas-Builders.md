@@ -3054,6 +3054,7 @@ is stored in documents associated with the schema. It is compulsory for all type
 <li>title</li>
 <li>geometry</li>
 <li>hover_sound</li>
+<li>nunaliit_key_media_ref</li>
 <li>createdBy</li>
 <li>createdTime</li>
 <li>custom</li>
