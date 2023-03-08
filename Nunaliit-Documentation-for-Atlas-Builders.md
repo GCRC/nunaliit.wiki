@@ -1703,6 +1703,9 @@ that created the document. The attribute time represents when the document was c
 <li><b>nunaliit_hoverSound</b> : Reference to a document that contains an audio file
 that should be played as "hover sound".</li>
 
+<li><b>nunaliit_key_media_ref</b> : Reference to a document that contains media to use 
+when displaying this document (tile display, etc)</li>
+
 <li><b>nunaliit_last_updated</b> : Time stamp that reports the when the document was
 last updated. In this structure, the name attribute is the identifier for the user
 that updated the document. The attribute time represents when the document was updated.</li>
