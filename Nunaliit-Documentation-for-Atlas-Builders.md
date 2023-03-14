@@ -1240,6 +1240,13 @@ in case the name associated with an attachment can not be converted into a direc
 The field &lt;content-type&gt; is a string depicting the content type of the attachment, such as
 "text/plain", "text/html" or "video/mp4".</p> 
 
+<h4>VTT attachments</h4>
+If you want subtitles associated with a video file being attached then upload .vtt files with the file 
+`name pattern <video_filename_without_extension>_<language_code>.vtt` to the same document as the video file.
+The language code will be run through the localization to find a label. For instance if you have the video
+file `mytest.mp4` and want to add vtt files for English and French you would upload files `mytest_en.vtt` and
+`mytest_fr.vtt`.
+
 <!-- ****************************************************************************** -->
 <h2><a name="upgrading">Upgrading Nunaliit</a></h2>
 
