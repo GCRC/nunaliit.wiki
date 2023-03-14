@@ -119,4 +119,4 @@ Configuration that can be provided but has defaults.
   * `"swipe": "left"`: Overlay displayed on the left side of the slider.
   * `swipe` config set to any other value or left out: Overlay displayed on both sides of the slider.
 * `"wmsGetFeatureInfo": <boolean>`: `true` or `false`, defaults to false. If true then clicking on the WMS overlays will request feature info from the WMS service and display the value in a popup dialog.
-* 
+* `"couchDbSourceTitle": <string>`: Title to use for the couchDb layer in the layer chooser`
