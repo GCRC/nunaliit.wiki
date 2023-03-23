@@ -6129,17 +6129,19 @@ object in the "widgets" array of the module document, as shown here:
 	"widgetType": "splashPage"
 	,"title": {
 		"nunaliit_type":"localized"
-		,"en": "Help"
-		,"fr": "Aide"
+		,"en": "Welcome"
+		,"fr": "Bienvenue"
 	}
 	,"dialogWidth": 800
 	,"version": 1
-	,"cookieName": "NunaliitSplashDontShow"
+	,"cookieName": "NunaliitWelcomeSplashDontShow"
 	,"pages": [
 		{
-			"nunaliit_type": "localized"
-			,"en": "This is the help page"
-			,"fr": "C'est votre page d'aide"
+                	"html": {
+				"nunaliit_type": "localized"
+				,"en": "<p>Hello!</p>"
+				,"fr": "<p>Salut!</p>"
+                	}
 		}
 	]
 }
