@@ -1088,9 +1088,10 @@ back to the server.</p>
 <p>The property <b>user.url.management</b> is a string that should contain the URL that links to the user
 management page. This URL is included in an email (if provided) for ease of access.</p>
 
-<p>The property <b>admin.notify.userCreation</b> is switch/boolean value that should either be `true` or
-`false`. When set to `true`, all administrators will be notified by email whenever a user has registered 
-an account with the atlas if auto-registration is active.</p>
+<p>The property <b>admin.notify.userCreation</b> is a switch/boolean value that should either be <b>true</b> or
+<b>false</b>. When set to <b>true</b>, all administrators will be notified by email whenever a user has registered 
+an account with the atlas if auto-registration is active. When <b>false</b>, administrators are not emailed when
+a user registers an account.</p>
 
 <!-- .............................................................................. -->
 <h3><a name="configuration_notification">Notifications</a></h3>
