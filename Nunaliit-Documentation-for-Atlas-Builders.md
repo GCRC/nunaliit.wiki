@@ -4086,17 +4086,11 @@ authenticated with.</li>
 <ul>
 <li><b>vetterNotificationDaily</b>: If this option is set (true) and that the user
 is a vetter (see "vetter" role), then this user is sent a daily e-mail that lists
-the outstanding files waiting for approval. If this option is not specified, Nunaliit
-assumes that it is not set (false).</li>
+the outstanding files waiting for approval.</li>
 
-<li><b>vetterNotificationInstant</b>: If this option is set (true) and that the user
-is a vetter (see "vetter" role), then this user is sent a e-mail each time a new file
-is uploaded, notifying the user that an approval action is required. If this option
-is not specified, Nunaliit assumes that it is set (true).</li>
+<li><b>vetterNotificationInstant</b>: If a user is a vetter (see "vetter" role), then by default the user is immediately sent a e-mail each time an approval action is required in the atlas. If this option is present and set to false, the immediate emails are not generated.</li>
 
-<li><b>advanced</b>: If this option is set (true), then this user
-will have access to two advanced UI features: 1. The model browser at bottom right corner. 2. The tree view button at doc info display panel. If this option
-is not specified, Nunaliit assumes that it is set (false).</li>
+<li><b>advanced</b>: If this option is to true, then this user will have access to two advanced UI features: The model browser at bottom right corner and the tree view button in the doc info display panel.</li>
 </ul>
 </p>
 
