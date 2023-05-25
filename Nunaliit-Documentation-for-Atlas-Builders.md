@@ -6971,6 +6971,8 @@ A table canvas is specified in a module document by using the canvas type "table
 If toggleSelection is set to true, a user is able to select a node when clicking on it, 
 and unselect it when they click on it again.</li>
 <li><b>styleRyles</b>: Optional property containing an array of style rules relating to the force graph. See Table Canvas documentation for example.</li> 
+<li><b>nodeLabelOffsetX</b>: Positive or negative number indicating how much the label of the node should be offset horizontally relative to the node</li> 
+<li><b>nodeLabelOffsetY</b>: Positive or negative number indicating how much the label of the node should be offset vertically relative to the node</li> 
 </ul>
 </p>
 
