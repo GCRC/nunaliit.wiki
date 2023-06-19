@@ -42,6 +42,7 @@
 <li><a href="#webapp_dispatcher_event_types_documentSourceFromDocument">documentSourceFromDocument</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentUpdated">documentUpdated</a></li>
 <li><a href="#webapp_dispatcher_event_types_documentVersion">documentVersion</a></li>
+<li><a href="#webapp_dispatcher_event_types_editBeforeSave">editBeforeSave</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
 <li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></li>
@@ -844,6 +845,16 @@ those events. The dispatcher offers the following features:
 		</li>
 		<li>rev: String. Version of the document.
 		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editBeforeSave">editBeforeSave</a></h4>
+<p>
+	This is a synchronous event used to access the document once the Save button has been clicked when creating or editing documents.
+	This event contains the following attributes:
+	<ul>
+		<li>doc: Document being saved</li>
+		<li>shouldContinue: Defaults to true, determines if the document should continue to be saved</li>
 	</ul>
 </p>
 
