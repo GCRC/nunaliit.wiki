@@ -50,6 +50,7 @@
 <li><a href="#webapp_dispatcher_event_types_editGetState">editGetState</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
 <li><a href="#webapp_dispatcher_event_types_editReportOriginalDocument">editReportOriginalDocument</a></li>
+<li><a href="#webapp_dispatcher_event_types_editRefreshCompleted">editRefreshCompleted</a></li>
 <li><a href="#webapp_dispatcher_event_types_editTriggerSave">editTriggerSave</a></li>
 <li><a href="#webapp_dispatcher_event_types_find">find</a></li>
 <li><a href="#webapp_dispatcher_event_types_findAvailabilityChanged">findAvailabilityChanged</a></li>
@@ -937,6 +938,16 @@ those events. The dispatcher offers the following features:
 		in the document, if any.</li>
 		<li>projection: Optional. Must be provided if 'geometry' is specified. An instance of
 		OpenLayers.Projection which represents the projection in which the geometry is expressed in.</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editRefreshCompleted">editRefreshCompleted</a></h4>
+<p>
+	This is a synchronous event indicating that the current editing schema form has completed its refresh.
+	This event contains the following attributes:
+	<ul>
+		<li>element: The form element that was refreshed</li>
+		<li>doc: Document associated with the current edit</li>
 	</ul>
 </p>
 
