@@ -76,7 +76,7 @@ with admin user & password to clear the CouchDB 3.x default _users db security o
 
 ### Installing ImageMagick on Ubuntu 20.04</a></h3>
 
-    sudo apt install -y imagemagick
+    sudo apt install -y imagemagick webp
 
 ### Installing ffmpeg and extras on Ubuntu 20.04
 
