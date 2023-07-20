@@ -55,7 +55,7 @@ Afterwards, restart CouchDB:
 
 ### Installing ImageMagick on Ubuntu 18.04</a></h3>
 
-    sudo apt install -y imagemagick
+    sudo apt install -y imagemagick webp
 
 ### Installing ffmpeg and extras on Ubuntu 18.04
 
