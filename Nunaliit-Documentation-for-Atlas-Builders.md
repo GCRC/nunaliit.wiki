@@ -3000,6 +3000,7 @@ that when a schema is stored on disk, its definition, if present, can be found i
 	"group": "demo"
 	,"id": "doc"
 	,"label": "Document"
+	,"emailOnCreate": false
 	,"relatedSchemas": [ "demo_media" ]
 	,"initialLayers": [ "public" ]
 	,"attributes": [
@@ -3022,6 +3023,8 @@ The resulting schema name if the concatenation of the group name and the schema 
 &lt;group&gt;_&lt;id&gt;.</li>
 
 <li><b>label</b> : This is a string presented to users of the atlas when referring to this schema.</li>
+
+<li><b>emailOnCreate</b> : This is a boolean value indicating whether or not an email should be sent whenever a document of the particular schema type is created. It will email the user that created the document, all atlas vetters, as well as all atlas administrators. It defaults to false when not specified.</li>
 
 <li><b>relatedSchemas</b> : This is an array of strings. Each entry in this array represents the name
 of a schema which is related to this one.</li>
@@ -8573,6 +8576,13 @@ submission was rejected.</li>
 </ul>
 </li>
 
+<li><b>org.nunaliit.email_template.schema_emailOnCreate</b> : This template is used when a schema definition's top level attribute "emailOnCreate" is set to true and a document of that schema is created. The creator of the email, atlas vetters, and atlas administrators are sent this email. The object used to populate the template has the following attributes:
+<ul>
+<li>submissionDocId : Identifier for the document.</li>
+<li>schemaName : The name of the schema.</li>
+</ul>
+</li>
+
 <li><b>org.nunaliit.email_template.upload</b> : This template is used to create
 a message sent to a vetter when a new media file was uploaded to the database. The object 
 used to populate the template has the following attributes:
@@ -8589,6 +8599,13 @@ used to populate the template has the following attributes:
 <ul>
 <li>link : URL to the user creation page, including the special token
 to uniquely identify the user.</li>
+</ul>
+</li>
+
+<li><b>org.nunaliit.email_template.user_registration</b> : This template is used when a user follows their initially received user creation link and completes registration of their account with an atlas. Atlas administrators are sent this email. The object used to populate the template has the following attributes:
+<ul>
+<li>link : URL to the user management page, if specified in mail properties.</li>
+<li>userEmail : The email of the user that completed registration.</li>
 </ul>
 </li>
 
