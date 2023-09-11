@@ -2013,6 +2013,21 @@ is clicked again. If false, clicking on an already selected feature selects it a
 the Boolean true, then the map can be zoomed in and out using the mouse wheel. This option
 is off, by default. This functionality is only available from Nunaliit 2.2.9 onwards.</li>
 
+<li>
+	<b>gazetteerFeatureFilter</b> : If specified, sets the feature classes to be used when using the Gazetteer process to create features. Defaults to querying for "Places" if not specified, or if the provided array of strings do not correspond to any accepted values. Must be an array of any of the following strings:
+	<ul>
+		<li>ADMIN</li>
+		<li>HYDRO</li>
+		<li>LANDMARKS</li>
+		<li>PLACES</li>
+		<li>ROADS</li>
+		<li>SPOT</li>
+		<li>MOUNTAINS</li>
+		<li>UNDERSEA</li>
+		<li>FOREST</li>
+	</ul>
+</li>
+
 <li><b>backgrounds</b> : This key must be associated with an array of objects, each object
 describing a background layer for the map. A background layer provides imaging on which
 the map displays features. Multiple background layers can be specified, but only one is
