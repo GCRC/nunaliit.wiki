@@ -52,6 +52,11 @@ Provide options with keys:
 * `"url": <string>`: URL template to use. See http://maps.stamen.com/#toner/ for details on URL structure. An example URL that will work is `"https://stamen-tiles-{s}.a.ssl.fastly.net/toner/{z}/{x}/{y}{r}.png"`
 * `"layerName": "<string>"`: One of `"toner"`, `"terrain"`, `"watercolor"`. See http://maps.stamen.com/ for details
 
+#### stadia
+Stadia backgrounds require the use of an **account** in order to set up domain authentication or an API key. It is recommended that **domain-based authentication** is used.  
+Provide options with keys:
+* `"layerName": "<string>"`: One of `alidade_smooth`, `alidade_smooth_dark`, `outdoors`, `stamen_toner`, `stamen_terrain`, `stamen_watercolor`, or `osm_bright`. See https://docs.stadiamaps.com/themes/ for (free) themes
+
 #### wms
 Provide options with keys:
 * `"url": "<string>"`: WMS url

@@ -2051,7 +2051,7 @@ when the map is first drawn.</li>
 <p>When defining a map background, the object must contain a key named "name" for specifying
 the name of the background, a key named "type" for specifying the type of the background and
 a key named "options", which is an object that contains information about the background
-depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "wmts", "osm", "stamen", and "image".</p>
+depending on the type of background. The possible background types are: "Bing", "Google Maps", "wms", "wmts", "osm", "stamen", "stadia", and "image".</p>
 
 <p>A "Bing" background layer must specify the following options:
 <ul>
@@ -2157,9 +2157,7 @@ An example osm background definition would be:
 </pre>
 </p>
 
-<p>A "stamen" background layer refers to a layer that is served from <a href="http://maps.stamen.com/">Stamen Design</a>. For Stamen background layers
-to be served, the page that hosts the map must include the Javascript library explicitely. If the library is omitted, then the background layer definition is skipped. The
-object associated with a Stamen layer must specify the following options:
+<p>A "stamen" background layer refers to a layer that is served from <a href="http://maps.stamen.com/">Stamen Design</a>. <b>Note that Stamen backgrounds will not operate after October 31st, 2023.</b> For Stamen background layers to be served, the page that hosts the map must include the Javascript library explicitly. If the library is omitted, then the background layer definition is skipped. The object associated with a Stamen layer must specify the following options:
 <ul>
 <li><b>layerName</b> : A string specifying which map design is to be used.</li>
 </ul>
@@ -2168,6 +2166,31 @@ host page (index.html). Ensure that the following Javascript inclusion statement
 of OpenLayers:
 <pre>
 &lt;script type="text/javascript" src="http://maps.stamen.com/js/tile.stamen.js?v1.2.1"&gt;&lt;/script&gt;
+</pre>
+</p>
+
+<p>A "stadia" background layer refers to a layer that is served by <a href="https://stadiamaps.com/">StadiaMaps</a>, the successor to the Stamen background type. The only configuration option to provide is the layer name. Stadia backgrounds require the use of an <b>account</b> in order to set up domain authentication or an API key. It is recommended that <b>domain-based authentication</b> is used.
+<ul>
+	<li><b>layerName</b> : A string specifying which map design is to be used.</li>
+</ul>
+<p>Currently, all free map styles are configurable. <a href="https://docs.stadiamaps.com/themes/">All out-of-the-box map styles from Stadia can be found here</a>. A valid list of layer names currently accepted are:</p>
+<ul>
+	<li>alidade_smooth</li>
+	<li>alidade_smooth_dark</li>
+	<li>outdoors</li>
+	<li>stamen_toner</li>
+	<li>stamen_terrain</li>
+	<li>stamen_watercolor</li>
+	<li>osm_bright</li>
+</ul>
+<pre>
+{
+	"name": "OSM Bright",
+	"type": "stadia",
+	"options": {
+		"layerName": "osm_bright"
+	}
+}
 </pre>
 </p>
 
