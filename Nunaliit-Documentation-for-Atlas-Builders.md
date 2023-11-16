@@ -3113,6 +3113,7 @@ is stored in documents associated with the schema. It is compulsory for all type
 <li>geometry</li>
 <li>hover_sound</li>
 <li>nunaliit_key_media_ref</li>
+<li>triple</li>
 <li>createdBy</li>
 <li>createdTime</li>
 <li>custom</li>
@@ -3137,6 +3138,47 @@ when the field is displayed, the URLs are converted to links.</li>
 
 <li><b>wikiTransform</b> : This is a boolean. If true, this attribute is transformed using Wiki markup. If wikiTransform is not specified, then it is assumed that it is set to false.</li>
 
+<li><b>subject</b>, <b>predicate</b>, and <b>object</b> : These are nested configurations that are parsed when "type" is set to "triple". These three should all be used together. It accepts "id", "label", and "type". When "type" is specified, triple configurations can accept "string", "localized", "reference", and "selection". The respective configuration options for those types apply.</li>
+
+<p>An example of an triple definition using various types follows:
+<pre>
+{
+	"type": "triple",
+	"label": "Placename with Meaning",
+	"id": "placename_with_meaning",
+	"subject": {
+		"label": "Placename Document",
+		"type": "reference",
+		"id": "placename"
+	},
+	"predicate": {
+		"type": "selection",
+		"id": "predicate",
+		"options": [
+			{
+				"label": "has primary meaning",
+				"value": "has_primary_meaning",
+				"isDefault": true
+			},
+			{
+				"label": "has secondary meaning",
+				"value": "has_secondary_meaning",
+				"isDefault": false
+			}
+		],
+		"excludedFromDisplay": false,
+		"excludedFromForm": false
+	},
+	"object": {
+		"label": "Meaning",
+		"type": "localized",
+		"id": "meaning"
+	}
+}
+</pre>
+</p>
+
+
 <li><b>elementType</b> : This is a string. "elementType" must be specified if "type" is set to "array".
 "elementType" represents the type of the items in the array. It can take one of the following values:
 <ul>
@@ -3144,8 +3186,53 @@ when the field is displayed, the URLs are converted to links.</li>
 <li>localized</li>
 <li>date</li>
 <li>reference</li>
+<li>triple</li>
 </ul>
 </li>
+
+<li><b>elementOptions</b> : This is a nested configuration for configuring triples as elements of an array type, if "type" is "array" and "elementType" is "triple". The same configuration rules for triples applies under this option.</li>
+
+<p>An example of an array of triples definition using various types follows:
+<pre>
+{
+	"type": "array",
+	"label": "Placenames with Meaning",
+	"id": "placenames_with_meaning",
+	"elementType": "triple",
+	"elementOptions": {
+		"subject": {
+			"label": "Placename Document",
+			"type": "reference",
+			"id": "placename"
+		},
+		"predicate": {
+			"type": "selection",
+			"id": "predicate",
+			"options": [
+				{
+					"label": "has primary meaning",
+					"value": "has_primary_meaning",
+					"isDefault": true
+				},
+				{
+					"label": "has secondary meaning",
+					"value": "has_secondary_meaning",
+					"isDefault": false
+				}
+			],
+			"excludedFromDisplay": false,
+			"excludedFromForm": false
+		},
+		"object": {
+			"label": "Meaning",
+			"type": "string",
+			"id": "meaning"
+		}
+	}
+}
+</pre>
+</p>
+
 
 <li><b>referenceType</b> : This is an optional string. This option is considered only if "type" is set to
 "reference". If specified, influences how a reference is displayed. If set to "thumbnail", then
