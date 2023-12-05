@@ -70,6 +70,7 @@
 <li><a href="#webapp_dispatcher_event_types_loginShowForm">loginShowForm</a></li>
 <li><a href="#webapp_dispatcher_event_types_logout">logout</a></li>
 <li><a href="#webapp_dispatcher_event_types_mailShowMailForm">mailShowMailForm</a></li>
+<li><a href="#webapp_dispatcher_event_types_mapBaseLayerChanged">mapBaseLayerChanged</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapGetLayers">mapGetLayers</a></li>
 <li><a href="#webapp_dispatcher_event_types_mapInitialized">mapInitialized</a></li>
@@ -1132,6 +1133,16 @@ those events. The dispatcher offers the following features:
 <p>
 	This event instructs the mail service to show the online web mail form. This event
 	does not have any attribute.
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_mapBaseLayerChanged">mapBaseLayerChanged</a></h4>
+<p>
+	This message is sent by the map canvas when the base layer is switched/changed.
+	This event has the following attributes:
+	<ul>
+		<li>canvasName: The name of the map canvas that the base layer exists on.</li>
+		<li>newLayer: Instance of OpenLayers.Layer, the newly selected layer.</li>
+	</ul>
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_mapGeometryAdded">mapGeometryAdded</a></h4>
