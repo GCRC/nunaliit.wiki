@@ -2144,20 +2144,21 @@ object associated with a OSM layer does not require any other option. However, t
 An example osm background definition would be:
 <pre>
 {
-                        "name": "Open Street Map",
-                        "type": "osm"
-                        ,"options": {
-                                "url": [
-                                        "https://cartodb-basemaps-a.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
-                                        ,"https://cartodb-basemaps-b.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
-                                        ,"https://cartodb-basemaps-c.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
-                                ]
-                        }
-                }
+  "name": "Open Street Map",
+  "type": "osm",
+  "options": {
+    "url": [
+      "https://cartodb-basemaps-a.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png",
+      "https://cartodb-basemaps-b.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png",
+      "https://cartodb-basemaps-c.global.ssl.fastly.net/light_all/${z}/${x}/${y}.png"
+    ]
+  }
+}
 </pre>
 </p>
-
-<p>A "stamen" background layer refers to a layer that is served from <a href="http://maps.stamen.com/">Stamen Design</a>. <b>Note that Stamen backgrounds will not operate after October 31st, 2023.</b> For Stamen background layers to be served, the page that hosts the map must include the Javascript library explicitly. If the library is omitted, then the background layer definition is skipped. The object associated with a Stamen layer must specify the following options:
+<hr>
+<p>A "stamen" background layer refered to a layer that was served from <a href="http://maps.stamen.com/">Stamen Design</a>. <b>Note that the Stamen services referenced using this type were taken down by Stamen Designs on October 31st, 2023. The reference information on this type is here to assist with migration. Use another background type instead. Stadia Maps (documented below) is the successor service where Stamen Designs layers may still be available.</b></p>
+<p>For Stamen background layers to be served, the page that hosts the map must include the Javascript library explicitly. If the library is omitted, then the background layer definition is skipped. The object associated with a Stamen layer must specify the following options:
 <ul>
 <li><b>layerName</b> : A string specifying which map design is to be used.</li>
 </ul>
@@ -2168,7 +2169,7 @@ of OpenLayers:
 &lt;script type="text/javascript" src="http://maps.stamen.com/js/tile.stamen.js?v1.2.1"&gt;&lt;/script&gt;
 </pre>
 </p>
-
+<hr>
 <p>A "stadia" background layer refers to a layer that is served by <a href="https://stadiamaps.com/">StadiaMaps</a>, the successor to the Stamen background type. The only configuration option to provide is the layer name. Stadia backgrounds require the use of an <b>account</b> in order to set up domain authentication or an API key. It is recommended that <b>domain-based authentication</b> is used.
 <ul>
 	<li><b>layerName</b> : A string specifying which map design is to be used.</li>
