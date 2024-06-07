@@ -2109,6 +2109,8 @@ apply style to each named layer.</li>
 
 <li><b>layername</b> : Optional. Sets the layername associated with the layer.</li>
 
+<li><b>fullTileExtent</b> : Optional. An object configuration specifying the bounds of the extent and the source and destination projections.</li>
+
 <li><b>opacity</b> : Optional. Sets the opacity associated with the layer.
 
 <li><b>isBaseLayer</b> : Required if Openlayers 2 is used, optional if Openlayers 5 is on-call.
@@ -2131,6 +2133,11 @@ An exmaple wmts background definition would be:
 		,"opacity": 1.0
 		,"layername": "s2cloudless"
 		,"isBaseLayer": true
+		,"tileFullExtent": {
+			"bounds": [-95.1530662,42.0583162,-74.3477424,51.0745523000001],
+			"sourceProjection": "EPSG:4326",
+			"destinationProjection": "EPSG:900913"
+		}
 	}
 }
 </pre>
