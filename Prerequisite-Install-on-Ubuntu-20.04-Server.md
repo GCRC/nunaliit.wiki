@@ -26,6 +26,9 @@ source /etc/os-release
 echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" \
   | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
 ```
+
+If you need to install couchdb through automation or script you can follow the examples here to use debconf-set-selections and install in noninteractive mode: https://github.com/apache/couchdb-pkg/blob/main/debian/README.Debian
+
 Next:
 
 `sudo apt-get update`
