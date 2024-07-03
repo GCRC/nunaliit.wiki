@@ -27,8 +27,6 @@ echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://ap
   | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
 ```
 
-If you need to install couchdb through automation or script you can follow the examples here to use debconf-set-selections and install in noninteractive mode: https://github.com/apache/couchdb-pkg/blob/main/debian/README.Debian
-
 Next:
 
 `sudo apt-get update`
@@ -42,6 +40,8 @@ Next:
 * Enter bind address of "0.0.0.0" when prompted.
 
 * Choose a strong random admin password when prompted and write it down somewhere. Nunaliit will ask for it during atlas creation.
+
+* If you need to install couchdb through automation or script you can follow the examples here to use debconf-set-selections and install in noninteractive mode: https://github.com/apache/couchdb-pkg/blob/main/debian/README.Debian
 
 Edit /opt/couchdb/etc/local.ini
 - In `[couchdb]` section add new lines:
