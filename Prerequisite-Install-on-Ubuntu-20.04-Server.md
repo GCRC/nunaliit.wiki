@@ -44,6 +44,8 @@ Next:
 * If you need to install couchdb through automation or script you can follow the examples here to use debconf-set-selections and install in noninteractive mode: https://github.com/apache/couchdb-pkg/blob/main/debian/README.Debian
 
 Edit /opt/couchdb/etc/local.ini
+- The ini file is split up into sections with each section have a header inside brackets []. Make sure
+the below edits are done in the correct sections.
 - In `[couchdb]` section add new lines:
 
 ```
