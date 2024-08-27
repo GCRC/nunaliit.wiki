@@ -190,6 +190,7 @@
 <li><a href="#atlas_custom_tag_assignment_display">Tag Assignment Display</a></li>
 <li><a href="#atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></li>
 <li><a href="#atlas_custom_disableUserCreate">Disable User Creation Button</a></li>
+<li><a href="#atlas_custom_disableDocumentHoverFunctions">Disable Document Hover Functions</a></li>
 <li><a href="#atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></li>
 <li><a href="#atlas_custom_mapPopup">Custom Map Popup</a></li>
 <li><a href="#atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></li>
@@ -7840,6 +7841,7 @@ be of any type, and is dependent on the option.</p>
 <li>couchDbCachingDisabled</li>
 <li>couchDbCachingEnabled</li>
 <li>disableCreateUserButton</li>
+<li>disableDocumentHoverFunctions</li>
 <li>displayBriefInRelatedInfo</li>
 <li>displayDocumentInfoFunction</li>
 <li>displayFilterFactory</li>
@@ -8057,6 +8059,14 @@ user is made available in the login dialog. It is possible to use the custom ser
 remove this button.
 <pre>
 	customService.setOption('disableCreateUserButton',true);
+</pre>
+</p>
+<!-- .................................................................. -->
+<h3><a name="atlas_custom_disableDocumentHoverFunctions">Disable Document Hover Functions</a></h3>
+
+<p>By default, hover functions are active in the document tile and display ribbon layouts. They can be disabled with the following custom service setting.
+<pre>
+	customService.setOption('disableDocumentHoverFunctions', true);
 </pre>
 </p>
 
