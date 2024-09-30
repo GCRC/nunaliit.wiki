@@ -1996,7 +1996,7 @@ Otherwise, the map offers point, lines and polygons for newly created geometries
 the map shows attribution for the spatial reference system (SRS) in use.</li>
 
 <li><b>enableKeyboardControls</b> : If this property is specified and is set to true, then
-the map will be keyboard navigable when it is focused. Arrow keys pan the map, +/- zoom in and out, Page Up/Page Down/Home/End scroll the map by a larger step (than panning).</li>
+the map will be keyboard navigable when it is focused. While the map is focused, a plus icon should be visible. Arrow keys pan the map, +/- zoom in and out, Page Up/Page Down/Home/End scroll the map by a larger step (than panning), and the Enter will select nearby features (hit detection varies by map zoom level).</li>
 
 <li><b>toggleClick</b> : If this key is specified and that this is associated with
 the Boolean true, then the map unselects a feature when an already selected feature
