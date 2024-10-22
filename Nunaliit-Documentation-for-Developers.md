@@ -46,6 +46,7 @@
 <li><a href="#webapp_dispatcher_event_types_editCancel">editCancel</a></li>
 <li><a href="#webapp_dispatcher_event_types_editClosed">editClosed</a></li>
 <li><a href="#webapp_dispatcher_event_types_editCreateFromGeometry">editCreateFromGeometry</a></li>
+<li><a href="#webapp_dispatcher_event_types_editDocumentWKTReceived">editDocumentWKTReceived</a></li>
 <li><a href="#webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></li>
 <li><a href="#webapp_dispatcher_event_types_editGetState">editGetState</a></li>
 <li><a href="#webapp_dispatcher_event_types_editInitiate">editInitiate</a></li>
@@ -890,6 +891,14 @@ those events. The dispatcher offers the following features:
 		<li>projection: An instance of OpenLayers.Projection. This represents the projection
 		that expresses the geometry given in the event.</li>
 	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_editDocumentWKTReceived">editDocumentWKTReceived</a></h4>
+<p>
+	This synchronous event is dispatched when a document is being edited and it has a WKT (attachment) available and has been received. This event has the following attributes:
+	<ul>
+		<li>doc: The current instance of the document with the newly received WKT added to it.</li>
+	</ul> 
 </p>
 
 <h4><a name="webapp_dispatcher_event_types_editGeometryModified">editGeometryModified</a></h4>
