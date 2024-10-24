@@ -10388,6 +10388,9 @@ Based on the selection, the list of associated documents is retrieved and displa
 in the selected format by accessing the appropriate controls. During the export process, documents 
 that are associated with a schema that does not contain the required export information are skipped.</p>
 
+<h3><a name="full_atlas_export">Export Full Atlas</a></h3>
+<p>Export all documents and media for an atlas. See 
+<a href="https://github.com/GCRC/nunaliit/wiki/Full-Atlas-Export">Full Atlas Export</a> wiki page for details.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="inreach">inReach Device Support</a></h2>
 
