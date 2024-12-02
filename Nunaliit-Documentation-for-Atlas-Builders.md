@@ -4448,11 +4448,10 @@ of selectors: one selector based on layers and one based on schemas.</p>
 <!-- .................................................................. -->
 <h3><a name="atlas_model_static_document_source">Static Document Source</a></h3>
 
-<p>A static document source is a model that holds a set of documents that usually
-does not change (static) and makes it available to other components observing the model.</p>
+<p>A static document source is a model that virtually creates the documents as specified in its `docs` array and makes them available to other components observing the model. It does not retrieve anything from the database.</p>
 
 <p>A Static Document Source is configured in a module document under the "models" attribute. Here
-is an example of a configuration object:
+is an example of a configuration object that creates a model holding a single document with the _id "example1" and other attributes as specified:
 <pre>
 {
 	"modelType": "staticDocumentSource"
