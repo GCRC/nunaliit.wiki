@@ -2647,6 +2647,9 @@ are available:
 	<li><b>font-family</b>: The font-family rule defines the font family used by text. e.g. "font-family": "Courier New, monospace"</li>
 	<li><b>font-size</b>: The font-size rule defines the size of the font used by text. e.g. "font-size": “12px”</li>
 	<li><b>font-weight</b>: The font-weight rule defines the font weight used by text. e.g. "font-weight": "bold"</li>
+	<li><b>iconSrc</b>: Path to an image file (PNG, SVG, etc.). e.g. "iconSrc": "fish.svg" (typically relative to where index.html is)</li>
+	<li><b>width</b>: Only applicable if iconSrc is specified, numerical value. e.g. "width": 32</li>
+	<li><b>height</b>: Only applicable if iconSrc is specified, numerical value. e.g. "height": 32</li>
 </ul>
 </p>
 
@@ -2673,10 +2676,9 @@ can be used.</p>
 			,"r": 10
 		}
 		,"hovered": {
-			"stroke-width": 3
-			,"stroke": "#9999FF"
-			,"fill": "#9999FF"
-			,"r": 12
+			"iconSrc": "fish.svg",
+			"width": 24,
+			"height": 24
 		}
 		,"found": {
 			"stroke-width": 4

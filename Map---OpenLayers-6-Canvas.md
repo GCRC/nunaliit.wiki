@@ -116,6 +116,12 @@ Same options as for WMS background, see: https://github.com/GCRC/nunaliit/wiki/O
 
 ### styles
 See the conditional map styling documentation  at https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#conditional-map-styling
+  
+Icons have a slightly different configuration in the OpenLayers 6 canvas.
+* `"iconSrc": "cat.jpg"`: Path to an image file.
+* `"scale": [0.3, 0.3]`: Array of two values that must be between 0 and 1 that specify scaling of width and height.
+* `"iconColor": "#13E42F"`: Optional hex color for the icon.
+
 
 ### Optional configuration
 Configuration that can be provided but has defaults.
