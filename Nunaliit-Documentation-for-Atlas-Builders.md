@@ -4450,11 +4450,10 @@ of selectors: one selector based on layers and one based on schemas.</p>
 <!-- .................................................................. -->
 <h3><a name="atlas_model_static_document_source">Static Document Source</a></h3>
 
-<p>A static document source is a model that holds a set of documents that usually
-does not change (static) and makes it available to other components observing the model.</p>
+<p>A static document source is a model that virtually creates the documents as specified in its `docs` array and makes them available to other components observing the model. It does not retrieve anything from the database.</p>
 
 <p>A Static Document Source is configured in a module document under the "models" attribute. Here
-is an example of a configuration object:
+is an example of a configuration object that creates a model holding a single document with the _id "example1" and other attributes as specified:
 <pre>
 {
 	"modelType": "staticDocumentSource"
@@ -10390,6 +10389,9 @@ Based on the selection, the list of associated documents is retrieved and displa
 in the selected format by accessing the appropriate controls. During the export process, documents 
 that are associated with a schema that does not contain the required export information are skipped.</p>
 
+<h3><a name="full_atlas_export">Export Full Atlas</a></h3>
+<p>Export all documents and media for an atlas. See 
+<a href="https://github.com/GCRC/nunaliit/wiki/Full-Atlas-Export">Full Atlas Export</a> wiki page for details.</p>
 <!-- ****************************************************************************** -->
 <h2><a name="inreach">inReach Device Support</a></h2>
 

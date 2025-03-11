@@ -23,11 +23,11 @@ SSL is a big topic. If you know what you are doing, go for it. If you don't, and
 Additionally set up certbot to stop and start apache when renewing certs so it is able to use apache's ports briefly while confirming domain possession.
 
     sudo mkdir -p /etc/letsencrypt/renewal-hooks/pre
-    echo -e '#!/bin/bash\n\nsystemctl stop apache2\nsleep 5s' > /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
-    chmod a+x /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
+    echo -e '#!/bin/bash\n\nsystemctl stop apache2\nsleep 5s' | sudo tee /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh > /dev/null
+    sudo chmod a+x /etc/letsencrypt/renewal-hooks/pre/certbot-pre.sh
     sudo mkdir -p /etc/letsencrypt/renewal-hooks/post
-    echo -e '#!/bin/bash\n\nsystemctl start apache2' > /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
-    chmod a+x /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
+    echo -e '#!/bin/bash\n\nsystemctl start apache2' | sudo tee /etc/letsencrypt/renewal-hooks/post/certbot-post.sh > /dev/null
+    sudo chmod a+x /etc/letsencrypt/renewal-hooks/post/certbot-post.sh
 
 Then, make sure apache2 was stopped (see above) and run the following, making sure to specify your fully qualified hostname in place of `example.com`:
 
