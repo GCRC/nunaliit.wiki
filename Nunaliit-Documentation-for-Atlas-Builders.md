@@ -10314,6 +10314,11 @@ a schema that specifies exported attributes.</p>
            "select": "place.description",
            "label": "description",
            "type": "text"
+       },
+	   {
+           "select": "nunaliit_created.time",
+           "label": "created_timestamp",
+           "type": "date"
        }
    ]
 }
@@ -10327,8 +10332,7 @@ that is exported.</li>
 <li><b>label</b>: This is a string which is the name of the key under which the selected
 value is exported.</li>
 
-<li><b>type</b>: This is a string which describes the type of the exported value. At this time,
-only "text" is supported.</li>
+<li><b>type</b>: This is a string which describes the type of the exported value. It can be either "text" or "date". If "date" is specified, it must be used on a Unix timestamp and an ISO 8601 date timestamp will be exported.</li>
 </ul>
 </p>
 
@@ -10361,6 +10365,11 @@ required information to export in CSV format:</p>
            "select": "place.description",
            "label": "description",
            "type": "text"
+       },
+	   {
+           "select": "nunaliit_created.time",
+           "label": "created_timestamp",
+           "type": "date"
        },
        {
            "label": "geom",
