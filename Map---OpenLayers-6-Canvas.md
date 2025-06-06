@@ -1,6 +1,221 @@
 # Map Canvas Documentation
 The map canvas is based on the OpenLayers 6 library. This provides a lot of functionality not available in the old OpenLayers 2 map configuration. This new canvas is still in active development but is in use in production atlases.
 
+## Example complex configuration
+canvas.json contents:
+<pre>
+{
+	"canvasType": "map",
+	"canvasName": "mymap",
+	"backgrounds": [
+		{
+			"name": "Open Street Map",
+			"type": "osm",
+			"options": {
+				"url": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+			}
+		},{
+			"name": "Bing Maps",
+			"type": "bing",
+			"options": {
+				"key": "<API KEY>",
+				"imagerySet": "Aerial"
+			}
+		},{
+			"id": "bmng",
+			"name": "BMNG",
+			"type": "xyz",
+			"options": {
+				"url": "/bmng3413tiles/{z}/{x}/{y}.png",
+        "projection": "EPSG:3413",
+				"tileGrid": {
+					"extent": [-12324304.8832362052,-12330366.6146071944,12324267.1598586943,12330389.1859431472],
+          "origin": [-12324304.8832362052,12330389.1859431472],
+          "resolutions": [141774.632208780415,70887.3161043902073,35443.6580521951037,17721.8290260975518,8860.91451304877592,4430.45725652438796,2215.22862826219398,1107.61431413109699,553.807157065548495,276.903578532774247,138.451789266387124],
+          "tileSize": [256, 256]
+				}
+			}
+		}
+	],
+	"coordinates": {
+		"initialBounds": [
+			-12324304.8832362052,-12330366.6146071944,12324267.1598586943,12330389.1859431472
+		],
+		"autoInitialBounds": false
+	},
+	"defaultProjectionCode": "EPSG:3413",
+	"defaultMapCenter": [0, 0],
+	"projDefs": [
+		{
+			"code": "EPSG:3572",
+			"definition": "+proj=laea +lat_0=90 +lon_0=-150 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs",
+			"extent": [-9000000, -9000000, 9000000, 9000000]
+		},
+		{ 
+			"code": "EPSG:3413",
+			"definition": "+proj=stere +lat_0=90 +lat_ts=70 +lon_0=-45 +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+			"extent": [-12324304.8832362052,-12330366.6146071944,12324267.1598586943,12330389.1859431472]
+		}
+	],
+	"layerSwipe": true,
+  	"wmsGetFeatureInfo": true,
+	"overlays": [
+		{
+			"id": "projections",
+			"name": {
+				"nunaliit_type": "localized",
+				"en": "Docs"
+			},
+			"type": "model",
+			"options": {
+				"sourceModelId": "docsForMap"
+			},
+			"featurePopupDelayMs": 0,
+			"useHoverSound": true
+		},{
+			"id": "overlay1",
+			"name": "Overlay 1",
+			"type": "wms",
+			"visibility": true,
+			"swipe": "left",
+			"options": {
+				"layers": "layername1",
+				"url": "https://mycustomwmsserver/geoserver/wms?",
+				"wmsLegend": true
+			}
+		},
+		{
+			"id": "overlay2",
+			"name": "Overlay 2",
+			"type": "wms",
+			"visibility": true,
+			"swipe": "right",
+			"options": {
+				"layers": "layername2",
+				"url": "https://mycustomwmsserver/geoserver/wms?",
+				"wmsLegend": true,
+			}
+		},
+		{
+			"id": "overlay3",
+			"name": "Overlay 3",
+			"type": "wms",
+			"visibility": false,
+			"swipe": "right",
+			"options": {
+				"layers": "layername3",
+				"url": "https://eloka.nsidcrg/geoserver/wms?",
+				"wmsLegend": true,
+			}
+		}
+	],
+	"styles": [
+		{
+			"condition": "true",
+			"normal": {
+			  "stroke-width": 0.7,
+			  "stroke": "#000066",
+			  "fill": "#A9A9A9",
+			  "fill-opacity": 1,
+			  "r": 4
+			},
+			"selected": {
+			  "stroke-width": 4,
+			  "stroke": "#00FFFF",
+			  "r": 6
+			},
+			"hovered": {
+			  "stroke-width": 3,
+			  "stroke": "#0000ff",
+			  "fill": "#CCBB44",
+			  "r": 6
+			},
+			"found": {
+			  "stroke-width": 4,
+			  "stroke": "#FF9999",
+			  "fill": "#9999FF"
+			}
+		},
+		{
+			"condition": "isSchema('myschema')",
+			"label": {
+			  "nunaliit_type": "localized",
+			  "en": "Community"
+			},
+			"normal": {
+			  "fill": "#FFFF00",
+			  "stroke": "#000000",
+			  "fill-opacity": 0.9,
+			  "stroke-width": 1
+			},
+			"selected": {
+			  "fill": "#fc0303",
+			  "stroke": "#000000",
+			  "fill-opacity": 0.9,
+			  "stroke-width": 1
+			},
+			"hovered": {
+			  "stroke-width": 1,
+			  "stroke": "#000000",
+			  "fill": "#FFFF00",
+			  "r": 6
+			}
+		},
+		{
+			"condition": "isSchema('schema2')",
+			"label": {
+			  "nunaliit_type": "localized",
+			  "en": "Community"
+			},
+			"normal": {
+			  "fill": "#8B0000",
+			  "stroke": "#000066",
+			  "fill-opacity": 0.9,
+			  "stroke-width": 1,
+			  "graphicName": "square",
+			},
+			"selected": {
+			  "fill": "#fc0303",
+			  "stroke-width": 2,
+			},
+			"hovered": {
+			  "stroke-width": 2,
+			  "stroke": "#000066",
+			  "fill": "#FFFF00",
+			  "r": 6
+			}
+		},
+		{
+			"condition": "cluster.length > 1",
+			"label": "Cluster",
+			"normal": {
+				"fill": "blue",
+				"stroke": "#FFFFFF",
+				"stroke-width": 2,
+				"graphicName": "circle",
+				"r": 10,
+				"fontColor": "#ffffff",
+				"fontFamily": "Courier New, monospace",
+				"fontSize": "14px",
+				"fontWeight": "bold",
+				"label": "=cluster.length",
+				"labelAlign": "cm",
+				"labelOutlineColor": "#000000",
+				"labelOutlineWidth": 3,
+				"labelXOffset": "0",
+				"labelYOffset": "0"
+			}
+		}
+	],
+	"addPointsOnly": false,
+	"toggleClick": true,
+	"layerSelector": {
+		"suppress": false,
+		"initiallyOpened": true
+	}
+}
+</pre>
+
 ## Required configuration
 ### canvasType
 `"canvasType": "map"`  
@@ -13,16 +228,18 @@ Name of this canvas for widgets and anything else to register against
 ### coordinates 
 ```
 "coordinates": {
-    "initialBounds":
-      "<minX>",
-      "<minY>",
-      "<maxX>",
-      "<maxY>"
-    ],
+    "initialBounds": [
+      <minX>,
+      <minY>,
+      <maxX>,
+      <maxY>
+    ]
+    ,
     "autoInitialBounds": <boolean>
   }
 ```
-Initial coordinates to fit into the map view when the module loads. If no bounds are provided the map will load, but will not be in a useful location. `autoInitialBounds` can be set to `true` or `false` but currently isn't working, see issue https://github.com/GCRC/nunaliit/issues/1082
+Initial coordinates to fit into the map view when the module loads. If no bounds are provided the map will load, but will not be in a useful location. `autoInitialBounds` can be set to `true` or `false` but currently isn't working, see issue https://github.com/GCRC/nunaliit/issues/1082. The array values
+must be number type, strings will not reliably work.
 
 ### backgrounds
 `"backgrounds": [<array of background configs>]`  
@@ -37,20 +254,18 @@ Every map should have at least on background layer. Each background config has f
     ]
 ```
 * name: Label for this background layer
-* type: One of `"bing"`, `"wms"`, `"wmts"`, `"osm"`,`"stamen"`.
+* type: One of `"bing"`, `"wms"`, `"wmts"`, `"osm"`,`"stadia"`, `"xyz"`.
+* options: Object with keys and values to configure the specific background. Options for each background type:
+
 #### bing
 Provide options with keys:
 * `"key": "<string>": Bing API key from Bing service
 * `"imagerySet": <string>`: Imagery set to use, see Bing documentation (https://docs.microsoft.com/en-us/bingmaps/rest-services/imagery/get-imagery-metadata)
+* All options are passed through to the OpenLayers BingMaps source (https://openlayers.org/en/latest/apidoc/module-ol_source_BingMaps-BingMaps.html)
 
 #### osm
 Provide options with keys:
 * `"url": <string>`: URL template to use. See https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames for details on URL structure. An example URL that will work is `"https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png"`
-
-#### stamen
-Provide options with keys:
-* `"url": <string>`: URL template to use. See http://maps.stamen.com/#toner/ for details on URL structure. An example URL that will work is `"https://stamen-tiles-{s}.a.ssl.fastly.net/toner/{z}/{x}/{y}{r}.png"`
-* `"layerName": "<string>"`: One of `"toner"`, `"terrain"`, `"watercolor"`. See http://maps.stamen.com/ for details
 
 #### stadia
 Stadia backgrounds require the use of an **account** in order to set up domain authentication or an API key. It is recommended that **domain-based authentication** is used.  
@@ -83,6 +298,16 @@ Provide options with keys:
 * `"layername": "<string>"`: (optional) Sets the layername associated with the layer.
 * `"opacity": "<string>"`: (optional) Sets the opacity associated with the layer.
 * `"isBaseLayer": "<boolean>"`: (optional) `true` or `false`.
+
+#### xyz
+XYZ background layer. Provide options with keys:
+* `"url": "<string>"`: URL template string for the XYZ provider. Example `https://myserver/xyztiles/{z}/{x}/{y}.png`.
+* `"projection": "<string>"`: (optional) Projection SRS identifier string. Exmaple `"EPSG:4326"` or `"EPSG:3413"`.
+* `"tileGrid": "<object>"`: (optional) Define properties of the tileGrid. Valid keys are
+  * `"extent": "<array of 4 numbers>"`: (optional) grid extent.
+  * `"origin": "<array of 2 numbers>"`: (optional) grid origin.
+  * `"resolutions": "<array of numbers>"`: (optional) grid resolutions.
+  * `"tileSize": "<array of 2 numbers>"`: (optional) tile size
 
 ### Overlays
 Overlays to show on the map. Each entry in the overlay array has configuration for that overlay.
@@ -131,3 +356,11 @@ Configuration that can be provided but has defaults.
   * `swipe` config set to any other value or left out: Overlay displayed on both sides of the slider.
 * `"wmsGetFeatureInfo": <boolean>`: `true` or `false`, defaults to false. If true then clicking on the WMS overlays will request feature info from the WMS service and display the value in a popup dialog.
 * `"couchDbSourceTitle": <string>`: Title to use for the couchDb layer in the layer chooser`
+* `"defaultProjectionCode": <string>`: Starting projection for the map such as `"EPSG:4326"` or `"EPSG:3413"`. Defaults to `"EPSG:3857"`. Defines 
+the view projection, sources will be reprojected into this projection for display.
+* `"defaultMapCenter": <array of numbers>`: Starting center of the map given in the defaultProjectionCode projection. Example `[0, 0]`.
+* `"projDefs": <array of objects>`: Definitions for projections used in the canvas (for instance by the defaultProjectionCode). Each object
+can have the following properties:
+  * `"code": <string>`: Projection code for this definition entry. Examples:`"EPSG:4326"` or `"EPSG:3413"`.
+  * `"definition": <string>`: Projection definition string in Proj4 format. For example `"+proj=stere +lat_0=90 +lon_0=-150 +k=0.994 +x_0=2000000 +y_0=2000000 +datum=WGS84 +units=m +no_defs +type=crs"`
+  * `"extent": <array of 4 numbers>`: Extent for the projection as numbers in the order `<minx>, <miny>, <maxx>, <maxy>` for example: `[-180, -90, 180, 90]`.
