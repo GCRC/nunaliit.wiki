@@ -6501,7 +6501,7 @@ desired. All other attributes in the canvas structure are interpreted based on t
 <h3><a name="atlas_canvas_map">Map Canvas</a></h3>
 
 <p>The "map" canvas uses OpenLayers (https://openlayers.org) to display map a dynamic map with data. 
-This is the most popular Nunaliit canvas. The full documentation is at [[OpenLayers 6 Canvas|Map---OpenLayers-6-Canvas]]</p>
+The full documentation is at [[OpenLayers 6 Canvas|Map---OpenLayers-6-Canvas]]</p>
 
 <!-- .................................................................. -->
 <h3><a name="atlas_canvas_customSvg">Custom SVG Canvas</a></h3>

@@ -3,7 +3,7 @@ The map canvas is based on the OpenLayers 6 library. This provides a lot of func
 
 ## Example complex configuration
 canvas.json contents:
-<pre>
+```
 {
 	"canvasType": "map",
 	"canvasName": "mymap",
@@ -44,7 +44,6 @@ canvas.json contents:
 		"autoInitialBounds": false
 	},
 	"defaultProjectionCode": "EPSG:3413",
-	"defaultMapCenter": [0, 0],
 	"projDefs": [
 		{
 			"code": "EPSG:3572",
@@ -214,7 +213,7 @@ canvas.json contents:
 		"initiallyOpened": true
 	}
 }
-</pre>
+```
 
 ## Required configuration
 ### canvasType
@@ -358,7 +357,6 @@ Configuration that can be provided but has defaults.
 * `"couchDbSourceTitle": <string>`: Title to use for the couchDb layer in the layer chooser`
 * `"defaultProjectionCode": <string>`: Starting projection for the map such as `"EPSG:4326"` or `"EPSG:3413"`. Defaults to `"EPSG:3857"`. Defines 
 the view projection, sources will be reprojected into this projection for display.
-* `"defaultMapCenter": <array of numbers>`: Starting center of the map given in the defaultProjectionCode projection. Example `[0, 0]`.
 * `"projDefs": <array of objects>`: Definitions for projections used in the canvas (for instance by the defaultProjectionCode). Each object
 can have the following properties:
   * `"code": <string>`: Projection code for this definition entry. Examples:`"EPSG:4326"` or `"EPSG:3413"`.
