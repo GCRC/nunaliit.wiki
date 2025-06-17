@@ -43,6 +43,9 @@ canvas.json contents:
 		],
 		"autoInitialBounds": false
 	},
+	"rotationControl": {
+		"autoRotateCurrentPosition": true
+	},
 	"defaultProjectionCode": "EPSG:3413",
 	"projDefs": [
 		{
@@ -362,3 +365,5 @@ can have the following properties:
   * `"code": <string>`: Projection code for this definition entry. Examples:`"EPSG:4326"` or `"EPSG:3413"`.
   * `"definition": <string>`: Projection definition string in Proj4 format. For example `"+proj=stere +lat_0=90 +lon_0=-150 +k=0.994 +x_0=2000000 +y_0=2000000 +datum=WGS84 +units=m +no_defs +type=crs"`
   * `"extent": <array of 4 numbers>`: Extent for the projection as numbers in the order `<minx>, <miny>, <maxx>, <maxy>` for example: `[-180, -90, 180, 90]`.
+* `"rotationControl": <boolean OR object>`: If a true value will add buttons to the interface to rotate the map. In addition you can provide an object with options:
+  * `"autoRotateCurrentPosition": <boolean>`: `true` or `false`, defaults to false. If true the map will automatically rotate for the users location. Only makes sense for a polar projection map.
