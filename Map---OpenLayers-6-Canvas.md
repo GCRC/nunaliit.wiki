@@ -47,6 +47,7 @@ canvas.json contents:
 		"autoRotateCurrentPosition": true
 	},
 	"defaultProjectionCode": "EPSG:3413",
+	"findOnMapBufferZoom" : 7,
 	"projDefs": [
 		{
 			"code": "EPSG:3572",
