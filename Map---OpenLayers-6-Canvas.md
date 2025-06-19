@@ -367,3 +367,4 @@ can have the following properties:
   * `"extent": <array of 4 numbers>`: Extent for the projection as numbers in the order `<minx>, <miny>, <maxx>, <maxy>` for example: `[-180, -90, 180, 90]`.
 * `"rotationControl": <boolean OR object>`: If a true value will add buttons to the interface to rotate the map. In addition you can provide an object with options:
   * `"autoRotateCurrentPosition": <boolean>`: `true` or `false`, defaults to false. If true the map will automatically rotate for the users location. Only makes sense for a polar projection map.
+* `"findOnMapBufferZoom": <number>`: Number of degrees lat and lon to buffer around features for zoom when using find on map feature. For instance a point at '-133, 68' with a config number of `7` will zoom to a bounding box of `[-140, 61, -126, 75]` instead of zooming to max zoom at the point.
