@@ -3290,10 +3290,6 @@ offers a suggestion as to what to enter.</li>
 
 <li><b>options</b> : This is an array of objects. "options" are considered only if the "type"
 is set to "selection". Each entry in the array represents an option in the selection box.</li>
-
-<li><b>checkboxes</b> : This is an array of objects. "checkboxes" are considered only if the "type"
-is set to "checkbox_group". Each entry in the array represents a checkbox in the group.</li>
-
 </ul>
 </p>
 
@@ -3311,7 +3307,9 @@ first shown to the user when no value is set.</li>
 </ul>
 </p>
 
-<p>Each object in the "checkboxes" array have the following structure:
+<li><b>checkboxes</b> : This is an array of objects. "checkboxes" are considered only if the "type"
+is set to "checkbox_group". Each entry in the array represents a checkbox in the group. Each object in the "checkboxes" array have the following structure:
+<p>
 <ul>
 <li><b>id</b> : This is a string. It must be specified. This is the name of the attribute,
 in the document, where the state of the checkbox is stored.</li>
@@ -3320,6 +3318,7 @@ in the document, where the state of the checkbox is stored.</li>
 user to inform about this checkbox.</li>
 </ul>
 </p>
+</li>
 
 <p>The following is a complete example of creating a new schema using this approach:
 <ol>
