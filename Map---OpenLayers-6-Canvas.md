@@ -15,13 +15,6 @@ canvas.json contents:
 				"url": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
 			}
 		},{
-			"name": "Bing Maps",
-			"type": "bing",
-			"options": {
-				"key": "<API KEY>",
-				"imagerySet": "Aerial"
-			}
-		},{
 			"id": "bmng",
 			"name": "BMNG",
 			"type": "xyz",
@@ -287,6 +280,7 @@ Provide options with keys:
 * `"BBOX": "<bbox>"`: (optional) WMS bbox parameter.
 * `"CRS": "<string>"`: (optional) WMS CRS (coordinate reference system) parameter.
 * `"bgcolor": "<integer>": (optional) Background color parameter (e.x. -9999).
+* `"attributions": <array of strings OR string>`: (optional) String which can include HTML of the attribution to show for this option. Can be an array of multiple strings for multiple attributions.
 
 #### wmst
 Provide options with keys:
@@ -300,6 +294,7 @@ Provide options with keys:
 * `"layername": "<string>"`: (optional) Sets the layername associated with the layer.
 * `"opacity": "<string>"`: (optional) Sets the opacity associated with the layer.
 * `"isBaseLayer": "<boolean>"`: (optional) `true` or `false`.
+* `"attributions": <array of strings OR string>`: (optional) String which can include HTML of the attribution to show for this option. Can be an array of multiple strings for multiple attributions.
 
 #### xyz
 XYZ background layer. Provide options with keys:
