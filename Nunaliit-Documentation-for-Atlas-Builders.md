@@ -2118,7 +2118,9 @@ apply style to each named layer.</li>
 
 <li><b>opacity</b> : Optional. Sets the opacity associated with the layer.
 
-<li><b>isBaseLayer</b> : Required if Openlayers 2 is used, optional if Openlayers 5 is on-call.
+<li><b>isBaseLayer</b> : Required.
+
+<li><b>noCustomMatrixIds</b> : Optional. Uses zoom levels as MatrixIds for template URL instead of the custom '<SRS>:<Zoom>' string.
 </ul>
 Hint: Similar to wms service, the information and options list above, can be obtained from GetCapabilities request.
 An exmaple wmts background definition would be:
