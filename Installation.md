@@ -18,15 +18,14 @@
 
 <p>Nunaliit depends on several other open-source pieces of software.</p>
 
-<p>Ubuntu 18.04 Server is recommended to run Nunaliit. If that is what you are using, then follow this document for detailed instructions: [[Prerequisite install on Ubuntu 18.04 LTS]].</p>
+<p>Ubuntu 20.04 Server or newer is recommended to run Nunaliit. If that is what you are using, then follow this document for detailed instructions: [[Prerequisite Install on Ubuntu 20.04 Server]].</p>
 <p>It may be possible to run Nunaliit on other platforms if the prerequisites are met and we'd appreciate your documentation of the process if you are successful. In broad strokes, you will need:
 <ul>
 <li><b>Java</b> : Nunaliit server side code is written in Java. A Java Runtime Environment
-must be installed on the system where the framework is to be used. Java JRE version 6 or better is recommended. Note that to compile Nunaliit from source, a Java Development Kit (JDK) is required.</li>
+must be installed on the system where the framework is to be used. Java JRE version 11 or better is recommended. Note that to compile Nunaliit from source, a Java Development Kit (JDK) is required.</li>
 
 <li><b>CouchDb</b> : This version of Nunaliit stores
-it information in CouchDb, a schema-less database. A version of CouchDb
-with a revision of 2.x is recommended. The new version 3 of CouchDB has not been tested with Nunaliit yet but is expected to cause problems so please avoid it for now.</li>
+it information in CouchDb, a schema-less database. CouchDB 2.x and 3.x currently work with Nunaliit.</li>
 
 <li><b>ImageMagick</b> : The command-line tools from ImageMagick are called
 to transform images uploaded to the atlas. ImageMagick with a version of 6.6
