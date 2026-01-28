@@ -1983,7 +1983,7 @@ following keys:
 <ul>
 <li><b>coordinates</b> : Object that describes the coordinate system used by the map.
 A key named "initialBounds" must be specified, which is an array that describes the
-bounding box where the map should be initially opened. If the key "autoInitialBounds"
+bounding box `[minX, minY, maxX, maxY]` where the map should be initially opened. If the key "autoInitialBounds"
 contains <b>true</b>, then the map attempts to open over a region that encompasses all
 geometries. Optionally, a map projection can be specified with the key "srsName" and 
 the mouse position projection can be set with the key "mousePositionSrsName". </li>
