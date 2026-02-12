@@ -45,10 +45,12 @@ the below edits are done in the correct sections. For a new nunaliit.ini file, y
 
 ```
 [couchdb]
-bind_address = 0.0.0.0
 users_db_security_editable = true
 default_security = everyone
 max_document_size = 4294967296
+
+[chttpd]
+bind_address = 0.0.0.0
 
 [chttpd_auth]
 require_valid_user = false
