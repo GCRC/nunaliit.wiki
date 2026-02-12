@@ -39,7 +39,7 @@ sudo apt-get install couchdb
 
 * If you need to install couchdb through automation or script you can follow the examples here to use debconf-set-selections and install in noninteractive mode: https://github.com/apache/couchdb-pkg/blob/main/debian/README.Debian
 
-Create a `/opt/couchdb/etc/local.d/nunaliit.ini` file for couchdb.
+Create a `/opt/couchdb/etc/local.d/90-nunaliit.ini` file for couchdb.
 - The ini file is split up into sections with each section have a header inside brackets []. Make sure
 the below edits are done in the correct sections. For a new nunaliit.ini file, you will need all the lines below:
 
