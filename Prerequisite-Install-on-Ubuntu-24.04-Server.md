@@ -25,13 +25,9 @@ curl https://couchdb.apache.org/repo/keys.asc | gpg --dearmor | sudo tee /usr/sh
 source /etc/os-release
 echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" \
   | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
+sudo apt-get update
+sudo apt-get install couchdb
 ```
-
-Next:
-
-`sudo apt-get update`
-
-`sudo apt-get install couchdb`
 
 * Choose "standalone" when asked for the type of deployment.
 
@@ -43,7 +39,7 @@ Next:
 
 * If you need to install couchdb through automation or script you can follow the examples here to use debconf-set-selections and install in noninteractive mode: https://github.com/apache/couchdb-pkg/blob/main/debian/README.Debian
 
-Create a `/opt/couchdb/etc/nunaliit.ini` file for couchdb.
+Create a `/opt/couchdb/etc/local.d/nunaliit.ini` file for couchdb.
 - The ini file is split up into sections with each section have a header inside brackets []. Make sure
 the below edits are done in the correct sections. For a new nunaliit.ini file, you will need all the lines below:
 
@@ -69,17 +65,17 @@ Then run:
 
 `curl 'admin:password@localhost:5984/_users/_security' -XPUT -d '{}'`
 
-with admin user & password to clear the CouchDB 3.x default _users db security object.
+with your admin user (default "admin") & password (the one you set earlier) to clear the CouchDB 3.x default _users db security object.
 
 ### Installing ImageMagick on Ubuntu 24.04</a></h3>
 
     sudo apt install -y imagemagick webp
 
-### Installing ffmpeg and extras on Ubuntu 20.04
+### Installing ffmpeg and extras on Ubuntu 24.04
 
     sudo apt install -y ffmpeg ubuntu-restricted-extras
 
-### Fixing Magic File on Ubuntu 20.04
+### Fixing Magic File on Ubuntu 24.04
 
 Edit the file `/etc/magic` and append the following lines to it:
 ```
