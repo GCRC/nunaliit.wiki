@@ -43,20 +43,20 @@ Create a `/opt/couchdb/etc/local.d/90-nunaliit.ini` file for couchdb containing:
 
 ```
 [chttpd]
-  bind_address = 0.0.0.0
-  max_http_request_size = 4294967296
+bind_address = 0.0.0.0
+max_http_request_size = 4294967296
 
 [chttpd_auth]
-  require_valid_user = false
+require_valid_user = false
 
 [couchdb]
-  max_document_size = 4294967296
-  users_db_security_editable = true
-  default_security = everyone
+max_document_size = 4294967296
+users_db_security_editable = true
+default_security = everyone
 
 [csp]
-  attachments_enable = false
-  showlist_enable = false
+attachments_enable = false
+showlist_enable = false
 ```
 
 Note: These settings for couchdb help ensure that Nunaliit is able to do all that is required to work with CouchDB. They may not be optimal  settings for any and all instances of CouchDB and it is probably not a great idea to try to mix applications in the same instance of CouchDB until you are very familiar with it and Nunaliit. For details and recommendations for configuration settings from the CouchDB developers, see https://docs.couchdb.org/en/stable/config-ref.html#
