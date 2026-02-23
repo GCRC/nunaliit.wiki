@@ -8,7 +8,7 @@ If you have a question, please [open a new issue](https://github.com/GCRC/nunali
 
 [Answered Questions](https://github.com/GCRC/nunaliit/issues?q=is%3Aissue%20label%3AQuestion%20state%3Aclosed)
 
-[Open Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=open)
+[Open Questions](https://github.com/GCRC/nunaliit/issues?q=is%3Aissue%20state%3Aopen%20label%3AQuestion)
 
 If you want to discuss Nunaliit with our community of developers and users, you may register with a free [matrix](https://matrix.org) homeserver to participate in our [Nunaliit chat channel](https://matrix.to/#/#NunaliitAtlasBuilders:gcrc.carleton.ca).
 
