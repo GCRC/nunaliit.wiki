@@ -6,7 +6,7 @@ For a more comprehensive reference manual on building atlases with Nunaliit, ple
 
 If you have a question, please [open a new issue](https://github.com/GCRC/nunaliit/issues/new) in GitHub. We will label the issue as a question, and close them when we think they have been answered.
 
-[Answered Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=closed)
+[Answered Questions](https://github.com/GCRC/nunaliit/issues?q=is%3Aissue%20label%3AQuestion%20state%3Aclosed)
 
 [Open Questions](https://github.com/GCRC/nunaliit/issues?labels=question&page=1&state=open)
 
