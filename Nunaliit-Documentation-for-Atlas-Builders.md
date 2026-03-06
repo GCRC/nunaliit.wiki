@@ -4261,9 +4261,9 @@ manages a set of atlas on a server.</li>
 a user that is ultimately responsible for the atlas: the Atlas Administrator.
 An Atlas Administrator is allowed to create, modify and delete and documents
 located on the associated atlas. The Atlas Administrator is also allowed to view
-all user documents and, add or remove "atlas roles" to other users. An atlas role 
-is depicted by a name that begins with the atlas name, followed by an underscore
-and the specific role.</li>
+all user documents and, add or remove "atlas roles" to other users. They can also
+create and delete users. An atlas role is depicted by a name that begins with 
+the atlas name, followed by an underscore and the specific role.</li>
 
 <li><b>&lt;atlas&gt;_vetter</b>: This role is associated to an atlas and defines
 users that are "Atlas Vetter". An Atlas Vetter is allowed to approve or deny files
