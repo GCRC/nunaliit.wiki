@@ -5,7 +5,7 @@ This new Nunaliit canvas provides a lot of functionality not available in the ol
 
 ## Example complex configuration
 canvas.json contents:
-```
+```json
 {
 	"canvasType": "map",
 	"canvasName": "mymap",
@@ -16,25 +16,60 @@ canvas.json contents:
 			"options": {
 				"url": "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
 			}
-		},{
+		},
+		{
+			"type": "google",
+			"name": "Google Satellite",
+			"options": {
+				"mapType": "satellite",
+				"imageFormat": "jpeg"
+			}
+		},
+		{
 			"id": "bmng",
 			"name": "BMNG",
 			"type": "xyz",
 			"options": {
 				"url": "/bmng3413tiles/{z}/{x}/{y}.png",
-        "projection": "EPSG:3413",
+				"projection": "EPSG:3413",
 				"tileGrid": {
-					"extent": [-12324304.8832362052,-12330366.6146071944,12324267.1598586943,12330389.1859431472],
-          "origin": [-12324304.8832362052,12330389.1859431472],
-          "resolutions": [141774.632208780415,70887.3161043902073,35443.6580521951037,17721.8290260975518,8860.91451304877592,4430.45725652438796,2215.22862826219398,1107.61431413109699,553.807157065548495,276.903578532774247,138.451789266387124],
-          "tileSize": [256, 256]
+					"extent": [
+						-12324304.8832362052,
+						-12330366.6146071944,
+						12324267.1598586943,
+						12330389.1859431472
+					],
+					"origin": [
+						-12324304.8832362052,
+						12330389.1859431472
+					],
+					"resolutions": [
+						141774.632208780415,
+						70887.3161043902073,
+						35443.6580521951037,
+						17721.8290260975518,
+						8860.91451304877592,
+						4430.45725652438796,
+						2215.22862826219398,
+						1107.61431413109699,
+						553.807157065548495,
+						276.903578532774247,
+						138.451789266387124
+					],
+					"tileSize": [
+						256,
+						256
+					]
 				}
 			}
 		}
 	],
 	"coordinates": {
 		"initialBounds": [
-			-12324304.8832362052,-12330366.6146071944,12324267.1598586943,12330389.1859431472
+			-12324304.8832362052,
+			-12330366.6146071944,
+			12324267.1598586943,
+			12330389.1859431472
 		],
 		"autoInitialBounds": false
 	},
@@ -46,16 +81,26 @@ canvas.json contents:
 		{
 			"code": "EPSG:3572",
 			"definition": "+proj=laea +lat_0=90 +lon_0=-150 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs",
-			"extent": [-9000000, -9000000, 9000000, 9000000]
+			"extent": [
+				-9000000,
+				-9000000,
+				9000000,
+				9000000
+			]
 		},
-		{ 
+		{
 			"code": "EPSG:3413",
 			"definition": "+proj=stere +lat_0=90 +lat_ts=70 +lon_0=-45 +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
-			"extent": [-12324304.8832362052,-12330366.6146071944,12324267.1598586943,12330389.1859431472]
+			"extent": [
+				-12324304.8832362052,
+				-12330366.6146071944,
+				12324267.1598586943,
+				12330389.1859431472
+			]
 		}
 	],
 	"layerSwipe": true,
-  	"wmsGetFeatureInfo": true,
+	"wmsGetFeatureInfo": true,
 	"overlays": [
 		{
 			"id": "projections",
@@ -69,7 +114,8 @@ canvas.json contents:
 			},
 			"featurePopupDelayMs": 0,
 			"useHoverSound": true
-		},{
+		},
+		{
 			"id": "overlay1",
 			"name": "Overlay 1",
 			"type": "wms",
@@ -90,7 +136,7 @@ canvas.json contents:
 			"options": {
 				"layers": "layername2",
 				"url": "https://mycustomwmsserver/geoserver/wms?",
-				"wmsLegend": true,
+				"wmsLegend": true
 			}
 		},
 		{
@@ -102,7 +148,7 @@ canvas.json contents:
 			"options": {
 				"layers": "layername3",
 				"url": "https://eloka.nsidcrg/geoserver/wms?",
-				"wmsLegend": true,
+				"wmsLegend": true
 			}
 		}
 	],
@@ -110,76 +156,76 @@ canvas.json contents:
 		{
 			"condition": "true",
 			"normal": {
-			  "stroke-width": 0.7,
-			  "stroke": "#000066",
-			  "fill": "#A9A9A9",
-			  "fill-opacity": 1,
-			  "r": 4
+				"stroke-width": 0.7,
+				"stroke": "#000066",
+				"fill": "#A9A9A9",
+				"fill-opacity": 1,
+				"r": 4
 			},
 			"selected": {
-			  "stroke-width": 4,
-			  "stroke": "#00FFFF",
-			  "r": 6
+				"stroke-width": 4,
+				"stroke": "#00FFFF",
+				"r": 6
 			},
 			"hovered": {
-			  "stroke-width": 3,
-			  "stroke": "#0000ff",
-			  "fill": "#CCBB44",
-			  "r": 6
+				"stroke-width": 3,
+				"stroke": "#0000ff",
+				"fill": "#CCBB44",
+				"r": 6
 			},
 			"found": {
-			  "stroke-width": 4,
-			  "stroke": "#FF9999",
-			  "fill": "#9999FF"
+				"stroke-width": 4,
+				"stroke": "#FF9999",
+				"fill": "#9999FF"
 			}
 		},
 		{
 			"condition": "isSchema('myschema')",
 			"label": {
-			  "nunaliit_type": "localized",
-			  "en": "Community"
+				"nunaliit_type": "localized",
+				"en": "Community"
 			},
 			"normal": {
-			  "fill": "#FFFF00",
-			  "stroke": "#000000",
-			  "fill-opacity": 0.9,
-			  "stroke-width": 1
+				"fill": "#FFFF00",
+				"stroke": "#000000",
+				"fill-opacity": 0.9,
+				"stroke-width": 1
 			},
 			"selected": {
-			  "fill": "#fc0303",
-			  "stroke": "#000000",
-			  "fill-opacity": 0.9,
-			  "stroke-width": 1
+				"fill": "#fc0303",
+				"stroke": "#000000",
+				"fill-opacity": 0.9,
+				"stroke-width": 1
 			},
 			"hovered": {
-			  "stroke-width": 1,
-			  "stroke": "#000000",
-			  "fill": "#FFFF00",
-			  "r": 6
+				"stroke-width": 1,
+				"stroke": "#000000",
+				"fill": "#FFFF00",
+				"r": 6
 			}
 		},
 		{
 			"condition": "isSchema('schema2')",
 			"label": {
-			  "nunaliit_type": "localized",
-			  "en": "Community"
+				"nunaliit_type": "localized",
+				"en": "Community"
 			},
 			"normal": {
-			  "fill": "#8B0000",
-			  "stroke": "#000066",
-			  "fill-opacity": 0.9,
-			  "stroke-width": 1,
-			  "graphicName": "square",
+				"fill": "#8B0000",
+				"stroke": "#000066",
+				"fill-opacity": 0.9,
+				"stroke-width": 1,
+				"graphicName": "square"
 			},
 			"selected": {
-			  "fill": "#fc0303",
-			  "stroke-width": 2,
+				"fill": "#fc0303",
+				"stroke-width": 2
 			},
 			"hovered": {
-			  "stroke-width": 2,
-			  "stroke": "#000066",
-			  "fill": "#FFFF00",
-			  "r": 6
+				"stroke-width": 2,
+				"stroke": "#000066",
+				"fill": "#FFFF00",
+				"r": 6
 			}
 		},
 		{
@@ -223,17 +269,16 @@ Selects this canvas
 Name of this canvas for widgets and anything else to register against
 
 ### coordinates 
-```
+```json
 "coordinates": {
     "initialBounds": [
       <minX>,
       <minY>,
       <maxX>,
       <maxY>
-    ]
-    ,
+    ],
     "autoInitialBounds": <boolean>
-  }
+}
 ```
 Initial coordinates to fit into the map view when the module loads. If no bounds are provided the map will load, but will not be in a useful location. `autoInitialBounds` can be set to `true` or `false` but currently isn't working, see issue https://github.com/GCRC/nunaliit/issues/1082. The array values
 must be number type, strings will not reliably work.
@@ -241,17 +286,17 @@ must be number type, strings will not reliably work.
 ### backgrounds
 `"backgrounds": [<array of background configs>]`  
 Every map should have at least on background layer. Each background config has fields name, type and options.  
-```
-    "backgrounds": [
+```json
+"backgrounds": [
     {
       "name": "<string>",
       "type": "<string>",
-      "options": {<options>}
+      "options": <options>
     }
-    ]
+]
 ```
 * name: Label for this background layer
-* type: One of `"bing"`, `"wms"`, `"wmts"`, `"osm"`,`"stadia"`, `"xyz"`.
+* type: One of `"bing"`, `"wms"`, `"wmts"`, `"osm"`,`"stadia"`, `"xyz"`, `"google"`.
 * options: Object with keys and values to configure the specific background. Options for each background type:
 
 #### bing
@@ -308,17 +353,42 @@ XYZ background layer. Provide options with keys:
   * `"resolutions": "<array of numbers>"`: (optional) grid resolutions.
   * `"tileSize": "<array of 2 numbers>"`: (optional) tile size
 
+#### google
+Google Maps background layer. The Google API key should be set in the atlas template.
+
+* `"mapType": "<string>"`: Defaults to "roadmap", see https://developers.google.com/maps/documentation/tile/session_tokens#required_fields
+* `"language": "<string>"`: Defaults to "en-US", see https://developers.google.com/maps/documentation/tile/session_tokens#required_fields
+* `"region": "<string>"`: Defaults to "US", see https://developers.google.com/maps/documentation/tile/session_tokens#required_fields
+* `"imageFormat": "<string>"`: Optional, but preferable - "jpeg" or "png"
+* `"scale": "<string>"`: Optional, scale size of map elements such as labels - "scaleFactor1x", "scaleFactor2x", "scaleFactor4x"
+* `"highDpi": "<boolean>"`: Defaults to false
+* `"layerTypes": "<Array of strings>"`: Optional - "layerRoadmap", "layerStreetView", "layerTraffic"
+
+For all options, the options follow the Google options for OpenLayers as of Version 10.5 (https://openlayers.org/en/latest/apidoc//module-ol_source_Google-Google.html)
+
+```json
+{
+	"type": "google",
+	"name": "Google Satellite",
+	"options": {
+		"mapType": "satellite",
+		"imageFormat": "jpeg"
+	}
+}
+```
+
 ### Overlays
 Overlays to show on the map. Each entry in the overlay array has configuration for that overlay.
-```
-    "overlays": [
+```json
+"overlays": [
     {
       "name": "2070's - RCP8.5 (in.)",
       "type": "wms",
       "visibility": false,
       "swipe": "right",
-      "options": {}    
-     ]
+      "options": {}
+	}  
+]
 ```
 * `"name": "<string>"`: Name of the layer
 type : String that specifies the type of overlay. Possible values are: "couchdb", "model" and "wms".
