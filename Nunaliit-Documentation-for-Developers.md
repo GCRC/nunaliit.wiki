@@ -29,6 +29,7 @@
 <li><a href="#webapp_dispatcher_event_types_canvasGetStylesInUse">canvasGetStylesInUse</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasIsTypeAvailable">canvasIsTypeAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_canvasReportStylesInUse">canvasReportStylesInUse</a></li>
+<li><a href="#webapp_dispatcher_event_types_clickedAgain">clickedAgain</a></li>
 <li><a href="#webapp_dispatcher_event_types_configurationGetCurrentSettings">configurationGetCurrentSettings</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayIsTypeAvailable">displayIsTypeAvailable</a></li>
 <li><a href="#webapp_dispatcher_event_types_displayRender">displayRender</a></li>
@@ -645,6 +646,16 @@ those events. The dispatcher offers the following features:
 		</li>
 		<li>stylesInUse: An object representing the style inventory currently used
 		by the canvas.
+		</li>
+	</ul>
+</p>
+
+<h4><a name="webapp_dispatcher_event_types_clickedAgain">clickedAgain</a></h4>
+<p>
+	This event is used to announce that a currently selected feature was clicked again.
+	This event has the following attributes:
+	<ul>
+		<li>docId: The document identifier of the feature that was clicked again.
 		</li>
 	</ul>
 </p>
