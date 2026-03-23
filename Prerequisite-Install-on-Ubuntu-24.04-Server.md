@@ -71,9 +71,9 @@ Then run:
 
 with your admin user (default "admin") & password (the one you set earlier) to clear the CouchDB 3.x default _users db security object.
 
-### Installing ImageMagick on Ubuntu 24.04</a></h3>
+### Installing ImageMagick and `file` on Ubuntu 24.04</a></h3>
 
-    sudo apt install -y imagemagick webp
+    sudo apt install -y imagemagick webp file
 
 ### Installing ffmpeg and extras on Ubuntu 24.04
 

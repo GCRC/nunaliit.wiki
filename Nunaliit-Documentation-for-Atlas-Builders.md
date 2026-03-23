@@ -6312,6 +6312,15 @@ object in the "widgets" array of the module document, as shown here:
 	,"dialogWidth": 800
 	,"version": 1
 	,"cookieName": "NunaliitWelcomeSplashDontShow"
+        ,"checkboxLabel": {
+                "nunaliit_type": "localized"
+                ,"en": "I agree to the Terms of Use"
+                ,"fr": "J'accepte les conditions d'utilisation"
+        }
+        ,"cookieExpirySeconds": 300
+        ,"checkboxRequired": true
+        ,"checkboxRequiredMessage": "Please accept the Terms of Use to continue"
+        ,"closeButtonLabel": "Continue"
 	,"pages": [
 		{
                 	"html": {
@@ -6336,6 +6345,17 @@ is later changed, this version can be increased. Users that have not yet seen th
 of the splash page will be shown the page, again, at the next visit.</li>
 <li>cookieName : Optional string. This is the name of the cookie, installed in the
 user's browser, to keep track of whether the splash page has been seen, or not.</li>
+<li>checkboxLabel : Optional string. This is the text to show next to the checkbox. This can 
+be a localized string or a regular string. Defaults to "Do not show again"</li>
+<li>closeButtonLabel : Optional string. This is the close button label. This can 
+be a localized string or a regular string. Defaults to "Close"</li>
+<li>cookieExpirySeconds : Optional number. Seconds from when the checkbox is clicked to when
+the cookie (cookieName) expires. Defaults to 34560000 (400 days)</li>
+<li>checkboxRequired : Optional boolean. If the checkbox is required to close the dialog.
+Defaults to false.</li>
+<li>checkboxRequiredMessage : Optional string. If the checkbox is required ("checkboxRequired": true)
+and the user tries to close the dialog without checking the box, this is the message that is shown.
+No default (nothing displayed if not set).</li>
 <li>pages : Optional array of strings or array of localized strings. This array contains the
 content of the pages displayed to in the splash screen.</li>
 </ul>
