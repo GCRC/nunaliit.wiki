@@ -2209,6 +2209,36 @@ of OpenLayers:
 </pre>
 </p>
 
+#### xyz
+A generic XYZ layer. Provide options with the following configuration:
+* `"url": "<string>"`: Required. URL template string for the XYZ provider. Example: `https://myserver/xyztiles/{z}/{x}/{y}.png`.
+* `"projection": "<string>"`: Required. Projection SRS identifier string. Example: `"EPSG:4326"`
+* `"extent": "<array of 4 numbers>"`: Required. Grid extent
+* `"origin": "<array of 2 numbers>"`: Required. Grid origin
+* `"resolutions": "<array of numbers>"`: Required. Grid resolutions
+* `"tileSize": "<array of 2 numbers>"`: Required. Tile size
+
+```json
+{
+	"name": "myData",
+	"options": {
+		"projection": "EPSG:4326",
+		"extent": [
+			...
+		],
+		"resolutions": [
+			...
+		],
+		"origin": [
+			...
+		],
+		"tileSize": [256,256],
+		"url": "http://localhost:9999/data/${z}/${x}/${y}.png"
+	},
+	"type": "xyz"
+}
+```
+
 <p>An "image" background layer refers to a layer that serves an image file. The
 object associated with an image layer requires a url for the image file, image dimensions (width and height), and spatial extent to be specified:
 <ul>

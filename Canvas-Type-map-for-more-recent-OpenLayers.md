@@ -377,6 +377,24 @@ For all options, the options follow the Google options for OpenLayers as of Vers
 }
 ```
 
+#### mvt
+MVT (Mapbox Vector Tiles) background layer. Configuration follows https://openlayers.org/en/latest/apidoc/module-ol_source_VectorTile-VectorTile.html
+
+* `"url": "<string>"`: Required.
+* `"projection": "<string>"`: Optional, projection SRS identifier string.
+* `"maxZoom": "<number>"`: Optional, defaults to 22.
+
+```json
+{
+    "type": "mvt",
+    "name": "Quebec",
+    "options": {
+        "maxZoom": 8,
+        "url": "http://localhost:9999/quebec/{z}/{x}/{y}.pbf"
+    }
+}
+```
+
 ### Overlays
 Overlays to show on the map. Each entry in the overlay array has configuration for that overlay.
 ```json
