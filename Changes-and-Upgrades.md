@@ -172,7 +172,7 @@ Here is the same template using the class "n2s_insertExternalMediaLink":
 ```
 
 
-<h2>From version 2.03 to version 2.1</h2>
+<h2>From version 2.0.3 to version 2.1</h2>
 
 <h3>Handlebars</h3>
 
