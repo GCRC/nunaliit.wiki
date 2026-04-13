@@ -57,6 +57,9 @@ default_security = everyone
 [csp]
 attachments_enable = false
 showlist_enable = false
+
+[httpd]
+bind_address = 0.0.0.0
 ```
 
 Note: These settings for couchdb help ensure that Nunaliit is able to do all that is required to work with CouchDB. They may not be optimal  settings for any and all instances of CouchDB and it is probably not a great idea to try to mix applications in the same instance of CouchDB until you are very familiar with it and Nunaliit. For details and recommendations for configuration settings from the CouchDB developers, see https://docs.couchdb.org/en/stable/config-ref.html#
