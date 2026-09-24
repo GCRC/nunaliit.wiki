@@ -3171,6 +3171,9 @@ is stored in documents associated with the schema. It is compulsory for all type
 textarea is used to capture the content. When displayed, the spaces entered in the editor are preserved
 for printed out.</li>
 
+<li><b>disableDatePicker</b> : This is a boolean. If set to true on an attribute with type 'date', then the
+date picker widget will not appear when a user attempts to edit a date attribute.</li>
+
 <li><b>includedInBrief</b> : This is a boolean. If true, this attribute is included in the "brief"
 portion of the schema. If includedInBrief is not specified, then it is assumed that it is set to false.</li>
 
