@@ -6,7 +6,7 @@
 
 #### Enable modules
 
-    sudo a2enmod proxy proxy_http reqtimeout rewrite ssl vhost_alias headers
+    sudo a2enmod proxy proxy_http proxy_html reqtimeout rewrite ssl vhost_alias headers
 
 #### Stop apache in preparation for installing an SSL key and reconfiguring
 
