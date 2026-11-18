@@ -92,6 +92,7 @@
 </li>
 <li><a href="#atlas_content_wiki_markup">Wiki Markup</a></li>
 <li><a href="#atlas_content_navigation_document">Navigation Document</a></li>
+<li><a href="#atlas_content_atlas_language_configuration">Atlas Language Configuration</a></li>
 <li><a href="#atlas_content_skeleton_document">Skeleton Document</a></li>
 <li><a href="#atlas_content_user_document">User Document</a></li>
 <li><a href="#atlas_content_user_roles">User Roles</a></li>
@@ -4116,6 +4117,42 @@ to the one being defined.</li>
 "defaultNavigationIdentifier".</li>
 </ol>
 </p>
+
+<!-- .................................................................. -->
+<h3><a name="atlas_content_atlas_language_configuration">Atlas Specific Languages</a></h3>
+
+<p>The `nunaliit_atlas.json` file found under the `atlas` folder in an atlas template's `docs` folder can be configured to specify languages for the atlas. This overrides the default languages.</p>
+
+```json
+{
+  "nunaliit_type": "atlas",
+  ...
+  "nunaliit_languages": [
+    {
+      "name": "Brazilian Portuguese",
+      "code": "pt-BR",
+      "default": true
+    },
+    {
+      "name": "Portuguese",
+      "code": "pt-PT"
+    },
+    {
+      "name": "Esperanto",
+      "code": "eo"
+    }
+  ],
+  ...
+}
+```
+
+<p>If the `nunaliit_languages` key is provided, it must be an array of objects containing at minimum two properties: `name` and `code`. The `default` property should be set on at least one of the languages.</p>
+
+<ul>
+<li><b>name</b>: (Required string) The name of the language that can be chosen</li>
+<li><b>code</b>: (Required string) The corresponding language code of the language</li>
+<li><b>default</b>: (Boolean) Whether or not a provided language is the atlas default. At least one of the provided languages should be set to true, meaning at least one language should be a default language</li>
+</ul> 
 
 <!-- .................................................................. -->
 <h3><a name="atlas_content_skeleton_document">Skeleton Document</a></h3>

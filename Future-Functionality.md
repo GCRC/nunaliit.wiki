@@ -21,7 +21,7 @@ atlas
 ├── nunaliit_atlas.json
 └── nunaliit_schema.txt
 ```
-* The atlas document contains a title, navigation, and metadata.  For example:
+* The atlas document contains a title, navigation, atlas-specific languages and metadata.  For example:
 ```
 {
   "nunaliit_type": "atlas",
@@ -57,6 +57,21 @@ atlas
       }
     ]
   },
+  "nunaliit_languages": [
+    {
+      "name": "Brazilian Portuguese",
+      "code": "pt-BR",
+      "default": true
+    },
+    {
+      "name": "Portuguese",
+      "code": "pt-PT"
+    },
+    {
+      "name": "Esperanto",
+      "code": "eo"
+    }
+  ],
   "default_module": "module.demo",
   "nunaliit_metadata": {
     "license": "https://www.apache.org/licenses/LICENSE-2.0.html",
