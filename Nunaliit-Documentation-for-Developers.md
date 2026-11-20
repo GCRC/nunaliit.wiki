@@ -195,6 +195,7 @@
 <p>Nunaliit is a project run by the Geomatics and Cartographic Research Centre at Carleton University in Ottawa, Ontario, Canada. Code, documentation, and process contributions are very welcome. Please use Github to generate a pull request with changes or contact the development team using our <a href="https://rocketchat.gcrc.carleton.ca/channel/nunaliit">developer Rocket.Chat channel</a>. When making a contribution, you will be expected to openly license your code using the BSD (revised) open source license and also license the project administrators to re-license Nunaliit (including your contributions) in the future using an OSI-approved open source license as they deem fit.
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="sdk">SDK Structure</a></h2>
 
 <p>The Nunaliit SDK is a command-line program written in Java. This program
@@ -248,6 +249,7 @@ services implement threads that are periodically active, independent of incoming
 threads monitor the database and perform work such as uploading approved media files.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="building">Building Nunaliit</a></h2>
 
 <p>Nunaliit can be built from the Nunaliit source repository. The tools required
@@ -284,6 +286,7 @@ the TAR file is preferred.</p>
 <pre>nunaliit2-couch-sdk/target</pre>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="project">Nunaliit Project</a></h2>
 
 <p>
@@ -452,6 +455,7 @@ the TAR file is preferred.</p>
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="webapp">Client Application</a></h2>
 <p>
 	The client application is the portion of the web application that runs in the
@@ -466,6 +470,7 @@ the TAR file is preferred.</p>
 </p>
 
 <!-- ------------------------------------------------------------------------------ -->
+
 <h3><a name="webapp_debugging">Debugging Client Application</a></h3>
 <p>
 	Usually, the client application loads up minimized versions of the Javascript libraries
@@ -490,6 +495,7 @@ the TAR file is preferred.</p>
 </p>
 
 <!-- ------------------------------------------------------------------------------ -->
+
 <h3><a name="webapp_dispatcher">Dispatcher</a></h3>
 
 <p>The dispatcher is responsible for distributing events to the components that are observing
@@ -522,6 +528,7 @@ those events. The dispatcher offers the following features:
 </p>
 
 <!-- ------------------------------------------------------------------------------ -->
+
 <h3><a name="webapp_dispatcher_event_types">Event Types</a></h3>
 
 <h4><a name="webapp_dispatcher_event_types_addLayerToMap">addLayerToMap</a></h4>
@@ -1367,7 +1374,6 @@ The structure is explained as:
 </ul>
 </p>
 
-
 <h4><a name="webapp_dispatcher_event_types_modelStateUpdated">modelStateUpdated</a></h4>
 <p>
 	This event is sent by a model when its state is updated. It reports the new state.
@@ -2033,6 +2039,7 @@ The structure is explained as:
 </p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="webapp_selectionRedirector">Selection Redirector</a></h3>
 
 <p>In some instances of Nunaliit, the atlas designer wishes to redirect a selection of a particular
@@ -2058,151 +2065,152 @@ then (2) make a new instance of it.
 <pre>
 var DemoSelectionRedirector = $n2.Class('DemoSelectionRedirector',$n2.couchEvents.SelectionRedirector,{
 
-	siteDesign: null,
-	
-	initialize: function(opts_){
-		var opts = $n2.extend({
-			dispatchService: null
-			,eventService: null
-			,atlasDb: null
-			,siteDesign: null
-			,customService: null
-			,showService: null
-		},opts_);
-		
-		$n2.couchEvents.SelectionRedirector.prototype.initialize.call(this, opts);
-		
-		var _this = this;
-		
-		this.siteDesign = opts.siteDesign;
-		
-		if( !this.siteDesign ){
-			throw new Error('SelectionRedirector requires siteDesign');
-		};
-		
-		$n2.log('DemoSelectionRedirector',this);
-	},
-	
-	/*
-	 * This is the work horse of the class. It defines the translation of selecting
-	 * a document into another one.
-	 * 
-	 * Basically, this methods accepts a number of documents (full document contents)
-	 * and must return a number of documents that should be selected instead of the
-	 * ones given in argument. Optionally, a number of supplemental document identifiers
-	 * can be provided in the results.
-	 * 
-	 * Supplemental selection/focus are useful to colour elements in a canvas to draw attention
-	 * to it given a selection.
-	 * 
-	 * For example, if an atlas is built in such a way that a geometry is drawn on a map
-	 * representing a place, but a number of names are associated with that geometry. In that
-	 * atlas, when the geometry is clicked, the atlas designer wants the associated name
-	 * documents to be selected. Also, when a name document is selected, the associated map
-	 * geometry is highlighted. In this example, this method should:
-	 * 1. when presented with a geometry document, return a list of name documents
-	 * 2. when presented with a name document, return the name document and a list of
-	 *    supplemental document identifiers that represent the geometries
-	 */
-	translateUserSelection: function(opts_){
-		var opts = $n2.extend({
-			docs: null
-			,onSuccess: function(selectedDocs, supplementDocids){}
-			,onError: function(err){}
-		},opts_);
+    siteDesign: null,
 
-		var docs = opts.docs;
+    initialize: function(opts_){
+    	var opts = $n2.extend({
+    		dispatchService: null
+    		,eventService: null
+    		,atlasDb: null
+    		,siteDesign: null
+    		,customService: null
+    		,showService: null
+    	},opts_);
+    	
+    	$n2.couchEvents.SelectionRedirector.prototype.initialize.call(this, opts);
+    	
+    	var _this = this;
+    	
+    	this.siteDesign = opts.siteDesign;
+    	
+    	if( !this.siteDesign ){
+    		throw new Error('SelectionRedirector requires siteDesign');
+    	};
+    	
+    	$n2.log('DemoSelectionRedirector',this);
+    },
 
-		var sourceDocsById = {};
-		docs.forEach(function(doc){
-			sourceDocsById[doc._id] = doc;
-		});
-		
-		var keys = [];
-		for(var docId in sourceDocsById){
-			keys.push(docId);
-		};
-		
-		this.siteDesign.queryView({
-			viewName: 'redirected-selection'
-			,keys: keys
-			,include_docs: true
-			,onSuccess: function(rows){
-				var targetDocumentsById = {};
+    /*
+     * This is the work horse of the class. It defines the translation of selecting
+     * a document into another one.
+     * 
+     * Basically, this methods accepts a number of documents (full document contents)
+     * and must return a number of documents that should be selected instead of the
+     * ones given in argument. Optionally, a number of supplemental document identifiers
+     * can be provided in the results.
+     * 
+     * Supplemental selection/focus are useful to colour elements in a canvas to draw attention
+     * to it given a selection.
+     * 
+     * For example, if an atlas is built in such a way that a geometry is drawn on a map
+     * representing a place, but a number of names are associated with that geometry. In that
+     * atlas, when the geometry is clicked, the atlas designer wants the associated name
+     * documents to be selected. Also, when a name document is selected, the associated map
+     * geometry is highlighted. In this example, this method should:
+     * 1. when presented with a geometry document, return a list of name documents
+     * 2. when presented with a name document, return the name document and a list of
+     *    supplemental document identifiers that represent the geometries
+     */
+    translateUserSelection: function(opts_){
+    	var opts = $n2.extend({
+    		docs: null
+    		,onSuccess: function(selectedDocs, supplementDocids){}
+    		,onError: function(err){}
+    	},opts_);
 
-				rows.forEach(function(row){
-					var sourceDocId = row.key;
-					
-					// Remember that we got a redirection for this
-					// document
-					delete sourceDocsById[sourceDocId];
-					
-					var targetDocument = row.doc;
-					var targetDocumentId = targetDocument._id;
-					targetDocumentsById[targetDocumentId] = targetDocument;
-				});
-				
-				// All selections that have not been redirected should be
-				// moved to target
-				for(var sourceDocId in sourceDocsById){
-					var sourceDoc = sourceDocsById[sourceDocId];
-					targetDocumentsById[sourceDocId] = sourceDoc;
-				};
-				
-				// Compute selected documents
-				var selectedDocs = [];
-				for(var docId in targetDocumentsById){
-					var selectedDoc = targetDocumentsById[docId];
-					selectedDocs.push(selectedDoc);
-				};
-				
-				// Compute supplement doc ids from selected documents
-				var supplementDocIds = getSupplementDocIds(selectedDocs);
-				
-				// Success
-				opts.onSuccess(selectedDocs, supplementDocIds);
-			}
-			,onError: function(err){
-				// On error, continue with original selection
-				$n2.log('Error while retrieving redirected selections',err);
-				opts.onError(err);
-			}
-		});
-		
-		function getSupplementDocIds(docs){
-			var docIdMap = {};
-			docs.forEach(function(doc){
-				// For observations, add geometries as supplement
-				if( doc && doc.demo_observation ){
-					if( doc.demo_observation.geometry_refs ){
-						doc.demo_observation.geometry_refs.forEach(function(ref){
-							if( ref && ref.doc ){
-								docIdMap[ref.doc] = true;
-							};
-						});
-					};
+    	var docs = opts.docs;
 
-				} else if( doc && doc.demo_place ){
-					// For places, add geometries as supplement
-					if( doc.demo_place.geometry_refs ){
-						doc.demo_place.geometry_refs.forEach(function(ref){
-							if( ref && ref.doc ){
-								docIdMap[ref.doc] = true;
-							};
-						});
-					};
-				};
-			});
-			
-			var docIds = [];
-			for(var docId in docIdMap){
-				docIds.push(docId);
-			};
-			return docIds;
-		};
-	}
-});
-</pre>
+    	var sourceDocsById = {};
+    	docs.forEach(function(doc){
+    		sourceDocsById[doc._id] = doc;
+    	});
+    	
+    	var keys = [];
+    	for(var docId in sourceDocsById){
+    		keys.push(docId);
+    	};
+    	
+    	this.siteDesign.queryView({
+    		viewName: 'redirected-selection'
+    		,keys: keys
+    		,include_docs: true
+    		,onSuccess: function(rows){
+    			var targetDocumentsById = {};
+
+    			rows.forEach(function(row){
+    				var sourceDocId = row.key;
+    				
+    				// Remember that we got a redirection for this
+    				// document
+    				delete sourceDocsById[sourceDocId];
+    				
+    				var targetDocument = row.doc;
+    				var targetDocumentId = targetDocument._id;
+    				targetDocumentsById[targetDocumentId] = targetDocument;
+    			});
+    			
+    			// All selections that have not been redirected should be
+    			// moved to target
+    			for(var sourceDocId in sourceDocsById){
+    				var sourceDoc = sourceDocsById[sourceDocId];
+    				targetDocumentsById[sourceDocId] = sourceDoc;
+    			};
+    			
+    			// Compute selected documents
+    			var selectedDocs = [];
+    			for(var docId in targetDocumentsById){
+    				var selectedDoc = targetDocumentsById[docId];
+    				selectedDocs.push(selectedDoc);
+    			};
+    			
+    			// Compute supplement doc ids from selected documents
+    			var supplementDocIds = getSupplementDocIds(selectedDocs);
+    			
+    			// Success
+    			opts.onSuccess(selectedDocs, supplementDocIds);
+    		}
+    		,onError: function(err){
+    			// On error, continue with original selection
+    			$n2.log('Error while retrieving redirected selections',err);
+    			opts.onError(err);
+    		}
+    	});
+    	
+    	function getSupplementDocIds(docs){
+    		var docIdMap = {};
+    		docs.forEach(function(doc){
+    			// For observations, add geometries as supplement
+    			if( doc && doc.demo_observation ){
+    				if( doc.demo_observation.geometry_refs ){
+    					doc.demo_observation.geometry_refs.forEach(function(ref){
+    						if( ref && ref.doc ){
+    							docIdMap[ref.doc] = true;
+    						};
+    					});
+    				};
+
+    			} else if( doc && doc.demo_place ){
+    				// For places, add geometries as supplement
+    				if( doc.demo_place.geometry_refs ){
+    					doc.demo_place.geometry_refs.forEach(function(ref){
+    						if( ref && ref.doc ){
+    							docIdMap[ref.doc] = true;
+    						};
+    					});
+    				};
+    			};
+    		});
+    		
+    		var docIds = [];
+    		for(var docId in docIdMap){
+    			docIds.push(docId);
+    		};
+    		return docIds;
+    	};
+    }
+
+}); </pre>
+
 </p>
 
 <p>To install the logic, the follwing code must be inserted within the configuration function
@@ -2210,26 +2218,27 @@ in nunaliit_custom.js:
 <pre>
 window.nunaliit_custom.configuration = function(config, callback){
 
-	...
+    ...
 
-	// Redirect selections
-	if( config && config.directory ){
-		new DemoSelectionRedirector({
-			dispatchService: config.directory.dispatchService
-			,eventService: config.directory.eventService
-			,atlasDb: config.atlasDb
-			,atlasDesign: config.atlasDesign
-			,siteDesign: config.siteDesign
-			,customService: config.directory.customService
-			,showService: config.directory.showService
-		});
-	};
-	
-	...
-	
-	callback();
-};
-</pre>
+    // Redirect selections
+    if( config && config.directory ){
+    	new DemoSelectionRedirector({
+    		dispatchService: config.directory.dispatchService
+    		,eventService: config.directory.eventService
+    		,atlasDb: config.atlasDb
+    		,atlasDesign: config.atlasDesign
+    		,siteDesign: config.siteDesign
+    		,customService: config.directory.customService
+    		,showService: config.directory.showService
+    	});
+    };
+
+    ...
+
+    callback();
+
+}; </pre>
+
 </p>
 
 <p>Another feature of the SelectionRedirector is to customize the map pop-ups based
@@ -2241,49 +2250,51 @@ is translated along with selections, this class handles the pop-ups as well.</p>
 <pre>
 var DemoSelectionRedirector = $n2.Class('DemoSelectionRedirector',$n2.couchEvents.SelectionRedirector,{
 
-	...
-	generatePopupHtmlFromDocuments: function(docs){
-		var _this = this;
+    ...
+    generatePopupHtmlFromDocuments: function(docs){
+    	var _this = this;
 
-		var maxLines = this.popupMaxLines;
-		var $div = $('&lt;div&gt;');
+    	var maxLines = this.popupMaxLines;
+    	var $div = $('&lt;div&gt;');
 
-		// Count lines that will be printed
-		var numLines = docs.length;
-		var numLinesNotPrinted = 0;
-		if( numLines &gt; maxLines ){
-			--maxLines;
-			numLinesNotPrinted = numLines - maxLines;
-		};
-		
-		// Print briefs
-		docs.forEach(function(doc){
-			if( maxLines &gt; 0 ){
-				--maxLines;
-				
-				var $line = $('&lt;div&gt;')
-					.addClass('n2redirect_popup_line n2redirect_popup_doc')
-					.appendTo($div);
-				_this.showService.displayBriefDescription($line,{},doc);
-			};
-		});
-		
-		// Print number of lines not printed
-		if( numLinesNotPrinted &gt; 0 ){
-			var $line = $('&lt;div&gt;')
-				.addClass('n2redirect_popup_line n2redirect_popup_overflow')
-				.text( _loc('More lines... ({num})',{num:numLinesNotPrinted}) )
-				.appendTo($div);
-		};
-		
-		var html = $div.html();
-		return html;
-	}
-});
-</pre>
+    	// Count lines that will be printed
+    	var numLines = docs.length;
+    	var numLinesNotPrinted = 0;
+    	if( numLines &gt; maxLines ){
+    		--maxLines;
+    		numLinesNotPrinted = numLines - maxLines;
+    	};
+    	
+    	// Print briefs
+    	docs.forEach(function(doc){
+    		if( maxLines &gt; 0 ){
+    			--maxLines;
+    			
+    			var $line = $('&lt;div&gt;')
+    				.addClass('n2redirect_popup_line n2redirect_popup_doc')
+    				.appendTo($div);
+    			_this.showService.displayBriefDescription($line,{},doc);
+    		};
+    	});
+    	
+    	// Print number of lines not printed
+    	if( numLinesNotPrinted &gt; 0 ){
+    		var $line = $('&lt;div&gt;')
+    			.addClass('n2redirect_popup_line n2redirect_popup_overflow')
+    			.text( _loc('More lines... ({num})',{num:numLinesNotPrinted}) )
+    			.appendTo($div);
+    	};
+    	
+    	var html = $div.html();
+    	return html;
+    }
+
+}); </pre>
+
 </p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="webapp_customCanvas">Custom Canvas</a></h3>
 
 <p>It is possible to create a canvas which replaces the standard map that Nunaliit ships with.
@@ -2328,6 +2339,7 @@ is an example of a module document that invokes a canvas of type "abc_graph":
 	,"nunaliit_schema":"module"
 }
 </pre>
+
 </p>
 
 <p>The above example shows an option ("text") destined for the canvas handler. The only mandatory
@@ -2401,6 +2413,7 @@ window.nunaliit_custom.configuration = function(config, callback){
 
 })(nunaliit2);
 </pre>
+
 </p>
 
 <p>It is important to call the function "onSuccess" provided in the event, when the canvas
@@ -2408,6 +2421,7 @@ has completed its rendering. If this function is not called, then the module wil
 loaded correctly.</p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="webapp_customWidget">Custom Widget</a></h3>
 
 <p>It is possible to create custom widgets to add to the standard display offered by Nunaliit.
@@ -2455,6 +2469,7 @@ The following is an example of a module document that invokes a widget of type "
 	,"nunaliit_schema":"module"
 }
 </pre>
+
 </p>
 
 <p>The above example shows an option ("text") destined for the widget handler. The only mandatory
@@ -2539,12 +2554,14 @@ window.nunaliit_custom.configuration = function(config, callback){
 
 })(nunaliit2);
 </pre>
+
 </p>
 
 <p>It is important to note that the content element must not be overwritten. Instead, widgets must
 append themselves to the content element since many other widgets are present.</p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="webapp_customDocumentList">Custom Document List</a></h3>
 
 <p>It is possible to create custom document lists. This is useful for application where different
@@ -2567,8 +2584,8 @@ introduction content:
 <pre>
 	&lt;div class="n2s_insertDocumentList" nunaliit-list-type="abc_tags" nunaliit-list-name="public"&gt;&lt;/div&gt;
 </pre>
-</p>
 
+</p>
 
 <h4><a name="webapp_customDocumentList_nunaliitCustom">Nunaliit Custom</a></h4>
 
@@ -2637,6 +2654,7 @@ window.nunaliit_custom.configuration = function(config, callback){
 </pre>
 
 <!-- =========================================================================================== -->
+
 <h2><a name="document">Document Structure</a></h2>
 
 <p>Nunaliit uses CouchDB as its main document storage and, obviously, the
@@ -2655,6 +2673,7 @@ document, in turn, acts as the vehicle to connect all those portions together.</
 avoid collision with attributes from other systems.</p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="document_geometry">Geometry</a></h3>
 
 <p>The Nunaliit framework supports on geometry attribute per document. The attribute
@@ -2711,6 +2730,7 @@ content is first requested. The resolution for which this geometry is valid
 is saved in "simplified.reported_resolution"</p>
 
 <!-- =========================================================================================== -->
+
 <h2><a name="server">Nunaliit Server</a></h2>
 
 <p>The Nunaliit server is implemented as a web server, where served content
@@ -2732,6 +2752,7 @@ to upload approved files, processes to merge documents from the submission datab
 and processes to simplify geometries.</p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="server_simplifyGeometry">Simplified Geometries</a></h3>
 
 <p>The Nunaliit framework converts all geometries uploaded to the database
@@ -2772,6 +2793,7 @@ for the given resolution, without using more bandwidth than required.</p>
 <p>The remainder of this section explains these two processes.</p>
 
 <!-- =========================================================================================== -->
+
 <h4><a name="server_simplifyGeometry_servlet">Simplified Geometry Servlet</a></h4>
 
 <p>The Simplified Geometry Servlet (nunaliit2-couch-simplifiedGeometry) is
@@ -2807,6 +2829,7 @@ limits can be adjusted using the Custom Service options:
 </p>
 
 <!-- =========================================================================================== -->
+
 <h4><a name="server_simplifyGeometry_robot">Simplified Geometry Robot</a></h4>
 
 <p>The Simplified Geometry Robot (nunaliit2-couch-onUpload) monitors the
@@ -2950,6 +2973,7 @@ version appropriate to the resolution, all decimal digit are preserved in the
 inline geometry.</p>
 
 <!-- =========================================================================================== -->
+
 <h4><a name="server_simplifyGeometry_lifecycle">Life Cycle of a Geometry</a></h4>
 
 <p>This is an example of the operations that occur on a geometry structure:
@@ -2977,6 +3001,7 @@ inline geometry.</p>
 </p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="server_date">Dates</a></h3>
 
 <p>Within the Nunaliit framework, all times and dates are handled has time intervals. This is to
@@ -3001,6 +3026,7 @@ server has some main tasks when it comes to dealing with documents containing da
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h4><a name="server_date_structure">Date Structure</a></h4>
 
 <p>Dates can be found anywhere in a document structure. This is because it is up
@@ -3036,6 +3062,7 @@ is required so as to find date structures anywhere in a document.</p>
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h4><a name="server_date_lifecycle">Life Cycle of a Date Structure</a></h4>
 
 <p>A date field in a schema yields to a date structure in document. However, since indexing
@@ -3058,6 +3085,7 @@ a date stucture:
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h4><a name="server_date_indexing">Date Indexing</a></h4>
 
 <p>When
@@ -3109,6 +3137,7 @@ interval. This is the method taken:
 </p>
 
 <!-- =========================================================================================== -->
+
 <h3><a name="server_upload">Uploaded Files</a></h3>
 
 <p>When a user submits a file to upload, as part of a document, there is a long process involved
@@ -3124,6 +3153,7 @@ process are:
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h4><a name="server_upload_documentStructure">Document Structure</a></h4>
 
 <p>When a file is finally associated with a document, the file is an attachment to the document, in
@@ -3246,6 +3276,7 @@ ends up attached to the document once the upload process is completed:
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h4><a name="server_upload_uploadProcess">Upload Process</a></h4>
 
 <p>The process of uploading a file and attaching it to a document is as follows:
@@ -3333,5 +3364,3 @@ with a status that can be found in the attachment descriptor:
 	specifies that the attachment was approved and is available as an attachment.</li>
 </ol>
 </p>
-
-

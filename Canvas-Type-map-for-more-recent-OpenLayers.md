@@ -1,10 +1,13 @@
 # Map Canvas Documentation
+
 A module canvas object with a `canvasType` attribute with value `map` is similar to the original module `map` object; however, this new implementation is based on a more recent OpenLayers library (version 10.5 as of this writing - see the dependencies.ol attribute in https://github.com/GCRC/nunaliit/blob/master/nunaliit2-js/src/main/nunaliit-es6/package.json). These newer versions of OpenLayers were heavily refactored to make the most of ECMAScript 6 and modern JavaScript best practices.
 
 This new Nunaliit canvas provides a lot of functionality not available in the old OpenLayers 2-based map and is in use in production atlases but may lack support for some Nunaliit map integrations. It is still in active development. Please open an issue if you find bugs or are missing capabilities from the older OpenLayers 2-based map.
 
 ## Example complex configuration
+
 canvas.json contents:
+
 ```json
 {
 	"canvasType": "map",
@@ -260,15 +263,19 @@ canvas.json contents:
 ```
 
 ## Required configuration
+
 ### canvasType
-`"canvasType": "map"`  
+
+`"canvasType": "map"`\
 Selects this canvas
 
 ### canvasName
-`"canvasName": "<string>"`  
+
+`"canvasName": "<string>"`\
 Name of this canvas for widgets and anything else to register against
 
-### coordinates 
+### coordinates
+
 ```json
 "coordinates": {
     "initialBounds": [
@@ -280,12 +287,15 @@ Name of this canvas for widgets and anything else to register against
     "autoInitialBounds": <boolean>
 }
 ```
+
 Initial coordinates to fit into the map view when the module loads. If no bounds are provided the map will load, but will not be in a useful location. `autoInitialBounds` can be set to `true` or `false` but currently isn't working, see issue https://github.com/GCRC/nunaliit/issues/1082. The array values
 must be number type, strings will not reliably work.
 
 ### backgrounds
-`"backgrounds": [<array of background configs>]`  
-Every map should have at least on background layer. Each background config has fields name, type and options.  
+
+`"backgrounds": [<array of background configs>]`\
+Every map should have at least on background layer. Each background config has fields name, type and options.
+
 ```json
 "backgrounds": [
     {
@@ -295,76 +305,90 @@ Every map should have at least on background layer. Each background config has f
     }
 ]
 ```
-* name: Label for this background layer
-* type: One of `"bing"`, `"wms"`, `"wmts"`, `"osm"`,`"stadia"`, `"xyz"`, `"google"`.
-* options: Object with keys and values to configure the specific background. Options for each background type:
+
+*   name: Label for this background layer
+*   type: One of `"bing"`, `"wms"`, `"wmts"`, `"osm"`,`"stadia"`, `"xyz"`, `"google"`.
+*   options: Object with keys and values to configure the specific background. Options for each background type:
 
 #### bing
+
 Provide options with keys:
-* `"key": "<string>": Bing API key from Bing service
-* `"imagerySet": <string>`: Imagery set to use, see Bing documentation (https://docs.microsoft.com/en-us/bingmaps/rest-services/imagery/get-imagery-metadata)
-* All options are passed through to the OpenLayers BingMaps source (https://openlayers.org/en/latest/apidoc/module-ol_source_BingMaps-BingMaps.html)
+
+*   \`"key": "<string>": Bing API key from Bing service
+*   `"imagerySet": <string>`: Imagery set to use, see Bing documentation (https://docs.microsoft.com/en-us/bingmaps/rest-services/imagery/get-imagery-metadata)
+*   All options are passed through to the OpenLayers BingMaps source (https://openlayers.org/en/latest/apidoc/module-ol\_source\_BingMaps-BingMaps.html)
 
 #### osm
+
 Provide options with keys:
-* `"url": <string>`: URL template to use. See https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames for details on URL structure. An example URL that will work is `"https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png"`
+
+*   `"url": <string>`: URL template to use. See https://wiki.openstreetmap.org/wiki/Slippy\_map\_tilenames for details on URL structure. An example URL that will work is `"https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png"`
 
 #### stadia
-Stadia backgrounds require the use of an **account** in order to set up domain authentication or an API key. It is recommended that **domain-based authentication** is used.  
+
+Stadia backgrounds require the use of an **account** in order to set up domain authentication or an API key. It is recommended that **domain-based authentication** is used.\
 Provide options with keys:
-* `"layerName": "<string>"`: One of `alidade_smooth`, `alidade_smooth_dark`, `outdoors`, `stamen_toner`, `stamen_terrain`, `stamen_watercolor`, or `osm_bright`. See https://docs.stadiamaps.com/themes/ for (free) themes
+
+*   `"layerName": "<string>"`: One of `alidade_smooth`, `alidade_smooth_dark`, `outdoors`, `stamen_toner`, `stamen_terrain`, `stamen_watercolor`, or `osm_bright`. See https://docs.stadiamaps.com/themes/ for (free) themes
 
 #### wms
+
 Provide options with keys:
-* `"url": "<string>"`: WMS url
-* `"layers": "<string>"`: WMS layer
-* `"srs": "<string>"`: Source reference system projection (e.x. "EPSG:3338")
-* `"styles": "<string>"`: (optional) WMS styles
-* `"wmsLegend": "<boolean>"`: (optional) defaults to false. If true a legend will be fetched and displayed in the legend widget.
-* `"WIDTH": "<string>"`: (optional) WMS width parameter.
-* `"HEIGHT": "<string>"`: (optional) WMS height parameter.
-* `"VERSION": "<string>"`: (optional) WMS version parameter.
-* `"BBOX": "<bbox>"`: (optional) WMS bbox parameter.
-* `"CRS": "<string>"`: (optional) WMS CRS (coordinate reference system) parameter.
-* `"bgcolor": "<integer>": (optional) Background color parameter (e.x. -9999).
-* `"attributions": <array of strings OR string>`: (optional) String which can include HTML of the attribution to show for this option. Can be an array of multiple strings for multiple attributions.
+
+*   `"url": "<string>"`: WMS url
+*   `"layers": "<string>"`: WMS layer
+*   `"srs": "<string>"`: Source reference system projection (e.x. "EPSG:3338")
+*   `"styles": "<string>"`: (optional) WMS styles
+*   `"wmsLegend": "<boolean>"`: (optional) defaults to false. If true a legend will be fetched and displayed in the legend widget.
+*   `"WIDTH": "<string>"`: (optional) WMS width parameter.
+*   `"HEIGHT": "<string>"`: (optional) WMS height parameter.
+*   `"VERSION": "<string>"`: (optional) WMS version parameter.
+*   `"BBOX": "<bbox>"`: (optional) WMS bbox parameter.
+*   `"CRS": "<string>"`: (optional) WMS CRS (coordinate reference system) parameter.
+*   \`"bgcolor": "<integer>": (optional) Background color parameter (e.x. -9999).
+*   `"attributions": <array of strings OR string>`: (optional) String which can include HTML of the attribution to show for this option. Can be an array of multiple strings for multiple attributions.
 
 #### wmst
+
 Provide options with keys:
-* `"url": "<string>"`: The URL of the WMTS server
-* `"layer": "<string>"`: A string containing the layer name, to be assembled by the WMTS server.
-* `"style": "<string>"`: A string containing the style name, to apply style to each named layer.
-* `"requestEncoding": "<string>"`: Sets the encoding (REST|KVP) of the tile requests.
-* `"numZoomLevels": "<integer>"`: Sets the number of zoom levels associated with the service.
-* `"matrixSet": "<string>"`: Sets the matrixSet/projection name associated with the layer.
-* `"srsName": "<string>"`: (optional) Sets the projection associated with the layer.
-* `"layername": "<string>"`: (optional) Sets the layername associated with the layer.
-* `"opacity": "<string>"`: (optional) Sets the opacity associated with the layer.
-* `"isBaseLayer": "<boolean>"`: (optional) `true` or `false`.
-* `"attributions": <array of strings OR string>`: (optional) String which can include HTML of the attribution to show for this option. Can be an array of multiple strings for multiple attributions.
+
+*   `"url": "<string>"`: The URL of the WMTS server
+*   `"layer": "<string>"`: A string containing the layer name, to be assembled by the WMTS server.
+*   `"style": "<string>"`: A string containing the style name, to apply style to each named layer.
+*   `"requestEncoding": "<string>"`: Sets the encoding (REST|KVP) of the tile requests.
+*   `"numZoomLevels": "<integer>"`: Sets the number of zoom levels associated with the service.
+*   `"matrixSet": "<string>"`: Sets the matrixSet/projection name associated with the layer.
+*   `"srsName": "<string>"`: (optional) Sets the projection associated with the layer.
+*   `"layername": "<string>"`: (optional) Sets the layername associated with the layer.
+*   `"opacity": "<string>"`: (optional) Sets the opacity associated with the layer.
+*   `"isBaseLayer": "<boolean>"`: (optional) `true` or `false`.
+*   `"attributions": <array of strings OR string>`: (optional) String which can include HTML of the attribution to show for this option. Can be an array of multiple strings for multiple attributions.
 
 #### xyz
+
 XYZ background layer. Provide options with keys:
-* `"url": "<string>"`: URL template string for the XYZ provider. Example `https://myserver/xyztiles/{z}/{x}/{y}.png`.
-* `"projection": "<string>"`: (optional) Projection SRS identifier string. Exmaple `"EPSG:4326"` or `"EPSG:3413"`.
-* `"tileGrid": "<object>"`: (optional) Define properties of the tileGrid. Valid keys are
-  * `"extent": "<array of 4 numbers>"`: (optional) grid extent.
-  * `"origin": "<array of 2 numbers>"`: (optional) grid origin.
-  * `"resolutions": "<array of numbers>"`: (optional) grid resolutions.
-  * `"tileSize": "<array of 2 numbers>"`: (optional) tile size
+
+*   `"url": "<string>"`: URL template string for the XYZ provider. Example `https://myserver/xyztiles/{z}/{x}/{y}.png`.
+*   `"projection": "<string>"`: (optional) Projection SRS identifier string. Exmaple `"EPSG:4326"` or `"EPSG:3413"`.
+*   `"tileGrid": "<object>"`: (optional) Define properties of the tileGrid. Valid keys are
+    *   `"extent": "<array of 4 numbers>"`: (optional) grid extent.
+    *   `"origin": "<array of 2 numbers>"`: (optional) grid origin.
+    *   `"resolutions": "<array of numbers>"`: (optional) grid resolutions.
+    *   `"tileSize": "<array of 2 numbers>"`: (optional) tile size
 
 #### google
+
 Google Maps background layer. The Google API key should be set in the atlas template.
 
-* `"mapType": "<string>"`: Defaults to "roadmap", see https://developers.google.com/maps/documentation/tile/session_tokens#required_fields
-* `"language": "<string>"`: Defaults to "en-US", see https://developers.google.com/maps/documentation/tile/session_tokens#required_fields
-* `"region": "<string>"`: Defaults to "US", see https://developers.google.com/maps/documentation/tile/session_tokens#required_fields
-* `"imageFormat": "<string>"`: Optional, but preferable - "jpeg" or "png"
-* `"scale": "<string>"`: Optional, scale size of map elements such as labels - "scaleFactor1x", "scaleFactor2x", "scaleFactor4x"
-* `"highDpi": "<boolean>"`: Defaults to false
-* `"layerTypes": "<Array of strings>"`: Optional - "layerRoadmap", "layerStreetView", "layerTraffic"
+*   `"mapType": "<string>"`: Defaults to "roadmap", see https://developers.google.com/maps/documentation/tile/session\_tokens#required\_fields
+*   `"language": "<string>"`: Defaults to "en-US", see https://developers.google.com/maps/documentation/tile/session\_tokens#required\_fields
+*   `"region": "<string>"`: Defaults to "US", see https://developers.google.com/maps/documentation/tile/session\_tokens#required\_fields
+*   `"imageFormat": "<string>"`: Optional, but preferable - "jpeg" or "png"
+*   `"scale": "<string>"`: Optional, scale size of map elements such as labels - "scaleFactor1x", "scaleFactor2x", "scaleFactor4x"
+*   `"highDpi": "<boolean>"`: Defaults to false
+*   `"layerTypes": "<Array of strings>"`: Optional - "layerRoadmap", "layerStreetView", "layerTraffic"
 
-For all options, the options follow the Google options for OpenLayers as of Version 10.5 (https://openlayers.org/en/latest/apidoc//module-ol_source_Google-Google.html)
+For all options, the options follow the Google options for OpenLayers as of Version 10.5 (https://openlayers.org/en/latest/apidoc//module-ol\_source\_Google-Google.html)
 
 ```json
 {
@@ -378,11 +402,12 @@ For all options, the options follow the Google options for OpenLayers as of Vers
 ```
 
 #### mvt
-MVT (Mapbox Vector Tiles) background layer. Configuration follows https://openlayers.org/en/latest/apidoc/module-ol_source_VectorTile-VectorTile.html
 
-* `"url": "<string>"`: Required.
-* `"projection": "<string>"`: Optional, projection SRS identifier string.
-* `"maxZoom": "<number>"`: Optional, defaults to 22.
+MVT (Mapbox Vector Tiles) background layer. Configuration follows https://openlayers.org/en/latest/apidoc/module-ol\_source\_VectorTile-VectorTile.html
+
+*   `"url": "<string>"`: Required.
+*   `"projection": "<string>"`: Optional, projection SRS identifier string.
+*   `"maxZoom": "<number>"`: Optional, defaults to 22.
 
 ```json
 {
@@ -396,7 +421,9 @@ MVT (Mapbox Vector Tiles) background layer. Configuration follows https://openla
 ```
 
 ### Overlays
+
 Overlays to show on the map. Each entry in the overlay array has configuration for that overlay.
+
 ```json
 "overlays": [
     {
@@ -408,47 +435,56 @@ Overlays to show on the map. Each entry in the overlay array has configuration f
 	}  
 ]
 ```
-* `"name": "<string>"`: Name of the layer
-type : String that specifies the type of overlay. Possible values are: "couchdb", "model" and "wms".
-options : Object defining parameters. Based on the type of overlay.
-clustering : (optional) `true` or `false
-swipe: (optional) `left` or `right`. Defaults to showing on both sides. Requires that `layerSwipe` is `true`.
-visibility: (optional) if `true` the layer is visible by default, if `false` it is hidden by default.
+
+*   `"name": "<string>"`: Name of the layer
+    type : String that specifies the type of overlay. Possible values are: "couchdb", "model" and "wms".
+    options : Object defining parameters. Based on the type of overlay.
+    clustering : (optional) `true` or `false
+    swipe: (optional) `left`or`right`. Defaults to showing on both sides. Requires that `layerSwipe`is`true`.
+    visibility: (optional) if `true`the layer is visible by default, if`false\` it is hidden by default.
 
 #### couchdb
+
 Gets features from couchdb query. Options:
-* `"layerName": <string>`: String that specifies the layer identifier. 
+
+*   `"layerName": <string>`: String that specifies the layer identifier.
 
 #### model
-Fetch features to display from a model (https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas_model). Options:
-* `"sourceModelId": <string>`: The model ID to get features from.
+
+Fetch features to display from a model (https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas\_model). Options:
+
+*   `"sourceModelId": <string>`: The model ID to get features from.
 
 #### wms
+
 Same options as for WMS background, see: https://github.com/GCRC/nunaliit/wiki/OpenLayers-6-Canvas#wms
 
 ### styles
-See the conditional map styling documentation  at https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#conditional-map-styling
-  
-Icons have a slightly different configuration in the OpenLayers 6 canvas.
-* `"iconSrc": "cat.jpg"`: Path to an image file.
-* `"scale": [0.3, 0.3]`: Array of two values that must be between 0 and 1 that specify scaling of width and height.
-* `"iconColor": "#13E42F"`: Optional hex color for the icon.
 
+See the conditional map styling documentation  at https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#conditional-map-styling
+
+Icons have a slightly different configuration in the OpenLayers 6 canvas.
+
+*   `"iconSrc": "cat.jpg"`: Path to an image file.
+*   `"scale": [0.3, 0.3]`: Array of two values that must be between 0 and 1 that specify scaling of width and height.
+*   `"iconColor": "#13E42F"`: Optional hex color for the icon.
 
 ### Optional configuration
+
 Configuration that can be provided but has defaults.
-* `"layerSwipe": <boolean>`: Defaults to false. When set to true the map will have a slider in the middle that can be moved left and right to show layers based on their config. Overlay layers will be displayed on the right, left or both depending on the `swipe` config. Valid options are:
-  * `"swipe": "right"`: Overlay displayed on the right side of the slider.
-  * `"swipe": "left"`: Overlay displayed on the left side of the slider.
-  * `swipe` config set to any other value or left out: Overlay displayed on both sides of the slider.
-* `"wmsGetFeatureInfo": <boolean>`: `true` or `false`, defaults to false. If true then clicking on the WMS overlays will request feature info from the WMS service and display the value in a popup dialog.
-* `"couchDbSourceTitle": <string>`: Title to use for the couchDb layer in the layer chooser`
-* `"defaultProjectionCode": <string>`: Starting projection for the map such as `"EPSG:4326"` or `"EPSG:3413"`. Defaults to `"EPSG:3857"`. Defines 
-the view projection, sources will be reprojected into this projection for display.
-* `"projDefs": <array of objects>`: Definitions for projections used in the canvas (for instance by the defaultProjectionCode). Each object
-can have the following properties:
-  * `"code": <string>`: Projection code for this definition entry. Examples:`"EPSG:4326"` or `"EPSG:3413"`.
-  * `"definition": <string>`: Projection definition string in Proj4 format. For example `"+proj=stere +lat_0=90 +lon_0=-150 +k=0.994 +x_0=2000000 +y_0=2000000 +datum=WGS84 +units=m +no_defs +type=crs"`
-  * `"extent": <array of 4 numbers>`: Extent for the projection as numbers in the order `<minx>, <miny>, <maxx>, <maxy>` for example: `[-180, -90, 180, 90]`.
-* `"rotationControl": <boolean OR object>`: If a true value will add buttons to the interface to rotate the map. In addition you can provide an object with options:
-  * `"autoRotateCurrentPosition": <boolean>`: `true` or `false`, defaults to false. If true the map will automatically rotate for the users location. Only makes sense for a polar projection map.
+
+*   `"layerSwipe": <boolean>`: Defaults to false. When set to true the map will have a slider in the middle that can be moved left and right to show layers based on their config. Overlay layers will be displayed on the right, left or both depending on the `swipe` config. Valid options are:
+    *   `"swipe": "right"`: Overlay displayed on the right side of the slider.
+    *   `"swipe": "left"`: Overlay displayed on the left side of the slider.
+    *   `swipe` config set to any other value or left out: Overlay displayed on both sides of the slider.
+*   `"wmsGetFeatureInfo": <boolean>`: `true` or `false`, defaults to false. If true then clicking on the WMS overlays will request feature info from the WMS service and display the value in a popup dialog.
+*   `"couchDbSourceTitle": <string>`: Title to use for the couchDb layer in the layer chooser\`
+*   `"defaultProjectionCode": <string>`: Starting projection for the map such as `"EPSG:4326"` or `"EPSG:3413"`. Defaults to `"EPSG:3857"`. Defines
+    the view projection, sources will be reprojected into this projection for display.
+*   `"projDefs": <array of objects>`: Definitions for projections used in the canvas (for instance by the defaultProjectionCode). Each object
+    can have the following properties:
+    *   `"code": <string>`: Projection code for this definition entry. Examples:`"EPSG:4326"` or `"EPSG:3413"`.
+    *   `"definition": <string>`: Projection definition string in Proj4 format. For example `"+proj=stere +lat_0=90 +lon_0=-150 +k=0.994 +x_0=2000000 +y_0=2000000 +datum=WGS84 +units=m +no_defs +type=crs"`
+    *   `"extent": <array of 4 numbers>`: Extent for the projection as numbers in the order `<minx>, <miny>, <maxx>, <maxy>` for example: `[-180, -90, 180, 90]`.
+*   `"rotationControl": <boolean OR object>`: If a true value will add buttons to the interface to rotate the map. In addition you can provide an object with options:
+    *   `"autoRotateCurrentPosition": <boolean>`: `true` or `false`, defaults to false. If true the map will automatically rotate for the users location. Only makes sense for a polar projection map.

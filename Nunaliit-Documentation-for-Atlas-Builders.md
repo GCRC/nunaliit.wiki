@@ -295,8 +295,8 @@
 <li><a href="#inreach">inReach Device Support</a></li>
 </ol>
 
-
 <!-- ****************************************************************************** -->
+
 <h2><a name="introduction">Introduction</a></h2>
 
 <p>This documentation applies to the latest available version of Nunaliit (2.1). For
@@ -304,6 +304,7 @@ notes on changes from previous releases and required upgrade procedures, visit t
 [[Changes and Upgrades|Changes-and-Upgrades]] page.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="overview">Nunaliit Overview</a></h2>
 
 <p>The Nunaliit Atlas Framework aims to make it easy to tell stories and highlight relationships 
@@ -328,11 +329,13 @@ community and support. <a href="http://nunaliit.org/assets.html">Assets</a> have
 <a href="https://github.com/GCRC/nunaliit/issues">issue tracker</a>.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="obtaining">Obtaining and Installing Nunaliit</a></h2>
 
 <p>Please consult the [[Installation]] page for a fresh installation. If you are upgrading from a previous release, it is important that you consult the [[Changes and Upgrades]] page to see what, if any, special steps must be taken. Then refer to the [[Nunaliit Commands - Upgrade|Nunaliit Documentation for Atlas Builders#upgrade]] section of this document for documentation on Nunaliit's built-in upgrade command.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="using">Using Nunaliit</a></h2>
 
 <p>Nunaliit comes with a command-line tool ("nunaliit") that allows a user to create, maintain
@@ -420,6 +423,7 @@ be available.</p>
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="daemon">Running the Atlas as a Daemon</a></h2>
 
 <p>This section explains how to run an instance of Nunaliit atlas as a service. In this section,
@@ -466,8 +470,8 @@ sudo /etc/init.d/nunaliit-XXX start
 </pre>
 </p>
 
-
 <!-- ****************************************************************************** -->
+
 <h2><a name="directory_structure">Atlas Directory Structure</a></h2>
 
 <p>An atlas directory is created using the "create" command. At first, an atlas
@@ -510,8 +514,9 @@ CouchDB views (database index), list functions, show functions and a
 validate_doc_update function, that are not already part of Nunaliit. </li>
 
 </ul></p>
- 
+
 <!-- ****************************************************************************** -->
+
 <h2><a name="commands">Nunaliit Commands</a></h2>
 
 <h3><a name="command_help">help</a></h3>
@@ -602,7 +607,6 @@ The service is ended by using CTRL-C</p>
 
 <p>Log messages are also sent to a file located in the "logs" directory</p>
 
-
 <h3><a name="command_add_schema">add-schema</a></h3>
 
 <pre>nunaliit [&lt;global-options&gt;] add-schema [&lt;add-schema-options&gt;]</pre>
@@ -640,7 +644,6 @@ the command "update-schema" should be used to modified the schema, based on the 
 <p>See <a href="#atlas_content_schema_definition">Schema Definition</a> for more information 
 on schema defitions.</p>
 
-
 <h3><a name="command_update_schema">update-schema</a></h3>
 
 <pre>nunaliit [&lt;global-options&gt;] update-schema [&lt;update-schema-options&gt;]</pre>
@@ -670,7 +673,6 @@ are re-created from the informaition provided in the definition.</p>
 
 <p>See <a href="#atlas_content_schema_definition">Schema Definition</a> for more information 
 on schema defitions.</p>
-
 
 <h3><a name="command_dump">dump</a></h3>
 
@@ -812,9 +814,11 @@ options set the level of the current logger.</li>
 </ul></p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="configuration">Nunaliit Configuration</a></h2>
 
 <!-- .............................................................................. -->
+
 <h3><a name="configuration_logs">Logging</a></h3>
 
 <p>It is possible to change the behaviour of the logging system used in Nunaliit by
@@ -829,6 +833,7 @@ the utility classes reporting at DEBUG, the following command can be used:
 <pre>
   > nunaliit run --error --set-logger ca.carleton.gcrc --info --set-logger ca.carleton.gcrc.utils --debug
 </pre>
+
 </p>
 
 <p>If this level is insufficient, it is possible to configure the level that is reported by 
@@ -838,17 +843,18 @@ Nunaliit to log all DEBUG messages:
 <pre>
 log4j.debug=TRUE
 
-log4j.rootLogger=ERROR, GCRC_CONSOLE
+log4j.rootLogger=ERROR, GCRC\_CONSOLE
 
-log4j.logger.ca.carleton.gcrc=DEBUG, GCRC_CONSOLE
+log4j.logger.ca.carleton.gcrc=DEBUG, GCRC\_CONSOLE
 
-log4j.appender.GCRC_CONSOLE=org.apache.log4j.ConsoleAppender
-log4j.appender.GCRC_CONSOLE.layout=org.apache.log4j.PatternLayout
-log4j.appender.GCRC_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS} %p %t %c - %m%n
-</pre>
+log4j.appender.GCRC\_CONSOLE=org.apache.log4j.ConsoleAppender
+log4j.appender.GCRC\_CONSOLE.layout=org.apache.log4j.PatternLayout
+log4j.appender.GCRC\_CONSOLE.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss.SSSS} %p %t %c - %m%n </pre>
+
 </p>
 
 <!-- .............................................................................. -->
+
 <h3><a name="configuration_multimedia">Multimedia</a></h3>
 
 <p>Nunaliit uses external tools to handle multimedia files submitted to an atlas. For processing images, 
@@ -943,6 +949,7 @@ ffmpegCreateThumbnailCommand=avconv -y -ss %5$s -i %1$s -s %3$dx%4$d -r 1 -vfram
 </p>
 
 <!-- .............................................................................. -->
+
 <h3><a name="configuration_locked_down">Locked-Down Atlas</a></h3>
 
 <p>By default, an atlas allows any user to create new documents. This behaviour is intended
@@ -964,6 +971,7 @@ atlas.restricted=true
 <p>The final step is to update the atlas. See the <a href="#command_update">update</a> command.</p>
 
 <!-- .............................................................................. -->
+
 <h3><a name="configuration_mail">Mail Service</a></h3>
 
 <p>The Nunaliit framework sends mail notifications to support user registration and upload
@@ -1045,11 +1053,11 @@ mail.debug=true
 
 user.sendNotification=true
 user.sender=<i>atlasadmin@gmail.com</i>
-user.url.creation=http://<i>atlasURL</i>/tools/user_creation.html
-user.url.passwordRecovery=http://<i>atlasURL</i>/tools/user_password_recovery.html
-</pre>
+user.url.creation=http://<i>atlasURL</i>/tools/user\_creation.html
+user.url.passwordRecovery=http://<i>atlasURL</i>/tools/user\_password\_recovery.html </pre>
 
 <!-- .............................................................................. -->
+
 <h3><a name="configuration_registration">User Registration</a></h3>
 
 <p>The Nunaliit framework sends e-mail messages during user auto-registration and password
@@ -1096,6 +1104,7 @@ an account with the atlas if auto-registration is active. When <b>false</b>, adm
 a user registers an account.</p>
 
 <!-- .............................................................................. -->
+
 <h3><a name="configuration_notification">Notifications</a></h3>
 
 <p>The Nunaliit framework can send e-mail notifications when uploaded files are waiting for
@@ -1127,6 +1136,7 @@ upload approval page. This URL is sent in the upload notification e-mails to hel
 back to the server.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="upload_process">Upload Process</a></h2>
 
 <p>Nunaliit uses an upload process during atlas updating, upgrading
@@ -1159,6 +1169,7 @@ process is aborted and an error is reported.</li>
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="disk_format">On-Disk Document Format</a></h2>
 
 <p>Documents in CouchDb are represented as JSON objects. Therefore, all document transfers
@@ -1260,6 +1271,7 @@ file `mytest.mp4` and want to add vtt files for English and French you would upl
 `mytest_fr.vtt`.
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="upgrading">Upgrading Nunaliit</a></h2>
 
 <p>Over the life of an atlas, new releases of Nunaliit might become available. This section
@@ -1308,7 +1320,7 @@ re-configuring, all default values can be accepted during the "config" command.<
 cd &lt;atlas-dir&gt;
 nunaliit config
 </pre>
-  
+
 <h3><a name="upgrading_update">Update Atlas</a></h3>
 
 <p>Updating the atlas is required to load new and modified documents and libraries. If an
@@ -1332,6 +1344,7 @@ of Nunaliit, change the PATH variable back to the "bin" directory of the
 desired version. Then, follow the remaining steps of this section.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_content">Atlas Content</a></h2>
 
 <p>There are two main types of documents that are served from a running instance of the atlas
@@ -1368,6 +1381,7 @@ must be taken when modifying framework provided documents. This is because an up
 would not revert these modifications.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_design_documents">Design Documents</a></h3>
 
 <p>In CouchDb, there is a special class of documents called "Design Documents". These documents
@@ -1388,6 +1402,7 @@ documents generally contains web resources for on-line applications served out o
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_urls">URLs</a></h3>
 
 <p>Nunaliit serves the web resources and the database documents through
@@ -1446,6 +1461,7 @@ of atlas and are provided by the framework.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_init">Initialization</a></h3>
 
 <p>HTML documents and other web resources provided by an atlas designer should be located
@@ -1555,13 +1571,13 @@ and distributes named options.</li>
 
 <li><b>directory.dispatchService</b> : Javascript object that communicates events throughout
 the Nunaliit framework.</li>
-	
+
 <li><b>directory.dispatchSupport</b> : Javascript object used to listen to some events and take
 actions on them.</li>
 
 <li><b>directory.editService</b> : Javascript object that provides the functions to edit a
 database document based on schemas.</li>
-	
+
 <li><b>directory.eventService</b> : Javascript object used to derive some events given
 original ones. Among others, it translates events such as 'userSelect' to 'selected'.</li>
 
@@ -1582,10 +1598,10 @@ that is generally associated with hovering over a feature.</li>
 <li><b>directory.languageService</b> : Javascript object which keeps track of currently
 selected language and provides the translated strings to the rest of the Nunaliit
 components.</li>
-	
+
 <li><b>directory.notifierService</b> : Javascript object that monitors changes in the document
 database. This object will be deprecated in future.</li>
-	
+
 <li><b>directory.progressService</b> : Javascript object that communicates with the progress
 servlet.</li>
 
@@ -1625,15 +1641,16 @@ function main(config){
 };
 
 jQuery().ready(function() {
-	nunaliitConfigure({
-		configuredFunction: main
-		,rootPath: './'
-	});
+nunaliitConfigure({
+configuredFunction: main
+,rootPath: './'
 });
-</pre>
+}); </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_atlas_document">Atlas Documents</a></h3>
 
 <p>Information in Nunaliit is saved in documents that are represented as JSON objects.
@@ -1766,6 +1783,7 @@ the document that was selected when the relation was added.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_module">Module Document</a></h3>
 
 <p>One of the way to build an atlas page is to use a module document. A module document
@@ -2211,13 +2229,15 @@ of OpenLayers:
 </p>
 
 #### xyz
+
 A generic XYZ layer. Provide options with the following configuration:
-* `"url": "<string>"`: Required. URL template string for the XYZ provider. Example: `https://myserver/xyztiles/{z}/{x}/{y}.png`.
-* `"projection": "<string>"`: Required. Projection SRS identifier string. Example: `"EPSG:4326"`
-* `"extent": "<array of 4 numbers>"`: Required. Grid extent
-* `"origin": "<array of 2 numbers>"`: Required. Grid origin
-* `"resolutions": "<array of numbers>"`: Required. Grid resolutions
-* `"tileSize": "<array of 2 numbers>"`: Required. Tile size
+
+*   `"url": "<string>"`: Required. URL template string for the XYZ provider. Example: `https://myserver/xyztiles/{z}/{x}/{y}.png`.
+*   `"projection": "<string>"`: Required. Projection SRS identifier string. Example: `"EPSG:4326"`
+*   `"extent": "<array of 4 numbers>"`: Required. Grid extent
+*   `"origin": "<array of 2 numbers>"`: Required. Grid origin
+*   `"resolutions": "<array of numbers>"`: Required. Grid resolutions
+*   `"tileSize": "<array of 2 numbers>"`: Required. Tile size
 
 ```json
 {
@@ -2330,26 +2350,27 @@ database.</p>
 <p>The following script shows how to call the display function:
 <pre>
 function main_init(config) {
-	
-	// Get module name from URL parameters
-	var moduleName = 'generic.module:default';
 
-	var moduleDisplay = new $n2.couchModule.ModuleDisplay({
-		moduleName: moduleName
-		,config: config
-		,titleName: 'title'
-		,mapName: 'map'
-		,sidePanelName: 'side'
-		,searchPanelName: 'searchInput'
-		,navigationName: 'navigation'
-		,navigationDoc: 'navigation.demo'
-		,languageSwitcherName: 'language_switcher'
-		,helpButtonName: 'help_button'
-		,onSuccess: function(){}
-		,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
-	});
-};
-</pre>
+    // Get module name from URL parameters
+    var moduleName = 'generic.module:default';
+
+    var moduleDisplay = new $n2.couchModule.ModuleDisplay({
+    	moduleName: moduleName
+    	,config: config
+    	,titleName: 'title'
+    	,mapName: 'map'
+    	,sidePanelName: 'side'
+    	,searchPanelName: 'searchInput'
+    	,navigationName: 'navigation'
+    	,navigationDoc: 'navigation.demo'
+    	,languageSwitcherName: 'language_switcher'
+    	,helpButtonName: 'help_button'
+    	,onSuccess: function(){}
+    	,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
+    });
+
+}; </pre>
+
 </p>
 
 <p>The instance of ModuleDisplay is initialized using an object that provided all necessary parameters.
@@ -2397,6 +2418,7 @@ initialization.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_map_styles">Map Styles</a></h3>
 
 <p>The styling of geometries is controlled by an object found within the map object contained in a 
@@ -2405,7 +2427,6 @@ for a map, and two map styling approaches exist; a conditional map styling and a
 
 <p>Both approaches include a value to the "styles" attribute of a map object. In the case of the conditional
 styling, an array is installed as the value of the "styles" attribute; in the legacy case, it is an object.</p>
-
 
 <h4><a name="atlas_content_map_styles_legacy">Legacy Map Styling</a></h4>
 
@@ -2592,7 +2613,6 @@ The following example of a cluster intent style defines a square marker labelled
 </pre>
 </p>
 
-
 <h4><a name="atlas_content_map_styles_conditional">Conditional Map Styling</a></h4>
 
 <p>In conditional map styling, a number of rules are defined in an array. The order of the rules in
@@ -2629,6 +2649,7 @@ as described above, with the following precedence:
 <p>The rendering style computed from this last merge is used to affect the rendering of geometry.</p>
 
 <strong>Rule Conditions:</strong>
+
 <p>A rule condition is written similar to a condition in a Javascript program. In the context of a condition, not all facilities
 available in standard Javascript are provided. However, a number of objects and functions are defined to ease the writing of those
 conditions:
@@ -2660,8 +2681,8 @@ generator are also available in the context of a rule condition.
 the function nunaliit.styleRuleParser.getGlobalContext().
 </p>
 
+<strong>Basic Rendering Style:</strong>
 
-<strong>Basic Rendering Style:</strong> 
 <p>Each rule has a number of basic rendering styles. Each of those styles is made of a set of attributes (key-value pairs).
 These attributes are applied similar to many modern styling systems (e.g. css). The following style attributes
 are available: 
@@ -2777,6 +2798,7 @@ can be used.</p>
 </pre>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_schema_document">Schema Document</a></h3>
 
 <p>Schemas are used to define how a database document is displayed to the user within the context of an
@@ -3013,8 +3035,8 @@ result to modify the HTML tags according to a set of rules. See the section on t
 <a href="#atlas_content_show_service">Show Service</a> for more details.
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_schema_arrays">Arrays in Schema Templates</a></h3>
 
 <p>Arrays are supported in the templates provided by schemas. However, there is a
@@ -3064,8 +3086,8 @@ following is an example of a template to handle the input form for authors:
 </pre>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_schema_definition">Schema Definition</a></h3>
 
 <p>The creation and maintenance of schemas can be quite daunting. This is because there are multiple
@@ -3229,7 +3251,6 @@ when the field is displayed, the URLs are converted to links.</li>
 </pre>
 </p>
 
-
 <li><b>elementType</b> : This is a string. "elementType" must be specified if "type" is set to "array".
 "elementType" represents the type of the items in the array. It can take one of the following values:
 <ul>
@@ -3283,7 +3304,6 @@ when the field is displayed, the URLs are converted to links.</li>
 }
 </pre>
 </p>
-
 
 <li><b>referenceType</b> : This is an optional string. This option is considered only if "type" is set to
 "reference". If specified, influences how a reference is displayed. If set to "thumbnail", then
@@ -3440,6 +3460,7 @@ user to inform about this checkbox.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_schema_custom_type">Schema Custom Type</a></h3>
 
 <p>Schemas supports a variety of types: strings, localized strings, dates, numbers and references.
@@ -3498,86 +3519,88 @@ an example to describe the process:
 <pre>
 var AbcStringCustomType = $n2.Class('AbcStringCustomType',$n2.customType.CustomType, {
 
-	initialize: function(opts_){
-		var opts = $n2.extend({
-			dispatchService: undefined
-		},opts_);
-		
-		$n2.customType.CustomType.prototype.initialize.apply(this,arguments);
-	},
-	
-	getTypeName: function(){
-		return 'abcString';
-	},
+    initialize: function(opts_){
+    	var opts = $n2.extend({
+    		dispatchService: undefined
+    	},opts_);
+    	
+    	$n2.customType.CustomType.prototype.initialize.apply(this,arguments);
+    },
 
-	show: function(opts_){
-		var opts = $n2.extend({
+    getTypeName: function(){
+    	return 'abcString';
+    },
+
+    show: function(opts_){
+    	var opts = $n2.extend({
     		elem: undefined
     		,doc: undefined
     		,selector: undefined
     		,showService: undefined
     		,m: undefined
-		},opts_);
+    	},opts_);
 
-		var $elem = opts.elem;
-	    var doc = opts.doc;
-	    var selector = opts.selector;
-	    var showService = opts.showService;
-	    
-		var value = doc;
-		if( selector ){
-			value = selector.getValue(doc);
-		};
-		
-		$elem.empty();
-		
-		if( value && value.str ){
-			$elem.text( '***' + value.str + '***' );
-		};
-	},
-	
-	fieldHandler: function(opts_){
-		var opts = $n2.extend({
-	        elem: null
-	        ,doc: null
-	        ,selector: null
-	        ,callbackFn: null
-		},opts_);
+    	var $elem = opts.elem;
+        var doc = opts.doc;
+        var selector = opts.selector;
+        var showService = opts.showService;
+        
+    	var value = doc;
+    	if( selector ){
+    		value = selector.getValue(doc);
+    	};
+    	
+    	$elem.empty();
+    	
+    	if( value && value.str ){
+    		$elem.text( '***' + value.str + '***' );
+    	};
+    },
 
-		var $elem = opts.elem;
-	    var doc = opts.doc;
-	    var selector = opts.selector;
+    fieldHandler: function(opts_){
+    	var opts = $n2.extend({
+            elem: null
+            ,doc: null
+            ,selector: null
+            ,callbackFn: null
+    	},opts_);
 
-		var $input = $('&lt;input&gt;')
-			.attr('type','text')
-			.appendTo($elem)
-			.change(function(e){
-				var $input = $(this);
-				var str = $input.val();
-				var value = {'abc':true,'str':str};
-				if( '' === str ){
-					value = undefined;
-				};
-				selector.setValue(doc,value);
-				opts.callbackFn(value);
-				return true;
-			});
-		
-		var value = selector.getValue(doc);
-		if( value && value.str ){
-			$input.val(value.str);
-		};
-	}
+    	var $elem = opts.elem;
+        var doc = opts.doc;
+        var selector = opts.selector;
+
+    	var $input = $('&lt;input&gt;')
+    		.attr('type','text')
+    		.appendTo($elem)
+    		.change(function(e){
+    			var $input = $(this);
+    			var str = $input.val();
+    			var value = {'abc':true,'str':str};
+    			if( '' === str ){
+    				value = undefined;
+    			};
+    			selector.setValue(doc,value);
+    			opts.callbackFn(value);
+    			return true;
+    		});
+    	
+    	var value = selector.getValue(doc);
+    	if( value && value.str ){
+    		$input.val(value.str);
+    	};
+    }
+
 });
 
-window.nunaliit_custom.configuration = function(config, callback){
+window.nunaliit\_custom.configuration = function(config, callback){
 
-	// Install custom type: abcString
-	new AbcStringCustomType({
-		dispatchService: config.directory.dispatchService
-	});
-	
-	callback();
+    // Install custom type: abcString
+    new AbcStringCustomType({
+    	dispatchService: config.directory.dispatchService
+    });
+
+    callback();
+
 };
 
 </pre>
@@ -3646,8 +3669,8 @@ be stored in the document (doc) at the location specified by the selector (selec
 important to call the callback function (callbackFn) every time the value is changed to
 give the opportunity to the other views of the document to update themselves.</p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_show_service">Show Service</a></h3>
 
 <p>Nunaliit provides the "Show Service" in its configuration. The Show Service is logic
@@ -3669,7 +3692,6 @@ occurs only if a translation is found in the localization dictionary.
 
 <p>In general, the classes used by the Show Service have a prefix of "n2s_".</p>
 
-
 <h4><a name="atlas_content_show_service_invoking">Invoking the Show Service</a></h4>
 
 <p>The Show Service can be retrieved in the configuration object via the directory object.</p>
@@ -3684,22 +3706,22 @@ HTML:
 <pre>
 window.nunaliit_custom.configuration = function(config, callback){
 
-	var showService = null;
-	if( config && config.directory ){
-		showService = config.directory.showService;
-	};
+    var showService = null;
+    if( config && config.directory ){
+    	showService = config.directory.showService;
+    };
 
-	var doc = null;	
-	if( showService ){
-		showService.fixElementAndChildren($('#fixme'), {}, doc);
-	};
-	
-	// Done with configuration
-	callback();
-};
-</pre>
+    var doc = null;	
+    if( showService ){
+    	showService.fixElementAndChildren($('#fixme'), {}, doc);
+    };
+
+    // Done with configuration
+    callback();
+
+}; </pre>
+
 </p>
-
 
 <h4><a name="atlas_content_show_service_context">Context Document</a></h4>
 
@@ -3727,7 +3749,6 @@ associated with a particular document. The document in question has the identifi
 </pre>
 </p>
 
-
 <h4><a name="atlas_content_show_service_classes">Classes</a></h4>
 
 <p>The following list describes the classes understood by the Show Service:
@@ -3743,29 +3764,29 @@ definition. If so, it installs a "click" event handler on the element. When the 
 the map is added with a new layer based on the layer definition found in the context document.
 If the document is not associated with any layer definition, then the element with the class
 "n2s_clickAddLayerFromDefinition" is removed.</li>
-	
+
 <li><b>n2s_clickDelete</b> : When the Show Service detects an element with the class
 "n2s_clickDelete", it installs a "click" event handler on the element. When the element is clicked,
 the process to delete the context document is initiated.</li>
-	
+
 <li><b>n2s_clickEdit</b> : When the Show Service detects an element with the class
 "n2s_clickEdit", it installs a "click" event handler on the element. When the element is clicked,
 an edit session associated with the context document is initiated.</li>
-	
+
 <li><b>n2s_clickFindGeometryOnMap</b> : When the Show Service detects an element with the class
 "n2s_clickFindGeometryOnMap", it verifies if the document in context is associated with a geometry.
 If so, it installs a "click" event handler on the element. When the element is clicked, the map
 is centred on the geometry. If the document is not associated with any geometry, then the element
 with the class "n2s_clickFindGeometryOnMap" is removed.</li>
-	
+
 <li><b>n2s_clickLogin</b> : When the Show Service detects an element with the class
 "n2s_clickLogin", it installs a click listener on the associated element. When the element
 is clicked, the login form is shown.</li>
-	
+
 <li><b>n2s_clickMapEdit</b> : When the Show Service detects an element with the class
 "n2s_clickMapEdit", it installs a click listener on the associated element. When the element
 is clicked, if a map is shown, it is changed into edit mode.</li>
-	
+
 <li><b>n2s_convertTextUrlToLink</b> : When the Show Service detects an element with the class
 "n2s_convertTextUrlToLink", it searches all text nodes within this element for possible
 URLs. For each found URLs, it replaces the text with an anchor element (&lt;a&gt;) with
@@ -3784,7 +3805,7 @@ nunaliit2.objectSelector.</li>
 
 <li><b>n2s_externalMediaLink</b> : This class is deprecated. Use <b>n2s_insertExternalMediaLink</b>
 instead.</li>
-	
+
 <li><b>n2s_fullDisplay</b> : A HTML element with this class must contain an attribute named
 "nunaliit-document" which contains the identifier of a document. When the
 Show Service detects the class "n2s_fullDisplay", it replaces the content of the element with
@@ -3866,7 +3887,7 @@ the document in context is used.</li>
 a module document. The module document can be specified by providing the document identifier
 using the attribute "nunaliit-document". If the attribute "nunaliit-document" is not specified, then
 the document in context is used.</li>
-	
+
 <li><b>n2s_insertShowSplashPageButton</b> : A HTML element with this class has its content 
 replaced with a link that opens the splash page, when clicked. The link is displayed only if the 
 splash page widget is present. The attribute 'nunaliit-label' can be added to the element to 
@@ -3888,7 +3909,7 @@ name, if available, and a span containing the user name.</li>
 <li><b>n2s_insertWidget</b> : A HTML element with this class has its content replaced with a widget.
 The type of widget is specified by the attribute "nunaliit-widget". The configuration for the
 widget is specified as a JSON object within the HTML element.</li>
-	
+
 <li><b>n2s_installMaxHeight</b> : When the Show Service detects an element with the class
 "n2s_installMaxHeight", it installs a widget within the element to truncate the content
 to a maximum size. The maximum size is specified using an attribute named <b>_maxheight</b>,
@@ -3953,17 +3974,17 @@ Nunaliit supports the use of various wiki markups for styling text contained in 
 
 | Wiki Markup     	    | Result	               |
 | ------------------------- |:------------------------:|
-| ```=Heading 1=```         |   <h1>Heading 1<h1>      |
-| ```==Heading 2==```       |   <h2>Heading 2</h2>     |
-| ```===Heading 3===```     |  <h3>Heading 3</h3>      |
-| ```====Heading 4====```   |    <h4>Heading 4</h4>    |
+| `=Heading 1=`         |   <h1>Heading 1<h1>      |
+| `==Heading 2==`       |   <h2>Heading 2</h2>     |
+| `===Heading 3===`     |  <h3>Heading 3</h3>      |
+| `====Heading 4====`   |    <h4>Heading 4</h4>    |
 
 <h4>Bold and Italicizing Text</h4>
 
 | Wiki Markup     	        | Result	           |
 | ----------------------------- |:------------------------:|
-| ```'''Bold''' text ```        |   **Bold** text          |
-| ```''Italicizied'' text   ``` |    *Italicizied* text    |
+| `'''Bold''' text `        |   **Bold** text          |
+| `''Italicizied'' text   ` |    *Italicizied* text    |
 
 <h4>Horizontal Rule</h4>
 Wiki Markup Sample
@@ -3972,23 +3993,22 @@ Wiki Markup Sample
 ```
 
 Results of Wiki Markup
+
 <hr>
 
 <h4>Sections</h4>
 
 Wiki Markup Sample
-```
-{{ class="abc" | alt="alt text"
-Section content
-}}
-```
+
+    {{ class="abc" | alt="alt text"
+    Section content
+    }}
 
 Results of Wiki Markup
 
 <div class="abc" alt="alt text">
 Section content
 </div>
-
 
 <h4>Lists</h4>
 Wiki Markup Sample
@@ -4006,12 +4026,13 @@ Results of Wiki Markup
 </ul>
 
 Wiki Markup Sample
-```
-#item a
-#item b
-##item b-2
-``` 
+
+    #item a
+    #item b
+    ##item b-2
+
 Results of Wiki Markup
+
 <ol>
 <li>item a</li>
 <li>item b
@@ -4023,17 +4044,18 @@ Results of Wiki Markup
 
 | Wiki Markup     	                  | Result	                      |
 | --------------------------------------- |:---------------------------------:|
-| <code>[[http://nunaliit.org]]</code>          |   <http://nunaliit.org>           |
-| <code>[[http://nunaliit.org&#124;Nunaliit]]</code>  |   [Nunaliit](http://nunaliit.org) |
+| <code>\[\[http://nunaliit.org]]</code>          |   <http://nunaliit.org>           |
+| <code>\[\[http://nunaliit.org|Nunaliit]]</code>  |   [Nunaliit](http://nunaliit.org) |
 
 <h4>Insert a Nunaliit Show Service</h4>
 
 | Show Service   	                  | Wiki Markup	                      |
 | --------------------------------------- |:---------------------------------:|
-| Insert a full view of a document (e.g. doc id = 0987654321) | <code>[[nunaliit:n2s_fullDisplay&#124;nunaliit-document="0987654321"]]</code>  |
-| Insert an atlas media document (e.g. doc id =1234567890) | <code>[[nunaliit:n2s_insertMediaView&#124;nunaliit-document="1234567890" nunaliit-attachment="imagename.png"]]</code>|
+| Insert a full view of a document (e.g. doc id = 0987654321) | <code>\[\[nunaliit:n2s\_fullDisplay|nunaliit-document="0987654321"]]</code>  |
+| Insert an atlas media document (e.g. doc id =1234567890) | <code>\[\[nunaliit:n2s\_insertMediaView|nunaliit-document="1234567890" nunaliit-attachment="imagename.png"]]</code>|
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_navigation_document">Navigation Document</a></h3>
 
 <p>A Table of Content (TOC) can be stored in a "navigation document" and be rendered as
@@ -4119,6 +4141,7 @@ to the one being defined.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_atlas_language_configuration">Atlas Specific Languages</a></h3>
 
 <p>The `nunaliit_atlas.json` file found under the `atlas` folder in an atlas template's `docs` folder can be configured to specify languages for the atlas. This overrides the default languages.</p>
@@ -4155,6 +4178,7 @@ to the one being defined.</li>
 </ul> 
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_skeleton_document">Skeleton Document</a></h3>
 
 <p>Skeleton documents are a class of documents, rather than a type. They are the documents
@@ -4208,6 +4232,7 @@ are considered skeleton documents, then the "nunaliit_skeleton" flag should be a
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_user_document">User Document</a></h3>
 
 <p>CouchDB uses a special database, the _users database, to store information about
@@ -4273,24 +4298,24 @@ added to user documents. The following JSON structure is an example for a user d
 <ul>
 <li><b>display</b> : This attribute is a string that contains the name of the user. 
 This is the string that should be displayed when a user is reported in Nunaliit.</li>
-	
+
 <li><b>nunaliit_emails</b> and <b>nunaliit_validated_emails</b> : These attributes are an 
 arrays of strings. Each string in the arrays represent an e-mail address associated with 
 the user. These addresses can be used by the Nunaliit platform to inform the user via e-mail. 
 The addresses stored in the array named "nunaliit_emails" are addresses provided by the user. 
 The addresses found in the "nunaliit_validated_emails" are the ones that have been verified 
 by the framework. This list can not be edited by the user.</li>
-		
+
 <li><b>nunaliit_options</b> : This attribute is covered later in this section.</li>
-		
+
 <li><b>nunaliit_accepted_user_agreements</b> : This attribute is used to keep track of
 which atlases a user has accepted a user agreement. It also keeps track of the content of
 the user agreement that the user actually agreed to.</li>
-		
+
 <li><b>nunaliit_answers</b> : This attribute keeps trask, on a per-atlas basis, of the answers
 given during the user questionnaire. The user questionnaire is an optional feature where users
 are asked questions the first time they authenticate with the atlas.</li>
-		
+
 <li><b>nunaliit_atlases</b> : This attribute keeps track of which atlas instance a user has
 authenticated with.</li>
 </ul> 
@@ -4309,6 +4334,7 @@ the outstanding files waiting for approval.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_content_user_roles">User Roles</a></h3>
 
 <p>Document creation and updates are controlled by a set of rules based on user roles.
@@ -4353,6 +4379,7 @@ of new documents to Atlas Users.</li>
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_model">Module Models</a></h2>
 
 <p>Models are software entities that can be observed. Readers familiar with the
@@ -4449,8 +4476,8 @@ others defined in the same module.</li>
 or must be specified. However, these other attributes are dependent on the model type and are 
 imposed by each model. Refer to the documentation associated with each model type.</p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_couchdb_data_source">CouchDB Data Source</a></h3>
 
 <p>A CouchDB Data Source is a model that retrieves documents from the back end CouchDB
@@ -4488,10 +4515,11 @@ is an example of a configuration object:
 of selectors: one selector based on layers and one based on schemas.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_couchdbview_document_source">couchDbView Document Source</a></h3>
 
 <p>A couchDbView document source is a model that holds a set of documents derived from a couch database view.</p>
- 
+
 <p>A couchDbView Document Source is configured in a module document under the "models" attribute. Here is an example of a configuration object:
 <pre>
 {
@@ -4519,6 +4547,7 @@ of selectors: one selector based on layers and one based on schemas.</p>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_static_document_source">Static Document Source</a></h3>
 
 <p>A static document source is a model that virtually creates the documents as specified in its `docs` array and makes them available to other components observing the model. It does not retrieve anything from the database.</p>
@@ -4551,6 +4580,7 @@ is an example of a configuration object that creates a model holding a single do
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_time_filter">Time Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4591,6 +4621,7 @@ the source model.</p>
 <p>The interval used by a time filter can be controlled dynamically. There are multiple ways to change the interval set for a time filter is to employ a widget. See the <a href="#atlas_widget_time_line">Timeline Widget</a> or <a href="#atlas_widget_date_range">Date Range Widget</a> for more details.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_no_time_filter">No-Time Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4618,6 +4649,7 @@ distinguishes this model from other ones</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_reference_filter">Reference Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4657,6 +4689,7 @@ matches one of the configured document identifiers, the the document is allowed 
 All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_single_document_filter">Single Document Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4695,8 +4728,8 @@ All other observed documents are filtered out.</p>
 Generally, the selected document identifier is set dynamically with the use of the 
 <a href=#atlas_widget_document_selector">document selector widget</a>.</p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_multi_document_filter">Multi Document Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4735,6 +4768,7 @@ Only the document with an identifier matching the selected one is allowed throug
 All other observed documents are filtered out.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_layer_filter">Layer Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4765,6 +4799,7 @@ distinguishes this model from other ones</li>
 <a href="#atlas_widget_layer_selection_widget">Layer Selection Widget</a> for example.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_document_filter_by_creator">Document Filter By Creator</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4791,8 +4826,8 @@ distinguishes this model from other ones</li>
 </ul>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_filter">Filter</a></h3>
 
 <p>This model is a filter, meaning that it connects to another model, a source model,
@@ -4841,6 +4876,7 @@ used for testing each document. The possible built-in funcitons are:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_time_transform">Time Transform</a></h3>
 
 <p>This is a transform model, meaning that it connects to another model, a source model,
@@ -4906,6 +4942,7 @@ by the document and the one examined by the time transform.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_union">Union Model</a></h3>
 
 <p>This is a utility model that accepts documents from multiple models and merge them into
@@ -4939,6 +4976,7 @@ union model observes</li>
 model.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_intersect">Intersect Model</a></h3>
 
 <p>This is a utility model that accepts documents from multiple models and merge them into
@@ -4974,6 +5012,7 @@ intersect model observes</li>
 of the intersect model.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_schema_docs_join">Schema Documents Join Model</a></h3>
 
 <p>This is a utility model that simplifies the process of consolidating document content. The utility accepts documents from a model and copies copyFromSchema document content into a copyToSchema document, which is stored under a '_schema-name' key in the copyToSchema. This allows atlas builders to access related document content more easily.</p>
@@ -5026,6 +5065,7 @@ schemaDocJoin model observes</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_selectable_document_filter">Selectable Document Filters</a></h3>
 
 <p>There exists a set of document filters that are based on the class SelectableDocumentFilter. All these
@@ -5059,6 +5099,7 @@ one session to the next.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_document_filter_by_creator">Document Filter By Creator</a></h3>
 
 <p>This is a subclass of <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>.
@@ -5076,6 +5117,7 @@ created a document. Here is an example of a configuration:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_layer_filter2">Layer Filter 2</a></h3>
 
 <p>This is a subclass of <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>.
@@ -5093,6 +5135,7 @@ with a document. Here is an example of a configuration:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_schema_filter">Schema Filter</a></h3>
 
 <p>This is a subclass of <a href="#atlas_model_selectable_document_filter">Selectable Document Filter</a>.
@@ -5110,6 +5153,7 @@ with a document. Here is an example of a configuration:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_simultaneous_filters">Simultaneous Filters</a></h3>
 
 <p>This is a document model constructs that combines multiple filters together.
@@ -5159,6 +5203,7 @@ the independent filters within this construct should use directly the model iden
 of the component filter.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_model_custom_filters">Custom Model Filter:</a></h3>
 
 <p>Nunaliit provides a large selection of model filters (as listed above), however its also possible to create your own custom model filter. This can be done by either extending an existing model filter class, or creating your own from scratch.</p>
@@ -5166,13 +5211,14 @@ of the component filter.</p>
 <p>There’s no single way to create a custom model filter since it’s design and functionality is only limited by the imagination of the developer. So instead, this section provides the general process that is commonly followed to create and use a custom model filter.</p>
 
 <b>General Steps:</b>
-1. Develop the custom filter class code. Often this is written in nunaliit_custom.js, but it doesn’t need to be stored in this file. Again there is no single way to create a custom filter class, but Nunaliit does provide a large selection of different filter classes in it’s codebase to draw inspiration from. I would recommend looking at the [n2.modelFilter.js](https://github.com/GCRC/nunaliit/blob/master/nunaliit2-js/src/main/js/nunaliit2/n2.modelFilter.js) module for numerous filter examples, since you may find a class which can be extended.
-2. You will also need to include a function (often stored in nunaliit_custom.js), to handle model create events. This function will be used to create a new custom filter object (based on class developed in step 1) when a dispatcher message includes a specific model type.
-3. Next, inside an atlas module document, the custom filter will need to be used. Since the filters are model driven you will need to define the model(s) in your models.json file. Inside your models.json file, one of the defined models should have a model types that matches the model type being handled by the function in step 2.
-4. (Optional) Lastly if the filter includes a widget, you will need to add it to your modules widgets.json file, and make sure the model id matches the model id specified in step 3.
 
+1.  Develop the custom filter class code. Often this is written in nunaliit\_custom.js, but it doesn’t need to be stored in this file. Again there is no single way to create a custom filter class, but Nunaliit does provide a large selection of different filter classes in it’s codebase to draw inspiration from. I would recommend looking at the [n2.modelFilter.js](https://github.com/GCRC/nunaliit/blob/master/nunaliit2-js/src/main/js/nunaliit2/n2.modelFilter.js) module for numerous filter examples, since you may find a class which can be extended.
+2.  You will also need to include a function (often stored in nunaliit\_custom.js), to handle model create events. This function will be used to create a new custom filter object (based on class developed in step 1) when a dispatcher message includes a specific model type.
+3.  Next, inside an atlas module document, the custom filter will need to be used. Since the filters are model driven you will need to define the model(s) in your models.json file. Inside your models.json file, one of the defined models should have a model types that matches the model type being handled by the function in step 2.
+4.  (Optional) Lastly if the filter includes a widget, you will need to add it to your modules widgets.json file, and make sure the model id matches the model id specified in step 3.
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_widget">Module Widgets</a></h2>
 
 <p>Widgets are graphical representations, which may include controls, that can be added to 
@@ -5229,6 +5275,7 @@ documentation associated with each widget type.</p>
 the associated configuration objects.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_create_document">Create Document Widget</a></h3>
 
 <p>The "create document" widget adds a button to the display. When the button is pressed
@@ -5265,6 +5312,7 @@ following definition is probably preferred:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_create_document_from_schema">Create Document From Schema Widget</a></h3>
 
 <p>The "create document from schema" widget adds a button to the display. When the button is pressed
@@ -5288,7 +5336,7 @@ by the user, the process of creating a new document based on the configured sche
 
 <li><b>schemaName</b> : This is an required string attribute. This is the name of the schema
 that should be used to create a new document.</li>
-	
+
 <li><b>showAsLink</b> : This is an optional boolean attribute. If set, the button used to
 create a new document is rendered using an &lt;a&gt; element. Otherwise, if this attribute
 is false or not defined, the button is rendered using a &lt;button&gt; element.</li>
@@ -5312,6 +5360,7 @@ configuration should be used:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_duplicate">Duplicate Document Widget</a></h3>
 
 <p>The duplicate document widget adds a button to the display. When the button is pressed
@@ -5340,7 +5389,7 @@ is started on the new copy.</p>
 <li><b>duplicateAllDocs</b> : This is an optional attribute. If this attribute is set
 to anything other than "false", then it must be set to a copy descriptor. If a copy
 descriptor is set, then the duplicate document widget accepts to clone any selected document.</li>
-	
+
 <li><b>duplicateOnSchemas</b> : This is an optional Object attribute. The object should be
 set with keys set to schema names and values set to copy descriptors. When a schema is referenced
 in this manner, then the associated copy descriptor is used to create a clone of the selected
@@ -5367,6 +5416,7 @@ to the cloned one. Object selectors are parsed from a series of dotted keys. For
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_document_selector">Document Selector</a></h3>
 
 <p>The "document selector" widget adds a drop-down list to the display. The list
@@ -5467,6 +5517,7 @@ Here is an example using the excerpt of a module document:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_couchdb_selector">CouchDb Selector</a></h3>
 
 <p>This widget displays a panel where different CouchDbDataSource selectors can be
@@ -5536,6 +5587,7 @@ a CouchDbDataSource model.</li>
 </p>
 
 <!-- ... -->
+
 <h3><a name="atlas_widget_exporting">Exporting Widgets</a></h3>
 
 <h4>Export Widget</h4>
@@ -5580,8 +5632,8 @@ a CouchDbDataSource model.</li>
 
 <p>If this widget is extended, it will also require "dispatchService" and "moduleDisplay" (from nunaliit_custom). If this widget is extended, note that there are pre and post download functions, plus a <b>shapeState</b> function that can be implemented.</p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_legend">Legend Widget</a></h3>
 
 <p>The legend widget is used to display a legend of the styles, each with an associated
@@ -5675,7 +5727,8 @@ The filterable legend widget allows for model filtering control within a legend 
 
 Note that the logic of the filterable legend widget is contained mostly in the upstream filter model (sourceModelId) where it will decide what documents to allow through and what labels show up.
 
-A sample configuration follows:  
+A sample configuration follows:
+
 <pre>
 {
 	"widgetType": "filterableLegendWidgetWithGraphic",
@@ -5706,17 +5759,17 @@ A sample configuration follows:
 </ul>
 </ul>
 
-If graphicType is not "none", then <i>prepareGraphicData</i> must be implemented.  
-  
+If graphicType is not "none", then <i>prepareGraphicData</i> must be implemented.
+
 Advanced: The filterable legend widget contains a property <i>this.preloadCallback</i>, which is available to receive a function reference to load in data before loading in other data/graphics.
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_navigation">Navigation Widget</a></h3>
 
 <p>When Nunaliit is deployed, it generally includes a navigation bar based on the navigation
 document defined for the atlas. However, it is possible to use the navigaiton widget to
 insert a navigation bar anywhere in the module.</p>
-
 
 <p>The configuration object for a navigation widget can contain the following attribute:
 <ul>
@@ -5727,6 +5780,7 @@ insert a navigation bar anywhere in the module.</p>
 <p>For positioning this widget, use "containerClass" and "containerId".</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_wait">Wait Widget</a></h3>
 
 <p>The wait widget displays a representation of the tasks waiting for completion. This is a
@@ -5752,6 +5806,7 @@ the tasks waiting for completion.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_polar_stereographic_projection_selector">Polar Stereographic Projection Selector Widget</a></h3>
 
 <p>The "polar stereographic projection selector" widget adds a graphic representation of the north
@@ -5778,16 +5833,17 @@ this widget, the graphic is displayed only if a number of conditions are met:
 <ul>
 <li><b>widgetType</b> : This is a required attribute and must be set to the string 
 "polarStereographicProjectionSelector"</li>
-	
+
 <li><b>imageLocation</b> : This is an optional string attribute. If set, it specifies the relative
 path to the image used to represent the arctic.</li>
-	
+
 <li><b>imageRotation</b> : This is an optional numbaer attribute. If set, it specifies the angle,
 in degrees, to the prime meridian in the image.</li>
 </ul>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_time_line">Timeline</a></h3>
 
 <p>A timeline is dependent on one of two models: TimeFilter or TimeTransform. In fact, those two
@@ -5841,6 +5897,7 @@ changes the interval reported by the model.</p>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_map_time_line_bridge">Timeline Associated with a Map</a></h3>
 
 <p>The technology built to display a map, mapAndControl, is much older than some of the
@@ -5905,8 +5962,8 @@ time transform model.</li>
 </ul>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_date_range">Date Range</a></h3>
 
 <p>A date range widget can be used independently or with one of two models: TimeFilter or TimeTransform. In fact, those two models analyze the incoming documents for date structures and adjust the range of time according to what is reported.</p>
@@ -5955,6 +6012,7 @@ time transform model.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_map_date_range_bridge">Date Range Associated with a Map</a></h3>
 
 <p>The technology built to display a map, mapAndControl, is much older than some of the
@@ -6020,8 +6078,8 @@ time transform model.</li>
 </ul>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_model_to_map_and_control_bridge">Model to Map Bridge</a></h3>
 
 <p>The previous example shows how a timeline and a time tranform model can be used to
@@ -6142,9 +6200,8 @@ the following attributes:
 </ul>
 </p>
 
-
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_layer_selection_widget">Layer Selection Widget</a></h3>
 
 <p>When a layer filter document model is in use (see <a href="#atlas_model_layer_filter">Layer Filter</a>),
@@ -6174,6 +6231,7 @@ widget should be displayed.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_single_filter_selection_widget">Single Selection Filter Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class
@@ -6226,6 +6284,7 @@ deselect all choices.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_multi_filter_selection_widget">Multiple Selection Filter Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class 
@@ -6276,6 +6335,7 @@ select all choices.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_multi_filter_selection_drop_down_widget">Multiple Selection Filter Drop-Down Widget</a></h3>
 
 <p>There are a number of document filters that are based on the class 
@@ -6328,8 +6388,8 @@ select all choices.</li>
 </ul>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_splash_page">Splash Page</a></h3>
 
 <p>Many sites feature a help splash page the first time a site is visited. Nunaliit offers
@@ -6418,41 +6478,43 @@ pages for the splash screen can be generated from information found in the datab
 uses the dispatcher event 'splashWidgetSetPages':
 <pre>
 
-var g_dispatchService = null;
+var g\_dispatchService = null;
 
 //++++++++++++++++++++++++++++++++++++++++++++++
 function handleStart(m){
-	g_dispatchService.send(DH,{
-		type: 'splashWidgetSetPages'
-		,pages: [
-			{
-				"nunaliit_type": "localized"
-				,"en": "This is the help page"
-				,"fr": "C'est votre page d'aide"
-			}
-		]
-		,version: 2
-		,cookieName: 'myAtlasSplash'
-	});
+g\_dispatchService.send(DH,{
+type: 'splashWidgetSetPages'
+,pages: \[
+{
+"nunaliit\_type": "localized"
+,"en": "This is the help page"
+,"fr": "C'est votre page d'aide"
+}
+]
+,version: 2
+,cookieName: 'myAtlasSplash'
+});
 };
 
 //++++++++++++++++++++++++++++++++++++++++++++++
-window.nunaliit_custom.configuration = function(config, callback){
-	
-	// Dispatch service
-	if( config.directory.dispatchService ){
-		g_dispatchService = config.directory.dispatchService;
-		
-		// Handler called when atlas starts
-		g_dispatchService.register('obi','start',handleStart);
-	};
-	
-	callback();
-};
-</pre>
+window.nunaliit\_custom.configuration = function(config, callback){
+
+    // Dispatch service
+    if( config.directory.dispatchService ){
+    	g_dispatchService = config.directory.dispatchService;
+    	
+    	// Handler called when atlas starts
+    	g_dispatchService.register('obi','start',handleStart);
+    };
+
+    callback();
+
+}; </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_container">Widget Container</a></h3>
 
 <p>A widget container is a widget that holds other widgets. Since a widget is a visual
@@ -6495,6 +6557,7 @@ attribute</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_widget_collapsible_widget_container">Collapsible Widget Container</a></h3>
 
 <p>This is a widget container used to add a button to a canvas. When the button is opened, a
@@ -6539,6 +6602,7 @@ widget. This is useful to allow a designer to change the theme of a particular w
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_canvas">Module Canvas</a></h2>
 
 <p>A canvas is a graphical representation, which may include controls, that is the main visual
@@ -6589,12 +6653,14 @@ desired. All other attributes in the canvas structure are interpreted based on t
 "canvasType".</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_map">Map Canvas</a></h3>
 
 <p>The "map" canvas uses OpenLayers (https://openlayers.org) to display map a dynamic map with data. 
 The full documentation is at [[OpenLayers 6 Canvas|Map---OpenLayers-6-Canvas]]</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_customSvg">Custom SVG Canvas</a></h3>
 
 <p>The "customSvg" canvas allows a module designer to replace the map with a custom SVG
@@ -6673,52 +6739,53 @@ attributes are used:
 <pre>
 &lt;?xml version="1.0"?&gt;
 &lt;!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"&gt;
- 
-&lt;svg
-	xmlns="http://www.w3.org/2000/svg" 
-	version="1.1"
-	width="100%" 
-	height="100%" 
-	viewBox="0 0 236 120"
-	class="n2canvas_unselect"
-	&gt;
 
-	&lt;style type="text/css" &gt;
-		 &lt;![CDATA[
-			.normal {
-				fill: lime;
-				stroke: black;
-				stroke-width: 1;
-			}
+\<svg
+xmlns="http://www.w3.org/2000/svg"
+version="1.1"
+width="100%"
+height="100%"
+viewBox="0 0 236 120"
+class="n2canvas\_unselect"
+\>
 
-			.n2canvas_hovered {
-				fill: blue;
-			}
-			
-			.n2canvas_selected {
-				stroke: yellow;
-			}
-		]]&gt;
-	&lt;/style&gt;
+    &lt;style type="text/css" &gt;
+    	 &lt;![CDATA[
+    		.normal {
+    			fill: lime;
+    			stroke: black;
+    			stroke-width: 1;
+    		}
 
-	&lt;rect 
-		x="14" 
-		y="10" 
-		width="100" 
-		height="100"
-		class="normal n2canvas_linkDocId"
-		n2-doc-id="0cab53021976eba1d41e66479206aa97"
-		/&gt;
+    		.n2canvas_hovered {
+    			fill: blue;
+    		}
+    		
+    		.n2canvas_selected {
+    			stroke: yellow;
+    		}
+    	]]&gt;
+    &lt;/style&gt;
 
-	&lt;circle 
-		cx="150" 
-		cy="55"
-		r="50" 
-		class="normal n2canvas_linkDocId"
-		n2-doc-id="327130f3851bfc0e0c5e025c7b04639c"
-		/&gt;
-&lt;/svg&gt;
-</pre>
+    &lt;rect 
+    	x="14" 
+    	y="10" 
+    	width="100" 
+    	height="100"
+    	class="normal n2canvas_linkDocId"
+    	n2-doc-id="0cab53021976eba1d41e66479206aa97"
+    	/&gt;
+
+    &lt;circle 
+    	cx="150" 
+    	cy="55"
+    	r="50" 
+    	class="normal n2canvas_linkDocId"
+    	n2-doc-id="327130f3851bfc0e0c5e025c7b04639c"
+    	/&gt;
+
+\</svg> </pre>
+
 </p>
 
 <p>If the SVG file is produced by a tool, it might be inconvenient augmenting the resulting
@@ -6731,54 +6798,55 @@ in the database. Here is an example of a SVG file:
 <pre>
 &lt;?xml version="1.0"?&gt;
 &lt;!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"&gt;
- 
-&lt;svg
-	xmlns="http://www.w3.org/2000/svg" 
-	version="1.1"
-	width="100%" 
-	height="100%" 
-	viewBox="0 0 236 120"
-	class="n2canvas_unselect"
-	&gt;
 
-	&lt;style type="text/css" &gt;
-		 &lt;![CDATA[
-			.normal {
-				fill: lime;
-				stroke: black;
-				stroke-width: 1;
-			}
+\<svg
+xmlns="http://www.w3.org/2000/svg"
+version="1.1"
+width="100%"
+height="100%"
+viewBox="0 0 236 120"
+class="n2canvas\_unselect"
+\>
 
-			.n2canvas_hovered {
-				fill: blue;
-			}
-			
-			.n2canvas_selected {
-				stroke: yellow;
-			}
-		]]&gt;
-	&lt;/style&gt;
+    &lt;style type="text/css" &gt;
+    	 &lt;![CDATA[
+    		.normal {
+    			fill: lime;
+    			stroke: black;
+    			stroke-width: 1;
+    		}
 
-	&lt;rect 
-		id="g1001"
-		x="14" 
-		y="10" 
-		width="100" 
-		height="100"
-		class="normal"
-		/&gt;
+    		.n2canvas_hovered {
+    			fill: blue;
+    		}
+    		
+    		.n2canvas_selected {
+    			stroke: yellow;
+    		}
+    	]]&gt;
+    &lt;/style&gt;
 
-	&lt;circle 
-		id="g1002"
-		cx="150" 
-		cy="55"
-		r="50" 
-		class="normal"
-		/&gt;
-&lt;/svg&gt;
-</pre>
+    &lt;rect 
+    	id="g1001"
+    	x="14" 
+    	y="10" 
+    	width="100" 
+    	height="100"
+    	class="normal"
+    	/&gt;
+
+    &lt;circle 
+    	id="g1002"
+    	cx="150" 
+    	cy="55"
+    	r="50" 
+    	class="normal"
+    	/&gt;
+
+\</svg> </pre>
 To continue this example, here is the canvas structure that includes an association
 dictionary:
+
 <pre>
 {
 	"canvasType": "customSvg"
@@ -6789,6 +6857,7 @@ dictionary:
 	}
 }
 </pre>
+
 </p>
 
 <p>To provide visual cues to the user of the atlas, the styles of the SVG elements must be
@@ -6824,10 +6893,10 @@ the SVG content.</p>
 	fill: blue;
 }
 
-.n2canvas_selected {
-	stroke: yellow;
-}
-</pre>
+.n2canvas\_selected {
+stroke: yellow;
+} </pre>
+
 </p>
 
 <p>There are instances when clicking on a particular SVG element should un-select all documents
@@ -6838,6 +6907,7 @@ providing the de-selection. In the approach using an association dictionary, thi
 by listing the SVG identifiers in the section 'unselectIds' of the canvas definition.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_customHtml">Custom HTML Canvas</a></h3>
 
 <p>The "customHtml" canvas shows all the relationships between a number of selected
@@ -6888,6 +6958,7 @@ of the HTML.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_referenceBrowser">Reference Browser Canvas</a></h3>
 
 <p>The "referenceBrowser" canvas shows all the relationships between a number of selected
@@ -6925,6 +6996,7 @@ All documents associated with these schemas are loaded in the browser.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_table">Table Canvas</a></h3>
 
 <p>The table canvas displays data in an HTML table consisting of elements produced by an element generators, which can be in the format of a row or a cell.</p>
@@ -6978,7 +7050,8 @@ A table canvas is specified in a module document by using the canvas type "table
 ]
 </pre>
 
-<strong>Format of Row Elements</strong>: 
+<strong>Format of Row Elements</strong>:
+
 <pre>
 {
 	id: <string>  (Unique identifier for this element)
@@ -7000,7 +7073,8 @@ A table canvas is specified in a module document by using the canvas type "table
 }
 </pre>
 
-<strong>Format of Cell Elements:</strong> 
+<strong>Format of Cell Elements:</strong>
+
 <pre>
 {
 	id: <string>  (Unique identifier for this element)
@@ -7024,6 +7098,7 @@ A table canvas is specified in a module document by using the canvas type "table
 </ul> 
 
 <strong>Table Header Element:</strong>
+
 <p>One element can be provided to specify the columns and the order in which they should be displayed. This element has the following format:</p>
 <pre>
 {
@@ -7050,6 +7125,7 @@ A table canvas is specified in a module document by using the canvas type "table
 </pre>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_grid">Grid Canvas</a></h3>
 
 <p>The "grid" canvas displays a collections of cells representing selected documents. </p>
@@ -7086,7 +7162,6 @@ A table canvas is specified in a module document by using the canvas type "table
 </ul>
 </p>
 
-
 <p>Grid cell documents are commonly generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a> with elements requiring the following properties to be use in a grid canvas:
 <ul>
 <li><b>element.id</b> : String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
@@ -7101,6 +7176,7 @@ A table canvas is specified in a module document by using the canvas type "table
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_vertical_timeline">Vertical Timeline Canvas</a></h3>
 
 <p>The vertical timeline canvas presents a chronological vertical listing of selected documents. </p>
@@ -7139,7 +7215,6 @@ A table canvas is specified in a module document by using the canvas type "table
 </ul>
 </p>
 
-
 <p>If vertical timeline items are generated with an <a href="#atlas_elementgenerator"> ElementGenerator</a>, each element should have the following properties;
 <ul>
 <li><b>element.id</b> : String. Unique identifier for this element (typically the element id is the id of an existing document)</li>
@@ -7150,6 +7225,7 @@ A table canvas is specified in a module document by using the canvas type "table
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_force_graph">Force Graph Canvas</a></h3>
 
 <p>The force graph canvas displays nodes and links using a d3js (v 3.4.13) force graph layout.</p>
@@ -7169,23 +7245,24 @@ A table canvas is specified in a module document by using the canvas type "table
 				"gravity": 0.5
 				,"friction": 0.6
 				,"charge": -150
-				
-			}
-			,"sourceModelId": "documentModel"
-			,"background": {
-				"fill": "#333333"
-			}
-			,"popup":{
-				"delay": 2000
-			}
-			,toggleSelection: true
-			,"styleRules":[
-			]
-		}
-		...
-	}
-}
-</pre>
+
+    		}
+    		,"sourceModelId": "documentModel"
+    		,"background": {
+    			"fill": "#333333"
+    		}
+    		,"popup":{
+    			"delay": 2000
+    		}
+    		,toggleSelection: true
+    		,"styleRules":[
+    		]
+    	}
+    	...
+    }
+
+} </pre>
+
 </p>
 
 <p>The attributes that can be specified in a force graph canvas structure are defined here:
@@ -7225,6 +7302,7 @@ and unselect it when they click on it again.</li>
 </ul>
 
 The following attributes are added to the elements by the force graph canvas
+
 <ul>
 <li><b>x</b>: <number> X position. Added only to nodes.</li>
 <li><b>y</b>: <number> Y position. Added only to nodes.</li>
@@ -7232,6 +7310,7 @@ The following attributes are added to the elements by the force graph canvas
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_radial">Radial Canvas</a></h3>
 
 <p>The radial canvas displays nodes and links using a d3js (v 3.4.13) radial graph layout.</p>
@@ -7276,6 +7355,7 @@ and unselect it when they click on it again.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_radial_tree">Radial Tree Canvas</a></h3>
 
 <p>The radial tree canvas displays nodes and links using a d3js (v 3.4.13) cluster layout of radial lines.</p>
@@ -7331,6 +7411,7 @@ and unselect it when they click on it again.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_canvas_collapsible_radial_tree">Collapsible Radial Tree Canvas</a></h3>
 
 <p>The collapsible radial tree canvas displays nodes and links using d3js (v 3.4.13).</p>
@@ -7395,8 +7476,8 @@ and unselect it when they click on it again.</li>
 </ul>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_elementgenerator">ElementGenerator</a></h3>
 
 <p><strong>Description:</strong> An instance of the ElementGenerator class is responsible for taking a set of documents from a data source and producing a set of graphic elements for a canvas.</p>
@@ -7408,6 +7489,7 @@ and unselect it when they click on it again.</li>
 <p>The algorithm used by instances of the ElementGenerator is to break up documents into fragments and then combine the fragments into elements.</p>
 
 <strong>Elements provided to the canvas have the following attributes:</strong>
+
 <ul>
 <li><b>id</b>: String. Unique identifier for this element fragments: Array of Objects. Used internally by ElementGenerator</li>
 <li><b>n2_selected</b>: Boolean. Set if element is selected</li>
@@ -7456,6 +7538,7 @@ doc 1---1 context 1---N fragment N---N element</p>
 <p>Elements are typically used with Nunaliit canvases, however each canvas has specific element property requirements. For example the <a href="#atlas_canvas_grid">Grid Canvas</a> requires elements to have a property called gridImage which specifies the document information for an image document. Consequently it’s common practice to extend the existing $n2.canvasElementGenerator.ElementGenerator class to create a custom ElementGenerator instance which generates elements with the required properties for the canvas type.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_utilities">Module Utilities</a></h2>
 
 <p>Utilities are logical processes that modifies the stock operations provided by Nunaliit, 
@@ -7497,6 +7580,7 @@ utility. Refer to the documentation associated with each utility type.</p>
 for the associated configuration objects.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_assignLayerOnDocumentCreation">Assign Layer On Document Creation</a></h3>
 
 <p>The "assign layer on document creation" utility adds a process that adds a particular
@@ -7531,6 +7615,7 @@ a geometry is associated with the document.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_filterMonitor">Filter Monitor</a></h3>
 
 <p>The "filter monitor" utility observes the selected choices from a specified
@@ -7571,6 +7656,7 @@ a selection other than "all".</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_selectDocumentOnModuleIntroduction">Select Document on Module Introduction</a></h3>
 
 <p>This utility selects one or multiple documents instead of displaying a regular module
@@ -7597,6 +7683,7 @@ displayed document.</p>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_selectDocumentOnFilterChange">Select Document on Filter Change</a></h3>
 
 <p>This utility selects a document when an appropriate change is observed in a filter
@@ -7641,6 +7728,7 @@ document "456" would be selected.</p>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_mapClusterClickToZoom">Map Cluster Click to Zoom</a></h3>
 
 <p>This utility changes the behaviour that happens when a cluster is clicked on a map
@@ -7661,6 +7749,7 @@ canvas. This utility zooms the map.</p>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_mapClusterClickToMultiSelect">Map Cluster Click to Multi Selection</a></h3>
 
 <p>This utility changes the behaviour that happens when a cluster is clicked on a map
@@ -7682,6 +7771,7 @@ become selected.</p>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler</a></h3>
 
 <p>This utility changes the behaviour that happens when a cluster is clicked on a map
@@ -7740,6 +7830,7 @@ is performed instead of a zoom.</li>
 </ul>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_instances">Instances in Module Definitions</a></h2>
 
 <p>In module definitions, a number of well defined constructs are built by providing the
@@ -7772,6 +7863,7 @@ the interface required by instances is defined by the construct that uses them.<
 string which identifies the type of instance the module designer is interested in having included.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_instances_action_setFilterSelection">Set Filter Selection Action</a></h3>
 
 <p>The "set filter selection action" instance is an action that sets the current selection
@@ -7806,6 +7898,7 @@ all available choices on the filter are selected.</li>
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="atlas_custom">Atlas Customization</a></h2>
 
 <p>Customization refers to the ability of changing the behaviour or appearance of the
@@ -7826,25 +7919,26 @@ to the web application.</p>
 <pre>
 ;(function($n2){
 
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+if( typeof(window.nunaliit\_custom) === 'undefined' ) window.nunaliit\_custom = {};
 
 // This is the a custom function that can be installed and give opportunity
 // for an atlas to configure certain components before modules are displayed
 // @param config Object that contains all configuration
 // @param callback Function to be called when custom code is complete. This
 //                 allows asynchronous calls to be performed in the custom
-//                 code. 
-window.nunaliit_custom.configuration = function(config, callback){
+//                 code.
+window.nunaliit\_custom.configuration = function(config, callback){
 
-	// --- This is where custom code would be inserted ---
+    // --- This is where custom code would be inserted ---
 
-	// Done with configuration, perform the offered callback
-	// to complete configuration and initialize application.
-	callback();
+    // Done with configuration, perform the offered callback
+    // to complete configuration and initialize application.
+    callback();
+
 };
 
-})(nunaliit2);
-</pre>
+})(nunaliit2); </pre>
+
 </p>
 
 <p>As shown in the example above, the callback function given in argument must be
@@ -7859,6 +7953,7 @@ is fully populated by the time the custom configuration function is called.</p>
 provide the custom code an opportunity to run.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_loadScript">Loading of Script Files</a></h3>
 
 <p>A number of Javascript files are already included in the HTML files provided by
@@ -7877,27 +7972,29 @@ function (window.nunaliit_custom.configuration()) is delayed until all custom sc
 ;(function($n2){
 "use strict";
 
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+if( typeof(window.nunaliit\_custom) === 'undefined' ) window.nunaliit\_custom = {};
 
 ...
 
-window.nunaliit_custom.configuration = function(config, callback){
+window.nunaliit\_custom.configuration = function(config, callback){
 
-	...
-	
-	// Done with configuration
-	callback();
+    ...
+
+    // Done with configuration
+    callback();
+
 };
 
-$n2.scripts.loadCustomScripts([
-   'js-external/d3/d3.min.js'
+$n2.scripts.loadCustomScripts(\[
+'js-external/d3/d3.min.js'
 ]);
 
-})(nunaliit2);
-</pre>
+})(nunaliit2); </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_service">Custom Service</a></h3>
 
 <p>A certain amount of customizations in the Nunaliit framework are transacted via
@@ -7916,19 +8013,20 @@ custom service.
 <pre>
 window.nunaliit_custom.configuration = function(config, callback){
 
-	var customService = null;
-	if( config && config.directory ){
-		customService = config.directory.customService;
-	};
-	
-	if( customService ){
-		customService.setOption('disableCreateUserButton',true);
-	};
-	
-	// Done with configuration
-	callback();
-};
-</pre>
+    var customService = null;
+    if( config && config.directory ){
+    	customService = config.directory.customService;
+    };
+
+    if( customService ){
+    	customService.setOption('disableCreateUserButton',true);
+    };
+
+    // Done with configuration
+    callback();
+
+}; </pre>
+
 </p>
 
 <p>The options are set on the custom service by using the customService.setOption() function. The
@@ -7980,6 +8078,7 @@ be of any type, and is dependent on the option.</p>
 <p>Some of these options are discussed, below.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_moduleNavigation">Default Module and Navigation Documents</a></h3>
 
 <p>When Nunaliit first create an atlas, it offers default module and navigation documents. When
@@ -7996,6 +8095,7 @@ the document identifier of the default navigation document. By default, it is 'n
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_displayFormatTiled">Tiled Display Format</a></h3>
 
 <p>When Nunaliit displays an atlas page and a document is selected, a display pane is used to
@@ -8055,6 +8155,7 @@ information structures returned by the document info function.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_sliding_display">Sliding Display</a></h3>
 
 <p>When Nunaliit displays an atlas page and a document is selected, a display pane is used to
@@ -8082,6 +8183,7 @@ option to true:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_tag_assignment_display">Tag Assignment Display</a></h3>
 <p>The tag assignment display is used to assign tags to multiple selected documents. It should be used
 with the grid display with multi select. Here is an example config:
@@ -8101,6 +8203,7 @@ with the grid display with multi select. Here is an example config:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_displayWidgetWithComments">Show Comments in Display Widget</a></h3>
 
 <p>When using the "classic" display pane, it generally displays related information along with the 
@@ -8154,6 +8257,7 @@ the nunaliit_custom.js file, after the dispatchService has been defined:
 comments named 'demo_comment'. Each atlas must define its own schema to support comments.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_disableUserCreate">Disable User Creation Button</a></h3>
 
 <p>By default, when a user is prompted for authentication, a button offering to create a new
@@ -8173,6 +8277,7 @@ remove this button.
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_restrictAddRelatedButton">Restrict Add Releated Button</a></h3>
 
 <p>By default, when a document is displayed, a button titled "Add Related Info" allows a user
@@ -8189,6 +8294,7 @@ only to visitors that are logged in, the following option to the custom service 
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_mapPopup">Custom Map Popup</a></h3>
 
 <p>When a user moves the mouse over a feature found on the map, a pop-up bubble is
@@ -8210,9 +8316,10 @@ providing a special function via the custom service:
 			,onSuccess: function(html){}
 			,onError: function(err){}
 		},opts_);
-		
-		...
-	};
+
+    	...
+    };
+
 </pre>
 </p>
 
@@ -8237,37 +8344,39 @@ nunaliit2.mapAndControls.SuppressPopupHtmlFunction(). Therefore, to suppress all
 generated for a cluster) and the default behaviour is called for any other feature:
 <pre>
 	customService.setOption('mapFeaturePopupCallback',mySpecialPopUpFn);
-	
-	function mySpecialPopUpFn(opts_){
-		var opts = $n2.extend({
-			feature: null
-			,layerInfo: null
-			,onSuccess: function(html){}
-			,onError: function(err){}
-		},opts_);
-		
-		var feature = opts.feature;
-		
-		// If a cluster, say so
-		if( feature && feature.cluster && feature.cluster.length > 1 ){
-			opts.onSuccess('&lt;p&gt;This is a &lt;b&gt;cluster&lt;/b&gt;!&lt;/p&gt;');
-			return;
-		};
-		
-		// If not a cluster, revert to default behaviour
-		if( nunaliit2 
-		 && nunaliit2.mapAndControls
-		 && nunaliit2.mapAndControls.DefaultPopupHtmlFunction ){
-		 	nunaliit2.mapAndControls.DefaultPopupHtmlFunction(opts_);
-		} else {
-			// Not supposed to get here
-			opts.onSuccess(null);
-		};
-	};
+
+    function mySpecialPopUpFn(opts_){
+    	var opts = $n2.extend({
+    		feature: null
+    		,layerInfo: null
+    		,onSuccess: function(html){}
+    		,onError: function(err){}
+    	},opts_);
+    	
+    	var feature = opts.feature;
+    	
+    	// If a cluster, say so
+    	if( feature && feature.cluster && feature.cluster.length > 1 ){
+    		opts.onSuccess('&lt;p&gt;This is a &lt;b&gt;cluster&lt;/b&gt;!&lt;/p&gt;');
+    		return;
+    	};
+    	
+    	// If not a cluster, revert to default behaviour
+    	if( nunaliit2 
+    	 && nunaliit2.mapAndControls
+    	 && nunaliit2.mapAndControls.DefaultPopupHtmlFunction ){
+    	 	nunaliit2.mapAndControls.DefaultPopupHtmlFunction(opts_);
+    	} else {
+    		// Not supposed to get here
+    		opts.onSuccess(null);
+    	};
+    };
+
 </pre>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_mapClickCluster">Change Map Cluster Click Behaviour</a></h3>
 
 <p>It is possible to add automatic clustering to the map via options found in the module
@@ -8290,6 +8399,7 @@ See <a href="#atlas_utilities_mapClusterClickHandler">Map Cluster Click Handler<
 information.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_welcomeDisplayPane">Custom Welcome Pane</a></h3>
 
 <p>When an atlas is first loaded, information is shown in the display pane which is usually
@@ -8311,9 +8421,10 @@ possible to pass a special function via the custom service:
 			elem: null
 			,config: null
 		},opts_);
-		
-		...
-	};
+
+    	...
+    };
+
 </pre>
 </p>
 
@@ -8329,16 +8440,18 @@ customService.setOption('moduleDisplayIntroFunction',function(opts_){
 		elem: null
 		,config: null
 	},opts_);
-	
-	$n2.log('config',opts.config);
-	
-	var $elem = opts.elem;
-	$elem.empty().text('Hello World!');
-});
-</pre>
+
+    $n2.log('config',opts.config);
+
+    var $elem = opts.elem;
+    $elem.empty().text('Hello World!');
+
+}); </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_authWidgetLabels">Change Labels on Authentication Widget</a></h3>
 
 <p>The authentication widget, the portion of the UI dedicated to logging in and out of the atlas,
@@ -8358,6 +8471,7 @@ user name when the atlas is in 'logged out' state. By default, it is 'Welcome'. 
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_simplifiedGeometry">Change limits on Simplified Geometry Requests</a></h3>
 
 <p>When the client (browser) makes simplified geometry requests to the server,
@@ -8367,7 +8481,7 @@ to respond. These limits can be modified via the custom service.
 <li><b>simplifiedGeometriesSizeLimit</b> : This is a number specifying the
 maximum number of bytes that should be returned by the simplified geometry
 services when querying for attachments.</li>
-	
+
 <li><b>simplifiedGeometriesTimeLimit</b> : This is a number specifying the
 maximum number of milliseconds that the simplified geometry
 services should spend responding to the request.</li>
@@ -8375,6 +8489,7 @@ services should spend responding to the request.</li>
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_document_display">Custom Document Display</a></h3>
 
 <p>As part of custom configuration, it is possible to influence how a document appears by
@@ -8388,22 +8503,23 @@ capability:
 <pre>
 window.nunaliit_custom.configuration = function(config, callback){
 
-	/*
-	 * This is the function where documents are modified before being displayed
-	 * by the Show Service
-	 */
-	config.directory.showService.options.preprocessDocument = function(doc) {
-		
-		// At this point, perform any modification required
-		doc.justATest = 'TestValue';
-	
-		return doc;
-	};
-	
-	// Done with configuration
-	callback();
-};
-</pre>
+    /*
+     * This is the function where documents are modified before being displayed
+     * by the Show Service
+     */
+    config.directory.showService.options.preprocessDocument = function(doc) {
+    	
+    	// At this point, perform any modification required
+    	doc.justATest = 'TestValue';
+
+    	return doc;
+    };
+
+    // Done with configuration
+    callback();
+
+}; </pre>
+
 </p>
 
 <p>The example above shows the ability of installing a "preprocessDocument" function to the
@@ -8411,6 +8527,7 @@ ShowService during custom configuration. Modifications made to a document during
 function are available to the schema templates.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_edit">Custom Editing</a></h3>
 
 <p>When a document is being edited, a number of views of the document are presented
@@ -8425,27 +8542,28 @@ if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {}
 
 // This is the a custom function that can be installed and give opportunity
 // for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
+window.nunaliit\_custom.configuration = function(config, callback){
 
-	/*
-	 * The following function is called after a schema editor has been
-	 * called to display a document. This is useful to add UI elements
-	 * to the edit window.
-	 * @param doc {Object} Document that is being edited
-	 * @param $div {Object} jQuery element that contains the rendered template
-	 *                      for editing. 
-	 */
-	config.directory.schemaEditorService.addPostProcessFunction(function(doc, $div) {
-	
-		// Find elements with class 'insertRevision' and change content with document
-		// revision
-		$div.find('.insertRevision').text(doc._rev);
-	});
+    /*
+     * The following function is called after a schema editor has been
+     * called to display a document. This is useful to add UI elements
+     * to the edit window.
+     * @param doc {Object} Document that is being edited
+     * @param $div {Object} jQuery element that contains the rendered template
+     *                      for editing. 
+     */
+    config.directory.schemaEditorService.addPostProcessFunction(function(doc, $div) {
 
-	// Done with configuration
-	callback();
-};
-</pre>
+    	// Find elements with class 'insertRevision' and change content with document
+    	// revision
+    	$div.find('.insertRevision').text(doc._rev);
+    });
+
+    // Done with configuration
+    callback();
+
+}; </pre>
+
 </p>
 
 <p>The simplistic example above shows how to enable this feature within the custom configuration
@@ -8453,6 +8571,7 @@ function. The custom configuration function, within "nunaliit_custom.js", is the
 place to define this function as to make the changes available to all Nunaliit tools.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_create">Custom Document Creation</a></h3>
 
 <p>Within the atlas framework, when a new document is created, it is generally done
@@ -8466,26 +8585,27 @@ if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {}
 
 // This is the a custom function that can be installed and give opportunity
 // for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
+window.nunaliit\_custom.configuration = function(config, callback){
 
-	/*
-	 * The following function is called when a document is created from
-	 * a schema.
-	 */
-	var repositoryFunctions = config.directory.schemaRepository.getRepositoryFunctions();
-	repositoryFunctions.addOnDocumentCreateFunction(function(doc, schema){
-	
-		if( schema.name === 'mySchema' ){
-			doc.mySchema = ['something special'];
-		};
-	
-	});
-	
+    /*
+     * The following function is called when a document is created from
+     * a schema.
+     */
+    var repositoryFunctions = config.directory.schemaRepository.getRepositoryFunctions();
+    repositoryFunctions.addOnDocumentCreateFunction(function(doc, schema){
 
-	// Done with configuration
-	callback();
-};
-</pre>
+    	if( schema.name === 'mySchema' ){
+    		doc.mySchema = ['something special'];
+    	};
+
+    });
+
+
+    // Done with configuration
+    callback();
+
+}; </pre>
+
 </p>
 
 <p>The function called at creation is given both the new document and the schema used
@@ -8496,8 +8616,8 @@ The document given in argument can be modified, if it is needed.</p>
 custom configuration function. This is the appropriate location for this definition so as
 to have all tools offered in the framework behave the same when a new document is created.</p> 
 
-
 <!-- .............................................................................. -->
+
 <h3><a name="atlas_custom_projections">Custom Projections</a></h3>
 
 <p>Only a handful of projections are supported by the stock installation of Nunaliit, including EPSG:4326 
@@ -8516,25 +8636,26 @@ Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +
 <pre>
 ;(function($,$n2){
 
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+if( typeof(window.nunaliit\_custom) === 'undefined' ) window.nunaliit\_custom = {};
 
-Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
+Proj4js.defs\["EPSG:32661"]="+proj=stere +lat\_0=90 +lat\_ts=90 +lon\_0=0 +k=0.994 +x\_0=2000000 +y\_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no\_defs";
 
 // This is the a custom function that can be installed and give opportunity
 // for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
-	
-	config.directory.showService.options.preprocessDocument = function(doc) {
-		
-		return doc;
-	};
-	
-	
-	callback();
+window.nunaliit\_custom.configuration = function(config, callback){
+
+    config.directory.showService.options.preprocessDocument = function(doc) {
+    	
+    	return doc;
+    };
+
+
+    callback();
+
 };
 
-})(jQuery,nunaliit2);
-</pre>
+})(jQuery,nunaliit2); </pre>
+
 </p>
 
 <p>The definition string can be found online at <a href="http://spatialreference.org/">http://spatialreference.org/</a> 
@@ -8562,8 +8683,8 @@ fragment:
 </pre>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_language_toggler">Language Toggling Widget</a></h3>
 
 <p>When the atlas page is drawn, if a language switcher is specified, then a language
@@ -8575,14 +8696,15 @@ if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {}
 
 // This is the a custom function that can be installed and give opportunity
 // for an atlas to configure certain components before modules are displayed
-window.nunaliit_custom.configuration = function(config, callback){
+window.nunaliit\_custom.configuration = function(config, callback){
 
-	config.directory.languageService.setUseToggleWidget(true);
+    config.directory.languageService.setUseToggleWidget(true);
 
-	// Done with configuration
-	callback();
-};
-</pre>
+    // Done with configuration
+    callback();
+
+}; </pre>
+
 </p>
 <p>
 To remove the language selection widget altogether, one can add the following CSS to css/atlas.css
@@ -8593,8 +8715,8 @@ To remove the language selection widget altogether, one can add the following CS
 </pre>
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_add_language">Add Supported Language</a></h3>
 
 <p>To add a supported language to the atlas, one must provide the name of the language (its
@@ -8606,12 +8728,12 @@ var langDef = {
     name: 'Language X'
 };
 
-config.directory.languageService.addLanguage(langDef);
-</pre>
+config.directory.languageService.addLanguage(langDef); </pre>
+
 </p>
 
-
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_user_agreement">User Agreement</a></h3>
 
 <p>When an atlas is created, Nunaliit generates a document that holds a user
@@ -8636,6 +8758,7 @@ to accept a new agreement the next time he/she logs in.</p>
 user database, under the key nunaliit_accepted_user_agreements/&lt;atlas-name&gt;.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_user_questionnaire">User Questionnaire</a></h3>
 
 <p>It is possible to canvas users for a set of questions by installing a user
@@ -8716,6 +8839,7 @@ the version number anytime the questionnaire schema is modified.</p>
 so without deleting the schema. Simply set the version number to 0.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_email_templates">E-mail Templates</a></h3>
 
 <p>At times the Nunaliit server must contact users via e-mail messages. The subject line
@@ -8872,6 +8996,7 @@ Other attributes can be available, based on the options given in the form e-mail
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_searchWidgetLabel">Custom Label for Search Widget</a></h3>
 
 <p>The search widget displayed in the atlas populated with an initial text string to indicate to
@@ -8885,6 +9010,7 @@ the user that the widget can be used to search the atlas. By the default, the te
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_mailForm">Custom Mail Form</a></h3>
 
 <p>Nunaliit allows a user to send e-mails to administrators via an on-line web form.
@@ -8944,6 +9070,7 @@ the form title and the mail subject. Here is an example for those:
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_googleAnalytics">Google Analytics</a></h3>
 
 <p>If you are using Google Analytics to track usage of your site, some events
@@ -8966,6 +9093,7 @@ code to the nunaliit_custom.js file:
 appropriate tracking ID and host domain is needed.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_custom_forceCouchDbCaching">Force CouchDb Caching</a></h3>
 
 <p>CouchDb caching can greatly improve the performance of the Nunaliit, especially for 
@@ -8981,8 +9109,8 @@ lines near the end of nunaliit_custom.js:
 <pre>
 
 // This atlas allows caching of CouchDb in IndexedDB, by default
-if( !window.nunaliit_custom.options ) window.nunaliit_custom.options = {};
-window.nunaliit_custom.options.couchDbCachingEnabled = true;
+if( !window.nunaliit\_custom.options ) window.nunaliit\_custom.options = {};
+window.nunaliit\_custom.options.couchDbCachingEnabled = true;
 
 </pre>
 </p>
@@ -8991,29 +9119,31 @@ window.nunaliit_custom.options.couchDbCachingEnabled = true;
 <pre>
 ;(function($,$n2){
 
-if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
+if( typeof(window.nunaliit\_custom) === 'undefined' ) window.nunaliit\_custom = {};
 
 ...
 
-window.nunaliit_custom.configuration = function(config, callback){
+window.nunaliit\_custom.configuration = function(config, callback){
 
 ...
 
-	callback();
+    callback();
+
 };
 
 // This atlas allows caching of CouchDb in IndexedDB, by default
-if( !window.nunaliit_custom.options ) window.nunaliit_custom.options = {};
-window.nunaliit_custom.options.couchDbCachingEnabled = true;
+if( !window.nunaliit\_custom.options ) window.nunaliit\_custom.options = {};
+window.nunaliit\_custom.options.couchDbCachingEnabled = true;
 
-})(jQuery,nunaliit2);
-</pre>
+})(jQuery,nunaliit2); </pre>
+
 </p>
 
 <p>If CouchDb caching is causing an issue to a user, it is possible to disable it in the
 debug tool page.</p>
 
 <!-- ****************************************************************** -->
+
 <h2><a name="atlas_dates">Handling of Dates</a></h2>
 
 <p>The Nunaliit Atlas Framework provides the ability to record and display
@@ -9053,6 +9183,7 @@ from January 1st, 2008 to now.</p>
 date. Instead, one date entry is preferred where the time interval can be expressed more fully.</p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h3><a name="atlas_dates_syntax">Date Syntax</a></h3>
 
 <p>When entering a date on a form, in a date field, a number of acceptable syntax is allowed
@@ -9061,18 +9192,18 @@ to the user. Any date field accepts a time-interval. Here is the definition of a
   time-interval := date-time '/' date-time-or-now
                  | date-time;
 
-  date-time-or-now := date-time
-                    | '-';
+date-time-or-now := date-time
+| '-';
 
-  date-time := date [ time ]
-  
-  date := YYYY-MM-DD
-        | YYYY-MM
-        | YYYY;
-  
-  time := hh:mm:ss
-        | hh:mm;
-</pre>
+date-time := date \[ time ]
+
+date := YYYY-MM-DD
+| YYYY-MM
+| YYYY;
+
+time := hh:mm:ss
+| hh:mm; </pre>
+
 </p>
 
 <p>Examples of entries that meet this syntax:
@@ -9084,6 +9215,7 @@ to the user. Any date field accepts a time-interval. Here is the definition of a
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h3><a name="atlas_dates_structure">Object Structure</a></h3>
 
 <p>Nunaliit indexes all dates found in every document stored in the database.
@@ -9120,6 +9252,7 @@ Only the Nunaliit server should be populating this attribute.</li>
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h3><a name="atlas_dates_form">Schema Form</a></h3>
 
 <p>Populating a date structure in a document is facilitated by the use of a schema form.
@@ -9153,6 +9286,7 @@ the date element:
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h3><a name="atlas_dates_display">Schema Display</a></h3>
 
 <p>Since a copy of the string entered by the original user is saved in the "date" attribute,
@@ -9168,6 +9302,7 @@ display is based on the previous example:
 </p>
 
 <!-- ------------------------------------------------------------------ -->
+
 <h3><a name="atlas_dates_search">Searching for Dates</a></h3>
 
 <p>The search box (the one used for text search) can be utilized to query
@@ -9178,8 +9313,8 @@ range can be entered along with other search terms.</p>
 that contain the word "test" and had a date that intersects with the period
 from 1-Jan-1980 to 31-Dec-1990.</p>
 
-
 <!-- ****************************************************************** -->
+
 <h2><a name="atlas_l10n">Multi-Language Support</a></h2>
 
 <p>The Nunaliit Atlas Framework provides multi-language support. Atlases published
@@ -9193,6 +9328,7 @@ in the database or consolidated into translation files.</p>
 <p>Nunaliit ships with French translation files.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_ui">User Interface Strings</a></h3>
 
 <p>The "showService" handles portions of the User Interface (UI) that needs
@@ -9226,15 +9362,16 @@ function main(config){
 };
 
 jQuery().ready(function() {
-	nunaliitConfigure({
-		configuredFunction: main
-		,rootPath: './'
-	});
+nunaliitConfigure({
+configuredFunction: main
+,rootPath: './'
 });
-</pre>
+}); </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_obj_structure">Localized String Structure</a></h3>
 
 <p>When text is stored in a document, it generally is stored using the Javascript 
@@ -9266,6 +9403,7 @@ book = {
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_structure_in_schema">Displaying Localized String Structure in a Schema</a></h3>
 
 <p>The templating used by Nunaliit schema documents is based on Handlebars.js. Regular Javascript
@@ -9302,6 +9440,7 @@ book = {
 string. This is to allow the gradual conversion from primitive strings to localized string structures.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_structure_in_form">Schema Forms with Localized String Structures</a></h3>
 
 <p>In forms created using a schema, localized string structures must be handled in a special manner.
@@ -9334,6 +9473,7 @@ book = {
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_service">Localization Service</a></h3>
 
 <p>As a user navigates through the user interface (UI) provided by a Nunaliit atlas, various
@@ -9359,6 +9499,7 @@ string as well as the language code for the locale that is missing the translati
 localization process.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_db_strings">Translations from Database</a></h3>
 
 <p>It is possible to provide translations to the localization service via the "localization" 
@@ -9377,6 +9518,7 @@ using the database method, the translations should be moved to a translation fil
 translation file would have.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_file_strings">Translation Files</a></h3>
 
 <p>It is possible to add a number of already translated strings to the Nunaliit
@@ -9388,23 +9530,23 @@ file follows:
 var lang = 'fr';
 
 if( !$n2.l10n ) $n2.l10n = {};
-if( !$n2.l10n.strings ) $n2.l10n.strings = {};	
-if( !$n2.l10n.strings[lang] ) $n2.l10n.strings[lang] = {};
+if( !$n2.l10n.strings ) $n2.l10n.strings = {};
+if( !$n2.l10n.strings\[lang] ) $n2.l10n.strings\[lang] = {};
 
 function loadStrings(strings) {
-	var dic = $n2.l10n.strings[lang];
-	for(var key in strings) {
-		dic[key] = strings[key];
-	};
+var dic = $n2.l10n.strings\[lang];
+for(var key in strings) {
+dic\[key] = strings\[key];
+};
 };
 
 loadStrings({
-	,"definition":"d&eacute;finition"
-	,"author":"auteur"
+,"definition":"définition"
+,"author":"auteur"
 });
 
-})(nunaliit2);
-</pre>
+})(nunaliit2); </pre>
+
 </p>
 
 <p>The example above shows how some English strings are translated to French.</p>
@@ -9420,6 +9562,7 @@ the content of a would be translation file based on the full-filled translation 
 database by using the option "Translated".</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_fixing_english">Fixing an English string</a></h3>
 
 <p>Using a translation file, it is possible to fix an error found in an English string.
@@ -9434,11 +9577,12 @@ $n2.l10n.addLocalizedStrings("en",{
 "Wrang":"Wrong"
 });
 
-})(nunaliit2);
-</pre>
+})(nunaliit2); </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_javascript">Localized Strings in Javascript</a></h3>
 
 <p>When a portion of Javascript creates dynamically DOM elements, the textual
@@ -9466,15 +9610,16 @@ following example demonstrates this principle:
 ;(function($n2){
 
 // Local function
-var _loc = function(str,args){ return $n2.loc(str,'myPackage',args); };
+var \_loc = function(str,args){ return $n2.loc(str,'myPackage',args); };
 
-$('.select').text( _loc('OK') );
+$('.select').text( \_loc('OK') );
 
-})(nunaliit2);
-</pre>
+})(nunaliit2); </pre>
+
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_l10n_javascript_args">Localized Strings with Arguments</a></h3>
 
 <p>Arguments can be inserted in strings used for translation. Arguments are named and replace
@@ -9494,6 +9639,7 @@ transported in a Javascript object. When translating localized strings, the argu
 must be left unchanged. In other words, argument names must not be translated.</p>
 
 <!-- ****************************************************************** -->
+
 <h2><a name="submission_database">Submission Database</a></h2>
 
 <p>One of the features in Nunaliit is to enforce a submission database. When this feature
@@ -9510,6 +9656,7 @@ can be achieved by restricting the users that can authenticate to the atlas. The
 allows accepting changes from a larger audience with jeopardizing the published information.</p>
 
 <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
+
 <h3><a name="submission_database_how_it_works">How does the Submission Database work?</a></h3>
 
 <p>A visitor to the atlas is not able to submit changes to the database until he/she first authenticate
@@ -9552,6 +9699,7 @@ changes. The tool also allows a vetter to modify the submission before it is app
 database. At this point, it is available in the atlas.</p>
 
 <!-- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ -->
+
 <h3><a name="submission_database_configure">Configuring the Submission Database</a></h3>
 
 <p>To enable the submission database, a special option must be set during the configuration of
@@ -9577,6 +9725,7 @@ Enter a Google Map API key (empty if not using) [XXXXXXX]:
 </p>
 
 <!-- ****************************************************************** -->
+
 <h2><a name="atlas_tools">Atlas Tools</a></h2>
 
 <p>A number of tools are offered by the Nunaliit Atlas framework. These tools
@@ -9584,6 +9733,7 @@ are linked in a page located at &lt;atlas-url&gt;/tools/index.html.
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_tools_approval">Approval Page</a></h3>
 
 <p>Whenever a file is uploaded, it first must be approved before it is displayed
@@ -9595,6 +9745,7 @@ are given the role of "vetter". Users that have the role of "admin" are also all
 to approve uploaded files.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_tools_modification">Modification Tool</a></h3>
 
 <p> The modification tool allows a user to query for a set of documents and perform
@@ -9652,7 +9803,6 @@ function(doc, config){
 }
 </pre>
 </p>
-
 
 <h4><a name="atlas_tools_modification_filter_examples">Javascript Filter Examples</a></h4>
 
@@ -9770,18 +9920,19 @@ function(opts_){
 		,doc: null
 		,logger: null
 	},opts_);
-	
-	if( opts.doc ){
-		// This portion is executed once, for each document
-	} else {
-		// This portion is executed only once, after all documents
-		// have been processed
-		var logger = opts.logger;
-		
-		logger.log("Finished");
-	};
-}
-</pre>
+
+    if( opts.doc ){
+    	// This portion is executed once, for each document
+    } else {
+    	// This portion is executed only once, after all documents
+    	// have been processed
+    	var logger = opts.logger;
+    	
+    	logger.log("Finished");
+    };
+
+} </pre>
+
 </p>
 
 <h5><a name="atlas_tools_modification_report_schemas">Report Schema Distribution</a></h5>
@@ -9961,6 +10112,7 @@ function(doc,onTransformedFn,onSkippedFn,config){
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_tools_debug">Debug Page</a></h3>
 
 <p>There exists a tool page to configure parameters specific to a browser, known as
@@ -9992,6 +10144,7 @@ unexpected behavior displayed by Nunaliit. </p>
 it greatly reduce performance.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="atlas_tools_bulk_media_upload">Bulk Media Upload</a></h3>
 <p>This tool is for uploading lots of media files in bulk. The tool starts with selecting a
 schema to use for the uploaded media. After selecting the schema the fields of the schema are displayed.
@@ -10001,6 +10154,7 @@ import_profile created with the id bulk_media_upload_<date time string>. As the 
 a status table is displayed to show the progress.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="importing_data">Importing Data</a></h2>
 
 <p>The natural way for Nunaliit to gain data is via the module interface where a user can add
@@ -10011,6 +10165,7 @@ Browser", where any documents can be created.</p>
 suitable. This section deals with the methods available to import data.</p>
 
 <!-- .................................................................. -->
+
 <h3><a name="importing_data_profile">Import Profile</a></h3>
 
 <p>The Nunaliit framework offers a tool page to import data using a profile, known as
@@ -10295,6 +10450,7 @@ id,title,description,x,y,%_graph
 </p>
 
 <!-- .................................................................. -->
+
 <h3><a name="importing_data_geojson">GeoJSON Import</a></h3>
 
 <p>The "robot", a server component, is called whenever a new file is uploaded. The robot analyzes
@@ -10373,6 +10529,7 @@ to use the <a href="#atlas_tools_modification">Modification Tool</a> to perform 
 points of a layer.</p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="exporting_data">Exporting Data</a></h2>
 
 <p>Nunaliit provides two methods to export data out of Nuanliit. On of these method is via the 
@@ -10382,7 +10539,6 @@ points of a layer.</p>
 <p>Both these methods allow exporting of data into GeoJSON and CSV format. Some preparations are
 required to enable export of documents and depending on the intended format, these preparations
 differ slightly.</p>
-
 
 <h3><a name="exporting_data_geojson">Exporting GeoJSON Format</a></h3>
 
@@ -10434,7 +10590,6 @@ value is exported.</li>
 </p>
 
 <p>When exporting in GeoJSON format, a document is skipped if it does not contain a geometry.</p>
-
 
 <h3><a name="exporting_data_csv">Exporting CSV Format</a></h3>
 

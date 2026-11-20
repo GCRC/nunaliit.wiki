@@ -9,6 +9,7 @@
 </ol>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="requirements">System Requirements</a></h2>
 <p>With a few rare exceptions, everyone who develops and uses Nunaliit does so on Ubuntu Linux. If you are using that, there are [[some documents in this wiki|Prerequisite install on Ubuntu 18.04 LTS]] to help you get Ubuntu set up and ready for Nunaliit. If you aren't using Ubuntu, we recommend [[trying it out|https://www.lifewire.com/beginners-guide-to-ubuntu-2205722]] on an old computer, a virtual machine, or in the cloud (search for "linux VPS" services). If you want to try installing on a different operating system, that is great. Please let us know how it goes but understand we can't spend too much time trying to solve any problems you run into.</p>
 <p>For hardware (or virtual hardware), Nunaliit and it's dependancies are happiest with a bit of room to breathe. When running Ubuntu (server edition), a 64-bit, dual-core system (or VPS) with 4GB of RAM is a safe minimum for experimenting with Nunaliit and putting an atlas into production for a relatively small audience. Nunaliit itself only takes up about 100MB so the amount of storage you need will depend on the amount of data (and especially multimedia) you intend to build into your atlas. Storage is relatively cheap, growing it after the fact can be a big pain, and running out of space can be disastrous, so start with enough.</p>
@@ -30,7 +31,7 @@ it information in CouchDb, a schema-less database. CouchDB 2.x and 3.x currently
 <li><b>ImageMagick</b> : The command-line tools from ImageMagick are called
 to transform images uploaded to the atlas. ImageMagick with a version of 6.6
 or better is recommended.</li>
-	
+
 <li><b>FFMpeg</b> : The command-line tools from the FFMpeg suite are used
 to transform video and audio files uploaded to the atlas. FFMpeg with a
 version of 0.8 or better is recommended. Also, the CODECs necessary to FFMpeg
@@ -50,11 +51,13 @@ If you run into issues, have a look at the Ubuntu-specific instructions above as
 </p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="obtaining">Obtaining Nunaliit</a></h2>
 <p>Once you have the prerequisites installed, it is time to get Nunaliit installed.</p>
 <p>Nunaliit is packaged as a zip or tar.gz file. The latest version can be downloaded from <a href="http://nunaliit.org">nunaliit.org</a></p>
 
 <!-- ****************************************************************************** -->
+
 <h2><a name="installing">Installing Nunaliit</a></h2>
 
 <p>On a UNIX-like installation such as Ubuntu, uncompress the installation file in a suitable location for applications and add its bin folder to your path. e.g:</p>
@@ -66,4 +69,5 @@ export PATH=$PATH:/usr/local/nunaliit_VERSION_DATE_BUILD/bin
 </pre>
 
 <!-- ****************************************************************************** -->
+
 <p>Once installed, return to the [[Nunaliit Documentation for Atlas Builders]] to get started.</p>

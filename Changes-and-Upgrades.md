@@ -8,6 +8,7 @@ changes to files index.html and index.js must be done.
 
 Atlas instances created prior to 2.1.2 have an index.html file with the following tags to represent
 the content:
+
 ```html
 <!--/CONTENT SECTION/-->
 <!-- Added New Container Div around body content-->
@@ -71,6 +72,7 @@ var moduleDisplay = new $n2.couchModule.ModuleDisplay({
 	,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
 });
 ```
+
 This portion must be replaced with the following portion:
 
 ```js
@@ -99,15 +101,16 @@ var moduleDisplay = new $n2.couchModule.ModuleDisplay({
 	,onError: function(err){ alert('Unable to display module('+moduleName+'): '+err); }
 });
 ```
+
 As for the changes in the Javascript code, care must be taken in removing the parameters: sidePanelName, filterPanelName
 and searchPanelName. Also, the parameter 'contentName' must be added with the identifier of the content div element in
 the HTML file.
 
 <h3>n2s_externalMediaLink</h3>
 
-In 2.1.2, a new display class is supported: n2s_insertExternalMediaLink. This is to replace instances of the use of
-the class "n2s_externalMediaLink" in templates. Templates that use "n2s_externalMediaLink" should be upgraded to use
-"n2s_insertExternalMediaLink". Here is an example of a template that uses "n2s_externalMediaLink":
+In 2.1.2, a new display class is supported: n2s\_insertExternalMediaLink. This is to replace instances of the use of
+the class "n2s\_externalMediaLink" in templates. Templates that use "n2s\_externalMediaLink" should be upgraded to use
+"n2s\_insertExternalMediaLink". Here is an example of a template that uses "n2s\_externalMediaLink":
 
 ```html
 {{#nunaliit_attachments}}
@@ -148,7 +151,7 @@ the class "n2s_externalMediaLink" in templates. Templates that use "n2s_external
 {{/nunaliit_attachments}}
 ```
 
-Here is the same template using the class "n2s_insertExternalMediaLink":
+Here is the same template using the class "n2s\_insertExternalMediaLink":
 
 ```html
 {{#nunaliit_attachments}}
@@ -170,7 +173,6 @@ Here is the same template using the class "n2s_insertExternalMediaLink":
 	{{/files}}
 {{/nunaliit_attachments}}
 ```
-
 
 <h2>From version 2.0.3 to version 2.1</h2>
 
@@ -284,6 +286,7 @@ In the same effort, many of the CSS styling definitions used by previous version
 <h3>Changes to names of installed documents</h3>
 
 For consistency, some of the files installed in the "docs" directory of a Nunaliit atlas have been renamed. If upgrading to 2.1, the old versions of the documents might be left on disk along the new versions. Here is the list of renamed documents:
+
 <ul>
    <li><b>generic.module.default</b> renamed to <b>module.demo</b></li>
    <li><b>org.nunaliit.schema.genericDoc</b> renamed to <b>schema.demo_doc</b></li>

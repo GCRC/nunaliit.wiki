@@ -12,7 +12,6 @@
 
     sudo systemctl stop apache2
 
-
 #### Create SSL key & certificate
 
 SSL is a big topic. If you know what you are doing, go for it. If you don't, and are on Ubuntu 20.04 or later, an easy way to get going is to set up certbot using these commands:
@@ -75,8 +74,9 @@ Create a virtual host definition file in `/etc/apache2/sites-available` (make su
     sudo systemctl start apache2
 
 #### Optional Note:
+
 In order to put a site behind Apache basic authentication, you will need to do a couple additional things.
-Add mod_headers:
+Add mod\_headers:
 
     sudo ln -s /etc/apache2/mods-available/headers.load /etc/apache2/mods-enabled/
 
@@ -89,4 +89,3 @@ Add directives to your apache config file similar to the following. See the apac
        Require valid-user
     </Location>
     RequestHeader unset Authorization
-

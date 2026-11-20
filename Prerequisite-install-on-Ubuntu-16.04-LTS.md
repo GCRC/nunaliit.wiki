@@ -23,24 +23,22 @@ Ensure you are running a Nunaliit build newer than [this commit](https://github.
 
 As root:
 
-```
-apt update
-apt install apt-transport-https curl gnupg
-curl https://couchdb.apache.org/repo/keys.asc | /usr/bin/gpg --dearmor | /usr/bin/tee /usr/share/keyrings/couchdb-archive-keyring.gpg >/dev/null 2>&1
-echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ xenial main" | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
-apt update
-apt install -y couchdb=2.3.1~xenial
-```
+    apt update
+    apt install apt-transport-https curl gnupg
+    curl https://couchdb.apache.org/repo/keys.asc | /usr/bin/gpg --dearmor | /usr/bin/tee /usr/share/keyrings/couchdb-archive-keyring.gpg >/dev/null 2>&1
+    echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ xenial main" | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
+    apt update
+    apt install -y couchdb=2.3.1~xenial
 
-* Choose "standalone"
+*   Choose "standalone"
 
-* Enter bind address of "0.0.0.0"
+*   Enter bind address of "0.0.0.0"
 
-* Choose a strong admin password. Nunaliit will ask for it during atlas creation.
+*   Choose a strong admin password. Nunaliit will ask for it during atlas creation.
 
-```
-apt-mark hold couchdb
-```
+<!---->
+
+    apt-mark hold couchdb
 
 After install, we suggest editing `/opt/couchdb/etc/local.ini` to set `max_http_request_size = 4294967296` (or a smaller number of bytes as desired) to the `[httpd]` section to allow for the possibility of larger documents and attachments in CouchDB with Nunaliit. The default is only 64MB and this new value represents 4GB and maintains the behaviour of previous versions of CouchDB. Details can be found in the [CouchDB documentation](http://docs.couchdb.org/en/latest/config/http.html#httpd/max_http_request_size).
 
@@ -58,7 +56,7 @@ Afterwards, restart CouchDB:
 
 #### Fixing Magic File on Ubuntu 16.04
 
-Edit the file _/etc/magic_ and append the following lines to it:
+Edit the file */etc/magic* and append the following lines to it:
 
     4       string          ftyp            ISO Media
     >8      string          MSNV            \b, MPEG v4 system, version 2
@@ -73,9 +71,7 @@ Edit the file _/etc/magic_ and append the following lines to it:
     #MP3 with ID3 tag
     0       string      ID3     audio/mpeg
     !:mime  audio/mpeg
-    
-There are situations where the file _/etc/magic_ does not exist. If this is the case and that errors
-are encountered after the file _/etc/magic_ is created, store the content shown above to
-_/usr/share/misc/magic/nunaliit_
 
-
+There are situations where the file */etc/magic* does not exist. If this is the case and that errors
+are encountered after the file */etc/magic* is created, store the content shown above to
+*/usr/share/misc/magic/nunaliit*
